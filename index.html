@@ -703,7 +703,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:10px}
         <textarea id="fMsg" placeholder="e.g. I run a small clothing store in Texas. I need Instagram posts and one Facebook ad campaign to get more online orders." required aria-required="true"></textarea>
         <p class="field-error" id="err-fMsg">Please describe your goal and project details — this field is required.</p>
         <div class="form-alert" id="formAlert" role="alert">Please fill in all fields marked with a red <span aria-hidden="true">*</span> — your brief cannot be created until every required field is completed.</div>
-        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:20px">Build My Project Brief →</button>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:20px">Send My Project Brief →</button>
         <div class="brief-out" id="briefOut" aria-live="polite"></div>
       </form>
     </div>
@@ -816,21 +816,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:10px}
       return;
     }
     if (formAlert) formAlert.classList.remove('show');
-    var name = document.getElementById('fName').value.trim();
-    var biz = document.getElementById('fBiz').value.trim();
-    var svc = document.getElementById('fService').value;
-    var budget = document.getElementById('fBudget').value;
-    var msg = document.getElementById('fMsg').value.trim();
-    briefText = "Hi Freelancer Shovon! I'd like to hire you.\n\n" +
-      "Name: " + name + "\n" +
-      "Business: " + biz + "\n" +
-      "Service needed: " + svc + "\n" +
-      "Budget range: " + budget + "\n\n" +
-      "My goal / project details:\n" + msg + "\n\n" +
-      "Please send me your plan, timeline and quote. Thank you!";
-    out.textContent = briefText;
-    out.classList.add('show');
-    out.scrollIntoView({behavior:'smooth', block:'nearest'});
+    // Valid: the auto-send handler sends the brief and owns #briefOut.
+    // No preview text is generated or shown.
   });
 })();
 </script>
@@ -943,29 +930,32 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:10px}
     e.preventDefault();
     if(sending) return;
     if(Date.now() - lastSent < 60000){
-      if(out) out.textContent = 'Please wait a minute before sending again.';
+      if(out){out.classList.add('show'); out.textContent = 'Please wait a minute before sending again.';}
       return;
     }
     var name=val('fName'), email=val('fEmail'), phone=val('fPhone'),
         biz=val('fBiz'), service=val('fService'),
         budget=val('fBudget'), msg=val('fMsg');
     if(!name || !email || !phone || !biz || !service || !budget || !msg){ if(out){out.classList.add('show'); out.textContent='Please fill every field, including your email and phone / WhatsApp number.';} return; }
-    var brief = ['New project brief — srshovon.bond','','Name: '+name,
-      'Email: '+email,'Phone / WhatsApp: '+phone,
-      'Business / brand: '+biz,'Service: '+service,'Budget: '+budget,'',
-      'Goal & details:', msg].join('\n');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ if(out){out.classList.add('show'); out.textContent='Please enter a valid email address, e.g. alex@example.com.';} var em=document.getElementById('fEmail'); if(em){em.scrollIntoView({behavior:'smooth', block:'center'}); try{em.focus({preventScroll:true});}catch(err){em.focus();}} return; }
+    // Message contains only the client's goal & details; the other fields
+    // are sent separately and listed cleanly by the form service.
+    var btn = form.querySelector('button[type="submit"]');
     sending = true;
+    if(btn) btn.disabled = true;
     if(out){out.classList.add('show'); out.textContent='Sending your brief…';}
-    trySend(0, { subject:'New project brief: '+service+' — '+name,
-      from_name:name, replyto:email, message:brief, name:name, email:email,
+    trySend(0, { subject:'Brief #{{lead_number}} — '+name+' — '+service,
+      from_name:name, replyto:email, message:msg, name:name, email:email,
       phone:phone, business:biz,
       service:service, budget:budget
     }).then(function(){
       lastSent = Date.now(); sending = false;
+      if(btn) btn.disabled = false;
       if(out){out.classList.add('show'); out.innerHTML = '✅ <b>Your message has been sent.</b> Shovon will reply within 24 hours.';}
       form.reset();
     }).catch(function(){
       sending = false;
+      if(btn) btn.disabled = false;
       if(out){out.classList.add('show'); out.innerHTML = '⚠️ Sending failed. Please message on WhatsApp instead — the button is on this page.';}
     });
   }, true);
