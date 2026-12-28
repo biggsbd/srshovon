@@ -919,5 +919,78 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:10px}
   });
 })();
 </script>
+<script>
+(function(){
+  var ENDPOINTS = [
+    { url:'https://splitforms.com/api/submit',  key:'f36cd95b69d748e5a45b96b2d7d17f8e' },
+    { url:'https://api.webfreeform.com/submit', key:'66399950-1168-47b8-8821-b5f2947965a9' },
+    { url:'https://api.web3forms.com/submit',  key:'bc802e6f-8f02-4821-9915-fdae289f131c' }
+  ];
+  var form = document.getElementById('briefForm');
+  if(!form) return;
+  // Add Email + Phone fields after the name field (same look as existing fields)
+  var nameEl = document.getElementById('fName');
+  if(nameEl && !document.getElementById('fEmail')){
+    var wrap = document.createElement('div');
+    wrap.innerHTML =
+      '<label for="fEmail">Your email <span class="req" aria-hidden="true">*</span></label>' +
+      '<input id="fEmail" type="email" placeholder="e.g. alex@example.com" autocomplete="email" required aria-required="true">' +
+      '<label for="fPhone">Phone / WhatsApp number <span class="req" aria-hidden="true">*</span></label>' +
+      '<input id="fPhone" type="tel" placeholder="e.g. +1 555 123 4567" autocomplete="tel" required aria-required="true">';
+    nameEl.parentNode.insertBefore(wrap, nameEl.nextSibling);
+  }
+  // Add "Not sure yet" to budget options
+  var budgetEl = document.getElementById('fBudget');
+  if(budgetEl && !budgetEl.querySelector('option[value="Not sure yet"]')){
+    var opt = document.createElement('option');
+    opt.value = 'Not sure yet'; opt.textContent = 'Not sure yet';
+    budgetEl.appendChild(opt);
+  }
+  var out = document.getElementById('briefOut');
+  var lastSent = 0, sending = false;
+  function val(id){ var el=document.getElementById(id); return el ? el.value.trim() : ''; }
+  function trySend(i, payload){
+    if(i >= ENDPOINTS.length) return Promise.reject(new Error('all failed'));
+    var ep = ENDPOINTS[i];
+    var body = Object.assign({}, payload, { access_key: ep.key });
+    return fetch(ep.url, { method:'POST',
+      headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
+      body: JSON.stringify(body)
+    }).then(function(r){ if(r.ok) return r; throw new Error(r.status); })
+      .catch(function(){ return trySend(i+1, payload); });
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(sending) return;
+    if(Date.now() - lastSent < 60000){
+      if(out) out.textContent = 'Please wait a minute before sending again.';
+      return;
+    }
+    var name=val('fName'), email=val('fEmail'), phone=val('fPhone'),
+        biz=val('fBiz'), service=val('fService'),
+        budget=val('fBudget'), msg=val('fMsg');
+    if(!name || !email || !phone || !biz || !service || !budget || !msg){ if(out){out.classList.add('show'); out.textContent='Please fill every field, including your email and phone / WhatsApp number.';} return; }
+    var brief = ['New project brief — srshovon.bond','','Name: '+name,
+      'Email: '+email,'Phone / WhatsApp: '+phone,
+      'Business / brand: '+biz,'Service: '+service,'Budget: '+budget,'',
+      'Goal & details:', msg].join('\n');
+    sending = true;
+    var cb=document.getElementById('copyBtn'); if(cb) cb.style.display='none'; var cm=document.getElementById('copyMsg'); if(cm) cm.textContent=''; if(out){out.classList.add('show'); out.textContent='Sending your brief…';}
+    trySend(0, { subject:'New project brief: '+service+' — '+name,
+      from_name:name, replyto:email, message:brief, name:name, email:email,
+      phone:phone, business:biz,
+      service:service, budget:budget
+    }).then(function(){
+      lastSent = Date.now(); sending = false;
+      if(out){out.classList.add('show'); out.innerHTML = '✅ <b>Your message has been sent.</b> Shovon will reply within 24 hours.';}
+      form.reset();
+    }).catch(function(){
+      sending = false;
+      if(out){out.classList.add('show'); out.innerHTML = '⚠️ Sending failed. Please message on WhatsApp instead — the button is on this page.';}
+    });
+  }, true);
+})();
+</script>
+
 </body>
 </html>
