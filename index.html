@@ -903,8 +903,141 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:10px}
       '<label for="fEmail">Your email <span class="req" aria-hidden="true">*</span></label>' +
       '<input id="fEmail" type="email" placeholder="e.g. alex@example.com" autocomplete="email" required aria-required="true">' +
       '<label for="fPhone">Phone / WhatsApp number <span class="req" aria-hidden="true">*</span></label>' +
-      '<input id="fPhone" type="tel" placeholder="e.g. +1 555 123 4567" autocomplete="tel" required aria-required="true">';
+      '<div style="display:flex;gap:10px">' +
+      '<select id="fCountry" aria-label="Country code" style="flex:0 0 42%;min-width:0;width:auto"></select>' +
+      '<input id="fPhone" type="tel" placeholder="e.g. 555 123 4567" autocomplete="tel-national" required aria-required="true" style="flex:1;min-width:0;width:auto">' +
+      '</div>';
     nameEl.parentNode.insertBefore(wrap, nameEl.nextSibling);
+  }
+
+  // Country codes + national-number rules for the phone field.
+  // [name, dial code, flag, min digits, max digits, start pattern, example]
+  var COUNTRIES = [
+    ['USA','1','🇺🇸',10,10,'^[2-9]','555 123 4567'],
+    ['Canada','1','🇨🇦',10,10,'^[2-9]','416 555 0123'],
+    ['Bangladesh','880','🇧🇩',10,10,'^1[3-9]','1712 345678'],
+    ['UK','44','🇬🇧',10,10,'^[1-9]','7123 456789'],
+    ['Australia','61','🇦🇺',9,9,'^[1-9]','412 345 678'],
+    ['India','91','🇮🇳',10,10,'^[6-9]','98765 43210'],
+    ['Pakistan','92','🇵🇰',10,10,'^3','300 1234567'],
+    ['UAE','971','🇦🇪',9,9,'^5','50 123 4567'],
+    ['Saudi Arabia','966','🇸🇦',9,9,'^5','50 123 4567'],
+    ['Germany','49','🇩🇪',10,11,'^[1-9]','1512 3456789'],
+    ['France','33','🇫🇷',9,9,'^[1-9]','6 12 34 56 78'],
+    ['Netherlands','31','🇳🇱',9,9,'^[1-9]','6 12345678'],
+    ['Spain','34','🇪🇸',9,9,'^[6-9]','612 34 56 78'],
+    ['Italy','39','🇮🇹',9,10,'^[03]','333 1234567'],
+    ['Brazil','55','🇧🇷',10,11,'^[1-9]','11 91234 5678'],
+    ['Mexico','52','🇲🇽',10,10,'^[1-9]','55 1234 5678'],
+    ['South Africa','27','🇿🇦',9,9,'^[1-9]','82 123 4567'],
+    ['Nigeria','234','🇳🇬',10,10,'^[789]','803 123 4567'],
+    ['Philippines','63','🇵🇭',10,10,'^9','917 123 4567'],
+    ['Indonesia','62','🇮🇩',9,13,'^8','812 3456 7890'],
+    ['Malaysia','60','🇲🇾',9,10,'^1','12 345 6789'],
+    ['Singapore','65','🇸🇬',8,8,'^[89]','8123 4567'],
+    ['Japan','81','🇯🇵',10,11,'^[1-9]','90 1234 5678'],
+    ['South Korea','82','🇰🇷',10,11,'^1','10 1234 5678'],
+    ['China','86','🇨🇳',11,11,'^1[3-9]','131 2345 6789'],
+    ['New Zealand','64','🇳🇿',8,10,'^[2-9]','21 123 4567'],
+    ['Ireland','353','🇮🇪',9,9,'^8','87 123 4567'],
+    ['Sweden','46','🇸🇪',9,9,'^7','70 123 4567'],
+    ['Norway','47','🇳🇴',8,8,'^[49]','412 34 567'],
+    ['Denmark','45','🇩🇰',8,8,'^[1-9]','12 34 56 78'],
+    ['Switzerland','41','🇨🇭',9,9,'^7','78 123 45 67'],
+    ['Belgium','32','🇧🇪',8,9,'^[1-9]','470 12 34 56'],
+    ['Austria','43','🇦🇹',9,11,'^[1-9]','664 1234567'],
+    ['Poland','48','🇵🇱',9,9,'^[1-9]','512 345 678'],
+    ['Turkey','90','🇹🇷',10,10,'^5','532 123 4567'],
+    ['Egypt','20','🇪🇬',10,10,'^1[0125]','100 123 4567'],
+    ['Kenya','254','🇰🇪',9,9,'^[17]','712 345678'],
+    ['Argentina','54','🇦🇷',10,10,'^[1-9]','11 1234 5678'],
+    ['Chile','56','🇨🇱',9,9,'^9','9 1234 5678'],
+    ['Colombia','57','🇨🇴',10,10,'^3','300 123 4567'],
+    ['Peru','51','🇵🇪',9,9,'^9','912 345 678'],
+    ['Vietnam','84','🇻🇳',9,9,'^[35789]','912 345 678'],
+    ['Thailand','66','🇹🇭',9,9,'^[689]','81 234 5678'],
+    ['Sri Lanka','94','🇱🇰',9,9,'^7','71 234 5678'],
+    ['Nepal','977','🇳🇵',10,10,'^9[678]','984 1234567'],
+    ['Qatar','974','🇶🇦',8,8,'^[3567]','3312 3456'],
+    ['Kuwait','965','🇰🇼',8,8,'^[569]','5001 2345'],
+    ['Oman','968','🇴🇲',8,8,'^[79]','9123 4567'],
+    ['Bahrain','973','🇧🇭',8,8,'^3','3600 1234'],
+    ['Israel','972','🇮🇱',9,9,'^5','50 123 4567'],
+    ['Portugal','351','🇵🇹',9,9,'^9','912 345 678'],
+    ['Greece','30','🇬🇷',10,10,'^[2-9]','691 234 5678'],
+    ['Czechia','420','🇨🇿',9,9,'^[1-9]','601 123 456'],
+    ['Hungary','36','🇭🇺',9,9,'^[2-9]','30 123 4567'],
+    ['Romania','40','🇷🇴',9,9,'^7','712 345 678'],
+    ['Ukraine','380','🇺🇦',9,9,'^(50|63|66|67|68|73|93|95|96|97|98|99)','67 123 4567'],
+    ['Russia','7','🇷🇺',10,10,'^[1-9]','912 345 67 89']
+  ];
+  var countryEl = document.getElementById('fCountry');
+  var phoneEl = document.getElementById('fPhone');
+  if(countryEl){
+    COUNTRIES.forEach(function(c, i){
+      var o = document.createElement('option');
+      o.value = i;
+      o.textContent = c[2] + ' ' + c[0] + ' +' + c[1];
+      countryEl.appendChild(o);
+    });
+    countryEl.value = '0'; // default USA +1
+  }
+  function selectedCountry(){
+    var i = countryEl ? parseInt(countryEl.value, 10) : 0;
+    return COUNTRIES[isNaN(i) ? 0 : i];
+  }
+  function updatePhonePlaceholder(){
+    if(phoneEl) phoneEl.placeholder = 'e.g. ' + selectedCountry()[6];
+  }
+  function clearBriefError(){
+    var o = document.getElementById('briefOut');
+    if(o && /^(Please|That email)/.test(o.textContent)){ o.textContent=''; o.classList.remove('show'); }
+    ['fEmail','fPhone'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.classList.remove('invalid');
+    });
+  }
+  if(countryEl) countryEl.addEventListener('change', function(){ updatePhonePlaceholder(); clearBriefError(); });
+  if(phoneEl) phoneEl.addEventListener('input', clearBriefError);
+  var emailEl0 = document.getElementById('fEmail');
+  if(emailEl0) emailEl0.addEventListener('input', clearBriefError);
+  updatePhonePlaceholder();
+  function validatePhone(raw){
+    var c = selectedCountry();
+    var name = c[0], dial = c[1], min = c[3], max = c[4];
+    var digits = String(raw || '').replace(/\D/g, '');
+    if(digits.indexOf('00' + dial) === 0) digits = digits.slice(2 + dial.length);
+    else if(digits.indexOf(dial) === 0 && digits.length - dial.length >= min && digits.length - dial.length <= max + 1) digits = digits.slice(dial.length);
+    if(name === 'Russia' && digits.length === 11 && digits.charAt(0) === '8') digits = digits.slice(1);
+    if(name !== 'Italy' && digits.charAt(0) === '0') digits = digits.slice(1);
+    var lenText = (min === max) ? (min + ' digits') : (min + '–' + max + ' digits');
+    var err = 'Please enter a valid ' + name + ' phone number (' + lenText + ').';
+    if(digits.length < min || digits.length > max) return { ok:false, error:err };
+    if(c[5] && !(new RegExp(c[5])).test(digits)) return { ok:false, error:err };
+    if(/^(\d)\1+$/.test(digits)) return { ok:false, error:err };
+    if(['1234567890','0123456789','9876543210','123456789','12345678'].indexOf(digits) !== -1) return { ok:false, error:err };
+    return { ok:true, full:'+' + dial + digits };
+  }
+  function validateEmail(raw){
+    var email = String(raw || '').trim().toLowerCase();
+    var generic = 'Please enter a valid email address, e.g. alex@example.com.';
+    var m = email.match(/^[^\s@]+@([^\s@]+)$/);
+    if(!m) return generic;
+    var local = email.slice(0, email.indexOf('@'));
+    var domain = m[1];
+    var typos = {'gmail.con':'gmail.com','gmial.com':'gmail.com','gmai.com':'gmail.com','gmail.co':'gmail.com','yahoo.con':'yahoo.com','hotmail.con':'hotmail.com','outlook.con':'outlook.com','icloud.con':'icloud.com'};
+    if(typos[domain]) return 'That email looks misspelled — did you mean ' + local + '@' + typos[domain] + '? Please fix it and try again.';
+    if(!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(domain)) return generic;
+    var blocked = ['example.com','example.org','example.net','test.com','fake.com','noemail.com','mailinator.com','tempmail.com','temp-mail.org','10minutemail.com','guerrillamail.com','yopmail.com','throwawaymail.com','getnada.com','maildrop.cc','sharklasers.com','trashmail.com','fakeinbox.com','dispostable.com','mintemail.com','emailondeck.com','tempinbox.com','moakt.com','tmpmail.org','mailnesia.com','inboxkitten.com','burnermail.io','guerrillamailblock.com','pokemail.net','spam4.me','mytemp.email','tempail.com','tmpeml.com','guerrillamail.info','guerrillamail.net','guerrillamail.org','guerrillamail.de','grr.la','guerrillamail.biz'];
+    for(var i=0;i<blocked.length;i++){
+      if(domain === blocked[i] || domain.slice(-(blocked[i].length + 1)) === '.' + blocked[i])
+        return 'Please use a real email address — temporary or fake email addresses are not accepted.';
+    }
+    if(/^(test|fake|asdf|qwerty|xxxx+|none|noemail|example|sample|demo|temp|temporary|unknown|noreply|no-reply)([._-]?\d*)?$/.test(local))
+      return 'Please use a real email address — temporary or fake email addresses are not accepted.';
+    if(/^(.)\1{2,}$/.test(local))
+      return 'Please use a real email address — temporary or fake email addresses are not accepted.';
+    return '';
   }
   // Add "Not sure yet" to budget options
   var budgetEl = document.getElementById('fBudget');
@@ -937,7 +1070,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:10px}
         biz=val('fBiz'), service=val('fService'),
         budget=val('fBudget'), msg=val('fMsg');
     if(!name || !email || !phone || !biz || !service || !budget || !msg){ if(out){out.classList.add('show'); out.textContent='Please fill every field, including your email and phone / WhatsApp number.';} return; }
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ if(out){out.classList.add('show'); out.textContent='Please enter a valid email address, e.g. alex@example.com.';} var em=document.getElementById('fEmail'); if(em){em.scrollIntoView({behavior:'smooth', block:'center'}); try{em.focus({preventScroll:true});}catch(err){em.focus();}} return; }
+    var emailError = validateEmail(email);
+    if(emailError){ if(out){out.classList.add('show'); out.textContent=emailError;} var em=document.getElementById('fEmail'); if(em){em.classList.add('invalid'); em.scrollIntoView({behavior:'smooth', block:'center'}); try{em.focus({preventScroll:true});}catch(err){em.focus();}} return; }
+    var phoneCheck = validatePhone(phone);
+    if(!phoneCheck.ok){ if(out){out.classList.add('show'); out.textContent=phoneCheck.error;} var ph=document.getElementById('fPhone'); if(ph){ph.classList.add('invalid'); ph.scrollIntoView({behavior:'smooth', block:'center'}); try{ph.focus({preventScroll:true});}catch(err){ph.focus();}} return; }
+    phone = phoneCheck.full;
     // Message contains only the client's goal & details; the other fields
     // are sent separately and listed cleanly by the form service.
     var btn = form.querySelector('button[type="submit"]');
@@ -953,6 +1090,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:10px}
       if(btn) btn.disabled = false;
       if(out){out.classList.add('show'); out.innerHTML = '✅ <b>Your message has been sent.</b> Shovon will reply within 24 hours.';}
       form.reset();
+      if(countryEl) countryEl.value = '0';
+      updatePhonePlaceholder();
     }).catch(function(){
       sending = false;
       if(btn) btn.disabled = false;
