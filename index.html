@@ -705,8 +705,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:10px}
         <div class="form-alert" id="formAlert" role="alert">Please fill in all fields marked with a red <span aria-hidden="true">*</span> — your brief cannot be created until every required field is completed.</div>
         <button type="submit" class="btn btn-primary" style="width:100%;margin-top:20px">Build My Project Brief →</button>
         <div class="brief-out" id="briefOut" aria-live="polite"></div>
-        <button type="button" class="btn btn-teal" id="copyBtn" style="width:100%;margin-top:12px;display:none">📋 Copy Brief</button>
-        <div class="copied" id="copyMsg"></div>
       </form>
     </div>
   </section>
@@ -767,8 +765,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:10px}
   // Brief builder — ALL fields are required. No brief is created until every field is filled.
   var form = document.getElementById('briefForm');
   var out = document.getElementById('briefOut');
-  var copyBtn = document.getElementById('copyBtn');
-  var copyMsg = document.getElementById('copyMsg');
   var formAlert = document.getElementById('formAlert');
   var briefText = "";
   var requiredIds = ['fName','fBiz','fService','fBudget','fMsg'];
@@ -812,8 +808,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:10px}
       briefText = "";
       out.textContent = "";
       out.classList.remove('show');
-      copyBtn.style.display = 'none';
-      copyMsg.textContent = "";
       if (formAlert) formAlert.classList.add('show');
       if (firstInvalid){
         firstInvalid.scrollIntoView({behavior:'smooth', block:'center'});
@@ -836,21 +830,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:10px}
       "Please send me your plan, timeline and quote. Thank you!";
     out.textContent = briefText;
     out.classList.add('show');
-    copyBtn.style.display = 'inline-flex';
-    copyMsg.textContent = "✓ Your brief is ready — copy it and send it to me on Facebook or TikTok.";
     out.scrollIntoView({behavior:'smooth', block:'nearest'});
-  });
-  copyBtn.addEventListener('click', function(){
-    function done(){ copyMsg.textContent = "✓ Copied! Now paste it into your Facebook or TikTok message to Freelancer Shovon."; }
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(briefText).then(done).catch(function(){ fallback(); });
-    } else { fallback(); }
-    function fallback(){
-      var ta = document.createElement('textarea');
-      ta.value = briefText; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch(err){ copyMsg.textContent = "Select the brief text above and copy it manually."; }
-      document.body.removeChild(ta);
-    }
   });
 })();
 </script>
@@ -975,7 +955,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:10px}
       'Business / brand: '+biz,'Service: '+service,'Budget: '+budget,'',
       'Goal & details:', msg].join('\n');
     sending = true;
-    var cb=document.getElementById('copyBtn'); if(cb) cb.style.display='none'; var cm=document.getElementById('copyMsg'); if(cm) cm.textContent=''; if(out){out.classList.add('show'); out.textContent='Sending your brief…';}
+    if(out){out.classList.add('show'); out.textContent='Sending your brief…';}
     trySend(0, { subject:'New project brief: '+service+' — '+name,
       from_name:name, replyto:email, message:brief, name:name, email:email,
       phone:phone, business:biz,
@@ -991,6 +971,17 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:10px}
   }, true);
 })();
 </script>
+
+
+<!-- Floating WhatsApp chat button -->
+<style>
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:9999;display:flex;align-items:center;gap:10px;text-decoration:none}
+.wa-float .wa-label{background:#10233f;color:#fff;font:600 13px/1 system-ui,sans-serif;padding:8px 11px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.22);white-space:nowrap}
+.wa-float .wa-circle{width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.28);flex:0 0 auto}
+.wa-float:active .wa-circle{transform:scale(.96)}
+@media (max-width:380px){.wa-float .wa-label{display:none}}
+</style>
+<a class="wa-float" href="https://wa.me/8801411460900?text=Hi%20Shovon%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><span class="wa-label">Chat on WhatsApp</span><span class="wa-circle"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span></a>
 
 </body>
 </html>
