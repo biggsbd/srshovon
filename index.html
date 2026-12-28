@@ -901,12 +901,20 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:10px}
     var wrap = document.createElement('div');
     wrap.innerHTML =
       '<label for="fEmail">Your email <span class="req" aria-hidden="true">*</span></label>' +
-      '<input id="fEmail" type="email" placeholder="e.g. alex@example.com" autocomplete="email" required aria-required="true">' +
+      '<div style="position:relative">' +
+      '<input id="fEmail" type="email" placeholder="e.g. alex@example.com" autocomplete="email" required aria-required="true" style="padding-right:44px">' +
+      '<span id="fEmailIcon" role="img" aria-label="" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;color:#fff;display:none;align-items:center;justify-content:center;font-size:13px;font-weight:800;pointer-events:none"></span>' +
+      '</div>' +
+      '<div id="fEmailHint" style="min-height:18px;font-size:13px;margin:6px 2px 0;line-height:1.35" aria-live="polite"></div>' +
       '<label for="fPhone">Phone / WhatsApp number <span class="req" aria-hidden="true">*</span></label>' +
       '<div style="display:flex;gap:10px">' +
       '<select id="fCountry" aria-label="Country code" style="flex:0 0 42%;min-width:0;width:auto"></select>' +
-      '<input id="fPhone" type="tel" placeholder="e.g. 555 123 4567" autocomplete="tel-national" required aria-required="true" style="flex:1;min-width:0;width:auto">' +
-      '</div>';
+      '<div style="position:relative;flex:1;min-width:0">' +
+      '<input id="fPhone" type="tel" placeholder="e.g. 555 123 4567" autocomplete="tel-national" required aria-required="true" style="width:100%;padding-right:44px">' +
+      '<span id="fPhoneIcon" role="img" aria-label="" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;color:#fff;display:none;align-items:center;justify-content:center;font-size:13px;font-weight:800;pointer-events:none"></span>' +
+      '</div>' +
+      '</div>' +
+      '<div id="fPhoneHint" style="min-height:18px;font-size:13px;margin:6px 2px 0;line-height:1.35" aria-live="polite"></div>';
     nameEl.parentNode.insertBefore(wrap, nameEl.nextSibling);
   }
 
@@ -992,15 +1000,73 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:10px}
   function clearBriefError(){
     var o = document.getElementById('briefOut');
     if(o && /^(Please|That email)/.test(o.textContent)){ o.textContent=''; o.classList.remove('show'); }
-    ['fEmail','fPhone'].forEach(function(id){
-      var el = document.getElementById(id);
-      if(el) el.classList.remove('invalid');
-    });
   }
-  if(countryEl) countryEl.addEventListener('change', function(){ updatePhonePlaceholder(); clearBriefError(); });
-  if(phoneEl) phoneEl.addEventListener('input', clearBriefError);
+  // Live tick/cross indicators, using the same validation as submit.
+  function setFieldState(input, iconEl, hintEl, state, text){
+    if(!input || !iconEl || !hintEl) return;
+    if(state === 'ok'){
+      iconEl.textContent = '\u2713';
+      iconEl.style.background = '#22a35a';
+      iconEl.style.display = 'flex';
+      iconEl.setAttribute('aria-label', 'Looks good');
+      input.classList.remove('invalid');
+      input.style.borderColor = '#22a35a';
+      input.style.boxShadow = '0 0 0 3px rgba(34,163,90,.15)';
+      input.setAttribute('aria-invalid', 'false');
+      hintEl.textContent = text;
+      hintEl.style.color = '#1c7c43';
+    } else if(state === 'bad'){
+      iconEl.textContent = '\u2715';
+      iconEl.style.background = '#d92323';
+      iconEl.style.display = 'flex';
+      iconEl.setAttribute('aria-label', 'Please fix this');
+      input.classList.add('invalid');
+      input.style.borderColor = '';
+      input.style.boxShadow = '';
+      input.setAttribute('aria-invalid', 'true');
+      hintEl.textContent = text;
+      hintEl.style.color = '#b42318';
+    } else {
+      iconEl.textContent = '';
+      iconEl.style.display = 'none';
+      iconEl.setAttribute('aria-label', '');
+      input.classList.remove('invalid');
+      input.style.borderColor = '';
+      input.style.boxShadow = '';
+      input.removeAttribute('aria-invalid');
+      hintEl.textContent = '';
+    }
+  }
   var emailEl0 = document.getElementById('fEmail');
-  if(emailEl0) emailEl0.addEventListener('input', clearBriefError);
+  function updateEmailState(){
+    if(!emailEl0) return;
+    var v = emailEl0.value.trim();
+    var iconEl = document.getElementById('fEmailIcon');
+    var hintEl = document.getElementById('fEmailHint');
+    if(!v){ setFieldState(emailEl0, iconEl, hintEl, '', ''); return; }
+    var err = validateEmail(v);
+    if(err) setFieldState(emailEl0, iconEl, hintEl, 'bad', err);
+    else setFieldState(emailEl0, iconEl, hintEl, 'ok', 'Email looks good');
+  }
+  function updatePhoneState(){
+    if(!phoneEl) return;
+    var v = phoneEl.value.trim();
+    var iconEl = document.getElementById('fPhoneIcon');
+    var hintEl = document.getElementById('fPhoneHint');
+    if(!v){ setFieldState(phoneEl, iconEl, hintEl, '', ''); return; }
+    var check = validatePhone(v);
+    if(!check.ok) setFieldState(phoneEl, iconEl, hintEl, 'bad', check.error);
+    else setFieldState(phoneEl, iconEl, hintEl, 'ok', 'Phone number looks good');
+  }
+  if(countryEl) countryEl.addEventListener('change', function(){ updatePhonePlaceholder(); clearBriefError(); updatePhoneState(); });
+  if(phoneEl){
+    phoneEl.addEventListener('input', function(){ clearBriefError(); updatePhoneState(); });
+    phoneEl.addEventListener('blur', updatePhoneState);
+  }
+  if(emailEl0){
+    emailEl0.addEventListener('input', function(){ clearBriefError(); updateEmailState(); });
+    emailEl0.addEventListener('blur', updateEmailState);
+  }
   updatePhonePlaceholder();
   function validatePhone(raw){
     var c = selectedCountry();
@@ -1071,9 +1137,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:10px}
         budget=val('fBudget'), msg=val('fMsg');
     if(!name || !email || !phone || !biz || !service || !budget || !msg){ if(out){out.classList.add('show'); out.textContent='Please fill every field, including your email and phone / WhatsApp number.';} return; }
     var emailError = validateEmail(email);
-    if(emailError){ if(out){out.classList.add('show'); out.textContent=emailError;} var em=document.getElementById('fEmail'); if(em){em.classList.add('invalid'); em.scrollIntoView({behavior:'smooth', block:'center'}); try{em.focus({preventScroll:true});}catch(err){em.focus();}} return; }
+    if(emailError){ updateEmailState(); if(out){out.classList.add('show'); out.textContent=emailError;} var em=document.getElementById('fEmail'); if(em){em.classList.add('invalid'); em.scrollIntoView({behavior:'smooth', block:'center'}); try{em.focus({preventScroll:true});}catch(err){em.focus();}} return; }
     var phoneCheck = validatePhone(phone);
-    if(!phoneCheck.ok){ if(out){out.classList.add('show'); out.textContent=phoneCheck.error;} var ph=document.getElementById('fPhone'); if(ph){ph.classList.add('invalid'); ph.scrollIntoView({behavior:'smooth', block:'center'}); try{ph.focus({preventScroll:true});}catch(err){ph.focus();}} return; }
+    if(!phoneCheck.ok){ updatePhoneState(); if(out){out.classList.add('show'); out.textContent=phoneCheck.error;} var ph=document.getElementById('fPhone'); if(ph){ph.classList.add('invalid'); ph.scrollIntoView({behavior:'smooth', block:'center'}); try{ph.focus({preventScroll:true});}catch(err){ph.focus();}} return; }
     phone = phoneCheck.full;
     // Message contains only the client's goal & details; the other fields
     // are sent separately and listed cleanly by the form service.
@@ -1092,6 +1158,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:10px}
       form.reset();
       if(countryEl) countryEl.value = '0';
       updatePhonePlaceholder();
+      updateEmailState();
+      updatePhoneState();
     }).catch(function(){
       sending = false;
       if(btn) btn.disabled = false;
