@@ -70,11 +70,15 @@ html[data-theme="dark"] .tag{color:#bcd0ff}
 label{display:block;font-weight:700;margin:14px 0 6px}
 input[type=text],textarea,select{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--text);font:inherit}
 textarea{min-height:84px;resize:vertical}
-.banner{height:170px;border-radius:22px 22px 0 0;background:linear-gradient(120deg,var(--navy),var(--royal) 55%,var(--purple));background-size:cover;background-position:center;position:relative}
-.banner .pill{position:absolute;right:14px;bottom:14px;background:rgba(255,255,255,.94);color:var(--navy)}
+.banner{height:170px;border-radius:22px 22px 0 0;background-color:var(--navy);background-image:linear-gradient(120deg,var(--navy),var(--royal) 55%,var(--purple));background-size:cover;background-repeat:no-repeat;background-position:center;position:relative;overflow:hidden}
+.banner .pill{position:absolute;right:14px;bottom:14px;background:rgba(255,255,255,.94);color:var(--navy);z-index:3}
+.banner.hasimg,.avatar.hasimg{background-image:none;background-color:var(--navy)}
+.adminbanner.hasimg,.adminavatar.hasimg{background-image:none;background-color:#142B69}
+.banner .fitimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+.avatar .fitimg{width:96%;height:96%;object-fit:contain;flex:none}
 .phead{background:var(--card);border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
 .pbody{padding:0 20px 20px}
-.avatar{width:104px;height:104px;border-radius:50%;border:4px solid var(--card);margin-top:-52px;background:linear-gradient(135deg,var(--royal),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;background-size:cover;background-position:center;position:relative;z-index:2}
+.avatar{width:104px;height:104px;border-radius:50%;border:4px solid var(--card);margin-top:-52px;background-color:var(--navy);background-image:linear-gradient(135deg,var(--royal),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;background-size:cover;background-repeat:no-repeat;background-position:center;position:relative;z-index:2;overflow:hidden}
 .cam{margin-top:10px}
 .muted{color:var(--muted)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -90,8 +94,8 @@ footer{margin:40px 0 10px;color:var(--muted);text-align:center;font-size:14px}
 /* admin profile: gold on dark navy, distinct from member profile */
 .adminbadge{display:inline-block;background:linear-gradient(90deg,#b8860b,#f2c94c);color:#142B69;border-radius:999px;padding:5px 14px;font-weight:900;font-size:14px;letter-spacing:.02em}
 .adminhead{border:2px solid #d9a92c}
-.adminbanner{background:linear-gradient(120deg,#0d1530,#142B69 55%,#8a6d1f)}
-.adminavatar{background:linear-gradient(135deg,#b8860b,#f2c94c);color:#142B69;border-color:#f2c94c}
+.adminbanner{background-color:#142B69;background-image:linear-gradient(120deg,#0d1530,#142B69 55%,#8a6d1f)}
+.adminavatar{background-color:#142B69;background-image:linear-gradient(135deg,#b8860b,#f2c94c);color:#142B69;border-color:#f2c94c}
 .admincard{border-left:6px solid #d9a92c}
 .btn.wa{background:#1faa55;color:#fff}
 .btn.gold{background:linear-gradient(90deg,#b8860b,#f2c94c);color:#142B69}
@@ -367,7 +371,7 @@ del:"মুছুন",emptyWork:"এখনো কোনো কাজ যোগ �
 needTitle:"আগে কাজের নাম লিখুন।",workAdded:"কাজ যোগ হয়েছে ✅",workDeleted:"কাজ মুছে ফেলা হয়েছে",
 profileSaved:"প্রোফাইল সংরক্ষণ হয়েছে ✅",photoSaved:"ছবি সংরক্ষণ হয়েছে ✅",bannerSaved:"ব্যানার সংরক্ষণ হয়েছে ✅",
 photoRemoved:"ছবি সরানো হয়েছে",bannerRemoved:"ব্যানার সরানো হয়েছে",
-imgFail:"ছবি রাখা যায়নি — ছোট ছবি দিয়ে আবার চেষ্টা করুন।",
+imgFail:"ছবি রাখা যায়নি — ছোট ছবি দিয়ে আবার চেষ্টা করুন।",imgFull:"ফোনে জায়গা ভরে গেছে — আগের ছবি সরিয়ে আবার চেষ্টা করুন।",
 member:"SkillSphere member",profileHint:"প্রোফাইল তৈরি করে শুরু করুন।",percent:"প্রোফাইল সম্পূর্ণ",
 installHint:"Chrome-এর ⋮ মেনু থেকে “Install app” / “Add to Home screen” বেছে নিন।",
 feat:[["🎓","শেখা","7টি বিষয়ে course আর lesson, progress সহ।"],["💬","Community","নমুনা post দেখুন — আসল community server-এর পরে।"],
@@ -413,7 +417,7 @@ del:"Delete",emptyWork:"No work added yet. Write a title above and add it.",
 needTitle:"Write the work title first.",workAdded:"Work added ✅",workDeleted:"Work deleted",
 profileSaved:"Profile saved ✅",photoSaved:"Photo saved ✅",bannerSaved:"Banner saved ✅",
 photoRemoved:"Photo removed",bannerRemoved:"Banner removed",
-imgFail:"Could not save the image — try a smaller photo.",
+imgFail:"Could not save the image — try a smaller photo.",imgFull:"Phone storage is full — remove an old photo and try again.",
 member:"SkillSphere member",profileHint:"Create your profile to get started.",percent:"profile complete",
 installHint:"From Chrome's ⋮ menu choose “Install app” / “Add to Home screen”.",
 feat:[["🎓","Learn","Courses and lessons in 7 subjects, with progress."],["💬","Community","See demo posts — real community after the server."],
@@ -514,12 +518,18 @@ function renderCreate(){
   $("createPosts").innerHTML=POSTS.map(postCard).join("");
   $("createProjects").innerHTML=PROJECTS.map(projectCard).join("");
 }
+function setFitImage(el,data){
+  var old=el.querySelector(".fitimg");if(old)old.remove();
+  el.classList.toggle("hasimg",!!data);
+  el.style.backgroundImage="";
+  if(data){var im=document.createElement("img");im.className="fitimg";im.alt="";im.src=data;el.appendChild(im)}
+}
 function renderProfile(){
   var p=state.profile;
-  $("bannerBox").style.backgroundImage=p.banner?("url("+p.banner+")"):"";
+  setFitImage($("bannerBox"),p.banner);
   var av=$("avatarBox");
-  av.style.backgroundImage=p.avatar?("url("+p.avatar+")"):"";
   av.textContent=p.avatar?"":((p.name||"S").trim().charAt(0).toUpperCase()||"S");
+  setFitImage(av,p.avatar);
   $("pName").textContent=p.name||t("member");
   $("pBio").textContent=p.bio||t("profileHint");
   var skills=(p.skills||"").split(",").map(function(s){return s.trim()}).filter(Boolean);
@@ -536,10 +546,10 @@ function renderProfile(){
 }
 function renderAdmin(){applyAdminMode();
   var a=state.admin||{avatar:"",banner:""};
-  $("adminBannerBox").style.backgroundImage=a.banner?("url("+a.banner+")"):"";
+  setFitImage($("adminBannerBox"),a.banner);
   var av=$("adminAvatarBox");
-  av.style.backgroundImage=a.avatar?("url("+a.avatar+")"):"";
   av.textContent=a.avatar?"":"SR";
+  setFitImage(av,a.avatar);
   var coursesDone=COURSES.filter(function(c){return (state.progress[c.id]||[]).length>=c.lessons.length}).length;
   var p=state.profile,score=0;
   ["name","country","bio","skills","avatar","banner"].forEach(function(f){if(p[f])score++});
@@ -579,34 +589,65 @@ $("themeBtn").addEventListener("click",function(){
   document.documentElement.setAttribute("data-theme",state.theme);save();applyText()});
 
 /* ---------- profile picture & banner (stored on this phone) ---------- */
-function readImage(file,maxW,cb){
-  if(!file)return;
-  var url=URL.createObjectURL(file);var img=new Image();
-  img.onload=function(){try{
-      var scale=Math.min(1,maxW/img.width);
-      var canvas=document.createElement("canvas");
-      canvas.width=Math.max(1,Math.round(img.width*scale));
-      canvas.height=Math.max(1,Math.round(img.height*scale));
-      canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-      URL.revokeObjectURL(url);cb(canvas.toDataURL("image/jpeg",0.82));
-    }catch(e){URL.revokeObjectURL(url);cb(null)}};
-  img.onerror=function(){URL.revokeObjectURL(url);cb(null)};
-  img.src=url;
+function readImage(file,kind,cb){
+  if(!file){cb(null);return}
+  var W=kind==="banner"?1200:800, H=kind==="banner"?560:800;
+  var done=false;
+  function finish(data){if(done)return;done=true;cb(data)}
+  function draw(img,iw,ih){
+    try{
+      if(!iw||!ih){finish(null);return}
+      var canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;
+      var ctx=canvas.getContext("2d");
+      ctx.fillStyle="#142B69";ctx.fillRect(0,0,W,H);
+      /* blurred cover fill so any shape fills the frame with its own colours */
+      var cs=Math.max(W/iw,H/ih)*1.15,cw=iw*cs,ch=ih*cs;
+      try{ctx.filter="blur(28px) brightness(0.82)"}catch(e){}
+      ctx.drawImage(img,(W-cw)/2,(H-ch)/2,cw,ch);
+      try{ctx.filter="none"}catch(e){}
+      /* whole picture/logo contained with padding — never cropped away */
+      var pad=kind==="banner"?0.02:0.08;
+      var fs=Math.min(W*(1-pad*2)/iw,H*(1-pad*2)/ih),fw=iw*fs,fh=ih*fs;
+      ctx.drawImage(img,(W-fw)/2,(H-fh)/2,fw,fh);
+      var data=canvas.toDataURL("image/jpeg",0.85);
+      if(data.length>900000)data=canvas.toDataURL("image/jpeg",0.68);
+      if(data.length>900000)data=canvas.toDataURL("image/jpeg",0.5);
+      finish(data);
+    }catch(e){finish(null)}
+  }
+  function viaImg(){
+    var url=URL.createObjectURL(file);var img=new Image();
+    img.onload=function(){var w=img.naturalWidth,h=img.naturalHeight;draw(img,w,h);URL.revokeObjectURL(url)};
+    img.onerror=function(){URL.revokeObjectURL(url);finish(null)};
+    img.src=url;
+  }
+  if(window.createImageBitmap){
+    try{
+      var settled=false;
+      var timer=setTimeout(function(){if(!settled){settled=true;viaImg()}},4000);
+      createImageBitmap(file,{imageOrientation:"from-image"}).then(function(bmp){
+        if(settled)return;settled=true;clearTimeout(timer);
+        draw(bmp,bmp.width,bmp.height);if(bmp.close)bmp.close();
+      }).catch(function(){if(!settled){settled=true;clearTimeout(timer);viaImg()}});
+      return;
+    }catch(e){}
+  }
+  viaImg();
 }
 $("avatarBtn").addEventListener("click",function(){$("avatarFile").click()});
 $("bannerBtn").addEventListener("click",function(){$("bannerFile").click()});
 $("avatarFile").addEventListener("change",function(){
-  readImage(this.files&&this.files[0],420,function(data){
+  readImage(this.files&&this.files[0],"avatar",function(data){
     if(!data){toast(t("imgFail"));return}
-    state.profile.avatar=data;
-    if(!save()){state.profile.avatar="";toast(t("imgFail"));return}
+    var oldA=state.profile.avatar;state.profile.avatar=data;
+    if(!save()){state.profile.avatar=oldA;renderProfile();toast(t("imgFull"));return}
     renderProfile();toast(t("photoSaved"))});
   this.value=""});
 $("bannerFile").addEventListener("change",function(){
-  readImage(this.files&&this.files[0],1100,function(data){
+  readImage(this.files&&this.files[0],"banner",function(data){
     if(!data){toast(t("imgFail"));return}
-    state.profile.banner=data;
-    if(!save()){state.profile.banner="";toast(t("imgFail"));return}
+    var oldB=state.profile.banner;state.profile.banner=data;
+    if(!save()){state.profile.banner=oldB;renderProfile();toast(t("imgFull"));return}
     renderProfile();toast(t("bannerSaved"))});
   this.value=""});
 $("avatarRemove").addEventListener("click",function(){
@@ -627,20 +668,20 @@ $("adminAvatarBtn").addEventListener("click",function(){if(!isAdmin()){toast(t("
 $("adminBannerBtn").addEventListener("click",function(){if(!isAdmin()){toast(t("adminOnlyToast"));return}$("adminBannerFile").click()});
 $("adminAvatarFile").addEventListener("change",function(){
   if(!isAdmin()){this.value="";toast(t("adminOnlyToast"));return}
-  readImage(this.files&&this.files[0],420,function(data){
+  readImage(this.files&&this.files[0],"avatar",function(data){
     if(!data){toast(t("imgFail"));return}
     if(!state.admin)state.admin={avatar:"",banner:""};
-    state.admin.avatar=data;
-    if(!save()){state.admin.avatar="";toast(t("imgFail"));return}
+    var oldAA=state.admin.avatar;state.admin.avatar=data;
+    if(!save()){state.admin.avatar=oldAA;renderAdmin();toast(t("imgFull"));return}
     renderAdmin();toast(t("photoSaved"))});
   this.value=""});
 $("adminBannerFile").addEventListener("change",function(){
   if(!isAdmin()){this.value="";toast(t("adminOnlyToast"));return}
-  readImage(this.files&&this.files[0],1100,function(data){
+  readImage(this.files&&this.files[0],"banner",function(data){
     if(!data){toast(t("imgFail"));return}
     if(!state.admin)state.admin={avatar:"",banner:""};
-    state.admin.banner=data;
-    if(!save()){state.admin.banner="";toast(t("imgFail"));return}
+    var oldAB=state.admin.banner;state.admin.banner=data;
+    if(!save()){state.admin.banner=oldAB;renderAdmin();toast(t("imgFull"));return}
     renderAdmin();toast(t("bannerSaved"))});
   this.value=""});
 $("adminAvatarRemove").addEventListener("click",function(){
