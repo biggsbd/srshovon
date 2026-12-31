@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SkillSphere — Learn. Create. Connect. Grow.</title>
+<meta name="description" content="SkillSphere — শেখা, প্রোফাইল, পোর্টফোলিও আর প্রজেক্ট এক জায়গায়। Learn. Create. Connect. Grow.">
+<meta name="theme-color" content="#142B69">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--royal:#4169E1;--navy:#142B69;--purple:#8056D9;--bg:#F5F7FC;--card:#ffffff;--text:#142B69;--muted:#5b6b8c;--border:#dde4f2;--chip:#e9eefb;--ok:#0e7a4f;--shadow:0 10px 30px rgba(20,43,105,.10)}
+html[data-theme="dark"]{--bg:#0d1530;--card:#16204a;--text:#eef2ff;--muted:#aebadd;--border:#2a3868;--chip:#1e2c5e;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding-bottom:84px}
+a{color:var(--royal)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--border)}
+.hbar{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--text);text-decoration:none;margin-right:auto}
+.logo img{width:38px;height:38px;border-radius:10px}
+.pill{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:8px 14px;font-weight:700;min-height:42px}
+.pill:hover{border-color:var(--royal)}
+.btn{border:0;border-radius:999px;padding:12px 22px;font-weight:800;min-height:48px;background:linear-gradient(90deg,var(--royal),var(--purple));color:#fff;text-decoration:none;display:inline-block;text-align:center}
+.btn.ghost{background:transparent;color:var(--royal);border:2px solid var(--royal)}
+html[data-theme="dark"] .btn.ghost{color:#bcd0ff;border-color:#7d9bff}
+.btn.small{padding:9px 16px;min-height:42px;font-size:15px}
+.btn:disabled{opacity:.55;cursor:default}
+nav.top{display:none;gap:6px}
+nav.top button{border:0;background:transparent;color:var(--muted);font-weight:700;padding:10px 12px;border-radius:10px}
+nav.top button.active{color:var(--royal);background:var(--chip)}
+@media(min-width:820px){nav.top{display:flex}body{padding-bottom:24px}.bottomnav{display:none!important}}
+.hero{margin:18px 0;border-radius:26px;padding:34px 24px;color:#fff;background:linear-gradient(120deg,var(--navy),var(--royal) 55%,var(--purple));box-shadow:var(--shadow)}
+.hero h1{margin:0 0 8px;font-size:clamp(28px,6vw,46px);line-height:1.15}
+.hero p{margin:0 0 20px;max-width:640px;opacity:.94;font-size:17px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn{background:#fff;color:var(--navy)}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:1fr 1fr 1fr}.grid.c4{grid-template-columns:1fr 1fr 1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.card h3{margin:6px 0 6px;font-size:19px}
+.card p{margin:0;color:var(--muted)}
+.icon{font-size:30px;line-height:1}
+section{margin:30px 0}
+section>h2{font-size:25px;margin:0 0 6px}
+section>.sub{color:var(--muted);margin:0 0 16px}
+.notice{border-left:6px solid var(--purple)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
+@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:27px;color:var(--royal)}
+.stat span{color:var(--muted);font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.chip{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:9px 15px;font-weight:700;min-height:42px}
+.chip.active{background:linear-gradient(90deg,var(--royal),var(--purple));color:#fff;border-color:transparent}
+.tag{display:inline-block;background:var(--chip);color:var(--royal);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:800}
+html[data-theme="dark"] .tag{color:#bcd0ff}
+.demo{color:var(--purple);font-weight:800;font-size:13px}
+.bar{height:10px;background:var(--chip);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--royal),var(--purple));border-radius:999px;transition:width .3s}
+.lessons{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.lessons li{display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.lessons li.done span{text-decoration:line-through;color:var(--muted)}
+.lessons button{margin-left:auto;flex:none}
+.view{display:none}
+.view.active{display:block}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input[type=text],textarea,select{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--text);font:inherit}
+textarea{min-height:84px;resize:vertical}
+.banner{height:170px;border-radius:22px 22px 0 0;background:linear-gradient(120deg,var(--navy),var(--royal) 55%,var(--purple));background-size:cover;background-position:center;position:relative}
+.banner .pill{position:absolute;right:14px;bottom:14px;background:rgba(255,255,255,.94);color:var(--navy)}
+.phead{background:var(--card);border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.pbody{padding:0 20px 20px}
+.avatar{width:104px;height:104px;border-radius:50%;border:4px solid var(--card);margin-top:-52px;background:linear-gradient(135deg,var(--royal),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;background-size:cover;background-position:center;position:relative;z-index:2}
+.cam{margin-top:10px}
+.muted{color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.bottomnav button{border:0;background:transparent;color:var(--muted);font-weight:800;padding:9px 2px 11px;font-size:14px;min-height:60px}
+.bottomnav button .ic{display:block;font-size:21px;line-height:1.15}
+.bottomnav button.active{color:var(--royal)}
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:96px;z-index:99;background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{margin:40px 0 10px;color:var(--muted);text-align:center;font-size:14px}
+.hiddenfile{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.like.liked{color:#d6336c;border-color:#d6336c}
+</style>
+</head>
+<body>
+<header><div class="wrap hbar">
+<a class="logo" href="./" onclick="return go('home')"><img src="icon.svg" alt="SkillSphere logo">SkillSphere</a>
+<nav class="top" id="topnav"></nav>
+<button class="pill" id="langBtn" type="button">EN</button>
+<button class="pill" id="themeBtn" type="button" aria-label="Theme">🌙</button>
+<button class="pill" id="installBtn" type="button">⬇ <span data-i="install">Install করুন</span></button>
+</div></header>
+<main class="wrap">
+<!-- HOME -->
+<div class="view" id="view-home">
+  <div class="hero">
+    <h1>Learn. Create. Connect. Grow.</h1>
+    <p data-i="heroSub">একটি global জায়গা — skill শেখো, নিজের কাজ দেখাও, মানুষের সাথে যুক্ত হও আর project-এ একসাথে কাজ করো।</p>
+    <div class="row">
+      <button class="btn" type="button" onclick="go('learn')" data-i="startLearn">শেখা শুরু করুন</button>
+      <button class="btn ghost" type="button" onclick="go('profile')" data-i="makeProfile">প্রোফাইল তৈরি করুন</button>
+    </div>
+  </div>
+  <div class="card notice"><h3 data-i="honestTitle">আগে জেনে নিন</h3><p data-i="honestBody">এটা SkillSphere-এর website version। আপনার প্রোফাইল, ছবি, শেখার progress আর portfolio এই ফোনেই জমা থাকে — এখনো server account নেই। Community আর Project-এ যা দেখছেন তা demo (নমুনা)। আসল login আর server পরে আসবে।</p></div>
+  <div class="stats" id="stats"></div>
+  <section><h2 data-i="features">মূল সুবিধা</h2><p class="sub" data-i="featuresSub">শেখা থেকে কাজ দেখানো — সব এক জায়গায়।</p><div class="grid c4" id="featureGrid"></div></section>
+  <section><h2 data-i="popSkills">জনপ্রিয় skill</h2><p class="sub" data-i="popSkillsSub">একটাতে চাপ দিলে সেই বিষয়ের course দেখাবে।</p><div class="chips" id="skillChips"></div></section>
+  <section><h2 data-i="featProjects">Project</h2><p class="sub"><span class="demo" data-i="demoNote">নমুনা (demo) — আসল মানুষ নয়</span></p><div class="grid c3" id="homeProjects"></div></section>
+  <section><h2 data-i="community">Community</h2><p class="sub"><span class="demo" data-i="demoNote2">নমুনা (demo) — আসল মানুষ নয়</span></p><div class="grid c2" id="homePosts"></div></section>
+  <section><h2 data-i="howWorks">কীভাবে কাজ করে</h2><div class="grid c3" id="howGrid"></div></section>
+  <section id="installHelp"><h2 data-i="installTitle">ফোনে Install করুন</h2>
+    <div class="card"><p data-i="installBody">Chrome-এ এই link খুলুন → উপরের ডানদিকে ⋮ (তিন দাগ) চাপুন → “Install app” অথবা “Add to Home screen” বেছে নিন। তাহলে home screen-এ SkillSphere icon আসবে আর internet ছাড়াও খুলবে।</p>
+    <p style="margin-top:12px"><button class="btn small" type="button" id="installBtn2" data-i="installNow">এখন Install করুন</button></p></div>
+  </section>
+</div>
+
+<!-- LEARN -->
+<div class="view" id="view-learn">
+  <section><h2 data-i="learnTitle">Learning Center</h2><p class="sub" data-i="learnSub">Course বেছে lesson শেষ করে “শেষ” চাপুন — progress এই ফোনে জমা থাকবে।</p>
+  <div class="chips" id="catChips"></div>
+  <div class="grid c2" id="courseGrid"></div></section>
+</div>
+
+<!-- CREATE -->
+<div class="view" id="view-create">
+  <section><h2 data-i="portfolio">আমার Portfolio</h2><p class="sub" data-i="portfolioSub">নিজের কাজ যোগ করুন — এই ফোনে জমা থাকবে।</p>
+    <div class="card">
+      <label for="workTitle" data-i="workTitle">কাজের নাম</label>
+      <input type="text" id="workTitle" maxlength="90">
+      <label for="workDesc" data-i="workDesc">কাজের বিবরণ</label>
+      <textarea id="workDesc" maxlength="400"></textarea>
+      <label for="workCat" data-i="workCat">বিষয়</label>
+      <select id="workCat"></select>
+      <p style="margin-top:16px"><button class="btn" type="button" id="addWork" data-i="addWork">কাজ যোগ করুন</button></p>
+    </div>
+    <div class="grid c2" id="workGrid" style="margin-top:16px"></div>
+  </section>
+  <section><h2 data-i="community2">Community</h2><p class="sub"><span class="demo" data-i="demoNote3">নমুনা (demo) — আসল মানুষ নয়</span></p><div class="grid c2" id="createPosts"></div></section>
+  <section><h2 data-i="projects2">Project</h2><p class="sub"><span class="demo" data-i="demoNote4">নমুনা (demo) — আসল মানুষ নয়</span></p><div class="grid c3" id="createProjects"></div></section>
+</div>
+
+<!-- PROFILE -->
+<div class="view" id="view-profile">
+  <section><h2 data-i="profile">প্রোফাইল</h2><p class="sub" data-i="profileSub">ছবি আর banner যোগ করুন, নাম-বিবরণ লিখুন — সব এই ফোনেই থাকবে।</p>
+    <div class="phead">
+      <div class="banner" id="bannerBox">
+        <button class="pill" type="button" id="bannerBtn">🖼 <span data-i="addBanner">ব্যানার যোগ করো</span></button>
+      </div>
+      <div class="pbody">
+        <div class="avatar" id="avatarBox">S</div>
+        <div class="row cam">
+          <button class="pill" type="button" id="avatarBtn">📷 <span data-i="addPhoto">প্রোফাইল ছবি যোগ করো</span></button>
+          <button class="pill" type="button" id="avatarRemove" data-i="removePhoto">ছবি সরাও</button>
+          <button class="pill" type="button" id="bannerRemove" data-i="removeBanner">ব্যানার সরাও</button>
+        </div>
+        <h3 id="pName" style="font-size:24px;margin:14px 0 2px">SkillSphere member</h3>
+        <p class="muted" id="pBio" style="margin:0"></p>
+        <p id="pSkills" style="margin:10px 0 0"></p>
+        <div class="bar"><i id="pBar" style="width:0%"></i></div>
+        <p class="muted" id="pPercent"></p>
+      </div>
+    </div>
+    <input class="hiddenfile" type="file" id="avatarFile" accept="image/*">
+    <input class="hiddenfile" type="file" id="bannerFile" accept="image/*">
+    <div class="card" style="margin-top:16px">
+      <label for="inName" data-i="yourName">আপনার নাম</label>
+      <input type="text" id="inName" maxlength="60">
+      <label for="inCountry" data-i="country">দেশ</label>
+      <input type="text" id="inCountry" maxlength="60">
+      <label for="inBio" data-i="bio">নিজের সম্পর্কে</label>
+      <textarea id="inBio" maxlength="300"></textarea>
+      <label for="inSkills" data-i="skills">Skill (কমা দিয়ে আলাদা করুন)</label>
+      <input type="text" id="inSkills" maxlength="160">
+      <p style="margin-top:16px" class="row">
+        <button class="btn" type="button" id="saveProfile" data-i="save">সংরক্ষণ করুন</button>
+        <button class="btn ghost" type="button" id="backupBtn" data-i="backup">ব্যাকআপ ডাউনলোড করো</button>
+      </p>
+      <p class="muted" data-i="backupNote">ব্যাকআপ ফাইলে আপনার প্রোফাইল, progress আর portfolio থাকবে — নিজের কাছে রেখে দিন।</p>
+    </div>
+    <div class="card notice" style="margin-top:16px"><h3 data-i="limitsTitle">এখনকার সীমা</h3><p data-i="limitsBody">তথ্য শুধু এই ফোনে থাকে, server account এখনো নেই। Community আর Project demo। আসল login, server আর সবার সাথে যোগাযোগ পরে আসবে — তখন এই প্রোফাইল সেখানে নেওয়া যাবে।</p></div>
+  </section>
+</div>
+<footer>SkillSphere — Learn. Create. Connect. Grow.<br><span data-i="footerNote">Website version · তথ্য এই ফোনেই থাকে</span></footer>
+</main>
+<nav class="bottomnav" id="bottomnav"></nav>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+/* ---------- safe storage (webviews may block localStorage) ---------- */
+var store={
+  get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},
+  set:function(k,v){try{window.localStorage.setItem(k,v);return true}catch(e){return false}}
+};
+var KEY="skillsphere-web-v1";
+var state={lang:"bn",theme:"light",profile:{name:"",country:"",bio:"",skills:"",avatar:"",banner:""},
+  progress:{},bookmarks:{},portfolio:[],likes:{},joined:{}};
+try{var saved=JSON.parse(store.get(KEY)||"null");if(saved&&typeof saved==="object"){
+  for(var k in state){if(saved[k]!==undefined)state[k]=saved[k]}
+  if(!state.profile)state.profile={name:"",country:"",bio:"",skills:"",avatar:"",banner:""};
+}}catch(e){}
+function save(){return store.set(KEY,JSON.stringify(state))}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
+
+/* ---------- text ---------- */
+var T={
+bn:{install:"Install করুন",heroSub:"একটি global জায়গা — skill শেখো, নিজের কাজ দেখাও, মানুষের সাথে যুক্ত হও আর project-এ একসাথে কাজ করো।",
+startLearn:"শেখা শুরু করুন",makeProfile:"প্রোফাইল তৈরি করুন",honestTitle:"আগে জেনে নিন",
+honestBody:"এটা SkillSphere-এর website version। আপনার প্রোফাইল, ছবি, শেখার progress আর portfolio এই ফোনেই জমা থাকে — এখনো server account নেই। Community আর Project-এ যা দেখছেন তা demo (নমুনা)। আসল login আর server পরে আসবে।",
+features:"মূল সুবিধা",featuresSub:"শেখা থেকে কাজ দেখানো — সব এক জায়গায়।",popSkills:"জনপ্রিয় skill",
+popSkillsSub:"একটাতে চাপ দিলে সেই বিষয়ের course দেখাবে।",featProjects:"Project",community:"Community",community2:"Community",projects2:"Project",
+demoNote:"নমুনা (demo) — আসল মানুষ নয়",demoNote2:"নমুনা (demo) — আসল মানুষ নয়",demoNote3:"নমুনা (demo) — আসল মানুষ নয়",demoNote4:"নমুনা (demo) — আসল মানুষ নয়",
+howWorks:"কীভাবে কাজ করে",installTitle:"ফোনে Install করুন",
+installBody:"Chrome-এ এই link খুলুন → উপরের ডানদিকে ⋮ (তিন দাগ) চাপুন → “Install app” অথবা “Add to Home screen” বেছে নিন। তাহলে home screen-এ SkillSphere icon আসবে আর internet ছাড়াও খুলবে।",
+installNow:"এখন Install করুন",learnTitle:"Learning Center",learnSub:"Course বেছে lesson শেষ করে “শেষ” চাপুন — progress এই ফোনে জমা থাকবে।",
+portfolio:"আমার Portfolio",portfolioSub:"নিজের কাজ যোগ করুন — এই ফোনে জমা থাকবে।",workTitle:"কাজের নাম",workDesc:"কাজের বিবরণ",workCat:"বিষয়",addWork:"কাজ যোগ করুন",
+profile:"প্রোফাইল",profileSub:"ছবি আর banner যোগ করুন, নাম-বিবরণ লিখুন — সব এই ফোনেই থাকবে।",
+addBanner:"ব্যানার যোগ করো",addPhoto:"প্রোফাইল ছবি যোগ করো",removePhoto:"ছবি সরাও",removeBanner:"ব্যানার সরাও",
+yourName:"আপনার নাম",country:"দেশ",bio:"নিজের সম্পর্কে",skills:"Skill (কমা দিয়ে আলাদা করুন)",save:"সংরক্ষণ করুন",
+backup:"ব্যাকআপ ডাউনলোড করো",backupNote:"ব্যাকআপ ফাইলে আপনার প্রোফাইল, progress আর portfolio থাকবে — নিজের কাছে রেখে দিন।",
+limitsTitle:"এখনকার সীমা",limitsBody:"তথ্য শুধু এই ফোনে থাকে, server account এখনো নেই। Community আর Project demo। আসল login, server আর সবার সাথে যোগাযোগ পরে আসবে — তখন এই প্রোফাইল সেখানে নেওয়া যাবে।",
+footerNote:"Website version · তথ্য এই ফোনেই থাকে",
+navHome:"হোম",navLearn:"শিখুন",navCreate:"তৈরি করুন",navProfile:"প্রোফাইল",
+stCourses:"Course",stCats:"বিষয়",stDone:"শেষ করা lesson",stWorks:"আমার কাজ",
+all:"সব",lessons:"lesson",done:"শেষ",undo:"ফেরত",bookmark:"Bookmark",bookmarked:"Bookmark করা",
+complete:"সম্পূর্ণ",like:"ভালো লাগল",join:"আগ্রহ দেখাও",joined:"আগ্রহ সংরক্ষিত (demo)",
+del:"মুছুন",emptyWork:"এখনো কোনো কাজ যোগ করেননি। উপরে নাম লিখে যোগ করুন।",
+needTitle:"আগে কাজের নাম লিখুন।",workAdded:"কাজ যোগ হয়েছে ✅",workDeleted:"কাজ মুছে ফেলা হয়েছে",
+profileSaved:"প্রোফাইল সংরক্ষণ হয়েছে ✅",photoSaved:"ছবি সংরক্ষণ হয়েছে ✅",bannerSaved:"ব্যানার সংরক্ষণ হয়েছে ✅",
+photoRemoved:"ছবি সরানো হয়েছে",bannerRemoved:"ব্যানার সরানো হয়েছে",
+imgFail:"ছবি রাখা যায়নি — ছোট ছবি দিয়ে আবার চেষ্টা করুন।",
+member:"SkillSphere member",profileHint:"প্রোফাইল তৈরি করে শুরু করুন।",percent:"প্রোফাইল সম্পূর্ণ",
+installHint:"Chrome-এর ⋮ মেনু থেকে “Install app” / “Add to Home screen” বেছে নিন।",
+feat:[["🎓","শেখা","7টি বিষয়ে course আর lesson, progress সহ।"],["💬","Community","নমুনা post দেখুন — আসল community server-এর পরে।"],
+["🤝","Project","নমুনা project — দলগত কাজ server-এর পরে।"],["🖼","Portfolio","নিজের কাজ যোগ করে এই ফোনে রাখুন।"]],
+how:[["1️⃣","প্রোফাইল বানান","ছবি, banner, নাম আর skill যোগ করুন।"],["2️⃣","শিখুন","Course-এর lesson শেষ করে progress বাড়ান।"],
+["3️⃣","কাজ দেখান","Portfolio-তে নিজের কাজ যোগ করুন।"]]},
+en:{install:"Install",heroSub:"One global space — learn skills, show your work, connect with people and build projects together.",
+startLearn:"Start learning",makeProfile:"Create profile",honestTitle:"Please know first",
+honestBody:"This is the SkillSphere website version. Your profile, photos, learning progress and portfolio stay on this phone — there is no server account yet. Community and Projects here are demo samples. Real login and server come later.",
+features:"Main features",featuresSub:"From learning to showing work — all in one place.",popSkills:"Popular skills",
+popSkillsSub:"Tap one to see courses in that subject.",featProjects:"Projects",community:"Community",community2:"Community",projects2:"Projects",
+demoNote:"Demo sample — not real people",demoNote2:"Demo sample — not real people",demoNote3:"Demo sample — not real people",demoNote4:"Demo sample — not real people",
+howWorks:"How it works",installTitle:"Install on your phone",
+installBody:"Open this link in Chrome → tap ⋮ (three dots) at top right → choose “Install app” or “Add to Home screen”. A SkillSphere icon will appear on your home screen and it will open offline too.",
+installNow:"Install now",learnTitle:"Learning Center",learnSub:"Pick a course and tap “Done” after each lesson — progress is saved on this phone.",
+portfolio:"My Portfolio",portfolioSub:"Add your own work — saved on this phone.",workTitle:"Work title",workDesc:"Description",workCat:"Category",addWork:"Add work",
+profile:"Profile",profileSub:"Add photo and banner, write your name and bio — all stays on this phone.",
+addBanner:"Add banner",addPhoto:"Add profile photo",removePhoto:"Remove photo",removeBanner:"Remove banner",
+yourName:"Your name",country:"Country",bio:"About you",skills:"Skills (separate with commas)",save:"Save",
+backup:"Download backup",backupNote:"The backup file holds your profile, progress and portfolio — keep it safe.",
+limitsTitle:"Current limits",limitsBody:"Data stays only on this phone; there is no server account yet. Community and Projects are demo. Real login, server and connecting with everyone come later.",
+footerNote:"Website version · data stays on this phone",
+navHome:"Home",navLearn:"Learn",navCreate:"Create",navProfile:"Profile",
+stCourses:"Courses",stCats:"Categories",stDone:"Lessons done",stWorks:"My works",
+all:"All",lessons:"lessons",done:"Done",undo:"Undo",bookmark:"Bookmark",bookmarked:"Bookmarked",
+complete:"complete",like:"Like",join:"Show interest",joined:"Interest saved (demo)",
+del:"Delete",emptyWork:"No work added yet. Write a title above and add it.",
+needTitle:"Write the work title first.",workAdded:"Work added ✅",workDeleted:"Work deleted",
+profileSaved:"Profile saved ✅",photoSaved:"Photo saved ✅",bannerSaved:"Banner saved ✅",
+photoRemoved:"Photo removed",bannerRemoved:"Banner removed",
+imgFail:"Could not save the image — try a smaller photo.",
+member:"SkillSphere member",profileHint:"Create your profile to get started.",percent:"profile complete",
+installHint:"From Chrome's ⋮ menu choose “Install app” / “Add to Home screen”.",
+feat:[["🎓","Learn","Courses and lessons in 7 subjects, with progress."],["💬","Community","See demo posts — real community after the server."],
+["🤝","Projects","Demo projects — teamwork after the server."],["🖼","Portfolio","Add your work and keep it on this phone."]],
+how:[["1️⃣","Make your profile","Add photo, banner, name and skills."],["2️⃣","Learn","Finish lessons and grow your progress."],
+["3️⃣","Show your work","Add your work to your portfolio."]]}
+};
+function t(k){return (T[state.lang]&&T[state.lang][k])||T.bn[k]||k}
+
+/* ---------- data ---------- */
+var CATS=["Graphic Design","Digital Marketing","Web Development","Programming","Video Editing","Communication Skills","Business Skills"];
+var COURSES=[
+{id:"gd1",cat:0,title:"Canva দিয়ে Social Media Design",lessons:["Canva পরিচিতি","রঙ আর font বাছাই","Facebook post design","Carousel বানানো"]},
+{id:"gd2",cat:0,title:"Logo ও Brand Design-এর মূলনীতি",lessons:["Logo কী ও কেন","আকার ও ফাঁকা জায়গা","Brand রঙ","নিজের logo অনুশীলন"]},
+{id:"dm1",cat:1,title:"Facebook Marketing শুরু থেকে",lessons:["Page সাজানো","ভালো caption লেখা","Reel idea","Post-এর সময় বাছাই"]},
+{id:"dm2",cat:1,title:"YouTube SEO: Title, Tag, Description",lessons:["Keyword খোঁজা","আকর্ষণীয় title","Tag ও description","Thumbnail লেখা"]},
+{id:"wd1",cat:2,title:"HTML ও CSS দিয়ে প্রথম Website",lessons:["HTML-এর গঠন","CSS দিয়ে সাজানো","Mobile-এ সুন্দর করা","Page প্রকাশ করা"]},
+{id:"wd2",cat:2,title:"WordPress Website পরিচিতি",lessons:["WordPress কী","Theme বাছাই","Page ও post","Plugin পরিচিতি"]},
+{id:"pr1",cat:3,title:"Programming-এর প্রথম ধাপ",lessons:["Code কীভাবে কাজ করে","Variable ও শর্ত","Loop অনুশীলন","ছোট project"]},
+{id:"pr2",cat:3,title:"JavaScript পরিচিতি",lessons:["JavaScript কোথায় চলে","Button-এ কাজ যোগ","Form যাচাই","ছোট app বানানো"]},
+{id:"ve1",cat:4,title:"CapCut দিয়ে Short Video Edit",lessons:["Clip কাটা ও জোড়া","লেখা ও caption","গান ও শব্দ","Export করা"]},
+{id:"ve2",cat:4,title:"Reel বানানোর কৌশল",lessons:["প্রথম 3 সেকেন্ড","একটা idea, একটা reel","Camera-র সামনে বলা","Caption ও hashtag"]},
+{id:"cs1",cat:5,title:"Customer-এর সাথে সুন্দর করে কথা বলা",lessons:["ভদ্র greeting","প্রশ্ন বুঝে উত্তর","দাম নিয়ে কথা","ধন্যবাদ জানানো"]},
+{id:"cs2",cat:5,title:"English-এ নিজের পরিচয় দেওয়া",lessons:["নাম ও কাজ বলা","Skill বলা","Meeting-এর সাধারণ বাক্য","অনুশীলন"]},
+{id:"bs1",cat:6,title:"Freelancing শুরু করার পরিকল্পনা",lessons:["নিজের skill বাছাই","Portfolio সাজানো","Client খোঁজা","কাজের হিসাব রাখা"]},
+{id:"bs2",cat:6,title:"ছোট Business-এর হিসাব ও পরিকল্পনা",lessons:["আয়-খরচ লেখা","বাকির খাতা","দাম ঠিক করা","মাসের report দেখা"]}];
+var POSTS=[
+{id:"p1",name:"Demo Creator — Dhaka",text:"আজ Canva দিয়ে প্রথম carousel design শেষ করলাম। (নমুনা post)",likes:24},
+{id:"p2",name:"Demo Learner — Chattogram",text:"Facebook page-এর জন্য 7 দিনের content plan বানালাম। (নমুনা post)",likes:17},
+{id:"p3",name:"Demo Designer — Khulna",text:"নতুন logo অনুশীলন portfolio-তে যোগ করলাম। (নমুনা post)",likes:31},
+{id:"p4",name:"Demo Editor — Rajshahi",text:"প্রথম short reel edit শেষ — caption যোগ করা শিখলাম। (নমুনা post)",likes:12}];
+var PROJECTS=[
+{id:"j1",title:"Local Shop Social Media Kit",desc:"ছোট দোকানের জন্য post, cover আর price list design। (নমুনা project)",cat:0},
+{id:"j2",title:"Study Group Website",desc:"শিক্ষার্থীদের জন্য সহজ তথ্যের website। (নমুনা project)",cat:2},
+{id:"j3",title:"Community Reel Series",desc:"প্রতি সপ্তাহে একটি শিক্ষামূলক short reel। (নমুনা project)",cat:4}];
+var activeCat=-1,currentView="home";
+
+/* ---------- rendering ---------- */
+function doneCount(){var n=0;for(var id in state.progress)n+=(state.progress[id]||[]).length;return n}
+function renderNav(){
+  var items=[["home","🏠",t("navHome")],["learn","🎓",t("navLearn")],["create","➕",t("navCreate")],["profile","👤",t("navProfile")]];
+  $("bottomnav").innerHTML=items.map(function(i){
+    return '<button type="button" class="'+(currentView===i[0]?"active":"")+'" onclick="go(\''+i[0]+'\')"><span class="ic">'+i[1]+"</span>"+esc(i[2])+"</button>"}).join("");
+  $("topnav").innerHTML=items.map(function(i){
+    return '<button type="button" class="'+(currentView===i[0]?"active":"")+'" onclick="go(\''+i[0]+'\')">'+esc(i[2])+"</button>"}).join("");
+}
+function go(view){currentView=view;
+  ["home","learn","create","profile"].forEach(function(v){$("view-"+v).classList.toggle("active",v===view)});
+  renderNav();window.scrollTo(0,0);return false}
+function postCard(p){var liked=!!state.likes[p.id];
+  return '<div class="card"><span class="demo">DEMO</span><h3>'+esc(p.name)+"</h3><p>"+esc(p.text)+
+  '</p><p style="margin-top:14px"><button type="button" class="pill like'+(liked?" liked":"")+'" onclick="toggleLike(\''+p.id+'\')">❤ '+
+  esc(t("like"))+" · "+(p.likes+(liked?1:0))+"</button></p></div>"}
+function projectCard(j){var joined=!!state.joined[j.id];
+  return '<div class="card"><span class="demo">DEMO</span> <span class="tag">'+esc(CATS[j.cat])+"</span><h3>"+esc(j.title)+
+  "</h3><p>"+esc(j.desc)+'</p><p style="margin-top:14px"><button type="button" class="btn small'+(joined?" ghost":"")+
+  '" onclick="toggleJoin(\''+j.id+'\')">'+esc(joined?t("joined"):t("join"))+"</button></p></div>"}
+function renderHome(){
+  $("stats").innerHTML=[[COURSES.length,t("stCourses")],[CATS.length,t("stCats")],
+    [doneCount(),t("stDone")],[state.portfolio.length,t("stWorks")]].map(function(s){
+    return '<div class="stat"><b>'+s[0]+"</b><span>"+esc(s[1])+"</span></div>"}).join("");
+  $("featureGrid").innerHTML=t("feat").map(function(f){
+    return '<div class="card"><div class="icon">'+f[0]+"</div><h3>"+esc(f[1])+"</h3><p>"+esc(f[2])+"</p></div>"}).join("");
+  $("skillChips").innerHTML=CATS.map(function(c,i){
+    return '<button type="button" class="chip" onclick="openCat('+i+')">'+esc(c)+"</button>"}).join("");
+  $("homeProjects").innerHTML=PROJECTS.map(projectCard).join("");
+  $("homePosts").innerHTML=POSTS.slice(0,2).map(postCard).join("");
+  $("howGrid").innerHTML=t("how").map(function(h){
+    return '<div class="card"><div class="icon">'+h[0]+"</div><h3>"+esc(h[1])+"</h3><p>"+esc(h[2])+"</p></div>"}).join("");
+}
+function openCat(i){activeCat=i;renderLearn();go("learn")}
+function courseCard(c){var done=state.progress[c.id]||[];
+  var pct=c.lessons.length?Math.round(done.length/c.lessons.length*100):0;
+  var bm=!!state.bookmarks[c.id];
+  var lessons=c.lessons.map(function(l,i){var isDone=done.indexOf(i)>-1;
+    return '<li class="'+(isDone?"done":"")+'"><span>'+(isDone?"✅":"📘")+" "+esc(l)+
+    '</span><button type="button" class="pill" onclick="toggleLesson(\''+c.id+"',"+i+')">'+
+    esc(isDone?t("undo"):t("done"))+"</button></li>"}).join("");
+  return '<div class="card"><span class="tag">'+esc(CATS[c.cat])+"</span><h3>"+esc(c.title)+
+  '</h3><p>'+c.lessons.length+" "+esc(t("lessons"))+" · "+pct+"% "+esc(t("complete"))+
+  '</p><div class="bar"><i style="width:'+pct+'%"></i></div><ul class="lessons">'+lessons+
+  '</ul><p style="margin-top:14px"><button type="button" class="pill" onclick="toggleBookmark(\''+c.id+'\')">'+
+  (bm?"🔖 ":"☆ ")+esc(bm?t("bookmarked"):t("bookmark"))+"</button></p></div>"}
+function renderLearn(){
+  var chips=[[-1,t("all")]].concat(CATS.map(function(c,i){return[i,c]}));
+  $("catChips").innerHTML=chips.map(function(c){
+    return '<button type="button" class="chip'+(activeCat===c[0]?" active":"")+'" onclick="openCat('+c[0]+')">'+esc(c[1])+"</button>"}).join("");
+  var list=COURSES.filter(function(c){return activeCat<0||c.cat===activeCat});
+  $("courseGrid").innerHTML=list.map(courseCard).join("");
+}
+function renderCreate(){
+  $("workCat").innerHTML=CATS.map(function(c,i){return '<option value="'+i+'">'+esc(c)+"</option>"}).join("");
+  $("workGrid").innerHTML=state.portfolio.length?state.portfolio.map(function(w,i){
+    return '<div class="card"><span class="tag">'+esc(CATS[w.cat]||CATS[0])+"</span><h3>"+esc(w.title)+"</h3><p>"+
+    esc(w.desc||"")+'</p><p style="margin-top:14px"><button type="button" class="pill" onclick="deleteWork('+i+')">🗑 '+
+    esc(t("del"))+"</button></p></div>"}).join("")
+    :'<div class="card"><p>'+esc(t("emptyWork"))+"</p></div>";
+  $("createPosts").innerHTML=POSTS.map(postCard).join("");
+  $("createProjects").innerHTML=PROJECTS.map(projectCard).join("");
+}
+function renderProfile(){
+  var p=state.profile;
+  $("bannerBox").style.backgroundImage=p.banner?("url("+p.banner+")"):"";
+  var av=$("avatarBox");
+  av.style.backgroundImage=p.avatar?("url("+p.avatar+")"):"";
+  av.textContent=p.avatar?"":((p.name||"S").trim().charAt(0).toUpperCase()||"S");
+  $("pName").textContent=p.name||t("member");
+  $("pBio").textContent=p.bio||t("profileHint");
+  var skills=(p.skills||"").split(",").map(function(s){return s.trim()}).filter(Boolean);
+  $("pSkills").innerHTML=skills.map(function(s){return '<span class="tag">'+esc(s)+"</span> "}).join("")+
+    (p.country?' <span class="tag">🌍 '+esc(p.country)+"</span>":"");
+  var score=0;["name","country","bio","skills","avatar","banner"].forEach(function(f){if(p[f])score++});
+  var pct=Math.round(score/6*100);
+  $("pBar").style.width=pct+"%";
+  $("pPercent").textContent=pct+"% "+t("percent");
+  if(document.activeElement!==$("inName"))$("inName").value=p.name||"";
+  if(document.activeElement!==$("inCountry"))$("inCountry").value=p.country||"";
+  if(document.activeElement!==$("inBio"))$("inBio").value=p.bio||"";
+  if(document.activeElement!==$("inSkills"))$("inSkills").value=p.skills||"";
+}
+function applyText(){
+  document.documentElement.lang=state.lang;
+  document.querySelectorAll("[data-i]").forEach(function(el){el.textContent=t(el.getAttribute("data-i"))});
+  $("langBtn").textContent=state.lang==="bn"?"EN":"বাংলা";
+  $("themeBtn").textContent=state.theme==="dark"?"☀️":"🌙";
+}
+function renderAll(){applyText();renderNav();renderHome();renderLearn();renderCreate();renderProfile()}
+
+/* ---------- actions ---------- */
+function toggleLesson(id,i){var arr=state.progress[id]||[];var at=arr.indexOf(i);
+  if(at>-1)arr.splice(at,1);else arr.push(i);
+  state.progress[id]=arr;save();renderLearn();renderHome()}
+function toggleBookmark(id){state.bookmarks[id]=!state.bookmarks[id];save();renderLearn()}
+function toggleLike(id){state.likes[id]=!state.likes[id];save();renderHome();renderCreate()}
+function toggleJoin(id){state.joined[id]=!state.joined[id];save();renderHome();renderCreate();
+  if(state.joined[id])toast(t("joined"))}
+function deleteWork(i){state.portfolio.splice(i,1);save();renderCreate();renderHome();toast(t("workDeleted"))}
+$("addWork").addEventListener("click",function(){
+  var title=$("workTitle").value.trim();
+  if(!title){toast(t("needTitle"));$("workTitle").focus();return}
+  state.portfolio.unshift({title:title,desc:$("workDesc").value.trim(),cat:parseInt($("workCat").value,10)||0});
+  save();$("workTitle").value="";$("workDesc").value="";renderCreate();renderHome();toast(t("workAdded"))});
+$("saveProfile").addEventListener("click",function(){
+  state.profile.name=$("inName").value.trim();state.profile.country=$("inCountry").value.trim();
+  state.profile.bio=$("inBio").value.trim();state.profile.skills=$("inSkills").value.trim();
+  save();renderProfile();toast(t("profileSaved"))});
+$("langBtn").addEventListener("click",function(){state.lang=state.lang==="bn"?"en":"bn";save();renderAll()});
+$("themeBtn").addEventListener("click",function(){
+  state.theme=state.theme==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme",state.theme);save();applyText()});
+
+/* ---------- profile picture & banner (stored on this phone) ---------- */
+function readImage(file,maxW,cb){
+  if(!file)return;
+  var url=URL.createObjectURL(file);var img=new Image();
+  img.onload=function(){try{
+      var scale=Math.min(1,maxW/img.width);
+      var canvas=document.createElement("canvas");
+      canvas.width=Math.max(1,Math.round(img.width*scale));
+      canvas.height=Math.max(1,Math.round(img.height*scale));
+      canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+      URL.revokeObjectURL(url);cb(canvas.toDataURL("image/jpeg",0.82));
+    }catch(e){URL.revokeObjectURL(url);cb(null)}};
+  img.onerror=function(){URL.revokeObjectURL(url);cb(null)};
+  img.src=url;
+}
+$("avatarBtn").addEventListener("click",function(){$("avatarFile").click()});
+$("bannerBtn").addEventListener("click",function(){$("bannerFile").click()});
+$("avatarFile").addEventListener("change",function(){
+  readImage(this.files&&this.files[0],420,function(data){
+    if(!data){toast(t("imgFail"));return}
+    state.profile.avatar=data;
+    if(!save()){state.profile.avatar="";toast(t("imgFail"));return}
+    renderProfile();toast(t("photoSaved"))});
+  this.value=""});
+$("bannerFile").addEventListener("change",function(){
+  readImage(this.files&&this.files[0],1100,function(data){
+    if(!data){toast(t("imgFail"));return}
+    state.profile.banner=data;
+    if(!save()){state.profile.banner="";toast(t("imgFail"));return}
+    renderProfile();toast(t("bannerSaved"))});
+  this.value=""});
+$("avatarRemove").addEventListener("click",function(){
+  state.profile.avatar="";save();renderProfile();toast(t("photoRemoved"))});
+$("bannerRemove").addEventListener("click",function(){
+  state.profile.banner="";save();renderProfile();toast(t("bannerRemoved"))});
+$("backupBtn").addEventListener("click",function(){
+  var blob=new Blob([JSON.stringify({app:"SkillSphere website version",exported:new Date().toISOString(),data:state},null,2)],
+    {type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="skillsphere-backup.json";document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)});
+
+/* ---------- install ---------- */
+var installPrompt=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();installPrompt=e});
+function doInstall(){
+  if(installPrompt){installPrompt.prompt();
+    installPrompt.userChoice.then(function(){installPrompt=null});return}
+  go("home");
+  var el=$("installHelp");if(el)el.scrollIntoView({behavior:"smooth"});
+  toast(t("installHint"))}
+$("installBtn").addEventListener("click",doInstall);
+$("installBtn2").addEventListener("click",doInstall);
+
+/* ---------- private visit count: owner only, nothing shown on page,
+   no visitor or profile data sent, only +1 per page load ---------- */
+try{
+  fetch("https://abacus.jasoncameron.dev/hit/srshovon-skillsphere-4m8k2p/visits",
+    {mode:"cors",cache:"no-store",keepalive:true}).catch(function(){});
+}catch(e){}
+
+/* ---------- offline ---------- */
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  window.addEventListener("load",function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){})});
+}
+
+/* ---------- start ---------- */
+document.documentElement.setAttribute("data-theme",state.theme==="dark"?"dark":"light");
+renderAll();go("home");
+</script>
+</body>
+</html>
