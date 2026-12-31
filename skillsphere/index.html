@@ -12,7 +12,7 @@
 :root{--royal:#4169E1;--navy:#142B69;--purple:#8056D9;--bg:#F5F7FC;--card:#ffffff;--text:#142B69;--muted:#5b6b8c;--border:#dde4f2;--chip:#e9eefb;--ok:#0e7a4f;--shadow:0 10px 30px rgba(20,43,105,.10)}
 html[data-theme="dark"]{--bg:#0d1530;--card:#16204a;--text:#eef2ff;--muted:#aebadd;--border:#2a3868;--chip:#1e2c5e;--shadow:0 10px 30px rgba(0,0,0,.35)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding-bottom:84px}
 a{color:var(--royal)}
 button{font:inherit;cursor:pointer}
@@ -68,7 +68,7 @@ html[data-theme="dark"] .tag{color:#bcd0ff}
 .view{display:none}
 .view.active{display:block}
 label{display:block;font-weight:700;margin:14px 0 6px}
-input[type=text],textarea,select{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--text);font:inherit}
+input[type=text],input[type=date],input[type=password],textarea,select{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--text);font:inherit}
 textarea{min-height:84px;resize:vertical}
 .banner{height:170px;border-radius:22px 22px 0 0;background-color:var(--navy);background-image:linear-gradient(120deg,var(--navy),var(--royal) 55%,var(--purple));background-size:cover;background-repeat:no-repeat;background-position:center;position:relative;overflow:hidden}
 .banner .pill{position:absolute;right:14px;bottom:14px;background:rgba(255,255,255,.94);color:var(--navy);z-index:3}
@@ -117,6 +117,38 @@ body.unlocked #lockScreen{display:none}
 .lockcard .btn{width:100%;margin-top:16px}
 .lockerr{color:#c0392b;font-weight:800;min-height:24px;margin:10px 0 0}
 .locknote{color:var(--muted);font-size:14px;margin:14px 0 0}
+/* every card/stat/heading responds to tap */
+.tap{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,border-color .12s}
+.tap:hover{border-color:var(--royal)}
+.tap:active{transform:scale(.985)}
+.tap:focus-visible{outline:3px solid var(--royal);outline-offset:2px}
+.taphint{display:block;margin-top:12px;color:var(--royal);font-weight:800;font-size:14px}
+.stat .taphint{margin-top:6px}
+section>h2.tap{display:inline-block}
+.tag.tap{border:0;font:inherit}
+.course:not(.open) .lessons{display:none}
+.quickchips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+/* detail sheet shown when a card is tapped */
+#modal{position:fixed;inset:0;z-index:120;background:rgba(13,21,48,.55);display:none;align-items:flex-end;justify-content:center;padding:0}
+#modal.show{display:flex}
+.sheet{background:var(--card);color:var(--text);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:var(--shadow)}
+@media(min-width:640px){#modal{align-items:center;padding:20px}.sheet{border-radius:24px}}
+.sheet h3{margin:6px 0 8px;font-size:22px}
+.sheet p{color:var(--muted)}
+.sheet .closeRow{display:flex;justify-content:flex-end}
+.pfbanner{height:150px;border-radius:22px 22px 0 0;background-color:var(--navy);background-image:linear-gradient(120deg,var(--navy),var(--royal) 55%,var(--purple));position:relative;overflow:hidden}
+.pfbanner .fitimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.pfavatar{width:92px;height:92px;border-radius:50%;border:4px solid var(--card);margin-top:-46px;background:linear-gradient(135deg,var(--royal),var(--purple));color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;position:relative;z-index:2;overflow:hidden;background-color:var(--navy)}
+.pfavatar .fitimg{width:96%;height:96%;object-fit:contain}
+.badgeGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.badgeGrid{grid-template-columns:repeat(4,1fr)}}
+.badgeCard{text-align:center}
+.badgeCard .icon{font-size:34px}
+.badgeCard.locked{opacity:.45}
+.workimg{width:100%;height:180px;object-fit:contain;background:var(--navy);border-radius:14px;margin-bottom:12px}
+.sheet .workimg{height:auto;max-height:320px}
+#workImgPreview{width:100%;max-height:220px;object-fit:contain;background:var(--navy);border-radius:14px;margin-top:10px;display:none}
+.comment{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:8px 0;color:var(--text)!important}
 
 </style>
 </head>
@@ -128,10 +160,10 @@ body.unlocked #lockScreen{display:none}
     <p class="tagline">Learn. Create. Connect. Grow.</p>
     <p>🔒 এটি code দিয়ে খুলতে হয়। Code পেতে WhatsApp-এ message করুন।</p>
     <ul>
-      <li>🎓 7টি বিষয়ে course আর lesson, progress সহ</li>
-      <li>👤 নিজের প্রোফাইল — ছবি আর banner সহ</li>
-      <li>🖼 Portfolio-তে নিজের কাজ</li>
-      <li>📱 ফোনে Install করে internet ছাড়াও ব্যবহার</li>
+      <li class="tap" onclick="toast(t('lockTap'))">🎓 7টি বিষয়ে course আর lesson, progress সহ</li>
+      <li class="tap" onclick="toast(t('lockTap'))">👤 নিজের প্রোফাইল — ছবি আর banner সহ</li>
+      <li class="tap" onclick="toast(t('lockTap'))">🖼 Portfolio-তে নিজের কাজ</li>
+      <li class="tap" onclick="toast(t('lockTap'))">📱 ফোনে Install করে internet ছাড়াও ব্যবহার</li>
     </ul>
     <label for="lockName">আপনার নাম</label>
     <input type="text" id="lockName" maxlength="60" autocomplete="name">
@@ -155,7 +187,7 @@ body.unlocked #lockScreen{display:none}
 <main class="wrap">
 <!-- HOME -->
 <div class="view" id="view-home">
-  <div class="hero">
+  <div class="hero tap" role="button" tabindex="0" onclick="if(cardTap(event))go('learn')" onkeydown="tapKey(event,function(){go('learn')})">
     <h1>Learn. Create. Connect. Grow.</h1>
     <p data-i="heroSub">একটি global জায়গা — skill শেখো, নিজের কাজ দেখাও, মানুষের সাথে যুক্ত হও আর project-এ একসাথে কাজ করো।</p>
     <div class="row">
@@ -163,17 +195,17 @@ body.unlocked #lockScreen{display:none}
       <button class="btn ghost" type="button" onclick="go('profile')" data-i="makeProfile">প্রোফাইল তৈরি করুন</button>
     </div>
   </div>
-  <div class="card notice"><h3 data-i="honestTitle">আগে জেনে নিন</h3><p data-i="honestBody">এটা SkillSphere-এর website version। আপনার প্রোফাইল, ছবি, শেখার progress আর portfolio এই ফোনেই জমা থাকে — এখনো server account নেই। Community আর Project-এ যা দেখছেন তা demo (নমুনা)। আসল login আর server পরে আসবে।</p></div>
-  <div class="card admincard" style="margin-top:16px"><span class="adminbadge">👑 <span data-i="adminBadge">Admin / Founder</span></span>
+  <div class="card notice tap" role="button" tabindex="0" onclick="openInfo()" onkeydown="tapKey(event,openInfo)"><h3 data-i="honestTitle">আগে জেনে নিন</h3><p data-i="honestBody">এটা SkillSphere-এর website version। আপনার প্রোফাইল, ছবি, শেখার progress আর portfolio এই ফোনেই জমা থাকে — এখনো server account নেই। Community আর Project-এ যা দেখছেন তা demo (নমুনা)। আসল login আর server পরে আসবে।</p><span class="taphint" data-i="openHint">খুলতে চাপ দিন ›</span></div>
+  <div class="card admincard tap" role="button" tabindex="0" style="margin-top:16px" onclick="if(cardTap(event))go('admin')" onkeydown="tapKey(event,function(){go('admin')})"><span class="adminbadge">👑 <span data-i="adminBadge">Admin / Founder</span></span>
   <h3>Shovon Roy</h3><p data-i="adminHomeSub">SkillSphere-এর Founder ও Admin-এর আলাদা profile দেখুন।</p>
   <p style="margin-top:14px"><button class="btn gold small" type="button" onclick="go('admin')" data-i="adminOpen">Admin profile খুলুন</button></p></div>
   <div class="stats" id="stats"></div>
-  <section><h2 data-i="features">মূল সুবিধা</h2><p class="sub" data-i="featuresSub">শেখা থেকে কাজ দেখানো — সব এক জায়গায়।</p><div class="grid c4" id="featureGrid"></div></section>
-  <section><h2 data-i="popSkills">জনপ্রিয় skill</h2><p class="sub" data-i="popSkillsSub">একটাতে চাপ দিলে সেই বিষয়ের course দেখাবে।</p><div class="chips" id="skillChips"></div></section>
-  <section><h2 data-i="featProjects">Project</h2><p class="sub"><span class="demo" data-i="demoNote">নমুনা (demo) — আসল মানুষ নয়</span></p><div class="grid c3" id="homeProjects"></div></section>
-  <section><h2 data-i="community">Community</h2><p class="sub"><span class="demo" data-i="demoNote2">নমুনা (demo) — আসল মানুষ নয়</span></p><div class="grid c2" id="homePosts"></div></section>
-  <section><h2 data-i="howWorks">কীভাবে কাজ করে</h2><div class="grid c3" id="howGrid"></div></section>
-  <section id="installHelp"><h2 data-i="installTitle">ফোনে Install করুন</h2>
+  <section><h2 class="tap" role="button" tabindex="0" onclick="go('learn')" data-i="features">মূল সুবিধা</h2><p class="sub" data-i="featuresSub">শেখা থেকে কাজ দেখানো — সব এক জায়গায়।</p><div class="grid c4" id="featureGrid"></div></section>
+  <section><h2 class="tap" role="button" tabindex="0" onclick="openCat(-1)" data-i="popSkills">জনপ্রিয় skill</h2><p class="sub" data-i="popSkillsSub">একটাতে চাপ দিলে সেই বিষয়ের course দেখাবে।</p><div class="chips" id="skillChips"></div></section>
+  <section><h2 class="tap" role="button" tabindex="0" onclick="go('create','projectSection')" data-i="featProjects">Project</h2><p class="sub"><span class="demo" data-i="demoNote">নমুনা (demo) — আসল মানুষ নয়</span></p><div class="grid c3" id="homeProjects"></div></section>
+  <section><h2 class="tap" role="button" tabindex="0" onclick="go('create','communitySection')" data-i="community">Community</h2><p class="sub"><span class="demo" data-i="demoNote2">নমুনা (demo) — আসল মানুষ নয়</span></p><div class="grid c2" id="homePosts"></div></section>
+  <section><h2 class="tap" role="button" tabindex="0" onclick="go('profile')" data-i="howWorks">কীভাবে কাজ করে</h2><div class="grid c3" id="howGrid"></div></section>
+  <section id="installHelp"><h2 class="tap" role="button" tabindex="0" onclick="doInstall()" data-i="installTitle">ফোনে Install করুন</h2>
     <div class="card"><p data-i="installBody">Chrome-এ এই link খুলুন → উপরের ডানদিকে ⋮ (তিন দাগ) চাপুন → “Install app” অথবা “Add to Home screen” বেছে নিন। তাহলে home screen-এ SkillSphere icon আসবে আর internet ছাড়াও খুলবে।</p>
     <p style="margin-top:12px"><button class="btn small" type="button" id="installBtn2" data-i="installNow">এখন Install করুন</button></p></div>
   </section>
@@ -181,14 +213,39 @@ body.unlocked #lockScreen{display:none}
 
 <!-- LEARN -->
 <div class="view" id="view-learn">
-  <section><h2 data-i="learnTitle">Learning Center</h2><p class="sub" data-i="learnSub">Course বেছে lesson শেষ করে “শেষ” চাপুন — progress এই ফোনে জমা থাকবে।</p>
+  <section><h2 class="tap" role="button" tabindex="0" onclick="openCat(-1)" data-i="learnTitle">Learning Center</h2><p class="sub" data-i="learnSub">Course বেছে lesson শেষ করে “শেষ” চাপুন — progress এই ফোনে জমা থাকবে।</p>
   <div class="chips" id="catChips"></div>
   <div class="grid c2" id="courseGrid"></div></section>
 </div>
 
 <!-- CREATE -->
 <div class="view" id="view-create">
-  <section><h2 data-i="portfolio">আমার Portfolio</h2><p class="sub" data-i="portfolioSub">নিজের কাজ যোগ করুন — এই ফোনে জমা থাকবে।</p>
+  <section style="margin-bottom:0"><div class="quickchips">
+    <button type="button" class="chip" onclick="scrollToId('portfolioSection')" data-i="portfolio">আমার Portfolio</button>
+    <button type="button" class="chip" onclick="scrollToId('communitySection')" data-i="community2">Community</button>
+    <button type="button" class="chip" onclick="scrollToId('projectSection')" data-i="projects2">Project</button>
+  </div></section>
+  <section id="portfolioSection"><h2 class="tap" role="button" tabindex="0" onclick="focusWork()" data-i="makePortfolio">🖼 Portfolio বানান</h2><p class="sub" data-i="portfolioSub">নিজের কাজ যোগ করুন — এই ফোনে জমা থাকবে।</p>
+    <div class="phead" id="portfolioHome" style="margin-bottom:16px"></div>
+    <div class="card notice" style="margin-bottom:16px"><p data-i="portfolioServerNote">এখন portfolio এই ফোনেই থাকে। পরে server add হলে সবার portfolio online দেখা যাবে — এখন public link নেই।</p></div>
+    <section style="margin:22px 0"><h2 data-i="mySkills">আমার Skill</h2><div id="pfSkills"></div></section>
+    <section style="margin:22px 0"><h2 data-i="myServices">আমার Service</h2><p class="sub" data-i="servicesSub">কী কাজ করেন আর দাম কত — লিখে রাখুন, client-কে পাঠাতে পারবেন।</p>
+      <div class="card">
+        <label for="svcName" data-i="svcName">Service-এর নাম</label>
+        <input type="text" id="svcName" maxlength="80">
+        <label for="svcPrice" data-i="svcPrice">দাম (যেমন: ৳500 থেকে)</label>
+        <input type="text" id="svcPrice" maxlength="60">
+        <label for="svcDesc" data-i="svcDesc">বিবরণ</label>
+        <textarea id="svcDesc" maxlength="300"></textarea>
+        <p style="margin-top:16px" class="row">
+          <button class="btn" type="button" id="addService">➕ <span data-i="addService">Service যোগ করুন</span></button>
+          <button class="btn ghost" type="button" id="cancelSvcEdit" style="display:none" data-i="cancelEdit">বাদ দিন</button>
+        </p>
+      </div>
+      <div class="grid c2" id="serviceGrid" style="margin-top:16px"></div>
+    </section>
+    <section style="margin:22px 0"><h2 data-i="achievements">অর্জন</h2><div class="badgeGrid" id="badgeGrid"></div></section>
+    <h2 data-i="workGallery">কাজের Gallery</h2>
     <div class="card">
       <label for="workTitle" data-i="workTitle">কাজের নাম</label>
       <input type="text" id="workTitle" maxlength="90">
@@ -196,23 +253,37 @@ body.unlocked #lockScreen{display:none}
       <textarea id="workDesc" maxlength="400"></textarea>
       <label for="workCat" data-i="workCat">বিষয়</label>
       <select id="workCat"></select>
-      <p style="margin-top:16px"><button class="btn" type="button" id="addWork" data-i="addWork">কাজ যোগ করুন</button></p>
+      <label data-i="workImage">কাজের ছবি (না দিলেও চলবে)</label>
+      <p class="row" style="margin:0">
+        <button class="pill" type="button" id="workImgBtn">🖼 <span data-i="addWorkImage">ছবি যোগ করুন</span></button>
+        <button class="pill" type="button" id="workImgRemove" data-i="removeWorkImage">ছবি সরাও</button>
+      </p>
+      <img id="workImgPreview" alt="">
+      <input class="hiddenfile" type="file" id="workImgFile" accept="image/*">
+      <label for="workDate" data-i="workDate">কাজের তারিখ</label>
+      <input type="date" id="workDate">
+      <label for="workLink" data-i="workLink">কাজের link (না দিলেও চলবে)</label>
+      <input type="text" id="workLink" maxlength="300" inputmode="url" placeholder="https://">
+      <p style="margin-top:16px" class="row">
+        <button class="btn" type="button" id="addWork">➕ <span data-i="addWork">কাজ যোগ করুন</span></button>
+        <button class="btn ghost" type="button" id="cancelEdit" style="display:none" data-i="cancelEdit">বাদ দিন</button>
+      </p>
     </div>
     <div class="grid c2" id="workGrid" style="margin-top:16px"></div>
   </section>
-  <section><h2 data-i="community2">Community</h2><p class="sub"><span class="demo" data-i="demoNote3">নমুনা (demo) — আসল মানুষ নয়</span></p><div class="grid c2" id="createPosts"></div></section>
-  <section><h2 data-i="projects2">Project</h2><p class="sub"><span class="demo" data-i="demoNote4">নমুনা (demo) — আসল মানুষ নয়</span></p><div class="grid c3" id="createProjects"></div></section>
+  <section id="communitySection"><h2 class="tap" role="button" tabindex="0" onclick="scrollToId('communitySection')" data-i="community2">Community</h2><p class="sub"><span class="demo" data-i="demoNote3">নমুনা (demo) — আসল মানুষ নয়</span></p><div class="grid c2" id="createPosts"></div></section>
+  <section id="projectSection"><h2 class="tap" role="button" tabindex="0" onclick="scrollToId('projectSection')" data-i="projects2">Project</h2><p class="sub"><span class="demo" data-i="demoNote4">নমুনা (demo) — আসল মানুষ নয়</span></p><div class="grid c3" id="createProjects"></div></section>
 </div>
 
 <!-- PROFILE -->
 <div class="view" id="view-profile">
-  <section><h2 data-i="profile">প্রোফাইল</h2><p class="sub" data-i="profileSub">ছবি আর banner যোগ করুন, নাম-বিবরণ লিখুন — সব এই ফোনেই থাকবে।</p>
+  <section><h2 class="tap" role="button" tabindex="0" onclick="focusProfile()" data-i="profile">প্রোফাইল</h2><p class="sub" data-i="profileSub">ছবি আর banner যোগ করুন, নাম-বিবরণ লিখুন — সব এই ফোনেই থাকবে।</p>
     <div class="phead">
-      <div class="banner" id="bannerBox">
+      <div class="banner tap" id="bannerBox" role="button" tabindex="0" aria-label="Banner">
         <button class="pill" type="button" id="bannerBtn">🖼 <span data-i="addBanner">ব্যানার যোগ করো</span></button>
       </div>
       <div class="pbody">
-        <div class="avatar" id="avatarBox">S</div>
+        <div class="avatar tap" id="avatarBox" role="button" tabindex="0" aria-label="Profile photo">S</div>
         <div class="row cam">
           <button class="pill" type="button" id="avatarBtn">📷 <span data-i="addPhoto">প্রোফাইল ছবি যোগ করো</span></button>
           <button class="pill" type="button" id="avatarRemove" data-i="removePhoto">ছবি সরাও</button>
@@ -221,7 +292,7 @@ body.unlocked #lockScreen{display:none}
         <h3 id="pName" style="font-size:24px;margin:14px 0 2px">SkillSphere member</h3>
         <p class="muted" id="pBio" style="margin:0"></p>
         <p id="pSkills" style="margin:10px 0 0"></p>
-        <div class="bar"><i id="pBar" style="width:0%"></i></div>
+        <div class="bar tap" role="button" tabindex="0" onclick="focusProfile()"><i id="pBar" style="width:0%"></i></div>
         <p class="muted" id="pPercent"></p>
       </div>
     </div>
@@ -236,10 +307,19 @@ body.unlocked #lockScreen{display:none}
       <textarea id="inBio" maxlength="300"></textarea>
       <label for="inSkills" data-i="skills">Skill (কমা দিয়ে আলাদা করুন)</label>
       <input type="text" id="inSkills" maxlength="160">
+      <label for="inTitle" data-i="yourTitle">আপনার title / পেশা</label>
+      <input type="text" id="inTitle" maxlength="80" placeholder="Social Media Marketer">
+      <label for="inWhatsApp" data-i="yourWhatsApp">WhatsApp নম্বর</label>
+      <input type="text" id="inWhatsApp" maxlength="30" inputmode="tel" placeholder="+8801...">
+      <label for="inWebsite" data-i="yourWebsite">Website link</label>
+      <input type="text" id="inWebsite" maxlength="200" inputmode="url" placeholder="https://">
+      <label for="inSocial" data-i="yourSocial">Facebook / অন্য social link</label>
+      <input type="text" id="inSocial" maxlength="200" inputmode="url" placeholder="https://facebook.com/...">
       <p style="margin-top:16px" class="row">
         <button class="btn" type="button" id="saveProfile" data-i="save">সংরক্ষণ করুন</button>
         <button class="btn ghost" type="button" id="backupBtn" data-i="backup">ব্যাকআপ ডাউনলোড করো</button>
       </p>
+      <p style="margin-top:16px"><button class="btn" type="button" onclick="go('create','portfolioSection');setTimeout(focusWork,400)" data-i="makePortfolioBtn">🖼 Portfolio বানান / কাজ যোগ করুন</button></p>
       <p class="muted" data-i="backupNote">ব্যাকআপ ফাইলে আপনার প্রোফাইল, progress আর portfolio থাকবে — নিজের কাছে রেখে দিন।</p>
     </div>
     <div class="card notice" style="margin-top:16px"><h3 data-i="limitsTitle">এখনকার সীমা</h3><p data-i="limitsBody">তথ্য শুধু এই ফোনে থাকে, server account এখনো নেই। Community আর Project demo। আসল login, server আর সবার সাথে যোগাযোগ পরে আসবে — তখন এই প্রোফাইল সেখানে নেওয়া যাবে।</p></div>
@@ -247,25 +327,25 @@ body.unlocked #lockScreen{display:none}
 </div>
 <!-- ADMIN PROFILE (separate from member profile) -->
 <div class="view" id="view-admin">
-  <section><h2 data-i="adminTitle">অ্যাডমিন প্রোফাইল</h2><p class="sub" data-i="adminSub">SkillSphere-এর Founder ও Admin — member profile থেকে আলাদা।</p>
+  <section><h2 class="tap" role="button" tabindex="0" onclick="scrollToId('adminPanelSection')" data-i="adminTitle">অ্যাডমিন প্রোফাইল</h2><p class="sub" data-i="adminSub">SkillSphere-এর Founder ও Admin — member profile থেকে আলাদা।</p>
     <div class="phead adminhead">
-      <div class="banner adminbanner" id="adminBannerBox">
+      <div class="banner adminbanner tap" id="adminBannerBox" role="button" tabindex="0" aria-label="Admin banner">
         <button class="pill adminonly" type="button" id="adminBannerBtn">🖼 <span data-i="adminAddBanner">Admin banner যোগ করো</span></button>
       </div>
       <div class="pbody">
-        <div class="avatar adminavatar" id="adminAvatarBox">SR</div>
+        <div class="avatar adminavatar tap" id="adminAvatarBox" role="button" tabindex="0" aria-label="Admin photo">SR</div>
         <div class="row cam adminonly">
           <button class="pill" type="button" id="adminAvatarBtn">📷 <span data-i="adminAddPhoto">Admin ছবি যোগ করো</span></button>
           <button class="pill" type="button" id="adminAvatarRemove" data-i="removePhoto">ছবি সরাও</button>
           <button class="pill" type="button" id="adminBannerRemove" data-i="removeBanner">ব্যানার সরাও</button>
         </div>
-        <p style="margin:16px 0 8px"><span class="adminbadge">👑 <span data-i="adminBadge2">Admin / Founder</span></span></p>
+        <p style="margin:16px 0 8px"><span class="adminbadge tap" role="button" tabindex="0" onclick="scrollToId('adminPanelSection')">👑 <span data-i="adminBadge2">Admin / Founder</span></span></p>
         <h3 style="font-size:27px;margin:0 0 2px">Shovon Roy</h3>
         <p class="muted" style="margin:0" data-i="adminRole">Founder &amp; Admin, SkillSphere · Freelancer Shovon Digital Agency</p>
         <p style="margin:14px 0 0" data-i="adminBio">নমস্কার! আমি Shovon Roy। SkillSphere বানিয়েছি যাতে সবাই skill শিখতে, নিজের কাজ দেখাতে আর একসাথে project করতে পারে। আমার কাজ: Social Media Marketing, Graphics Design (Canva), Data Entry আর YouTube SEO। অভিজ্ঞতা এক বছরের কম, প্রতিদিন শিখছি।</p>
         <p style="margin:14px 0 0">
-          <span class="tag">Social Media Marketing</span> <span class="tag">Graphics Design (Canva)</span>
-          <span class="tag">Data Entry</span> <span class="tag">YouTube SEO</span>
+          <button type="button" class="tag tap" onclick="openCat(1)">Social Media Marketing</button> <button type="button" class="tag tap" onclick="openCat(0)">Graphics Design (Canva)</button>
+          <button type="button" class="tag tap" onclick="openCat(6)">Data Entry</button> <button type="button" class="tag tap" onclick="openCat(1)">YouTube SEO</button>
         </p>
         <p class="row" style="margin-top:18px">
           <a class="btn wa" href="https://wa.me/8801411460900?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20SkillSphere%20%E0%A6%A8%E0%A6%BF%E0%A7%9F%E0%A7%87%20%E0%A6%95%E0%A6%A5%E0%A6%BE%20%E0%A6%AC%E0%A6%B2%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener" data-i="adminWhatsApp">WhatsApp-এ message করুন</a>
@@ -297,9 +377,13 @@ body.unlocked #lockScreen{display:none}
     </section>
   </section>
 </div>
-<footer>SkillSphere — Learn. Create. Connect. Grow.<br><span data-i="footerNote">Website version · তথ্য এই ফোনেই থাকে</span></footer>
+<footer class="tap" role="button" tabindex="0" onclick="go('home');toast(t('homeToast'))">SkillSphere — Learn. Create. Connect. Grow.<br><span data-i="footerNote">Website version · তথ্য এই ফোনেই থাকে</span></footer>
 </main>
 <nav class="bottomnav" id="bottomnav"></nav>
+<div id="modal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal()">
+  <div class="sheet"><div class="closeRow"><button type="button" class="pill" id="modalClose" onclick="closeModal()">✕ <span data-i="close">বন্ধ করুন</span></button></div>
+  <div id="modalBody"></div></div>
+</div>
 <div id="toast" role="status"></div>
 <script>
 "use strict";
@@ -315,12 +399,14 @@ var adminMode=false;
 try{adminMode=store.get(ADMIN_KEY)==="1"}catch(e){adminMode=false}
 function isAdmin(){return adminMode===true}
 function applyAdminMode(){document.body.classList.toggle("adminmode",isAdmin())}
-var state={lang:"bn",theme:"light",profile:{name:"",country:"",bio:"",skills:"",avatar:"",banner:""},admin:{avatar:"",banner:""},
-  progress:{},bookmarks:{},portfolio:[],likes:{},joined:{}};
+var state={lang:"bn",theme:"light",profile:{name:"",country:"",bio:"",skills:"",avatar:"",banner:"",title:"",whatsapp:"",website:"",social:""},admin:{avatar:"",banner:""},services:[],
+  progress:{},bookmarks:{},portfolio:[],likes:{},joined:{},comments:{}};
 try{var saved=JSON.parse(store.get(KEY)||"null");if(saved&&typeof saved==="object"){
   for(var k in state){if(saved[k]!==undefined)state[k]=saved[k]}
   if(!state.profile)state.profile={name:"",country:"",bio:"",skills:"",avatar:"",banner:""};
   if(!state.admin)state.admin={avatar:"",banner:""};
+  if(!state.comments)state.comments={};
+  if(!state.services)state.services=[];
 }}catch(e){}
 function save(){return store.set(KEY,JSON.stringify(state))}
 function $(id){return document.getElementById(id)}
@@ -341,7 +427,7 @@ demoNote:"নমুনা (demo) — আসল মানুষ নয়",demoNo
 howWorks:"কীভাবে কাজ করে",installTitle:"ফোনে Install করুন",
 installBody:"Chrome-এ এই link খুলুন → উপরের ডানদিকে ⋮ (তিন দাগ) চাপুন → “Install app” অথবা “Add to Home screen” বেছে নিন। তাহলে home screen-এ SkillSphere icon আসবে আর internet ছাড়াও খুলবে।",
 installNow:"এখন Install করুন",learnTitle:"Learning Center",learnSub:"Course বেছে lesson শেষ করে “শেষ” চাপুন — progress এই ফোনে জমা থাকবে।",
-portfolio:"আমার Portfolio",portfolioSub:"নিজের কাজ যোগ করুন — এই ফোনে জমা থাকবে।",workTitle:"কাজের নাম",workDesc:"কাজের বিবরণ",workCat:"বিষয়",addWork:"কাজ যোগ করুন",
+portfolio:"আমার Portfolio",portfolioSub:"নিচে কাজের নাম, বিবরণ আর ছবি দিয়ে “কাজ যোগ করুন” চাপুন — এই ফোনে জমা থাকবে।",workTitle:"কাজের নাম",workDesc:"কাজের বিবরণ",workCat:"বিষয়",addWork:"কাজ যোগ করুন",
 profile:"প্রোফাইল",profileSub:"ছবি আর banner যোগ করুন, নাম-বিবরণ লিখুন — সব এই ফোনেই থাকবে।",
 addBanner:"ব্যানার যোগ করো",addPhoto:"প্রোফাইল ছবি যোগ করো",removePhoto:"ছবি সরাও",removeBanner:"ব্যানার সরাও",
 yourName:"আপনার নাম",country:"দেশ",bio:"নিজের সম্পর্কে",skills:"Skill (কমা দিয়ে আলাদা করুন)",save:"সংরক্ষণ করুন",
@@ -367,13 +453,35 @@ stCoursesDone:"সম্পূর্ণ course",stProfilePct:"Member profile %",
 stCourses:"Course",stCats:"বিষয়",stDone:"শেষ করা lesson",stWorks:"আমার কাজ",
 all:"সব",lessons:"lesson",done:"শেষ",undo:"ফেরত",bookmark:"Bookmark",bookmarked:"Bookmark করা",
 complete:"সম্পূর্ণ",like:"ভালো লাগল",join:"আগ্রহ দেখাও",joined:"আগ্রহ সংরক্ষিত (demo)",
-del:"মুছুন",emptyWork:"এখনো কোনো কাজ যোগ করেননি। উপরে নাম লিখে যোগ করুন।",
+del:"মুছুন",emptyWork:"এখনো Portfolio-তে কোনো কাজ নেই। এখানে চাপ দিয়ে প্রথম কাজ যোগ করুন।",
 needTitle:"আগে কাজের নাম লিখুন।",workAdded:"কাজ যোগ হয়েছে ✅",workDeleted:"কাজ মুছে ফেলা হয়েছে",
 profileSaved:"প্রোফাইল সংরক্ষণ হয়েছে ✅",photoSaved:"ছবি সংরক্ষণ হয়েছে ✅",bannerSaved:"ব্যানার সংরক্ষণ হয়েছে ✅",
 photoRemoved:"ছবি সরানো হয়েছে",bannerRemoved:"ব্যানার সরানো হয়েছে",
 imgFail:"ছবি রাখা যায়নি — ছোট ছবি দিয়ে আবার চেষ্টা করুন।",imgFull:"ফোনে জায়গা ভরে গেছে — আগের ছবি সরিয়ে আবার চেষ্টা করুন।",
 member:"SkillSphere member",profileHint:"প্রোফাইল তৈরি করে শুরু করুন।",percent:"প্রোফাইল সম্পূর্ণ",
 installHint:"Chrome-এর ⋮ মেনু থেকে “Install app” / “Add to Home screen” বেছে নিন।",
+openHint:"খুলতে চাপ দিন ›",close:"বন্ধ করুন",comment:"মন্তব্য",writeComment:"মন্তব্য লিখুন",sendComment:"মন্তব্য পাঠান",
+commentSaved:"মন্তব্য সংরক্ষণ হয়েছে ✅",needComment:"আগে মন্তব্য লিখুন।",noComments:"এখনো মন্তব্য নেই। প্রথম মন্তব্য লিখুন।",
+demoCommentNote:"এটা demo post — আপনার মন্তব্য শুধু এই ফোনেই জমা থাকবে।",
+courseOpen:"Lesson দেখুন ›",courseClose:"Lesson বন্ধ করুন ‹",lockTap:"আগে code দিয়ে খুলুন, তারপর সব ব্যবহার করা যাবে।",
+homeToast:"হোমে এসেছেন 🏠",langToast:"ভাষা বদলানো হয়েছে",darkToast:"Dark mode চালু 🌙",lightToast:"Light mode চালু ☀️",
+installStepsTitle:"ফোনে Install করুন",addAnother:"আরেকটা কাজ যোগ করুন",seeAll:"সব দেখুন ›",
+makePortfolio:"🖼 Portfolio বানান",makePortfolioBtn:"🖼 Portfolio বানান / কাজ যোগ করুন",
+workImage:"কাজের ছবি (না দিলেও চলবে)",addWorkImage:"ছবি যোগ করুন",removeWorkImage:"ছবি সরাও",
+workLink:"কাজের link (না দিলেও চলবে)",edit:"বদলান",saveChanges:"পরিবর্তন সংরক্ষণ করুন",cancelEdit:"বাদ দিন",
+openLink:"Link খুলুন",workUpdated:"কাজ বদলানো হয়েছে ✅",imgReady:"ছবি যোগ হয়েছে ✅",
+portfolioServerNote:"এখন portfolio এই ফোনেই থাকে। পরে server add হলে সবার portfolio online দেখা যাবে — এখন public link নেই।",
+mySkills:"আমার Skill",myServices:"আমার Service",servicesSub:"কী কাজ করেন আর দাম কত — লিখে রাখুন, client-কে পাঠাতে পারবেন।",
+svcName:"Service-এর নাম",svcPrice:"দাম (যেমন: ৳500 থেকে)",svcDesc:"বিবরণ",addService:"Service যোগ করুন",
+needSvcName:"আগে Service-এর নাম লিখুন।",svcAdded:"Service যোগ হয়েছে ✅",svcUpdated:"Service বদলানো হয়েছে ✅",svcDeleted:"Service মুছে ফেলা হয়েছে",
+emptySvc:"এখনো কোনো Service যোগ করেননি। এখানে চাপ দিয়ে প্রথম Service যোগ করুন।",
+achievements:"অর্জন",workGallery:"কাজের Gallery",workDate:"কাজের তারিখ",
+yourTitle:"আপনার title / পেশা",yourWhatsApp:"WhatsApp নম্বর",yourWebsite:"Website link",yourSocial:"Facebook / অন্য social link",
+editProfile:"প্রোফাইল বদলান",sharePortfolio:"Portfolio share / copy করুন",copied:"Copy হয়েছে ✅ এখন client-কে পাঠান",
+copyFail:"Copy হয়নি — লেখাটা ধরে copy করুন।",noSkills:"এখনো skill লেখা হয়নি। প্রোফাইলে skill যোগ করুন।",
+badgeFirstWork:"প্রথম কাজ",badgeFiveWorks:"5টি কাজ",badgeCourse:"Course সম্পূর্ণ",badgeLessons:"10টি lesson শেষ",
+badgeProfile:"প্রোফাইল সম্পূর্ণ",badgeService:"Service যোগ করা",earned:"পেয়েছেন",lockedBadge:"বাকি আছে",
+up:"উপরে",down:"নিচে",contactMe:"যোগাযোগ করুন",
 feat:[["🎓","শেখা","7টি বিষয়ে course আর lesson, progress সহ।"],["💬","Community","নমুনা post দেখুন — আসল community server-এর পরে।"],
 ["🤝","Project","নমুনা project — দলগত কাজ server-এর পরে।"],["🖼","Portfolio","নিজের কাজ যোগ করে এই ফোনে রাখুন।"]],
 how:[["1️⃣","প্রোফাইল বানান","ছবি, banner, নাম আর skill যোগ করুন।"],["2️⃣","শিখুন","Course-এর lesson শেষ করে progress বাড়ান।"],
@@ -387,7 +495,7 @@ demoNote:"Demo sample — not real people",demoNote2:"Demo sample — not real p
 howWorks:"How it works",installTitle:"Install on your phone",
 installBody:"Open this link in Chrome → tap ⋮ (three dots) at top right → choose “Install app” or “Add to Home screen”. A SkillSphere icon will appear on your home screen and it will open offline too.",
 installNow:"Install now",learnTitle:"Learning Center",learnSub:"Pick a course and tap “Done” after each lesson — progress is saved on this phone.",
-portfolio:"My Portfolio",portfolioSub:"Add your own work — saved on this phone.",workTitle:"Work title",workDesc:"Description",workCat:"Category",addWork:"Add work",
+portfolio:"My Portfolio",portfolioSub:"Write the title and description, add an image, then tap “Add work” — saved on this phone.",workTitle:"Work title",workDesc:"Description",workCat:"Category",addWork:"Add work",
 profile:"Profile",profileSub:"Add photo and banner, write your name and bio — all stays on this phone.",
 addBanner:"Add banner",addPhoto:"Add profile photo",removePhoto:"Remove photo",removeBanner:"Remove banner",
 yourName:"Your name",country:"Country",bio:"About you",skills:"Skills (separate with commas)",save:"Save",
@@ -413,13 +521,35 @@ stCoursesDone:"Courses completed",stProfilePct:"Member profile %",
 stCourses:"Courses",stCats:"Categories",stDone:"Lessons done",stWorks:"My works",
 all:"All",lessons:"lessons",done:"Done",undo:"Undo",bookmark:"Bookmark",bookmarked:"Bookmarked",
 complete:"complete",like:"Like",join:"Show interest",joined:"Interest saved (demo)",
-del:"Delete",emptyWork:"No work added yet. Write a title above and add it.",
+del:"Delete",emptyWork:"No work in your Portfolio yet. Tap here to add your first work.",
 needTitle:"Write the work title first.",workAdded:"Work added ✅",workDeleted:"Work deleted",
 profileSaved:"Profile saved ✅",photoSaved:"Photo saved ✅",bannerSaved:"Banner saved ✅",
 photoRemoved:"Photo removed",bannerRemoved:"Banner removed",
 imgFail:"Could not save the image — try a smaller photo.",imgFull:"Phone storage is full — remove an old photo and try again.",
 member:"SkillSphere member",profileHint:"Create your profile to get started.",percent:"profile complete",
 installHint:"From Chrome's ⋮ menu choose “Install app” / “Add to Home screen”.",
+openHint:"Tap to open ›",close:"Close",comment:"Comment",writeComment:"Write a comment",sendComment:"Send comment",
+commentSaved:"Comment saved ✅",needComment:"Write a comment first.",noComments:"No comments yet. Write the first one.",
+demoCommentNote:"This is a demo post — your comment stays only on this phone.",
+courseOpen:"See lessons ›",courseClose:"Hide lessons ‹",lockTap:"Unlock with a code first, then everything can be used.",
+homeToast:"You are home 🏠",langToast:"Language changed",darkToast:"Dark mode on 🌙",lightToast:"Light mode on ☀️",
+installStepsTitle:"Install on your phone",addAnother:"Add another work",seeAll:"See all ›",
+makePortfolio:"🖼 Build your Portfolio",makePortfolioBtn:"🖼 Build Portfolio / Add work",
+workImage:"Work image (optional)",addWorkImage:"Add image",removeWorkImage:"Remove image",
+workLink:"Work link (optional)",edit:"Edit",saveChanges:"Save changes",cancelEdit:"Cancel",
+openLink:"Open link",workUpdated:"Work updated ✅",imgReady:"Image added ✅",
+portfolioServerNote:"Your portfolio stays on this phone for now. When the server is added later, everyone's portfolio will be visible online — there is no public link yet.",
+mySkills:"My Skills",myServices:"My Services",servicesSub:"Write what you offer and your price — you can send it to clients.",
+svcName:"Service name",svcPrice:"Price (e.g. from ৳500)",svcDesc:"Description",addService:"Add service",
+needSvcName:"Write the service name first.",svcAdded:"Service added ✅",svcUpdated:"Service updated ✅",svcDeleted:"Service deleted",
+emptySvc:"No service added yet. Tap here to add your first service.",
+achievements:"Achievements",workGallery:"Work Gallery",workDate:"Work date",
+yourTitle:"Your title / profession",yourWhatsApp:"WhatsApp number",yourWebsite:"Website link",yourSocial:"Facebook / other social link",
+editProfile:"Edit profile",sharePortfolio:"Share / copy portfolio",copied:"Copied ✅ now send it to your client",
+copyFail:"Copy failed — press and hold the text to copy.",noSkills:"No skills written yet. Add skills in your profile.",
+badgeFirstWork:"First work",badgeFiveWorks:"5 works",badgeCourse:"Course completed",badgeLessons:"10 lessons done",
+badgeProfile:"Profile complete",badgeService:"Service added",earned:"Earned",lockedBadge:"Not yet",
+up:"Up",down:"Down",contactMe:"Contact me",
 feat:[["🎓","Learn","Courses and lessons in 7 subjects, with progress."],["💬","Community","See demo posts — real community after the server."],
 ["🤝","Projects","Demo projects — teamwork after the server."],["🖼","Portfolio","Add your work and keep it on this phone."]],
 how:[["1️⃣","Make your profile","Add photo, banner, name and skills."],["2️⃣","Learn","Finish lessons and grow your progress."],
@@ -453,7 +583,7 @@ var PROJECTS=[
 {id:"j1",title:"Local Shop Social Media Kit",desc:"ছোট দোকানের জন্য post, cover আর price list design। (নমুনা project)",cat:0},
 {id:"j2",title:"Study Group Website",desc:"শিক্ষার্থীদের জন্য সহজ তথ্যের website। (নমুনা project)",cat:2},
 {id:"j3",title:"Community Reel Series",desc:"প্রতি সপ্তাহে একটি শিক্ষামূলক short reel। (নমুনা project)",cat:4}];
-var activeCat=-1,currentView="home";
+var activeCat=-1,currentView="home",openCourses={};
 
 /* ---------- rendering ---------- */
 function doneCount(){var n=0;for(var id in state.progress)n+=(state.progress[id]||[]).length;return n}
@@ -464,42 +594,101 @@ function renderNav(){
   $("topnav").innerHTML=items.map(function(i){
     return '<button type="button" class="'+(currentView===i[0]?"active":"")+'" onclick="go(\''+i[0]+'\')">'+esc(i[2])+"</button>"}).join("");
 }
-function go(view){currentView=view;
+function go(view,anchor){currentView=view;
   ["home","learn","create","profile","admin"].forEach(function(v){$("view-"+v).classList.toggle("active",v===view)});
-  renderNav();window.scrollTo(0,0);return false}
-function postCard(p){var liked=!!state.likes[p.id];
-  return '<div class="card"><span class="demo">DEMO</span><h3>'+esc(p.name)+"</h3><p>"+esc(p.text)+
-  '</p><p style="margin-top:14px"><button type="button" class="pill like'+(liked?" liked":"")+'" onclick="toggleLike(\''+p.id+'\')">❤ '+
-  esc(t("like"))+" · "+(p.likes+(liked?1:0))+"</button></p></div>"}
+  renderNav();
+  if(anchor){setTimeout(function(){scrollToId(anchor)},30)}else{window.scrollTo({top:0,behavior:'instant'})}
+  return false}
+function scrollToId(id){var el=$(id);if(el)el.scrollIntoView({behavior:"auto",block:"start"})}
+function focusWork(){scrollToId("portfolioSection");setTimeout(function(){var el=$("workTitle");if(el)el.focus()},350)}
+function focusProfile(){setTimeout(function(){var el=$("inName");if(el){el.scrollIntoView({behavior:"auto",block:"center"});el.focus()}},60)}
+/* true only when the tap was on the card itself, not an inner button/link/input */
+function cardTap(e){var el=e&&e.target;
+  while(el&&el!==e.currentTarget){var tag=(el.tagName||"").toLowerCase();
+    if(tag==="button"||tag==="a"||tag==="input"||tag==="textarea"||tag==="select"||tag==="label")return false;
+    el=el.parentNode}
+  return true}
+function tapKey(e,fn){if(e.key==="Enter"||e.key===" "){e.preventDefault();fn()}}
+function openModal(html){$("modalBody").innerHTML=html;$("modal").classList.add("show");
+  var c=$("modalClose");if(c)c.focus()}
+function closeModal(){$("modal").classList.remove("show");$("modalBody").innerHTML=""}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
+function openInfo(){openModal("<h3>"+esc(t("honestTitle"))+"</h3><p>"+esc(t("honestBody"))+
+  '</p><p style="margin-top:16px" class="row"><button type="button" class="btn small" onclick="closeModal();go(\'learn\')">'+
+  esc(t("startLearn"))+'</button><button type="button" class="btn ghost small" onclick="closeModal();go(\'profile\')">'+
+  esc(t("makeProfile"))+"</button></p>")}
+function postCard(p){var liked=!!state.likes[p.id];var nc=(state.comments[p.id]||[]).length;
+  return '<div class="card tap" role="button" tabindex="0" onclick="if(cardTap(event))openPost(\''+p.id+'\')" onkeydown="tapKey(event,function(){openPost(\''+p.id+'\')})"><span class="demo">DEMO</span><h3>'+esc(p.name)+"</h3><p>"+esc(p.text)+
+  '</p><p style="margin-top:14px" class="row"><button type="button" class="pill like'+(liked?" liked":"")+'" onclick="toggleLike(\''+p.id+'\')">❤ '+
+  esc(t("like"))+" · "+(p.likes+(liked?1:0))+'</button><button type="button" class="pill" onclick="openPost(\''+p.id+'\')">💬 '+
+  esc(t("comment"))+(nc?" · "+nc:"")+'</button></p><span class="taphint">'+esc(t("openHint"))+"</span></div>"}
+function openPost(id){var p=null;POSTS.forEach(function(x){if(x.id===id)p=x});if(!p)return;
+  var liked=!!state.likes[p.id];var list=state.comments[p.id]||[];
+  openModal('<span class="demo">DEMO</span><h3>'+esc(p.name)+"</h3><p>"+esc(p.text)+
+  '</p><p class="muted">'+esc(t("demoCommentNote"))+
+  '</p><p style="margin-top:14px"><button type="button" class="pill like'+(liked?" liked":"")+
+  '" onclick="toggleLike(\''+p.id+'\');openPost(\''+p.id+'\')">❤ '+esc(t("like"))+" · "+(p.likes+(liked?1:0))+"</button></p>"+
+  "<h3 style=\"margin-top:20px\">💬 "+esc(t("comment"))+" ("+list.length+")</h3>"+
+  (list.length?list.map(function(c){return '<p class="comment">'+esc(c)+"</p>"}).join("")
+    :'<p class="muted">'+esc(t("noComments"))+"</p>")+
+  '<label for="commentInput">'+esc(t("writeComment"))+'</label>'+
+  '<input type="text" id="commentInput" maxlength="300" onkeydown="if(event.key===\'Enter\')addComment(\''+p.id+'\')">' +
+  '<p style="margin-top:14px"><button type="button" class="btn small" onclick="addComment(\''+p.id+'\')">'+
+  esc(t("sendComment"))+"</button></p>")}
+function addComment(id){var el=$("commentInput");var v=el?el.value.trim():"";
+  if(!v){toast(t("needComment"));if(el)el.focus();return}
+  if(!state.comments[id])state.comments[id]=[];
+  state.comments[id].push(v);save();renderHome();renderCreate();openPost(id);toast(t("commentSaved"))}
 function projectCard(j){var joined=!!state.joined[j.id];
-  return '<div class="card"><span class="demo">DEMO</span> <span class="tag">'+esc(CATS[j.cat])+"</span><h3>"+esc(j.title)+
+  return '<div class="card tap" role="button" tabindex="0" onclick="if(cardTap(event))openProject(\''+j.id+'\')" onkeydown="tapKey(event,function(){openProject(\''+j.id+'\')})"><span class="demo">DEMO</span> <button type="button" class="tag tap" onclick="openCat('+j.cat+')">'+esc(CATS[j.cat])+"</button><h3>"+esc(j.title)+
   "</h3><p>"+esc(j.desc)+'</p><p style="margin-top:14px"><button type="button" class="btn small'+(joined?" ghost":"")+
-  '" onclick="toggleJoin(\''+j.id+'\')">'+esc(joined?t("joined"):t("join"))+"</button></p></div>"}
+  '" onclick="toggleJoin(\''+j.id+'\')">'+esc(joined?t("joined"):t("join"))+'</button></p><span class="taphint">'+
+  esc(t("openHint"))+"</span></div>"}
+function openProject(id){var j=null;PROJECTS.forEach(function(x){if(x.id===id)j=x});if(!j)return;
+  var joined=!!state.joined[j.id];
+  openModal('<span class="demo">DEMO</span> <button type="button" class="tag tap" onclick="closeModal();openCat('+j.cat+')">'+
+  esc(CATS[j.cat])+"</button><h3>"+esc(j.title)+"</h3><p>"+esc(j.desc)+
+  '</p><p style="margin-top:16px" class="row"><button type="button" class="btn small'+(joined?" ghost":"")+
+  '" onclick="toggleJoin(\''+j.id+'\');openProject(\''+j.id+'\')">'+esc(joined?t("joined"):t("join"))+
+  '</button><button type="button" class="btn ghost small" onclick="closeModal();openCat('+j.cat+')">'+
+  esc(t("startLearn"))+"</button></p>")}
 function renderHome(){
+  var statGo=["openCat(-1)","openCat(-1)","openCat(-1)","go('create','portfolioSection')"];
   $("stats").innerHTML=[[COURSES.length,t("stCourses")],[CATS.length,t("stCats")],
-    [doneCount(),t("stDone")],[state.portfolio.length,t("stWorks")]].map(function(s){
-    return '<div class="stat"><b>'+s[0]+"</b><span>"+esc(s[1])+"</span></div>"}).join("");
-  $("featureGrid").innerHTML=t("feat").map(function(f){
-    return '<div class="card"><div class="icon">'+f[0]+"</div><h3>"+esc(f[1])+"</h3><p>"+esc(f[2])+"</p></div>"}).join("");
+    [doneCount(),t("stDone")],[state.portfolio.length,t("stWorks")]].map(function(s,i){
+    return '<div class="stat tap" role="button" tabindex="0" onclick="'+statGo[i]+
+      '" onkeydown="tapKey(event,function(){'+statGo[i]+'})"><b>'+s[0]+"</b><span>"+esc(s[1])+
+      '</span><span class="taphint">'+esc(t("openHint"))+"</span></div>"}).join("");
+  var featGo=["go('learn')","go('create','communitySection')","go('create','projectSection')","go('create','portfolioSection')"];
+  $("featureGrid").innerHTML=t("feat").map(function(f,i){
+    return '<div class="card tap" role="button" tabindex="0" onclick="'+featGo[i]+
+      '" onkeydown="tapKey(event,function(){'+featGo[i]+'})"><div class="icon">'+f[0]+"</div><h3>"+esc(f[1])+"</h3><p>"+esc(f[2])+
+      '</p><span class="taphint">'+esc(t("openHint"))+"</span></div>"}).join("");
   $("skillChips").innerHTML=CATS.map(function(c,i){
     return '<button type="button" class="chip" onclick="openCat('+i+')">'+esc(c)+"</button>"}).join("");
   $("homeProjects").innerHTML=PROJECTS.map(projectCard).join("");
   $("homePosts").innerHTML=POSTS.slice(0,2).map(postCard).join("");
-  $("howGrid").innerHTML=t("how").map(function(h){
-    return '<div class="card"><div class="icon">'+h[0]+"</div><h3>"+esc(h[1])+"</h3><p>"+esc(h[2])+"</p></div>"}).join("");
+  var howGo=["go('profile')","go('learn')","go('create','portfolioSection')"];
+  $("howGrid").innerHTML=t("how").map(function(h,i){
+    return '<div class="card tap" role="button" tabindex="0" onclick="'+howGo[i]+
+      '" onkeydown="tapKey(event,function(){'+howGo[i]+'})"><div class="icon">'+h[0]+"</div><h3>"+esc(h[1])+"</h3><p>"+esc(h[2])+
+      '</p><span class="taphint">'+esc(t("openHint"))+"</span></div>"}).join("");
 }
 function openCat(i){activeCat=i;renderLearn();go("learn")}
-function courseCard(c){var done=state.progress[c.id]||[];
+function toggleCourse(id){openCourses[id]=!openCourses[id];renderLearn();
+  var el=$("course-"+id);if(el)el.scrollIntoView({behavior:"auto",block:"start"})}
+function courseCard(c){var done=state.progress[c.id]||[];var open=!!openCourses[c.id];
   var pct=c.lessons.length?Math.round(done.length/c.lessons.length*100):0;
   var bm=!!state.bookmarks[c.id];
   var lessons=c.lessons.map(function(l,i){var isDone=done.indexOf(i)>-1;
     return '<li class="'+(isDone?"done":"")+'"><span>'+(isDone?"✅":"📘")+" "+esc(l)+
     '</span><button type="button" class="pill" onclick="toggleLesson(\''+c.id+"',"+i+')">'+
     esc(isDone?t("undo"):t("done"))+"</button></li>"}).join("");
-  return '<div class="card"><span class="tag">'+esc(CATS[c.cat])+"</span><h3>"+esc(c.title)+
+  return '<div class="card course tap'+(open?" open":"")+'" id="course-'+c.id+'" role="button" tabindex="0" onclick="if(cardTap(event))toggleCourse(\''+c.id+'\')" onkeydown="tapKey(event,function(){toggleCourse(\''+c.id+'\')})"><button type="button" class="tag tap" onclick="openCat('+c.cat+')">'+esc(CATS[c.cat])+"</button><h3>"+esc(c.title)+
   '</h3><p>'+c.lessons.length+" "+esc(t("lessons"))+" · "+pct+"% "+esc(t("complete"))+
   '</p><div class="bar"><i style="width:'+pct+'%"></i></div><ul class="lessons">'+lessons+
-  '</ul><p style="margin-top:14px"><button type="button" class="pill" onclick="toggleBookmark(\''+c.id+'\')">'+
+  '</ul><p style="margin-top:14px" class="row"><button type="button" class="pill" onclick="toggleCourse(\''+c.id+'\')">'+
+  esc(open?t("courseClose"):t("courseOpen"))+'</button><button type="button" class="pill" onclick="toggleBookmark(\''+c.id+'\')">'+
   (bm?"🔖 ":"☆ ")+esc(bm?t("bookmarked"):t("bookmark"))+"</button></p></div>"}
 function renderLearn(){
   var chips=[[-1,t("all")]].concat(CATS.map(function(c,i){return[i,c]}));
@@ -508,13 +697,120 @@ function renderLearn(){
   var list=COURSES.filter(function(c){return activeCat<0||c.cat===activeCat});
   $("courseGrid").innerHTML=list.map(courseCard).join("");
 }
+function safeLink(u){u=String(u||"").trim();if(!u)return "";
+  if(/^https?:\/\//i.test(u))return u;
+  if(/^[\w-]+(\.[\w-]+)+/.test(u))return "https://"+u;return ""}
+function renderPortfolioHome(){
+  var p=state.profile;
+  var skills=(p.skills||"").split(",").map(function(x){return x.trim()}).filter(Boolean);
+  var wa=String(p.whatsapp||"").replace(/[^0-9]/g,"");
+  var web=safeLink(p.website),soc=safeLink(p.social);
+  $("portfolioHome").innerHTML=
+    '<div class="pfbanner" id="pfBanner"></div><div class="pbody">'+
+    '<div class="pfavatar" id="pfAvatar">'+(p.avatar?"":esc((p.name||"S").trim().charAt(0).toUpperCase()||"S"))+"</div>"+
+    '<h3 style="font-size:26px;margin:12px 0 2px">'+esc(p.name||t("member"))+"</h3>"+
+    (p.title?'<p style="margin:0;font-weight:800;color:var(--royal)">'+esc(p.title)+"</p>":"")+
+    '<p class="muted" style="margin:8px 0 0">'+esc(p.bio||t("profileHint"))+"</p>"+
+    (p.country?'<p style="margin:10px 0 0"><span class="tag">🌍 '+esc(p.country)+"</span></p>":"")+
+    '<p class="row" style="margin-top:16px">'+
+    (wa?'<a class="btn wa small" href="https://wa.me/'+wa+'" target="_blank" rel="noopener">💬 WhatsApp</a>':"")+
+    (web?'<a class="btn ghost small" href="'+esc(web)+'" target="_blank" rel="noopener">🌐 Website</a>':"")+
+    (soc?'<a class="btn ghost small" href="'+esc(soc)+'" target="_blank" rel="noopener">🔗 Social</a>':"")+
+    '<button type="button" class="btn small" onclick="sharePortfolio()">📋 '+esc(t("sharePortfolio"))+"</button>"+
+    '<button type="button" class="btn ghost small" onclick="go(\'profile\');focusProfile()">✏️ '+esc(t("editProfile"))+"</button></p>"+
+    '<div class="stats" style="margin:16px 0 0">'+
+    [[state.portfolio.length,t("stWorks")],[doneCount(),t("stDone")],
+     [COURSES.filter(function(c){return (state.progress[c.id]||[]).length>=c.lessons.length}).length,t("stCoursesDone")],
+     [(state.services||[]).length,t("myServices")]].map(function(x){
+      return '<div class="stat"><b>'+x[0]+"</b><span>"+esc(x[1])+"</span></div>"}).join("")+
+    "</div></div>";
+  setFitImage($("pfBanner"),p.banner);
+  var av=$("pfAvatar");if(p.avatar){av.textContent="";setFitImage(av,p.avatar)}
+  $("pfSkills").innerHTML=skills.length?'<div class="chips">'+skills.map(function(x){
+      return '<button type="button" class="chip" onclick="openSkill(this.textContent)">'+esc(x)+"</button>"}).join("")+"</div>"
+    :'<div class="card tap" role="button" tabindex="0" onclick="go(\'profile\');focusProfile()"><p>'+esc(t("noSkills"))+
+      '</p><span class="taphint">'+esc(t("editProfile"))+" ›</span></div>";
+  var coursesDone=COURSES.filter(function(c){return (state.progress[c.id]||[]).length>=c.lessons.length}).length;
+  var score=0;["name","country","bio","skills","avatar","banner"].forEach(function(f){if(p[f])score++});
+  var badges=[["🖼",t("badgeFirstWork"),state.portfolio.length>=1],
+    ["🏆",t("badgeFiveWorks"),state.portfolio.length>=5],
+    ["🎓",t("badgeCourse"),coursesDone>=1],
+    ["📘",t("badgeLessons"),doneCount()>=10],
+    ["👤",t("badgeProfile"),score>=6],
+    ["💼",t("badgeService"),(state.services||[]).length>=1]];
+  $("badgeGrid").innerHTML=badges.map(function(b){
+    return '<div class="card badgeCard tap'+(b[2]?"":" locked")+'" role="button" tabindex="0" onclick="toast(\''+
+      (b[2]?"🏆 ":"🔒 ")+esc(b[1])+" — "+esc(b[2]?t("earned"):t("lockedBadge"))+'\')"><div class="icon">'+b[0]+
+      "</div><h3>"+esc(b[1])+"</h3><p>"+esc(b[2]?t("earned"):t("lockedBadge"))+"</p></div>"}).join("");
+  renderServices();
+}
+function renderServices(){
+  var list=state.services||[];
+  $("serviceGrid").innerHTML=list.length?list.map(function(sv,i){
+    return '<div class="card tap" role="button" tabindex="0" onclick="if(cardTap(event))openService('+i+')"><div class="icon">💼</div><h3>'+
+    esc(sv.name)+"</h3>"+(sv.price?'<p style="font-weight:900;color:var(--royal)">'+esc(sv.price)+"</p>":"")+
+    "<p>"+esc(sv.desc||"")+'</p><p style="margin-top:14px" class="row">'+
+    '<button type="button" class="pill" onclick="editService('+i+')">✏️ '+esc(t("edit"))+"</button>"+
+    '<button type="button" class="pill" onclick="deleteService('+i+')">🗑 '+esc(t("del"))+"</button></p>"+
+    '<span class="taphint">'+esc(t("openHint"))+"</span></div>"}).join("")
+    :'<div class="card tap" role="button" tabindex="0" onclick="focusService()"><div class="icon">💼</div><p>'+
+      esc(t("emptySvc"))+'</p><span class="taphint">'+esc(t("addService"))+" ›</span></div>";
+}
+function focusService(){var el=$("svcName");if(el){el.scrollIntoView({behavior:"auto",block:"center"});setTimeout(function(){el.focus()},350)}}
+function openService(i){var sv=(state.services||[])[i];if(!sv)return;
+  openModal('<div class="icon">💼</div><h3>'+esc(sv.name)+"</h3>"+
+  (sv.price?'<p style="font-weight:900;color:var(--royal)">'+esc(sv.price)+"</p>":"")+
+  "<p>"+esc(sv.desc||"")+'</p><p style="margin-top:16px" class="row">'+
+  '<button type="button" class="btn small" onclick="closeModal();editService('+i+')">✏️ '+esc(t("edit"))+"</button>"+
+  '<button type="button" class="pill" onclick="closeModal();deleteService('+i+')">🗑 '+esc(t("del"))+"</button></p>")}
+function portfolioSummary(){
+  var p=state.profile,lines=[];
+  lines.push("🖼 "+(p.name||"SkillSphere member")+(p.title?" — "+p.title:""));
+  if(p.bio)lines.push(p.bio);
+  if(p.skills)lines.push("Skill: "+p.skills);
+  if((state.services||[]).length){lines.push("");lines.push("💼 Service:");
+    state.services.forEach(function(sv){lines.push("• "+sv.name+(sv.price?" — "+sv.price:"")+(sv.desc?" ("+sv.desc+")":""))})}
+  if(state.portfolio.length){lines.push("");lines.push("🖼 কাজ / Work:");
+    state.portfolio.forEach(function(w){lines.push("• "+w.title+(w.date?" ("+w.date+")":"")+(w.link?" — "+w.link:""))})}
+  lines.push("");
+  if(p.whatsapp)lines.push("WhatsApp: "+p.whatsapp);
+  if(p.website)lines.push("Website: "+p.website);
+  if(p.social)lines.push("Social: "+p.social);
+  lines.push("— SkillSphere Portfolio");
+  return lines.join("\n");
+}
+function sharePortfolio(){
+  var text=portfolioSummary();
+  openModal("<h3>📋 "+esc(t("sharePortfolio"))+"</h3>"+
+    '<textarea id="shareText" readonly style="min-height:220px">'+esc(text)+"</textarea>"+
+    '<p style="margin-top:14px"><button type="button" class="btn small" onclick="copyShare()">📋 '+
+    esc(t("sharePortfolio"))+"</button></p>");
+  copyShare(true);
+}
+function copyShare(silent){
+  var el=$("shareText");var text=el?el.value:portfolioSummary();
+  function done(ok){if(ok)toast(t("copied"));else if(!silent)toast(t("copyFail"))}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){done(true)}).catch(function(){
+      if(el){el.select();try{done(document.execCommand("copy"))}catch(e){done(false)}}else done(false)});
+  }else if(el){el.select();try{done(document.execCommand("copy"))}catch(e){done(false)}}
+}
 function renderCreate(){
+  renderPortfolioHome();
   $("workCat").innerHTML=CATS.map(function(c,i){return '<option value="'+i+'">'+esc(c)+"</option>"}).join("");
   $("workGrid").innerHTML=state.portfolio.length?state.portfolio.map(function(w,i){
-    return '<div class="card"><span class="tag">'+esc(CATS[w.cat]||CATS[0])+"</span><h3>"+esc(w.title)+"</h3><p>"+
-    esc(w.desc||"")+'</p><p style="margin-top:14px"><button type="button" class="pill" onclick="deleteWork('+i+')">🗑 '+
-    esc(t("del"))+"</button></p></div>"}).join("")
-    :'<div class="card"><p>'+esc(t("emptyWork"))+"</p></div>";
+    return '<div class="card tap" role="button" tabindex="0" onclick="if(cardTap(event))openWork('+i+')" onkeydown="tapKey(event,function(){openWork('+i+')})">'+
+    (w.img?'<img class="workimg" src="'+w.img+'" alt="">':"")+
+    '<button type="button" class="tag tap" onclick="openCat('+(w.cat||0)+')">'+esc(CATS[w.cat]||CATS[0])+"</button><h3>"+esc(w.title)+"</h3><p>"+
+    esc(w.desc||"")+"</p>"+(w.date?'<p class="muted" style="margin-top:6px">📅 '+esc(w.date)+"</p>":"")+
+    (w.link?'<p class="muted" style="margin-top:6px">🔗 '+esc(w.link)+"</p>":"")+
+    '<p style="margin-top:14px" class="row"><button type="button" class="pill" onclick="editWork('+i+')">✏️ '+
+    esc(t("edit"))+'</button><button type="button" class="pill" onclick="moveWork('+i+',-1)">⬆ '+
+    esc(t("up"))+'</button><button type="button" class="pill" onclick="moveWork('+i+',1)">⬇ '+
+    esc(t("down"))+'</button><button type="button" class="pill" onclick="deleteWork('+i+')">🗑 '+
+    esc(t("del"))+'</button></p><span class="taphint">'+esc(t("openHint"))+"</span></div>"}).join("")
+    :'<div class="card tap" role="button" tabindex="0" onclick="focusWork()"><div class="icon">🖼</div><p>'+esc(t("emptyWork"))+
+      '</p><span class="taphint">'+esc(t("addWork"))+" ›</span></div>";
   $("createPosts").innerHTML=POSTS.map(postCard).join("");
   $("createProjects").innerHTML=PROJECTS.map(projectCard).join("");
 }
@@ -533,8 +829,9 @@ function renderProfile(){
   $("pName").textContent=p.name||t("member");
   $("pBio").textContent=p.bio||t("profileHint");
   var skills=(p.skills||"").split(",").map(function(s){return s.trim()}).filter(Boolean);
-  $("pSkills").innerHTML=skills.map(function(s){return '<span class="tag">'+esc(s)+"</span> "}).join("")+
-    (p.country?' <span class="tag">🌍 '+esc(p.country)+"</span>":"");
+  $("pSkills").innerHTML=skills.map(function(s){
+      return '<button type="button" class="tag tap" onclick="openSkill(this.textContent)">'+esc(s)+"</button> "}).join("")+
+    (p.country?' <button type="button" class="tag tap" onclick="toast(\'🌍 \'+this.textContent)">🌍 '+esc(p.country)+"</button>":"");
   var score=0;["name","country","bio","skills","avatar","banner"].forEach(function(f){if(p[f])score++});
   var pct=Math.round(score/6*100);
   $("pBar").style.width=pct+"%";
@@ -543,7 +840,17 @@ function renderProfile(){
   if(document.activeElement!==$("inCountry"))$("inCountry").value=p.country||"";
   if(document.activeElement!==$("inBio"))$("inBio").value=p.bio||"";
   if(document.activeElement!==$("inSkills"))$("inSkills").value=p.skills||"";
+  if(document.activeElement!==$("inTitle"))$("inTitle").value=p.title||"";
+  if(document.activeElement!==$("inWhatsApp"))$("inWhatsApp").value=p.whatsapp||"";
+  if(document.activeElement!==$("inWebsite"))$("inWebsite").value=p.website||"";
+  if(document.activeElement!==$("inSocial"))$("inSocial").value=p.social||"";
 }
+function openSkill(name){var n=String(name||"").toLowerCase();
+  var map=[["canva|design|logo|graphic",0],["marketing|seo|youtube|facebook|social",1],
+    ["web|html|css|wordpress",2],["program|javascript|code",3],["video|capcut|reel|edit",4],
+    ["english|communication|কথা",5],["business|freelanc|data|হিসাব",6]];
+  for(var i=0;i<map.length;i++){if(new RegExp(map[i][0]).test(n)){openCat(map[i][1]);return}}
+  toast(name);go("learn")}
 function renderAdmin(){applyAdminMode();
   var a=state.admin||{avatar:"",banner:""};
   setFitImage($("adminBannerBox"),a.banner);
@@ -553,9 +860,12 @@ function renderAdmin(){applyAdminMode();
   var coursesDone=COURSES.filter(function(c){return (state.progress[c.id]||[]).length>=c.lessons.length}).length;
   var p=state.profile,score=0;
   ["name","country","bio","skills","avatar","banner"].forEach(function(f){if(p[f])score++});
+  var aGo=["openCat(-1)","openCat(-1)","go('create','portfolioSection')","go('profile')"];
   $("adminStats").innerHTML=[[coursesDone,t("stCoursesDone")],[doneCount(),t("stDone")],
-    [state.portfolio.length,t("stWorks")],[Math.round(score/6*100)+"%",t("stProfilePct")]].map(function(s){
-    return '<div class="stat"><b>'+s[0]+"</b><span>"+esc(s[1])+"</span></div>"}).join("");
+    [state.portfolio.length,t("stWorks")],[Math.round(score/6*100)+"%",t("stProfilePct")]].map(function(s,i){
+    return '<div class="stat tap" role="button" tabindex="0" onclick="'+aGo[i]+
+      '" onkeydown="tapKey(event,function(){'+aGo[i]+'})"><b>'+s[0]+"</b><span>"+esc(s[1])+
+      '</span><span class="taphint">'+esc(t("openHint"))+"</span></div>"}).join("");
 }
 function applyText(){
   document.documentElement.lang=state.lang;
@@ -573,25 +883,90 @@ function toggleBookmark(id){state.bookmarks[id]=!state.bookmarks[id];save();rend
 function toggleLike(id){state.likes[id]=!state.likes[id];save();renderHome();renderCreate()}
 function toggleJoin(id){state.joined[id]=!state.joined[id];save();renderHome();renderCreate();
   if(state.joined[id])toast(t("joined"))}
+function openWork(i){var w=state.portfolio[i];if(!w)return;
+  var linkOk=w.link&&/^https?:\/\//i.test(w.link);
+  openModal((w.img?'<img class="workimg" src="'+w.img+'" alt="">':"")+
+  '<button type="button" class="tag tap" onclick="closeModal();openCat('+(w.cat||0)+')">'+
+  esc(CATS[w.cat]||CATS[0])+"</button><h3>"+esc(w.title)+"</h3>"+
+  (w.date?'<p class="muted">📅 '+esc(w.date)+"</p>":"")+"<p>"+esc(w.desc||"")+"</p>"+
+  (linkOk?'<p style="margin-top:12px"><a class="btn small" href="'+esc(w.link)+'" target="_blank" rel="noopener">🔗 '+
+    esc(t("openLink"))+"</a></p>":(w.link?'<p class="muted" style="margin-top:12px">🔗 '+esc(w.link)+"</p>":""))+
+  '<p style="margin-top:16px" class="row"><button type="button" class="btn small" onclick="closeModal();editWork('+i+')">✏️ '+
+  esc(t("edit"))+'</button><button type="button" class="btn ghost small" onclick="closeModal();focusWork()">'+
+  esc(t("addAnother"))+'</button><button type="button" class="pill" onclick="closeModal();deleteWork('+i+')">🗑 '+
+  esc(t("del"))+"</button></p>")}
+function moveWork(i,dir){var j=i+dir;if(j<0||j>=state.portfolio.length)return;
+  var tmp=state.portfolio[i];state.portfolio[i]=state.portfolio[j];state.portfolio[j]=tmp;
+  save();renderCreate();renderHome()}
 function deleteWork(i){state.portfolio.splice(i,1);save();renderCreate();renderHome();renderAdmin();toast(t("workDeleted"))}
+var editingWork=-1,pendingWorkImg="";
+function setWorkImgPreview(data){pendingWorkImg=data||"";
+  var im=$("workImgPreview");im.src=pendingWorkImg;im.style.display=pendingWorkImg?"block":"none"}
+function resetWorkForm(){editingWork=-1;$("workTitle").value="";$("workDesc").value="";$("workLink").value="";$("workDate").value=new Date().toISOString().slice(0,10);
+  setWorkImgPreview("");$("cancelEdit").style.display="none";
+  $("addWork").innerHTML='➕ <span data-i="addWork">'+esc(t("addWork"))+"</span>"}
+function editWork(i){var w=state.portfolio[i];if(!w)return;editingWork=i;
+  go("create","portfolioSection");
+  $("workTitle").value=w.title||"";$("workDesc").value=w.desc||"";
+  $("workCat").value=String(w.cat||0);$("workLink").value=w.link||"";$("workDate").value=w.date||"";
+  setWorkImgPreview(w.img||"");$("cancelEdit").style.display="";
+  $("addWork").innerHTML='💾 <span data-i="saveChanges">'+esc(t("saveChanges"))+"</span>";
+  setTimeout(function(){$("workTitle").focus()},400)}
+$("cancelEdit").addEventListener("click",resetWorkForm);
+$("workImgBtn").addEventListener("click",function(){$("workImgFile").click()});
+$("workImgRemove").addEventListener("click",function(){setWorkImgPreview("");toast(t("photoRemoved"))});
+$("workImgFile").addEventListener("change",function(){
+  readImage(this.files&&this.files[0],"work",function(data){
+    if(!data){toast(t("imgFail"));return}
+    setWorkImgPreview(data);toast(t("imgReady"))});
+  this.value=""});
 $("addWork").addEventListener("click",function(){
   var title=$("workTitle").value.trim();
   if(!title){toast(t("needTitle"));$("workTitle").focus();return}
-  state.portfolio.unshift({title:title,desc:$("workDesc").value.trim(),cat:parseInt($("workCat").value,10)||0});
-  save();$("workTitle").value="";$("workDesc").value="";renderCreate();renderHome();renderAdmin();toast(t("workAdded"))});
+  var item={title:title,desc:$("workDesc").value.trim(),
+    cat:parseInt($("workCat").value,10)||0,img:pendingWorkImg,link:$("workLink").value.trim(),date:$("workDate").value||""};
+  var wasEdit=editingWork>-1,oldItem=wasEdit?state.portfolio[editingWork]:null;
+  if(wasEdit)state.portfolio[editingWork]=item;else state.portfolio.unshift(item);
+  if(!save()){if(wasEdit)state.portfolio[editingWork]=oldItem;else state.portfolio.shift();
+    toast(t("imgFull"));return}
+  resetWorkForm();renderCreate();renderHome();renderAdmin();
+  toast(t(wasEdit?"workUpdated":"workAdded"));
+  setTimeout(function(){scrollToId("workGrid")},60)});
+var editingService=-1;
+function resetServiceForm(){editingService=-1;$("svcName").value="";$("svcPrice").value="";$("svcDesc").value="";
+  $("cancelSvcEdit").style.display="none";
+  $("addService").innerHTML='➕ <span data-i="addService">'+esc(t("addService"))+"</span>"}
+function editService(i){var sv=(state.services||[])[i];if(!sv)return;editingService=i;
+  go("create","portfolioSection");
+  $("svcName").value=sv.name||"";$("svcPrice").value=sv.price||"";$("svcDesc").value=sv.desc||"";
+  $("cancelSvcEdit").style.display="";
+  $("addService").innerHTML='💾 <span data-i="saveChanges">'+esc(t("saveChanges"))+"</span>";
+  setTimeout(focusService,350)}
+function deleteService(i){state.services.splice(i,1);save();renderCreate();toast(t("svcDeleted"))}
+$("cancelSvcEdit").addEventListener("click",resetServiceForm);
+$("addService").addEventListener("click",function(){
+  var name=$("svcName").value.trim();
+  if(!name){toast(t("needSvcName"));$("svcName").focus();return}
+  var item={name:name,price:$("svcPrice").value.trim(),desc:$("svcDesc").value.trim()};
+  var wasEdit=editingService>-1;
+  if(!state.services)state.services=[];
+  if(wasEdit)state.services[editingService]=item;else state.services.unshift(item);
+  save();resetServiceForm();renderCreate();toast(t(wasEdit?"svcUpdated":"svcAdded"))});
 $("saveProfile").addEventListener("click",function(){
   state.profile.name=$("inName").value.trim();state.profile.country=$("inCountry").value.trim();
   state.profile.bio=$("inBio").value.trim();state.profile.skills=$("inSkills").value.trim();
-  save();renderProfile();renderAdmin();toast(t("profileSaved"))});
-$("langBtn").addEventListener("click",function(){state.lang=state.lang==="bn"?"en":"bn";save();renderAll()});
+  state.profile.title=$("inTitle").value.trim();state.profile.whatsapp=$("inWhatsApp").value.trim();
+  state.profile.website=$("inWebsite").value.trim();state.profile.social=$("inSocial").value.trim();
+  save();renderProfile();renderCreate();renderAdmin();toast(t("profileSaved"))});
+$("langBtn").addEventListener("click",function(){state.lang=state.lang==="bn"?"en":"bn";save();renderAll();toast(t("langToast"))});
 $("themeBtn").addEventListener("click",function(){
   state.theme=state.theme==="dark"?"light":"dark";
-  document.documentElement.setAttribute("data-theme",state.theme);save();applyText()});
+  document.documentElement.setAttribute("data-theme",state.theme);save();applyText();toast(t(state.theme==="dark"?"darkToast":"lightToast"))});
 
 /* ---------- profile picture & banner (stored on this phone) ---------- */
 function readImage(file,kind,cb){
   if(!file){cb(null);return}
-  var W=kind==="banner"?1200:800, H=kind==="banner"?560:800;
+  var W=kind==="banner"?1200:(kind==="work"?900:800), H=kind==="banner"?560:(kind==="work"?675:800);
   var done=false;
   function finish(data){if(done)return;done=true;cb(data)}
   function draw(img,iw,ih){
@@ -606,7 +981,7 @@ function readImage(file,kind,cb){
       ctx.drawImage(img,(W-cw)/2,(H-ch)/2,cw,ch);
       try{ctx.filter="none"}catch(e){}
       /* whole picture/logo contained with padding — never cropped away */
-      var pad=kind==="banner"?0.02:0.08;
+      var pad=kind==="avatar"?0.08:0.02;
       var fs=Math.min(W*(1-pad*2)/iw,H*(1-pad*2)/ih),fw=iw*fs,fh=ih*fs;
       ctx.drawImage(img,(W-fw)/2,(H-fh)/2,fw,fh);
       var data=canvas.toDataURL("image/jpeg",0.85);
@@ -635,25 +1010,27 @@ function readImage(file,kind,cb){
   viaImg();
 }
 $("avatarBtn").addEventListener("click",function(){$("avatarFile").click()});
+$("avatarBox").addEventListener("click",function(){$("avatarFile").click()});
+$("bannerBox").addEventListener("click",function(e){if(cardTap(e))$("bannerFile").click()});
 $("bannerBtn").addEventListener("click",function(){$("bannerFile").click()});
 $("avatarFile").addEventListener("change",function(){
   readImage(this.files&&this.files[0],"avatar",function(data){
     if(!data){toast(t("imgFail"));return}
     var oldA=state.profile.avatar;state.profile.avatar=data;
     if(!save()){state.profile.avatar=oldA;renderProfile();toast(t("imgFull"));return}
-    renderProfile();toast(t("photoSaved"))});
+    renderProfile();renderCreate();toast(t("photoSaved"))});
   this.value=""});
 $("bannerFile").addEventListener("change",function(){
   readImage(this.files&&this.files[0],"banner",function(data){
     if(!data){toast(t("imgFail"));return}
     var oldB=state.profile.banner;state.profile.banner=data;
     if(!save()){state.profile.banner=oldB;renderProfile();toast(t("imgFull"));return}
-    renderProfile();toast(t("bannerSaved"))});
+    renderProfile();renderCreate();toast(t("bannerSaved"))});
   this.value=""});
 $("avatarRemove").addEventListener("click",function(){
-  state.profile.avatar="";save();renderProfile();toast(t("photoRemoved"))});
+  state.profile.avatar="";save();renderProfile();renderCreate();toast(t("photoRemoved"))});
 $("bannerRemove").addEventListener("click",function(){
-  state.profile.banner="";save();renderProfile();toast(t("bannerRemoved"))});
+  state.profile.banner="";save();renderProfile();renderCreate();toast(t("bannerRemoved"))});
 function downloadBackup(){
   var blob=new Blob([JSON.stringify({app:"SkillSphere website version",exported:new Date().toISOString(),data:state},null,2)],
     {type:"application/json"});
@@ -665,6 +1042,9 @@ $("adminBackupBtn").addEventListener("click",function(){if(!isAdmin()){toast(t("
 
 /* ---------- admin picture & banner (stored on this phone) ---------- */
 $("adminAvatarBtn").addEventListener("click",function(){if(!isAdmin()){toast(t("adminOnlyToast"));return}$("adminAvatarFile").click()});
+$("adminAvatarBox").addEventListener("click",function(){if(!isAdmin()){toast(t("adminOnlyToast"));return}$("adminAvatarFile").click()});
+$("adminBannerBox").addEventListener("click",function(e){if(!cardTap(e))return;
+  if(!isAdmin()){toast(t("adminOnlyToast"));return}$("adminBannerFile").click()});
 $("adminBannerBtn").addEventListener("click",function(){if(!isAdmin()){toast(t("adminOnlyToast"));return}$("adminBannerFile").click()});
 $("adminAvatarFile").addEventListener("change",function(){
   if(!isAdmin()){this.value="";toast(t("adminOnlyToast"));return}
@@ -696,12 +1076,15 @@ $("adminBannerRemove").addEventListener("click",function(){
 /* ---------- install ---------- */
 var installPrompt=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();installPrompt=e});
-function doInstall(){
-  if(installPrompt){installPrompt.prompt();
-    installPrompt.userChoice.then(function(){installPrompt=null});return}
-  go("home");
-  var el=$("installHelp");if(el)el.scrollIntoView({behavior:"smooth"});
+function triggerInstallPrompt(){
+  if(installPrompt){var pr=installPrompt;installPrompt=null;closeModal();pr.prompt();
+    if(pr.userChoice)pr.userChoice.then(function(){});return}
   toast(t("installHint"))}
+function doInstall(){
+  openModal("<h3>⬇ "+esc(t("installStepsTitle"))+"</h3><p>"+esc(t("installBody"))+
+    '</p><p style="margin-top:16px" class="row"><button type="button" class="btn small" onclick="triggerInstallPrompt()">⬇ '+
+    esc(t("installNow"))+'</button><button type="button" class="btn ghost small" onclick="closeModal();go(\'home\',\'installHelp\')">'+
+    esc(t("installTitle"))+"</button></p>")}
 $("installBtn").addEventListener("click",doInstall);
 $("installBtn2").addEventListener("click",doInstall);
 
@@ -759,6 +1142,7 @@ function tryUnlock(){
 $("lockEnter").addEventListener("click",tryUnlock);
 $("lockCode").addEventListener("keydown",function(e){if(e.key==="Enter")tryUnlock()});
 
+if($("workDate")&&!$("workDate").value)$("workDate").value=new Date().toISOString().slice(0,10);
 document.documentElement.setAttribute("data-theme",state.theme==="dark"?"dark":"light");
 if(store.get(UNLOCK_KEY)==="1"){enterApp()}
 </script>
