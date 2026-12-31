@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Moderator Team App</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#065f46">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#f2f7f4;color:#123128;padding-bottom:86px}
+header{background:linear-gradient(135deg,#064e3b,#0d9488);color:#fff;padding:20px 16px 26px;border-radius:0 0 24px 24px}
+header h1{margin:0;font-size:25px}header p{margin:5px 0 0;opacity:.92;font-size:14px}
+main{padding:14px;max-width:640px;margin:auto}
+.card{background:#fff;border-radius:16px;padding:16px;margin:0 0 12px;box-shadow:0 2px 10px rgba(0,60,40,.08)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big{font-size:30px;font-weight:800;color:#065f46}.lbl{font-size:13px;color:#557}
+h2{font-size:19px;margin:6px 0 12px}h3{margin:4px 0 8px}
+button{cursor:pointer;border:0;border-radius:12px;padding:13px 16px;font-size:16px;font-weight:700;background:#0d9488;color:#fff;width:100%}
+button.sec{background:#e6f4ef;color:#065f46}button.warn{background:#fee2e2;color:#991b1b}button.gold{background:#f59e0b;color:#fff}
+input,select,textarea{width:100%;padding:13px;border:1.5px solid #cbd5d1;border-radius:12px;font-size:16px;margin:5px 0 12px;background:#fff}
+label{font-weight:700;font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #dde;display:grid;grid-template-columns:repeat(6,1fr);z-index:9}
+nav button{background:none;color:#456;border-radius:0;padding:9px 2px;font-size:12px}
+nav button.on{color:#065f46;background:#e6f4ef}
+nav .plus{font-size:26px;color:#fff;background:#f59e0b;border-radius:50%;width:52px;height:52px;margin:-16px auto 0;padding:0}
+.pill{display:inline-block;padding:5px 11px;border-radius:99px;font-size:13px;font-weight:800}
+.on{background:#dcfce7;color:#166534}.br{background:#fef9c3;color:#854d0e}.off{background:#e5e7eb;color:#4b5563}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.small{font-size:13px;color:#567}.note{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px;font-size:14px;margin-bottom:12px}
+.mod{cursor:pointer}.stbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:10px}
+.stbtns button{padding:10px 2px;font-size:14px;background:#eef2f1;color:#345}
+.stbtns button.sel-on{background:#16a34a;color:#fff}.stbtns button.sel-br{background:#eab308;color:#fff}.stbtns button.sel-off{background:#6b7280;color:#fff}
+a.btn{display:block;text-align:center;text-decoration:none;background:#0d9488;color:#fff;border-radius:12px;padding:13px;font-weight:700;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 4px;border-bottom:1px solid #e5ece8;text-align:left}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:#123128;color:#fff;padding:11px 18px;border-radius:99px;display:none;z-index:20;font-weight:700}
+.lock{max-width:440px;margin:30px auto;padding:14px}
+</style></head><body>
+<div id="app"></div><div id="toast"></div>
+<script>
+const HASHES=["ba16ba6f","be59b263","c7fdd913","7a6c2309","b13ceaab","b057668d","bc0179d0","98f8a029","8e10b895","907b6e1e","a7703f3c","8d58f03d","747ea164","a1862943","abf42574","c0f27ec2","a1f470c6","b49f205d","8e00762c","94ea868c","944082a6","a400e7cb","c3b9a07c","afe3f3d6","b13171da","70d395d0","bef9787f","9cf97d0f","8b9e1519","746b75b2"];
+function h(s){let x=5381;for(let i=0;i<s.length;i++)x=(((x<<5)+x)+s.charCodeAt(i))>>>0;return x.toString(16)}
+let S;try{S=JSON.parse(localStorage.getItem('team-app-v1'))||{}}catch(e){S={}}
+S.mods=S.mods||[];S.orders=S.orders||[];S.msg=S.msg||{};S.page=S.page||'';
+let view='home',curMod=null,assignMod='';
+function save(){try{localStorage.setItem('team-app-v1',JSON.stringify(S))}catch(e){toast('ফোনে জায়গা ভরে গেছে')}}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function today(){return new Date().toISOString().slice(0,10)}
+function month(){return today().slice(0,7)}
+function conf(o){return o.status!=='বাতিল'}
+function stats(period,modId){let os=S.orders.filter(o=>conf(o)&&(!modId||o.mod===modId)&&(period==='all'||(period==='today'?o.date===today():o.date.startsWith(month()))));
+ return {n:os.length,taka:os.reduce((a,o)=>a+(+o.price||0),0)}}
+function msgCount(period,modId){let t=0;for(let d in S.msg){if(period==='today'&&d!==today())continue;if(period==='month'&&!d.startsWith(month()))continue;
+ for(let m in S.msg[d]){if(modId&&m!==modId)continue;t+=+S.msg[d][m]||0}}return t}
+function stPill(s){return s==='online'?'<span class="pill on">🟢 Online</span>':s==='break'?'<span class="pill br">🟡 Break</span>':'<span class="pill off">⚪ Offline</span>'}
+function header(){return `<header><h1>👥 Moderator Team App</h1><p>${esc(S.page||'Moderator দলের হিসাব')} • কে online, কয়টা order, কত বিক্রি</p></header>`}
+function nav(){const t=[['home','🏠<br>হোম'],['team','👥<br>দল'],['add','＋'],['orders','📦<br>Order'],['report','📊<br>রিপোর্ট'],['more','•••<br>আরো']];
+ return '<nav>'+t.map(x=>x[0]==='add'?`<button class="plus" onclick="go('add')">＋</button>`:`<button class="${view===x[0]?'on':''}" onclick="go('${x[0]}')">${x[1]}</button>`).join('')+'</nav>'}
+function go(v){view=v;render();window.scrollTo(0,0)}
+function render(){let a=document.getElementById('app');
+ if(!S.unlocked){a.innerHTML=lockHtml();return}
+ let b='';if(view==='home')b=homeHtml();else if(view==='team')b=teamHtml();else if(view==='add')b=addHtml();
+ else if(view==='orders')b=ordersHtml();else if(view==='report')b=reportHtml();else if(view==='more')b=moreHtml();
+ else if(view==='mod')b=modHtml();
+ a.innerHTML=header()+'<main>'+b+'</main>'+nav()}
+function lockHtml(){return `<div class="lock"><div class="card" style="text-align:center">
+<div style="font-size:54px">👥</div><h2>Moderator Team App</h2>
+<p>Moderator দলের হিসাব — কে online, কয়টা order confirm, কত টাকা বিক্রি।</p>
+<p class="big">৳২০০</p>
+<label style="text-align:left;display:block">আপনার নাম</label><input id="ln" placeholder="নাম লিখুন">
+<label style="text-align:left;display:block">Phone/WhatsApp নম্বর</label><input id="lp" inputmode="tel" placeholder="01XXXXXXXXX">
+<button onclick="orderWa()">Order করুন</button>
+<hr style="margin:20px 0;border:0;border-top:1px solid #e5ece8">
+<label style="text-align:left;display:block">Code থাকলে এখানে দিন</label><input id="lc" placeholder="TEAM-XXXXXX" style="text-transform:uppercase">
+<button class="sec" onclick="unlock()">Code দিয়ে খুলুন</button>
+<p class="small">তথ্য এই ফোনেই থাকে। Internet ছাড়াও চলবে।</p></div></div>`}
+function orderWa(){let n=document.getElementById('ln').value.trim(),p=document.getElementById('lp').value.trim();
+ if(!n||!p){toast('আগে আপনার নাম আর Phone/WhatsApp নম্বর লিখুন।');return}
+ location.href='https://wa.me/8801411460900?text='+encodeURIComponent(`আমি Moderator Team App কিনতে চাই (৳২০০)\nনাম: ${n}\nPhone/WhatsApp: ${p}`)}
+function unlock(){let c=document.getElementById('lc').value.trim().toUpperCase();
+ if(HASHES.includes(h(c))){S.unlocked=true;save();render();toast('খুলে গেছে ✅')}else toast('Code ঠিক হয়নি। আবার দেখে লিখুন।')}
+function homeHtml(){let t=stats('today'),m=stats('month');
+ let on=S.mods.filter(x=>x.status==='online').length,br=S.mods.filter(x=>x.status==='break').length,off=S.mods.length-on-br;
+ let best=null;S.mods.forEach(x=>{let s=stats('today',x.id);if(!best||s.n>best.s.n)best={x,s}});
+ return `<div class="grid">
+ <div class="card"><div class="lbl">আজ confirm order</div><div class="big">${t.n}টি</div></div>
+ <div class="card"><div class="lbl">আজ বিক্রি</div><div class="big">৳${t.taka}</div></div>
+ <div class="card"><div class="lbl">এই মাসে confirm / বিক্রি</div><div class="big" style="font-size:22px">${m.n}টি • ৳${m.taka}</div></div>
+ <div class="card"><div class="lbl">আজ message handle</div><div class="big">${msgCount('today')}টি</div></div></div>
+ <div class="card"><h3>এখন দলের অবস্থা</h3>
+ <p>🟢 Online: <b>${on} জন</b> &nbsp; 🟡 Break: <b>${br} জন</b> &nbsp; ⚪ Offline: <b>${off} জন</b></p>
+ ${best&&best.s.n?`<p>🏆 আজ সেরা Moderator: <b>${esc(best.x.name)}</b> — ${best.s.n}টি order, ৳${best.s.taka}</p>`:'<p class="small">আজ এখনো কোনো order নেই।</p>'}
+ <button onclick="go('team')">👥 দল দেখুন / অবস্থা বদলান</button></div>
+ <div class="card"><h3>🧭 নতুন কাজ কাকে দেব?</h3><div id="assign">${assignHtml()}</div></div>
+ <div class="note">ℹ️ এই app-এ হিসাব থাকে এই ফোনে। আসল Facebook inbox-এর message auto ভাগ করা আর live online দেখা — এগুলোর জন্য পরে server লাগবে। এখন moderator নিজে Online/Break/Offline চাপ দিয়ে জানাবে।</div>
+ <button class="gold" onclick="go('add')">＋ নতুন order নিন</button>`}
+function assignHtml(){let on=S.mods.filter(x=>x.status==='online')
+ .map(x=>({x,load:stats('today',x.id).n+msgCount('today',x.id)})).sort((a,b)=>a.load-b.load);
+ if(!S.mods.length)return '<p class="small">আগে দল tab থেকে Moderator যোগ করুন।</p>';
+ if(!on.length)return '<p class="small">এখন কেউ Online নেই। দল tab-এ গিয়ে কাউকে 🟢 Online করুন।</p>';
+ return on.map((o,i)=>`<div class="row" style="padding:7px 0"><span>${i===0?'⭐ ':''}<b>${esc(o.x.name)}</b> <span class="small">আজ কাজের চাপ ${o.load}</span></span>
+ <button style="width:auto;padding:9px 14px" onclick="assignTo('${o.x.id}')">কাজ দিন</button></div>`).join('')
+ +'<p class="small">⭐ সবচেয়ে কম চাপের Online moderator-কে কাজ দেওয়া ভালো। এটা হিসাবের পরামর্শ — আসল Facebook message auto পাঠাতে server লাগবে।</p>'}
+function assignTo(id){assignMod=id;go('add');toast('Order-এ এই Moderator বসানো হয়েছে')}
+function teamHtml(){return `<h2>👥 Moderator দল</h2>`+(S.mods.length?S.mods.map(modCard).join(''):'<div class="card">এখনো কোনো Moderator নেই। নিচে যোগ করুন।</div>')
+ +`<div class="card"><h3>＋ নতুন Moderator যোগ করুন</h3>
+ <label>নাম *</label><input id="mn" placeholder="Moderator-এর নাম">
+ <label>Phone/WhatsApp</label><input id="mp" inputmode="tel" placeholder="01XXXXXXXXX">
+ <label>কোন Page/Client</label><input id="mpg" placeholder="Page-এর নাম">
+ <label>Duty সময় (চাইলে)</label><input id="md" placeholder="যেমন: সকাল ৯টা – রাত ৯টা">
+ <button onclick="addMod()">Moderator যোগ করুন</button></div>`}
+function modCard(x){let t=stats('today',x.id),mc=msgCount('today',x.id);
+ return `<div class="card mod"><div class="row" onclick="openMod('${x.id}')"><div><b style="font-size:18px">${esc(x.name)}</b>${x.demo?' <span class="pill br">নমুনা</span>':''}
+ <div class="small">${esc(x.page||'')}${x.duty?' • Duty: '+esc(x.duty):''}</div>
+ <div class="small">আজ ${t.n}টি order • ৳${t.taka} • message ${mc}টি</div></div>${stPill(x.status)}</div>
+ <div class="stbtns">
+ <button class="${x.status==='online'?'sel-on':''}" onclick="setSt('${x.id}','online')">🟢 Online</button>
+ <button class="${x.status==='break'?'sel-br':''}" onclick="setSt('${x.id}','break')">🟡 Break</button>
+ <button class="${x.status==='offline'?'sel-off':''}" onclick="setSt('${x.id}','offline')">⚪ Offline</button></div>
+ <div class="row" style="margin-top:9px"><span class="small">আজ message handle: <b>${mc}</b></span>
+ <button class="sec" style="width:auto;padding:9px 16px" onclick="msgPlus('${x.id}')">＋১ message</button></div></div>`}
+function addMod(){let n=document.getElementById('mn').value.trim();if(!n){toast('নাম লিখুন');return}
+ S.mods.push({id:'m'+Date.now(),name:n,phone:document.getElementById('mp').value.trim(),page:document.getElementById('mpg').value.trim(),duty:document.getElementById('md').value.trim(),status:'offline'});
+ save();render();toast('Moderator যোগ হয়েছে ✅')}
+function setSt(id,s){let x=S.mods.find(m=>m.id===id);if(x){x.status=s;save();render()}}
+function msgPlus(id){let d=today();S.msg[d]=S.msg[d]||{};S.msg[d][id]=(+S.msg[d][id]||0)+1;save();render()}
+function openMod(id){curMod=id;go('mod')}
+function modHtml(){let x=S.mods.find(m=>m.id===curMod);if(!x)return '<div class="card">পাওয়া যায়নি</div>';
+ let t=stats('today',x.id),m=stats('month',x.id),a=stats('all',x.id);
+ let os=S.orders.filter(o=>o.mod===x.id).sort((p,q)=>q.date.localeCompare(p.date));
+ return `<button class="sec" onclick="go('team')">← দলে ফিরুন</button><div class="card" style="margin-top:12px">
+ <div class="row"><h2 style="margin:0">${esc(x.name)}</h2>${stPill(x.status)}</div>
+ <p class="small">${esc(x.page||'')}${x.phone?' • '+esc(x.phone):''}${x.duty?' • Duty: '+esc(x.duty):''}</p>
+ <div class="grid">
+ <div><div class="lbl">আজ</div><b>${t.n}টি • ৳${t.taka}</b><div class="small">message ${msgCount('today',x.id)}টি</div></div>
+ <div><div class="lbl">এই মাসে</div><b>${m.n}টি • ৳${m.taka}</b><div class="small">message ${msgCount('month',x.id)}টি</div></div>
+ <div><div class="lbl">মোট</div><b>${a.n}টি • ৳${a.taka}</b></div></div>
+ ${x.phone?`<a class="btn" href="tel:${esc(x.phone)}">📞 Call করুন</a>
+ <a class="btn" style="background:#25d366" href="https://wa.me/${esc(x.phone.replace(/[^0-9]/g,'').replace(/^0/,'880'))}">WhatsApp করুন</a>`:''}
+ <button class="warn" style="margin-top:10px" onclick="delMod('${x.id}')">এই Moderator মুছুন</button></div>
+ <h2>তার order গুলো</h2>${os.length?os.map(orderCard).join(''):'<div class="card">এখনো order নেই।</div>'}`}
+function delMod(id){if(!confirm('এই Moderator মুছে যাবে?'))return;S.mods=S.mods.filter(m=>m.id!==id);save();go('team')}
+function addHtml(){return `<h2>＋ নতুন order</h2><div class="card">
+ <label>📅 Order-এর তারিখ</label><input type="date" id="od" value="${today()}">
+ <label>Customer-এর নাম *</label><input id="on" placeholder="নাম">
+ <label>Customer Phone</label><input id="op" inputmode="tel" placeholder="01XXXXXXXXX">
+ <label>ঠিকানা / এলাকা</label><input id="oa" placeholder="এলাকা, জেলা">
+ <label>পণ্যের নাম *</label><input id="opr" placeholder="পণ্য">
+ <label>পণ্যের দাম (৳) *</label><input id="opr2" type="number" inputmode="numeric" placeholder="0">
+ <label>Delivery charge (৳)</label><input id="odc" type="number" inputmode="numeric" value="0">
+ <label>কে order নিয়েছে (Moderator)</label><select id="om"><option value="">নিজে নিয়েছি</option>
+ ${S.mods.map(x=>`<option value="${x.id}" ${assignMod===x.id?'selected':''}>${esc(x.name)} (${x.status})</option>`).join('')}</select>
+ <label>অবস্থা</label><select id="os"><option>নতুন</option><option>পাঠানো হয়েছে</option><option>ডেলিভারি হয়েছে</option><option>বাতিল</option></select>
+ <button class="gold" onclick="addOrder()">Order যোগ করুন</button></div>`}
+function addOrder(){let n=document.getElementById('on').value.trim(),pr=document.getElementById('opr').value.trim(),price=+document.getElementById('opr2').value||0;
+ if(!n||!pr||!price){toast('নাম, পণ্য আর দাম লিখুন');return}
+ S.orders.push({id:'o'+Date.now(),date:document.getElementById('od').value||today(),name:n,phone:document.getElementById('op').value.trim(),
+ addr:document.getElementById('oa').value.trim(),product:pr,price:price+(+document.getElementById('odc').value||0),
+ mod:document.getElementById('om').value,status:document.getElementById('os').value});
+ assignMod='';save();go('orders');toast('Order যোগ হয়েছে ✅')}
+function orderCard(o){let x=S.mods.find(m=>m.id===o.mod);
+ return `<div class="card"><div class="row"><b>${esc(o.name)}</b><span class="pill ${o.status==='বাতিল'?'off':'on'}">${esc(o.status)}</span></div>
+ <div class="small">📅 ${esc(o.date)}${o.phone?' • 📞 '+esc(o.phone):''}${o.addr?' • 📍 '+esc(o.addr):''}</div>
+ <div>🛍️ ${esc(o.product)} • বিক্রি <b>৳${o.price}</b>${x?' • নিয়েছে: '+esc(x.name):''}</div>
+ <div class="stbtns" style="grid-template-columns:1fr 1fr 1fr 1fr">
+ ${['নতুন','পাঠানো হয়েছে','ডেলিভারি হয়েছে','বাতিল'].map(s=>`<button class="${o.status===s?'sel-on':''}" onclick="setOrderSt('${o.id}','${s}')">${s}</button>`).join('')}</div>
+ <button class="warn" style="margin-top:9px;padding:9px" onclick="delOrder('${o.id}')">মুছুন</button></div>`}
+function setOrderSt(id,s){let o=S.orders.find(x=>x.id===id);if(o){o.status=s;save();render()}}
+function delOrder(id){if(!confirm('Order মুছে যাবে?'))return;S.orders=S.orders.filter(o=>o.id!==id);save();render()}
+function ordersHtml(){let os=[...S.orders].sort((a,b)=>b.date.localeCompare(a.date));
+ return `<h2>📦 সব order</h2><input placeholder="Customer-এর নাম বা phone দিয়ে খুঁজুন" oninput="filterOrders(this.value)">
+ <div id="olist">${os.length?os.map(orderCard).join(''):'<div class="card">এখনো order নেই। ＋ চাপ দিয়ে যোগ করুন।</div>'}</div>`}
+function filterOrders(q){q=q.toLowerCase();let os=S.orders.filter(o=>(o.name+o.phone).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));
+ document.getElementById('olist').innerHTML=os.length?os.map(orderCard).join(''):'<div class="card">পাওয়া যায়নি।</div>'}
+function reportHtml(){let t=stats('today'),m=stats('month'),a=stats('all');
+ let rows=S.mods.map(x=>({x,m:stats('month',x.id),mc:msgCount('month',x.id)})).sort((p,q)=>q.m.n-p.m.n);
+ let byDate={};S.orders.filter(conf).forEach(o=>{byDate[o.date]=byDate[o.date]||{n:0,t:0};byDate[o.date].n++;byDate[o.date].t+=+o.price||0});
+ let dates=Object.keys(byDate).sort().reverse().slice(0,14);
+ return `<h2>📊 রিপোর্ট</h2><div class="card"><table>
+ <tr><th></th><th>Confirm order</th><th>বিক্রি</th><th>Message</th></tr>
+ <tr><td>আজ</td><td>${t.n}টি</td><td>৳${t.taka}</td><td>${msgCount('today')}টি</td></tr>
+ <tr><td>এই মাসে</td><td>${m.n}টি</td><td>৳${m.taka}</td><td>${msgCount('month')}টি</td></tr>
+ <tr><td>মোট</td><td>${a.n}টি</td><td>৳${a.taka}</td><td>${msgCount('all')}টি</td></tr></table></div>
+ <div class="card"><h3>🏆 এই মাসে Moderator ranking</h3>
+ ${rows.length?'<table><tr><th>নাম</th><th>Order</th><th>বিক্রি</th><th>Message</th></tr>'+rows.map((r,i)=>`<tr><td>${i===0&&r.m.n?'🏆 ':''}${esc(r.x.name)}</td><td>${r.m.n}টি</td><td>৳${r.m.taka}</td><td>${r.mc}টি</td></tr>`).join('')+'</table>':'<p class="small">Moderator নেই।</p>'}</div>
+ <div class="card"><h3>তারিখ অনুযায়ী বিক্রি</h3>
+ ${dates.length?'<table>'+dates.map(d=>`<tr><td>${d}</td><td>${byDate[d].n}টি</td><td>৳${byDate[d].t}</td></tr>`).join('')+'</table>':'<p class="small">Order নেই।</p>'}</div>
+ <button onclick="copySummary()">📋 মাসের সারাংশ copy করুন</button>`}
+function copySummary(){let m=stats('month');
+ let txt=`Moderator Team — ${month()} মাসের হিসাব\nConfirm order: ${m.n}টি\nবিক্রি: ৳${m.taka}\nMessage handle: ${msgCount('month')}টি\n`
+ +S.mods.map(x=>{let s=stats('month',x.id);return `${x.name}: ${s.n}টি order, ৳${s.taka}, message ${msgCount('month',x.id)}টি`}).join('\n');
+ navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>toast('Copy হয়েছে ✅'),()=>toast('Copy হয়নি'))}
+function moreHtml(){return `<h2>আরো</h2><div class="card"><h3>Page/দোকানের নাম</h3>
+ <input id="pg" value="${esc(S.page)}" placeholder="যেমন: আমার Page"><button onclick="savePage()">নাম রাখুন</button></div>
+ <div class="card"><h3>নমুনা হিসাব</h3><p class="small">Customer-কে দেখানোর জন্য নমুনা Moderator আর order। পরে মুছে ফেলা যাবে।</p>
+ <button class="sec" onclick="demo()">নমুনা হিসাব দেখুন</button>
+ <button class="warn" style="margin-top:9px" onclick="clearDemo()">নমুনা মুছুন</button></div>
+ <div class="card"><h3>ব্যাকআপ</h3><button class="sec" onclick="backup()">⬇ ব্যাকআপ file নামান</button>
+ <label style="display:block;margin-top:14px">ব্যাকআপ file খুলুন</label>
+ <input type="file" accept=".json,application/json" onchange="restore(this)"></div>
+ <div class="note">ℹ️ তথ্য এই ফোনেই থাকে, server-এ যায় না। আসল Facebook inbox auto ভাগ করতে পরে server লাগবে।</div>`}
+function savePage(){S.page=document.getElementById('pg').value.trim();save();render();toast('নাম রাখা হয়েছে ✅')}
+function demo(){clearDemo(true);let d=today(),y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+ let a={id:'demo1',name:'স্মৃতি (নমুনা)',phone:'',page:'নমুনা Page',duty:'সকাল ৯টা – রাত ৯টা',status:'online',demo:1};
+ let b={id:'demo2',name:'তানভীর (নমুনা)',phone:'',page:'নমুনা Page',duty:'দুপুর ২টা – রাত ১১টা',status:'break',demo:1};
+ S.mods.push(a,b);
+ S.orders.push({id:'do1',date:d,name:'নমুনা Customer ১',phone:'',addr:'ঢাকা',product:'নমুনা পণ্য',price:650,mod:a.id,status:'নতুন',demo:1},
+ {id:'do2',date:d,name:'নমুনা Customer ২',phone:'',addr:'খুলনা',product:'নমুনা পণ্য',price:670,mod:a.id,status:'পাঠানো হয়েছে',demo:1},
+ {id:'do3',date:y,name:'নমুনা Customer ৩',phone:'',addr:'রাজশাহী',product:'নমুনা পণ্য',price:900,mod:b.id,status:'ডেলিভারি হয়েছে',demo:1});
+ S.msg[d]=S.msg[d]||{};S.msg[d][a.id]=12;S.msg[d][b.id]=5;save();go('home');toast('নমুনা হিসাব বসেছে')}
+function clearDemo(silent){S.mods=S.mods.filter(m=>!m.demo);S.orders=S.orders.filter(o=>!o.demo);
+ for(let d in S.msg){delete S.msg[d]['demo1'];delete S.msg[d]['demo2']}save();if(!silent){render();toast('নমুনা মোছা হয়েছে')}}
+function backup(){let blob=new Blob([JSON.stringify(S)],{type:'application/json'});let a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='moderator-team-backup.json';a.click()}
+function restore(inp){let f=inp.files[0];if(!f)return;let r=new FileReader();
+ r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.mods||!d.orders)throw 0;d.unlocked=S.unlocked;S=d;save();render();toast('ব্যাকআপ ফিরেছে ✅')}catch(e){toast('File ঠিক নয়')}};r.readAsText(f)}
+render();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script><script>try{fetch("https://abacus.jasoncameron.dev/hit/srshovon-team-137e3b/visits",{mode:"cors",cache:"no-store",keepalive:true}).catch(function(){});}catch(e){}</script></body></html>
