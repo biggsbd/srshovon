@@ -1477,7 +1477,7 @@ function vAdmin(){
    <div class="listrow"><div style="flex:1"><b>${esc(a.action)}</b><div class="small muted">${esc(a.detail)} · ${fmtTime(a.at)}</div></div></div>`).join("")
    :`<div class="empty"><span class="big">🧾</span>${t("noData")}</div>`}</div>`;
  }
- const tabs=[["overview",t("overview")],["users",t("users")],["jobs",t("jobs")],["reports",t("reports")],["reviews",t("reviews")],["audit",t("audit")]];
+ const tabs=[["overview",t("overview")],["users",t("users")],["jobs",t("jobs")],["services",S.lang==="bn"?"Service":"Services"],["reports",t("reports")],["reviews",t("reviews")],["audit",t("audit")]];
  return `<div class="wrap"><section class="blk"><h2>👑 ${t("admin")} ${t("dashboard")}</h2>
  <p class="sub">${t("welcome")}, ${esc(S.me.name)} · ${t("adminNote")}</p>
  <div class="tabs">${tabs.map(x=>`<button class="${adminTab===x[0]?"on":""}" data-act="adminTab" data-tab="${x[0]}">${x[1]}</button>`).join("")}</div>
@@ -1597,8 +1597,8 @@ function pfSheet(i){
   <button class="btn block" type="submit" style="margin-top:16px">${t("saveBtn")}</button></form>`);
 }
 
-function canDelJob(j){ return !!(j && !j.sample && (j.mine || isAdmin() || (SB.on&&SB.user&&j.clientId===SB.user.id))); }
-function canDelGig(g){ return !!(g && !g.sample && (g.mine || isAdmin() || (SB.on&&SB.user&&g.sellerId===SB.user.id))); }
+function canDelJob(j){ return !!(j && !j.sample && (j.mine || (SB.on&&SB.user&&j.clientId===SB.user.id))); }
+function canDelGig(g){ return !!(g && !g.sample && (g.mine || (SB.on&&SB.user&&g.sellerId===SB.user.id))); }
 function delBtn(act,id){ return `<button class="btn red sm" data-act="${act}" data-id="${id}">🗑️ ${S.lang==="bn"?"মুছে ফেলুন":"Delete"}</button>`; }
 async function sbDeleteRow(table,id){
   if(!SB.on || !sbUuid(id)) return true;
@@ -1686,6 +1686,15 @@ document.addEventListener("click",async e=>{
    if(p){ p.status=el.dataset.st; if(!p.mine) notify((S.lang==="bn"?"Proposal অবস্থা বদলেছে: ":"Proposal status: ")+p.status);
      save(); render(); toast(t("savedOk"),"good"); } }
  else if(act==="pfForm"){ pfSheet(el.dataset.i); }
+ else if(act==="adminDelJob"||act==="adminDelGig"){ if(!isAdmin()){toast(S.lang==="bn"?"অনুমতি নেই — শুধু Admin":"Admin only","bad");return;}
+   confirmSheet(S.lang==="bn"?"Admin হিসেবে সত্যিই মুছে ফেলবেন? মুছলে আর ফেরত আসবে না।":"Admin: really delete? This cannot be undone.",act==="adminDelJob"?"adminDelJobYes":"adminDelGigYes",`data-id="${id}"`); }
+ else if(act==="adminDelJobYes"||act==="adminDelGigYes"){ if(!isAdmin()){closeSheet();return;}
+   const isJob=act==="adminDelJobYes"; const item=isJob?S.jobs.find(x=>x.id===id):(S.gigs||[]).find(x=>x.id===id);
+   try{ await sbDeleteRow(isJob?"jobs":"gigs",id); }catch(err){ closeSheet(); toast(S.lang==="bn"?"মোছা যায়নি — server সমস্যা":"Could not delete — server error","bad"); return; }
+   if(isJob){ S.jobs=S.jobs.filter(x=>x.id!==id); S.proposals=S.proposals.filter(x=>x.jobId!==id); }
+   else { S.gigs=S.gigs.filter(x=>x.id!==id); S.orders=(S.orders||[]).filter(x=>x.gigId!==id); }
+   audit(isJob?"Admin delete job":"Admin delete service", item?item.title:id); save(); closeSheet(); render();
+   toast(S.lang==="bn"?"মোছা হয়েছে ✓":"Deleted ✓","good"); }
  else if(act==="delJob"){ const j=S.jobs.find(x=>x.id===id); if(!canDelJob(j)){toast(S.lang==="bn"?"অনুমতি নেই":"No permission","bad");return;}
    confirmSheet(S.lang==="bn"?"সত্যিই এই কাজটা মুছে ফেলবেন? মুছলে আর ফেরত আসবে না।":"Really delete this job? This cannot be undone.","delJobYes",`data-id="${id}"`); }
  else if(act==="delJobYes"){ const j=S.jobs.find(x=>x.id===id); if(!canDelJob(j)){closeSheet();return;}
