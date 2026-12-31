@@ -1431,6 +1431,17 @@
       render();
     </script>
     <script>
+      /* Private visit count for the owner only — nothing is shown on the
+         page and no visitor or হিসাব data is sent, only +1 per page load. */
+      try {
+        fetch("https://abacus.jasoncameron.dev/hit/srshovon-hisaab-7k9x2q/visits", {
+          mode: "cors",
+          cache: "no-store",
+          keepalive: true
+        }).catch(function () {});
+      } catch (e) {}
+    </script>
+    <script>
       if ("serviceWorker" in navigator && location.protocol === "https:") {
         window.addEventListener("load", function () {
           navigator.serviceWorker.register("sw.js").catch(function () {});

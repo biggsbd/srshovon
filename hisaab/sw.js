@@ -1,6 +1,6 @@
 /* হিসাব App — offline cache. হিসাবের data কখনো server-এ যায় না;
    data থাকে visitor-এর phone-এর localStorage / ব্যাকআপ ফাইলে। */
-var CACHE = "hisaab-app-v2";
+var CACHE = "hisaab-app-v3";
 var FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", function (event) {
