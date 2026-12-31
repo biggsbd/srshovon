@@ -1,7 +1,7 @@
 /* SkillSphere website version — offline cache scoped to /skillsphere/.
    Profile, progress and portfolio data stay in the visitor phone's
    localStorage; nothing personal is sent to a server. */
-var CACHE = "skillsphere-web-v1";
+var CACHE = "skillsphere-web-v2";
 var FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", function (event) {

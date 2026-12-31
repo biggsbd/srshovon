@@ -87,9 +87,47 @@ textarea{min-height:84px;resize:vertical}
 footer{margin:40px 0 10px;color:var(--muted);text-align:center;font-size:14px}
 .hiddenfile{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 .like.liked{color:#d6336c;border-color:#d6336c}
+/* code lock: app stays hidden until a correct code is entered */
+body:not(.unlocked) header,body:not(.unlocked) main,body:not(.unlocked) .bottomnav{display:none!important}
+body.unlocked #lockScreen{display:none}
+#lockScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px 16px;background:linear-gradient(140deg,var(--navy),var(--royal) 55%,var(--purple))}
+.lockcard{background:var(--card);color:var(--text);border-radius:26px;box-shadow:var(--shadow);max-width:460px;width:100%;padding:30px 24px;text-align:center}
+.lockcard img{width:76px;height:76px;border-radius:20px}
+.lockcard h1{margin:12px 0 2px;font-size:31px}
+.lockcard .tagline{color:var(--royal);font-weight:800;margin:0 0 14px}
+.lockcard ul{text-align:left;margin:14px auto;padding-left:22px;color:var(--muted);max-width:340px}
+.lockcard label{text-align:left}
+.lockcard .btn{width:100%;margin-top:16px}
+.lockerr{color:#c0392b;font-weight:800;min-height:24px;margin:10px 0 0}
+.locknote{color:var(--muted);font-size:14px;margin:14px 0 0}
+
 </style>
 </head>
 <body>
+<div id="lockScreen">
+  <div class="lockcard">
+    <img src="icon.svg" alt="SkillSphere logo">
+    <h1>SkillSphere</h1>
+    <p class="tagline">Learn. Create. Connect. Grow.</p>
+    <p>🔒 এটি code দিয়ে খুলতে হয়। Code পেতে WhatsApp-এ message করুন।</p>
+    <ul>
+      <li>🎓 7টি বিষয়ে course আর lesson, progress সহ</li>
+      <li>👤 নিজের প্রোফাইল — ছবি আর banner সহ</li>
+      <li>🖼 Portfolio-তে নিজের কাজ</li>
+      <li>📱 ফোনে Install করে internet ছাড়াও ব্যবহার</li>
+    </ul>
+    <label for="lockName">আপনার নাম</label>
+    <input type="text" id="lockName" maxlength="60" autocomplete="name">
+    <label for="lockPhone">Phone/WhatsApp নম্বর</label>
+    <input type="text" id="lockPhone" maxlength="30" inputmode="tel" autocomplete="tel">
+    <button class="btn" type="button" id="lockOrder">Order করুন</button>
+    <label for="lockCode" style="margin-top:22px">Code পেয়ে থাকলে এখানে লিখুন:</label>
+    <input type="text" id="lockCode" placeholder="SKILL-XXXXXX" autocomplete="off" autocapitalize="characters">
+    <button class="btn ghost" type="button" id="lockEnter">Code দিয়ে খুলুন</button>
+    <p class="lockerr" id="lockError"></p>
+    <p class="locknote">একবার code দিলে এই ফোনে আর code লাগবে না। Code দিয়ে খোলার পর Chrome-এর ⋮ মেনু থেকে Install করা যাবে। তথ্য এই ফোনেই থাকে।</p>
+  </div>
+</div>
 <header><div class="wrap hbar">
 <a class="logo" href="./" onclick="return go('home')"><img src="icon.svg" alt="SkillSphere logo">SkillSphere</a>
 <nav class="top" id="topnav"></nav>
@@ -490,8 +528,29 @@ if("serviceWorker" in navigator&&location.protocol==="https:"){
 }
 
 /* ---------- start ---------- */
+
+/* ---------- code lock (hashes only; plain codes never in page) ---------- */
+var UNLOCK_KEY="skillsphere-unlock-v1";
+var HASHES=["29bc635d", "2e9e97b7", "30c26424", "30f86a75", "330549c6", "37d9b8c3", "39730b30", "39ec8d97", "3a566d9b", "3a0a2f41", "3bb6f4b1", "54a925d0", "5a90e0e9", "63fb8023", "65633cce", "68d8371a", "69ce33ea", "6a3f850f", "6b143de6", "6c57d1aa", "70bb484c", "74559ba7", "77b91ac7", "7cabe376", "7d0cb764", "7d7a0053", "7db9ae54", "80118556", "83516d6d", "86eb2be6"];
+function hashCode(str){var h=5381;for(var i=0;i<str.length;i++){h=(((h<<5)+h)+str.charCodeAt(i))>>>0}
+  var out=h.toString(16);while(out.length<8)out="0"+out;return out}
+function enterApp(){document.body.classList.add("unlocked");renderAll();go("home")}
+$("lockOrder").addEventListener("click",function(){
+  var name=$("lockName").value.trim(),phone=$("lockPhone").value.trim();
+  if(!name||!phone){$("lockError").textContent="আগে আপনার নাম আর Phone/WhatsApp নম্বর লিখুন।";return}
+  $("lockError").textContent="";
+  var msg="আমি SkillSphere কিনতে চাই\nনাম: "+name+"\nPhone/WhatsApp: "+phone;
+  window.open("https://wa.me/8801411460900?text="+encodeURIComponent(msg),"_blank","noopener")});
+function tryUnlock(){
+  var code=String($("lockCode").value||"").toUpperCase().replace(/\s+/g,"");
+  if(HASHES.indexOf(hashCode(code))!==-1){
+    store.set(UNLOCK_KEY,"1");$("lockError").textContent="";enterApp();
+  }else{$("lockError").textContent="Code ঠিক হয়নি। আবার দেখে লিখুন।"}}
+$("lockEnter").addEventListener("click",tryUnlock);
+$("lockCode").addEventListener("keydown",function(e){if(e.key==="Enter")tryUnlock()});
+
 document.documentElement.setAttribute("data-theme",state.theme==="dark"?"dark":"light");
-renderAll();go("home");
+if(store.get(UNLOCK_KEY)==="1"){enterApp()}
 </script>
 </body>
 </html>
