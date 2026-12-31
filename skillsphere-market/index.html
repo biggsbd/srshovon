@@ -311,7 +311,7 @@ async function sbHandleForm(f, g){
   if (!SB.on) return false;
   try {
     if (f.id === "authForm") {
-      const mode = view.mode || "login", email = g("email");
+      const mode = view.mode || "login", email = g("email").toLowerCase(), pw = g("password", true);
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         document.getElementById("emailErr").style.display = "block"; return true;
       }
@@ -323,13 +323,13 @@ async function sbHandleForm(f, g){
           error ? "bad" : "good");
         return true;
       }
-      if (g("password").length < 6) {
+      if (pw.length < 6) {
         document.getElementById("pwErr").style.display = "block"; return true;
       }
       if (mode === "register") {
         const role = S.role === "client" ? "client" : "freelancer";
         const { data, error } = await SB.client.auth.signUp({
-          email: email, password: g("password"),
+          email: email, password: pw,
           options: { data: { full_name: g("name"), role: role } }
         });
         if (error) { toast(sbErr(error), "bad"); return true; }
@@ -342,8 +342,13 @@ async function sbHandleForm(f, g){
         toast(t("welcome") + ", " + S.me.name + " ✓", "good");
         dashTab = "overview"; go("dashboard"); return true;
       }
-      const { error } = await SB.client.auth.signInWithPassword(
-        { email: email, password: g("password") });
+      let { error } = await SB.client.auth.signInWithPassword(
+        { email: email, password: pw });
+      if (error && pw.trim() !== pw) {
+        const retry = await SB.client.auth.signInWithPassword(
+          { email: email, password: pw.trim() });
+        error = retry.error;
+      }
       if (error) { toast(sbErr(error), "bad"); return true; }
       S.me.email = email; save();
       toast(t("welcome") + " ✓", "good");
@@ -895,9 +900,9 @@ function vAuth(){
    <label class="fl">${t("iAm")}</label><div class="seg" id="regRole">
     <button type="button" class="${S.role!=="client"?"on":""}" data-act="regRole" data-r="freelancer">👤 ${t("freelancer")}</button>
     <button type="button" class="${S.role==="client"?"on":""}" data-act="regRole" data-r="client">💼 ${t("client")}</button></div>`:""}
-  <label class="fl">${t("email")} *</label><input name="email" type="email" value="${esc(S.me.email)}" required>
+  <label class="fl">${t("email")} *</label><input name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(S.me.email)}" required>
   <div class="err" id="emailErr">${t("validEmail")}</div>
-  ${mode!=="forgot"?`<label class="fl">${t("password")} *</label><input name="password" type="password" minlength="6" required>
+  ${mode!=="forgot"?`<label class="fl">${t("password")} *</label><div style="display:flex;gap:8px"><input id="pwInput" name="password" type="password" minlength="6" autocomplete="${mode==="register"?"new-password":"current-password"}" style="flex:1" required><button type="button" class="btn ghost sm" data-act="togglePw">${S.lang==="bn"?"দেখুন":"Show"}</button></div>
    <div class="err" id="pwErr">${S.lang==="bn"?"কমপক্ষে ৬ অক্ষর দিন":"At least 6 characters"}</div>`:`<div class="note warn">${t("forgotNote")}</div>`}
   <button class="btn block" type="submit" style="margin-top:18px">${mode==="login"?t("login"):mode==="register"?t("register"):t("sendReset")}</button>
   <div class="note">${t("authNote")}</div>
@@ -1206,6 +1211,7 @@ document.addEventListener("click",e=>{
  else if(act==="dashTab"){ dashTab=el.dataset.tab; render(); }
  else if(act==="adminTab"){ adminTab=el.dataset.tab; render(); }
  else if(act==="authMode"){ go("auth",{mode:el.dataset.mode}); }
+ else if(act==="togglePw"){ const i=document.getElementById("pwInput"); if(i){ i.type=i.type==="password"?"text":"password"; el.textContent=i.type==="password"?(S.lang==="bn"?"দেখুন":"Show"):(S.lang==="bn"?"লুকান":"Hide"); } }
  else if(act==="regRole"){ S.role=el.dataset.r; save(); render(); }
  else if(act==="logout"){ sbLogout(); S.loggedIn=false; save(); toast(t("logout"),"good"); go("home"); }
  else if(act==="editJob"){ go("postjob",{editId:id}); }
@@ -1261,7 +1267,7 @@ document.getElementById("filePick").addEventListener("change",e=>{
 /* ============ Form handling (delegated) ============ */
 document.addEventListener("submit",async e=>{
  const f=e.target; e.preventDefault();
- const fd=new FormData(f), g=k=>String(fd.get(k)||"").trim();
+ const fd=new FormData(f), g=(k,raw)=>raw?String(fd.get(k)||""):String(fd.get(k)||"").trim();
  if(SB.on && await sbHandleForm(f,g)) return;
  if(f.id==="heroSearch"){ jobFilter.q=document.getElementById("heroQ").value; go("jobs"); }
  else if(f.id==="jobSearchForm"){ jobFilter.q=document.getElementById("jobQ").value; render(); }
