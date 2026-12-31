@@ -313,6 +313,10 @@
       .lock-card input { width: 100%; box-sizing: border-box; padding: .85rem 1rem; border: 1px solid var(--border); border-radius: .8rem; font-size: 1.05rem; text-align: center; letter-spacing: .08em; background: var(--bg); color: var(--text); }
       .lock-open { width: 100%; margin-top: .7rem; background: var(--accent); color: var(--on-accent); border: 0; border-radius: .8rem; padding: .9rem 1rem; font-size: 1.05rem; font-weight: 700; cursor: pointer; }
       .lock-error { color: var(--red); min-height: 1.4em; font-weight: 600; }
+      .lock-field { text-align: left; margin: .8rem 0; }
+      .lock-field label { display: block; font-weight: 600; color: var(--text); margin-bottom: .35rem; }
+      .lock-field input { text-align: left; letter-spacing: normal; }
+      button.lock-wa { width: 100%; border: 0; font-size: 1.05rem; cursor: pointer; font-family: inherit; }
 
       .hidden { display: none !important; }
       @media print {
@@ -335,8 +339,17 @@
           <li>খাতা, লেনদেন ও মাসের রিপোর্ট</li>
           <li>হিসাব এই phone-এই জমা থাকে, ব্যাকআপ ফাইলও আছে</li>
         </ul>
-        <p>টাকা পাঠাতে WhatsApp করুন। টাকা পেলে আপনাকে একটি code দেওয়া হবে, সেই code দিলেই app খুলবে।</p>
-        <a class="lock-wa" href="https://wa.me/8801411460900?text=%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%B9%E0%A6%BF%E0%A6%B8%E0%A6%BE%E0%A6%AC%20App%20%E0%A6%95%E0%A6%BF%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%20(%E0%A7%B3%E0%A7%A8%E0%A7%A6%E0%A7%A6)" target="_blank" rel="noopener">টাকা পাঠাতে WhatsApp করুন</a>
+        <p>কিনতে আপনার নাম আর Phone/WhatsApp নম্বর লিখে Order করুন। WhatsApp-এ message যাবে; টাকা পেলে আপনাকে একটি code দেওয়া হবে, সেই code দিলেই app খুলবে।</p>
+        <div class="lock-field">
+          <label for="orderName">আপনার নাম</label>
+          <input type="text" id="orderName" placeholder="নাম লিখুন" autocomplete="name" />
+        </div>
+        <div class="lock-field">
+          <label for="orderPhone">Phone/WhatsApp নম্বর</label>
+          <input type="tel" id="orderPhone" placeholder="01XXXXXXXXX" autocomplete="tel" inputmode="tel" />
+        </div>
+        <button type="button" class="lock-wa" id="orderBtn">Order করুন</button>
+        <p class="lock-error" id="orderError" role="alert"></p>
         <p>Code পেয়ে থাকলে এখানে লিখুন:</p>
         <input type="text" id="lockCode" placeholder="HISAB-XXXXXX" autocomplete="off" autocapitalize="characters" aria-label="Unlock code" />
         <button type="button" class="lock-open" id="lockOpen">App খুলুন</button>
@@ -384,6 +397,20 @@
             document.getElementById("lockError").textContent = "Code ঠিক হয়নি। আবার দেখে লিখুন।";
           }
         }
+        /* Order form: name+phone go only into the WhatsApp message the
+           customer sends to Shovon; nothing is stored or sent elsewhere. */
+        document.getElementById("orderBtn").addEventListener("click", function () {
+          var name = String(document.getElementById("orderName").value || "").trim();
+          var phone = String(document.getElementById("orderPhone").value || "").trim();
+          var err = document.getElementById("orderError");
+          if (!name || !phone) {
+            err.textContent = "আগে আপনার নাম আর Phone/WhatsApp নম্বর লিখুন।";
+            return;
+          }
+          err.textContent = "";
+          var msg = "আমি হিসাব App কিনতে চাই (৳২০০)\nনাম: " + name + "\nPhone/WhatsApp: " + phone;
+          window.open("https://wa.me/8801411460900?text=" + encodeURIComponent(msg), "_blank", "noopener");
+        });
         document.getElementById("lockOpen").addEventListener("click", tryOpen);
         document.getElementById("lockCode").addEventListener("keydown", function (e) {
           if (e.key === "Enter") tryOpen();
