@@ -293,9 +293,29 @@ function sbErr(e){
   if (/duplicate|unique|23505/i.test(m)) return t("dupProposal");
   if (/Invalid login credentials/i.test(m)) return S.lang==="bn" ? "Email বা password ঠিক হয়নি" : "Wrong email or password";
   if (/already registered/i.test(m)) return S.lang==="bn" ? "এই email-এ account আছে, Login করুন" : "Account exists, please login";
+  const bn=S.lang==="bn";
+  if (/jobs_description_check/i.test(m)) return bn?"কাজের বিবরণ কমপক্ষে ২০ অক্ষর লিখুন":"Job description must be at least 20 characters";
+  if (/jobs_title_check/i.test(m)) return bn?"কাজের নাম কমপক্ষে ৫ অক্ষর লিখুন":"Job title must be at least 5 characters";
+  if (/jobs_budget_check/i.test(m)) return bn?"Budget ০-এর বেশি টাকা দিন":"Budget must be more than 0";
+  if (/gigs_description_check/i.test(m)) return bn?"Service-এর বিবরণ কমপক্ষে ১০ অক্ষর লিখুন":"Service description must be at least 10 characters";
+  if (/gigs_title_check/i.test(m)) return bn?"Service-এর নাম কমপক্ষে ৫ অক্ষর লিখুন":"Service title must be at least 5 characters";
+  if (/gigs_price_check/i.test(m)) return bn?"দাম ০-এর বেশি দিন":"Price must be more than 0";
+  if (/gigs_delivery_days_check/i.test(m)) return bn?"Delivery ১ থেকে ৯০ দিনের মধ্যে দিন":"Delivery must be 1 to 90 days";
+  if (/check constraint|23514/i.test(m)) return bn?"কিছু তথ্য ঠিক হয়নি — নাম, বিবরণ আর দাম আবার দেখুন":"Some details are not valid — check title, description and price";
   if (/row-level security|permission|policy/i.test(m)) return S.lang==="bn" ? "অনুমতি নেই — ঠিক role-এ login আছেন কিনা দেখুন" : "Not allowed — check you are logged in with the right role";
   return m || (S.lang==="bn" ? "Server-এ সমস্যা হয়েছে" : "Server error");
 }
+function validJob(title,desc,budget){ const bn=S.lang==="bn";
+  if(String(title||"").trim().length<5) return bn?"কাজের নাম কমপক্ষে ৫ অক্ষর লিখুন":"Job title must be at least 5 characters";
+  if(String(desc||"").trim().length<20) return bn?"কাজের বিবরণ কমপক্ষে ২০ অক্ষর লিখুন — কী কাজ, কতদিনে, কী দিতে হবে":"Job description must be at least 20 characters";
+  if(!(Number(budget)>0)) return bn?"Budget ০-এর বেশি টাকা দিন":"Budget must be more than 0";
+  return ""; }
+function validGig(title,desc,price,days){ const bn=S.lang==="bn";
+  if(String(title||"").trim().length<5) return bn?"Service-এর নাম কমপক্ষে ৫ অক্ষর লিখুন":"Service title must be at least 5 characters";
+  if(String(desc||"").trim().length<10) return bn?"Service-এর বিবরণ কমপক্ষে ১০ অক্ষর লিখুন":"Service description must be at least 10 characters";
+  if(!(Number(price)>0)) return bn?"দাম ০-এর বেশি দিন":"Price must be more than 0";
+  if(!(Number(days)>=1&&Number(days)<=90)) return bn?"Delivery ১ থেকে ৯০ দিনের মধ্যে দিন":"Delivery must be 1 to 90 days";
+  return ""; }
 function sbInit(){
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !window.supabase) return; // local preview mode
   try { SB.client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }
@@ -467,6 +487,8 @@ async function sbHandleForm(f, g){
     }
     if (f.id === "postJobForm") {
       if (!SB.user) { toast(S.lang==="bn" ? "আগে Client account-এ Login করুন" : "Login as a client first", "bad"); go("auth",{mode:"login"}); return true; }
+      const vErr = validJob(g("title"), g("desc"), g("budget"));
+      if (vErr) { toast(vErr, "bad"); return true; }
       const row = { client_id: SB.user.id, title: g("title"), category_id: g("cat"),
         description: g("desc"),
         required_skills: g("skills").split(",").map(function(s){return s.trim();}).filter(Boolean),
@@ -510,12 +532,16 @@ async function sbHandleForm(f, g){
     }
     if (f.id === "gigForm") {
       if (!SB.user) { toast(S.lang==="bn" ? "আগে Login করুন" : "Login first", "bad"); go("auth",{mode:"login"}); return true; }
+      const vErr = validGig(g("title"), g("desc"), g("price"), g("days"));
+      if (vErr) { toast(vErr, "bad"); return true; }
       const row={seller_id:SB.user.id,title:g("title"),category_id:g("cat"),
         description:g("desc"),price:Number(g("price"))||0,currency:g("currency")||"BDT",
         delivery_days:Number(g("days"))||3,status:"Open"};
       const res=await SB.client.from("gigs").insert(row).select().single();
       if(res.error){
-        return false; /* gigs table not migrated / unreachable: save on this phone, labelled */
+        const em=String(res.error.message||"");
+        if(/does not exist|schema cache|42P01/i.test(em)) return false; /* table missing: save on this phone, labelled */
+        toast(sbErr(res.error),"bad"); return true;
       }
       await sbLoadData();
       toast(S.lang==="bn"?"Service publish হয়েছে ✓":"Service published ✓","good");
@@ -924,12 +950,13 @@ function vCreateGig(){ const bn=S.lang==="bn";
  <p class="sub">${bn?"আপনি যা পারেন, সেটাই service হিসেবে দিন। Client দেখে order করবে।":"Offer what you can do. Clients will see it and order."}</p>
  <form id="gigForm" class="card">
   <label class="fl">${bn?"Service-এর নাম":"Service title"} *</label>
-  <input name="title" type="text" placeholder="${bn?"যেমন: আমি Facebook page-এর জন্য ১০টি Canva post design করব":"e.g. I will design 10 Canva posts for your Facebook page"}" required>
-  <p class="hint">${bn?"“আমি … করব” দিয়ে শুরু করলে client সহজে বোঝে।":"Start with “I will …” so clients understand fast."}</p>
+  <input name="title" type="text" minlength="5" maxlength="140" placeholder="${bn?"যেমন: আমি Facebook page-এর জন্য ১০টি Canva post design করব":"e.g. I will design 10 Canva posts for your Facebook page"}" required>
+  <p class="hint">${bn?"কমপক্ষে ৫ অক্ষর। “আমি … করব” দিয়ে শুরু করলে client সহজে বোঝে।":"At least 5 characters. Start with “I will …” so clients understand fast."}</p>
   <label class="fl">${t("category")} *</label>
   <select name="cat">${CATS.map(c=>`<option value="${c.id}">${c.icon} ${bn?c.bn:c.en}</option>`).join("")}</select>
   <label class="fl">${bn?"কী কী পাবেন client":"What the client gets"} *</label>
-  <textarea name="desc" rows="4" placeholder="${bn?"কী কাজ, কয়টা, কতবার বদল — পরিষ্কার করে লিখুন":"What work, how many, revisions — write clearly"}" required></textarea>
+  <textarea name="desc" rows="4" minlength="10" placeholder="${bn?"কী কাজ, কয়টা, কতবার বদল — পরিষ্কার করে লিখুন":"What work, how many, revisions — write clearly"}" required></textarea>
+  <p class="hint">${bn?"বিবরণ কমপক্ষে ১০ অক্ষর লিখুন।":"Write at least 10 characters."}</p>
   <label class="fl">${bn?"দাম শুরু (টাকা)":"Starting price"} *</label>
   <input name="price" type="number" min="1" placeholder="1500" required>
   <label class="fl">${t("currency")}</label>
@@ -1076,10 +1103,10 @@ function vPostJob(){
  return `<div class="wrap"><section class="blk"><h2>＋ ${j?t("editJob"):t("postJob")}</h2>
  <p class="sub">${S.lang==="bn"?"কাজের বিবরণ পরিষ্কার করে লিখুন। আগাম টাকা বা joining fee চাওয়া যাবে না।":"Describe the job clearly. Never ask for advance money or joining fees."}</p>
  <form id="postJobForm" class="card">
-  <label class="fl">${t("jobTitle")} *</label><input name="title" type="text" value="${v("title")}" placeholder="${S.lang==="bn"?"যেমন: Facebook page-এর জন্য Canva post design":"e.g. Canva post design for Facebook page"}" required><p class="hint">${S.lang==="bn"?"ছোট আর পরিষ্কার নাম দিন, freelancer সহজে বুঝবে।":"Short and clear — freelancers understand it fast."}</p>
+  <label class="fl">${t("jobTitle")} *</label><input name="title" type="text" minlength="5" maxlength="160" value="${v("title")}" placeholder="${S.lang==="bn"?"যেমন: Facebook page-এর জন্য Canva post design":"e.g. Canva post design for Facebook page"}" required><p class="hint">${S.lang==="bn"?"কমপক্ষে ৫ অক্ষর। ছোট আর পরিষ্কার নাম দিন, freelancer সহজে বুঝবে।":"At least 5 characters. Short and clear — freelancers understand it fast."}</p>
   <label class="fl">${t("category")} *</label>
   <select name="cat">${CATS.map(c=>`<option value="${c.id}" ${j&&j.cat===c.id?"selected":""}>${c.icon} ${S.lang==="bn"?c.bn:c.en}</option>`).join("")}</select>
-  <label class="fl">${t("desc")} *</label><textarea name="desc" rows="4" placeholder="${S.lang==="bn"?"কী কাজ, কতদিনে, কী কী দিতে হবে — লিখুন":"What work, by when, what to deliver"}" required>${v("desc")}</textarea>
+  <label class="fl">${t("desc")} *</label><textarea name="desc" rows="4" minlength="20" maxlength="8000" placeholder="${S.lang==="bn"?"কী কাজ, কতদিনে, কী কী দিতে হবে — লিখুন":"What work, by when, what to deliver"}" required>${v("desc")}</textarea><p class="hint">${S.lang==="bn"?"বিবরণ কমপক্ষে ২০ অক্ষর লিখুন।":"Write at least 20 characters."}</p>
   <label class="fl">${t("reqSkills")}</label><input name="skills" type="text" value="${esc(j?(j.skills||[]).join(", "):"")}" placeholder="Canva, Poster">
   <label class="fl">${t("expLevel")}</label>
   <select name="exp">${["beginner","intermediate","expert"].map(e=>`<option value="${e}" ${j&&j.exp===e?"selected":""}>${t(e)}</option>`).join("")}</select>
@@ -1494,6 +1521,7 @@ document.addEventListener("submit",async e=>{
  if(f.id==="heroSearch"){ gigFilter.q=document.getElementById("heroQ").value; gigFilter.cat=""; go("services"); }
  else if(f.id==="gigSearchForm"){ gigFilter.q=document.getElementById("gigQ").value; render(); }
  else if(f.id==="gigForm"){
+   const vErr=validGig(g("title"),g("desc"),g("price"),g("days")); if(vErr){ toast(vErr,"bad"); return; }
    const gg={id:"g"+Date.now(),mine:1,localOnly:SB.on?1:0,title:g("title"),cat:g("cat"),desc:g("desc"),
      price:Number(g("price"))||0,currency:g("currency"),deliveryDays:Number(g("days"))||3,
      seller:S.me.name,sellerId:"me",country:S.me.country,at:Date.now()};
@@ -1511,6 +1539,7 @@ document.addEventListener("submit",async e=>{
    save(); closeSheet(); dashTab="proposals"; go("dashboard"); toast(t("proposalSent"),"good");
  }
  else if(f.id==="postJobForm"){
+   const vErr=validJob(g("title"),g("desc"),g("budget")); if(vErr){ toast(vErr,"bad"); return; }
    const data={title:g("title"),cat:g("cat"),desc:g("desc"),
      skills:g("skills").split(",").map(s=>s.trim()).filter(Boolean),exp:g("exp"),
      budget:Number(g("budget"))||0,currency:g("currency"),type:g("type"),duration:g("duration"),
