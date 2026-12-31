@@ -6,14 +6,12 @@
 <meta name="robots" content="noindex"/>
 <link rel="manifest" href="manifest.webmanifest"/><link rel="icon" type="image/svg+xml" href="icon.svg"/>
 <title>Page Order App</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@700;800&display=swap" rel="stylesheet"/>
 <style>
-:root{--bg:#f4f7f3;--surface:#fff;--alt:#eaf1ea;--text:#16241d;--dim:#5d7063;--border:#dde6dc;--accent:#0b3d2e;--gold:#e8a317;--goldsoft:#fdf0d3;--green:#178a50;--red:#c23b2e;--blue:#1d6fb8}
+:root{--bg:#f4f7f3;--surface:#fff;--alt:#eaf1ea;--text:#16241d;--dim:#5d7063;--border:#dde6dc;--accent:#0b3d2e;--gold:#e8a317;--goldsoft:#fdf0d3;--green:#178a50;--red:#c23b2e}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1512;--surface:#17211c;--alt:#1e2b24;--text:#eef4ee;--dim:#9db3a4;--border:#2a3a31;--accent:#14532d;--goldsoft:#3a2f12}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:16px}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:none;background:none}
-h1,h2{font-family:"Noto Serif Bengali",serif;margin:0}
-.wrap{max-width:760px;margin:0 auto;padding:1rem 1rem 7.5rem}
+h1,h2{margin:0}.wrap{max-width:760px;margin:0 auto;padding:1rem 1rem 7.5rem}
 .hidden{display:none!important}.dim{color:var(--dim)}.small{font-size:.88rem}
 .hero{background:var(--accent);color:#fff;border-radius:1.5rem;padding:1.4rem;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;right:-2.5rem;top:-2.5rem;width:10rem;height:10rem;border-radius:50%;border:14px solid rgba(232,163,23,.28)}
@@ -34,28 +32,23 @@ label{font-weight:600}
 .tag.sent{background:#dcecfb}.tag.done{background:#d9f2e2}.tag.cancel{background:#fbe0dc}
 .nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);display:flex;z-index:5}
 .nav button{flex:1;padding:.65rem 0 .8rem;font-weight:600;color:var(--dim);font-size:.78rem}
-.nav button.on{color:var(--accent)}
+.nav button.on{color:var(--green)}
 .nav .plus{flex:0 0 64px}.nav .plus span{display:block;width:52px;height:52px;margin:-22px auto 0;background:var(--gold);border-radius:50%;font-size:1.8rem;line-height:52px;color:#231a00}
 .banner{background:var(--goldsoft);border:1px dashed var(--gold);border-radius:1rem;padding:.8rem 1rem;margin-bottom:1rem}
-.bar{height:14px;background:var(--alt);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
 .lock{max-width:520px;margin:0 auto;padding:1.2rem 1rem 3rem}
-ul{padding-left:1.2rem}.prog{height:12px;background:var(--alt);border-radius:99px;overflow:hidden;margin:.35rem 0}.prog i{display:block;height:100%;background:var(--gold)}
-.idcard{background:linear-gradient(135deg,var(--accent),#14532d);color:#fff;border-radius:1.2rem;padding:1.2rem;margin:1rem 0;position:relative;overflow:hidden}.idcard:after{content:'';position:absolute;right:-2rem;top:-2rem;width:8rem;height:8rem;border-radius:50%;border:12px solid rgba(232,163,23,.35)}.idcard .dim{color:rgba(255,255,255,.82)}
-.notice{border-left:6px solid var(--gold)}
-@media print{body>*{display:none!important}#printArea{display:block!important}}
+ul{padding-left:1.2rem}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:6rem;background:#16241d;color:#fff;padding:.7rem 1.1rem;border-radius:99px;z-index:9}
 </style></head><body>
 
 <div id="lock" class="lock hidden">
   <div class="hero"><p>📦 Page Order App</p><div class="big">দাম: ৳২০০</div>
-  <p>Facebook page-এর order, বাকি আর বিক্রির হিসাব নিজের phone-এই রাখুন।</p></div>
+  <p>Moderator কতটি order confirm করল আর কত টাকা বিক্রি করল — শুধু এই হিসাব, নিজের phone-এই।</p></div>
   <div class="card" style="margin-top:1rem"><ul>
-    <li>নতুন order: নাম, phone, ঠিকানা, পণ্য, দাম, delivery charge, advance</li>
+    <li>আজ / এই মাসে / মোট: confirm order কয়টা, বিক্রি কত টাকা</li>
+    <li>প্রতিটা Moderator-এর confirm order আর বিক্রির হিসাব আলাদা করে</li>
+    <li>নতুন order: নাম, phone, ঠিকানা, পণ্য, বিক্রির টাকা</li>
     <li>Order-এর অবস্থা: নতুন / পাঠানো / ডেলিভারি / বাতিল</li>
-    <li>বাকি খাতা, তারিখ অনুযায়ী বিক্রি, কে কত টাকার বিক্রি করল, customer details</li>
-    <li>Moderator-এর কাজ: কে কত order নিল, কাজ অনুযায়ী টাকা, বেতন বাকি</li>
-    <li>Client/Page-এর মাসের টাকা: দেওয়া ও বাকি হিসাব</li>
-    <li>Moderator duty, attendance, ছুটি, notice, reply template, target ও performance</li>
+    <li>তারিখ অনুযায়ী order-এর তালিকা, customer details-সহ</li>
     <li>হিসাব এই phone-এই জমা থাকে, internet ছাড়া চলবে</li></ul>
   <p class="dim">কিনতে নাম আর Phone/WhatsApp নম্বর লিখে Order করুন। টাকা পেলে code দেওয়া হবে, code দিলেই app খুলবে।</p>
   <label>আপনার নাম</label><input id="buyName" placeholder="নাম লিখুন"/>
@@ -72,23 +65,17 @@ ul{padding-left:1.2rem}.prog{height:12px;background:var(--alt);border-radius:99p
   <div id="demoBanner" class="banner hidden">⚠️ এটা <b>নমুনা হিসাব</b> — বোঝার জন্য। <button onclick="clearDemo()" style="font-weight:700;text-decoration:underline">নমুনা মুছুন</button></div>
 
   <section id="v-home">
-    <div class="hero"><p id="shopName">আমার Page</p><p>মোট বাকি পাওনা</p><div class="big" id="hDue">৳০</div><p id="hPending"></p></div>
+    <div class="hero"><p id="shopName">আমার Page</p><p>আজ confirm order</p><div class="big" id="hTodayCount">০টি</div><p id="hTodaySales">আজ বিক্রি ৳০</p></div>
     <div class="grid">
-      <div class="card"><div class="dim">আজকের বিক্রি</div><div class="n" id="hToday">৳০</div></div>
-      <div class="card"><div class="dim">গতকালের বিক্রি</div><div class="n" id="hYesterday">৳০</div></div>
-      <div class="card"><div class="dim">এই মাসের বিক্রি</div><div class="n" id="hMonth">৳০</div></div>
-      <div class="card"><div class="dim">সব মিলিয়ে বিক্রি</div><div class="n" id="hAllSales">৳০</div></div>
-      <div class="card"><div class="dim">এই মাসের লাভ (আনুমানিক)</div><div class="n" id="hProfit">৳০</div></div>
-      <div class="card"><div class="dim">মোট order</div><div class="n" id="hCount">০</div></div>
-      <div class="card"><div class="dim">Moderator-কে দেওয়া বাকি</div><div class="n" id="hModDue">৳০</div></div>
-      <div class="card"><div class="dim">Client-এর কাছে পাওনা</div><div class="n" id="hClientDue">৳০</div></div>
+      <div class="card"><div class="dim">এই মাসে confirm order</div><div class="n" id="hMonthCount">০টি</div></div>
+      <div class="card"><div class="dim">এই মাসে বিক্রি</div><div class="n" id="hMonthSales">৳০</div></div>
+      <div class="card"><div class="dim">মোট confirm order</div><div class="n" id="hAllCount">০টি</div></div>
+      <div class="card"><div class="dim">মোট বিক্রি</div><div class="n" id="hAllSales">৳০</div></div>
     </div>
     <button class="btn gold" onclick="show('new')">＋ নতুন order নিন</button>
-    <h2 style="margin-top:1.2rem">🕐 আজ duty-তে কারা</h2><div id="homeDuty"></div>
-    <h2 style="margin-top:1.2rem">📢 সর্বশেষ notice</h2><div id="homeNotice"></div>
     <div id="homeEmpty" class="card" style="margin-top:1rem"><p>এখনো কোনো order নেই। প্রথম order যোগ করুন, অথবা নমুনা দেখুন।</p>
     <button class="btn alt" onclick="loadDemo()">নমুনা হিসাব দেখুন</button></div>
-    <h2 style="margin-top:1.2rem">🏆 বিক্রিতে সেরা Moderator</h2><div id="homeTopMod"></div>
+    <h2 style="margin-top:1.2rem">🏆 বিক্রিতে সেরা Moderator (এই মাস)</h2><div id="homeTopMod"></div>
     <h2 style="margin-top:1.2rem">Customer খুঁজুন</h2>
     <input id="custQ" placeholder="Customer-এর নাম বা phone দিয়ে খুঁজুন" oninput="render()"/>
     <div id="homeCustomers"></div>
@@ -107,87 +94,37 @@ ul{padding-left:1.2rem}.prog{height:12px;background:var(--alt);border-radius:99p
     <label>এলাকা / জেলা</label><input id="fArea" placeholder="যেমন: মিরপুর, ঢাকা"/>
     <label>পুরো ঠিকানা</label><textarea id="fAddr" rows="2"></textarea>
     <label>পণ্যের নাম *</label><input id="fProduct"/>
-    <div class="row"><div><label>পণ্যের দাম (৳) *</label><input id="fPrice" type="number" inputmode="numeric"/></div>
+    <div class="row"><div><label>বিক্রির টাকা (৳) *</label><input id="fPrice" type="number" inputmode="numeric"/></div>
     <div><label>Delivery charge (৳)</label><input id="fDelivery" type="number" inputmode="numeric" value="0"/></div></div>
-    <div class="row"><div><label>Advance পেয়েছি (৳)</label><input id="fAdvance" type="number" inputmode="numeric" value="0"/></div>
-    <div><label>আমার খরচ/কেনা দাম (৳)</label><input id="fCost" type="number" inputmode="numeric" value="0"/></div></div>
     <label>কে order নিয়েছে (Moderator)</label><select id="fMod"></select>
-    <label>কোন Client/Page-এর order</label><select id="fClient"></select>
     <label>নোট</label><input id="fNote"/>
-    <p class="dim" id="fDue"></p>
+    <p class="dim" id="fTotal"></p>
     <button class="btn gold" onclick="saveOrder()">Order যোগ করুন</button>
     <p id="fMsg" class="small" style="color:var(--red)"></p></section>
 
   <section id="v-detail" class="hidden"><button onclick="show('orders')">← ফিরে যান</button><div id="detail"></div></section>
 
-  <section id="v-mods" class="hidden"><h1>Moderator দল</h1>
-    <p class="dim">কে কত order নিয়েছে, কাজ অনুযায়ী কত টাকা পাবে</p>
+  <section id="v-mods" class="hidden"><h1>Moderator</h1>
+    <p class="dim">কে কতটি order confirm করেছে, কত টাকা বিক্রি করেছে — শুধু এই হিসাব</p>
     <div id="modList"></div>
     <h2 style="margin-top:1.2rem">নতুন Moderator যোগ করুন</h2>
     <label>Moderator-এর নাম *</label><input id="mName"/>
     <label>Phone/WhatsApp</label><input id="mPhone" inputmode="tel"/>
-    <label>কোন Page/Client-এর কাজ করে</label><input id="mPage"/>
-    <div class="row"><div><label>প্রতি order-এ টাকা (৳)</label><input id="mRate" type="number" inputmode="numeric" value="0"/></div>
-    <div><label>মাসের বেতন (৳)</label><input id="mSalary" type="number" inputmode="numeric" value="0"/></div></div>
-    <label>যোগ দেওয়ার তারিখ</label><input id="mJoin" type="date"/>
-    <div class="row"><div><label>Duty শুরু</label><input id="mDutyStart" type="time" value="09:00"/></div>
-    <div><label>Duty শেষ</label><input id="mDutyEnd" type="time" value="21:00"/></div></div>
-    <div class="row"><div><label>সাপ্তাহিক ছুটির দিন</label><select id="mOffDay"><option value="">ছুটি নেই</option><option value="6">শনিবার</option><option value="0">রবিবার</option><option value="1">সোমবার</option><option value="2">মঙ্গলবার</option><option value="3">বুধবার</option><option value="4">বৃহস্পতিবার</option><option value="5">শুক্রবার</option></select></div>
-    <div><label>দৈনিক order target</label><input id="mTarget" type="number" inputmode="numeric" value="5"/></div></div>
-    <label>অবস্থা</label><select id="mStatus"><option value="active">কাজ করছে</option><option value="off">বন্ধ আছে</option></select>
+    <label>কোন Page-এর কাজ করে</label><input id="mPage"/>
     <button class="btn gold" onclick="saveMod()">Moderator যোগ করুন</button>
     <p id="mMsg" class="small" style="color:var(--red)"></p></section>
 
   <section id="v-moddetail" class="hidden"><button onclick="show('mods')">← ফিরে যান</button><div id="modDetail"></div></section>
-
-  <section id="v-team" class="hidden"><h1>Moderator দল-সুবিধা</h1>
-    <p class="dim">Duty, attendance, ছুটি, notice, reply template, target ও performance</p>
-    <h2 style="margin-top:1rem">🕐 আজ duty-তে কারা</h2><div id="teamDuty"></div>
-    <h2 style="margin-top:1.4rem">✅ Attendance</h2>
-    <label>তারিখ</label><input id="attDate" type="date" onchange="render()"/>
-    <div id="attList"></div>
-    <h2 style="margin-top:1.4rem">🏖️ ছুটির আবেদন / record</h2>
-    <label>Moderator</label><select id="leaveMod"></select>
-    <label>ছুটির তারিখ</label><input id="leaveDate" type="date"/>
-    <label>কারণ</label><input id="leaveReason" placeholder="যেমন: পারিবারিক কাজ"/>
-    <button class="btn gold" onclick="saveLeave()">ছুটির আবেদন লিখুন</button>
-    <div id="leaveList" style="margin-top:1rem"></div>
-    <h2 style="margin-top:1.4rem">📢 Notice board</h2>
-    <label>Notice-এর শিরোনাম</label><input id="noticeTitle" placeholder="যেমন: আজকের duty"/>
-    <label>Notice-এর লেখা</label><textarea id="noticeBody" rows="3" placeholder="সব Moderator-এর জন্য লেখা"></textarea>
-    <button class="btn gold" onclick="saveNotice()">Notice দিন</button>
-    <div id="noticeList" style="margin-top:1rem"></div>
-    <h2 style="margin-top:1.4rem">💬 Customer reply template</h2>
-    <p class="dim small">কপি করে customer-কে পাঠান। নিজের লেখা যোগ বা বদলানো যায়।</p>
-    <div id="tplList"></div>
-    <h2 style="margin-top:1rem" id="tplFormTitle">নতুন template যোগ করুন</h2>
-    <label>Template-এর নাম</label><input id="tplTitle" placeholder="যেমন: দাম জানতে চাইলে"/>
-    <label>Reply-এর লেখা</label><textarea id="tplBody" rows="4"></textarea>
-    <button class="btn gold" onclick="saveTemplate()">Template রাখুন</button>
-    <button class="btn alt hidden" id="tplCancel" onclick="cancelTplEdit()">বদলানো বাতিল</button>
-    <h2 style="margin-top:1.4rem">🏆 Performance ও target</h2><div id="perfList"></div>
-  </section>
-
-  <section id="v-clients" class="hidden"><h1>Client / Page</h1>
-    <p class="dim">কার page-এর কাজ, মাসে কত টাকা, কত বাকি</p>
-    <div id="clientList"></div>
-    <h2 style="margin-top:1.2rem">নতুন Client যোগ করুন</h2>
-    <label>Client-এর নাম *</label><input id="cName"/>
-    <label>Page-এর নাম</label><input id="cPage"/>
-    <label>Phone/WhatsApp</label><input id="cPhone" inputmode="tel"/>
-    <label>মাসে কত টাকা দেবে (৳)</label><input id="cMonthly" type="number" inputmode="numeric" value="0"/>
-    <button class="btn gold" onclick="saveClient()">Client যোগ করুন</button>
-    <p id="cMsg" class="small" style="color:var(--red)"></p></section>
-
-  <section id="v-clientdetail" class="hidden"><button onclick="show('clients')">← ফিরে যান</button><div id="clientDetail"></div></section>
-
-  <section id="v-khata" class="hidden"><h1>বাকি খাতা</h1><p class="dim">যাদের কাছে টাকা বাকি আছে</p><div id="khataList"></div></section>
 
   <section id="v-report" class="hidden"><h1>রিপোর্ট</h1><div id="report"></div>
     <button class="btn alt" onclick="copySummary()">মাসের সারাংশ কপি করুন</button></section>
 
   <section id="v-more" class="hidden"><h1>আরো</h1>
     <label>Page/দোকানের নাম</label><input id="shopIn"/><button class="btn alt" onclick="saveShop()">নাম বসান</button>
+    <div style="height:1rem"></div>
+    <h2>💬 Customer reply template</h2>
+    <p class="dim small">কপি করে customer-কে পাঠান।</p>
+    <div id="tplList"></div>
     <div style="height:1rem"></div>
     <button class="btn alt" onclick="loadDemo()">নমুনা হিসাব দেখুন</button><div style="height:.6rem"></div>
     <button class="btn alt" onclick="backup()">ব্যাকআপ ডাউনলোড</button><div style="height:.6rem"></div>
@@ -200,101 +137,49 @@ ul{padding-left:1.2rem}.prog{height:12px;background:var(--alt);border-radius:99p
   <button data-v="orders" onclick="show('orders')">📦<br/>Order</button>
   <button class="plus" onclick="show('new')"><span>＋</span></button>
   <button data-v="mods" onclick="show('mods')">🧑‍💼<br/>Moderator</button>
-  <button data-v="team" onclick="show('team')">📋<br/>দল</button>
-  <button data-v="clients" onclick="show('clients')">🏢<br/>Client</button>
-  <button data-v="khata" onclick="show('khata')">📒<br/>খাতা</button>
   <button data-v="report" onclick="show('report')">📊<br/>রিপোর্ট</button>
   <button data-v="more" onclick="show('more')">⋯<br/>আরো</button>
 </nav>
-<div id="toast" class="toast hidden"></div><div id="printArea" class="hidden"></div>
+<div id="toast" class="toast hidden"></div>
 
 <script>
 var HASHES=["9e11e53a", "a2667a92", "aa22bb4f", "84daf1b9", "899219fb", "ac88a7f6", "916d0a00", "917534cf", "5eb1ba86", "7691c21e", "aafbd010", "9d8e448f", "8de26ac2", "a51f1524", "4dcedb2e", "4ee72067", "76947087", "7677f802", "9bf83ea8", "86e89da2", "52d3a498", "a0f9ff4d", "7cf70735", "8a746477", "a7862ef5", "88cefe53", "7d7164e3", "5d27259c", "820485df", "a41db4c0"];
 function hashCode(s){var h=5381;for(var i=0;i<s.length;i++)h=(((h<<5)+h)+s.charCodeAt(i))>>>0;var o=h.toString(16);while(o.length<8)o="0"+o;return o;}
 var KEY="order-app-v1",UKEY="order-app-unlocked";
-var S={shop:"আমার Page",orders:[],moderators:[],clients:[],modPayments:[],clientPayments:[],attendance:[],leaves:[],notices:[],templates:null,demo:false};
+var S={shop:"আমার Page",orders:[],moderators:[],demo:false};
 try{var raw=localStorage.getItem(KEY);if(raw)S=JSON.parse(raw);}catch(e){}
-S.orders=S.orders||[];S.moderators=S.moderators||[];S.clients=S.clients||[];S.modPayments=S.modPayments||[];S.clientPayments=S.clientPayments||[];
-function defaultTemplates(){return [
- {id:"t1",title:"শুভেচ্ছা / শুরু",body:"নমস্কার, ধন্যবাদ message করার জন্য। আপনি কোন পণ্যটি নিতে চান, বলুন, আমি details জানিয়ে দিচ্ছি।"},
- {id:"t2",title:"দাম জানতে চাইলে",body:"পণ্যটির দাম ৳___। Delivery charge এলাকা অনুযায়ী ৳___। Order করতে নাম, phone নম্বর ও পুরো ঠিকানা পাঠান।"},
- {id:"t3",title:"Order নেওয়া হয়েছে",body:"ধন্যবাদ! আপনার order নেওয়া হয়েছে। মোট ৳___, advance ৳___, বাকি ৳___। পাঠানোর পর জানিয়ে দেব।"},
- {id:"t4",title:"Delivery-র খবর",body:"আপনার order পাঠানো হয়েছে। সাধারণত ২-৩ দিনের মধ্যে পৌঁছাবে। Phone-টা কাছে রাখবেন, ধন্যবাদ।"},
- {id:"t5",title:"বাকি টাকার তাগাদা",body:"নমস্কার, আপনার order-এর বাকি ৳___ আছে। সুবিধামতো পাঠিয়ে দিলে উপকার হয়। ধন্যবাদ।"},
- {id:"t6",title:"English greeting",body:"Hello, thank you for your message. Please tell me which product you want, and I will share the details."},
- {id:"t7",title:"English order confirm",body:"Thank you! Your order is confirmed. Total: ৳___. We will let you know after dispatch."}];}
-function ensureData(){S.orders=S.orders||[];S.moderators=S.moderators||[];S.clients=S.clients||[];S.modPayments=S.modPayments||[];S.clientPayments=S.clientPayments||[];S.attendance=S.attendance||[];S.leaves=S.leaves||[];S.notices=S.notices||[];if(!S.templates)S.templates=defaultTemplates();}
+function ensureData(){S.orders=S.orders||[];S.moderators=S.moderators||[];S.shop=S.shop||"আমার Page";}
 ensureData();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 var BN="০১২৩৪৫৬৭৮৯";function bn(n){return String(Math.round(n)).replace(/\d/g,function(d){return BN[d];});}
 function taka(n){return "৳"+bn(n);}
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function due(o){return Math.max(0,(+o.price||0)+(+o.delivery||0)-(+o.advance||0));}
 function total(o){return (+o.price||0)+(+o.delivery||0);}
+function confirmed(o){return o.status!=="cancel";}
 function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function todayIso(){return iso(new Date());}
 function daysAgoIso(n){var d=new Date();d.setDate(d.getDate()-n);return iso(d);}
-function bnDate(d){if(!d)return"";var p=d.split("-");return p.length===3?bn(p[2])+"/"+bn(p[1])+"/"+bn(p[0]):d;}
-function salesOf(list){return list.filter(function(o){return o.status!=="cancel";}).reduce(function(a,o){return a+total(o);},0);}
-function salesOn(list,date){return salesOf(list.filter(function(o){return o.date===date;}));}
-function salesMonth(list,month){return salesOf(list.filter(function(o){return (o.date||"").slice(0,7)===month;}));}
-function custAgg(){
-  var map={};
-  S.orders.forEach(function(o){var k=o.phone||o.name;
-    map[k]=map[k]||{name:o.name,phone:o.phone,altPhone:o.altPhone||"",area:o.area||"",address:o.address||"",orders:0,bought:0,baki:0,last:""};
-    var c=map[k];c.orders++;if(o.status!=="cancel"){c.bought+=total(o);c.baki+=due(o);}
-    if((o.date||"")>c.last)c.last=o.date;if(o.address)c.address=o.address;if(o.area)c.area=o.area;if(o.altPhone)c.altPhone=o.altPhone;});
-  return Object.values(map).sort(function(a,b){return b.bought-a.bought;});
-}
-function custCard(c){
-  return '<div class="order"><b>'+esc(c.name)+'</b><div class="dim small">📞 '+esc(c.phone)+(c.altPhone?' • '+esc(c.altPhone):'')+
-  (c.area?'<br/>📍 '+esc(c.area):'')+(c.address?'<br/>'+esc(c.address):'')+'<br/>শেষ order: '+bnDate(c.last)+'</div>'+
-  '<div>মোট কিনেছে <b>'+taka(c.bought)+'</b> • '+bn(c.orders)+'টি order'+(c.baki>0?' • <b style="color:var(--red)">বাকি '+taka(c.baki)+'</b>':' • বাকি নেই')+'</div></div>';
-}
+function bnDate(d){if(!d)return"";var p=String(d).split("-");return p.length===3?bn(p[2])+"/"+bn(p[1])+"/"+bn(p[0]):d;}
+function confList(list){return list.filter(confirmed);}
+function salesOf(list){return confList(list).reduce(function(a,o){return a+total(o);},0);}
+function onDate(list,date){return list.filter(function(o){return o.date===date;});}
+function inMonth(list,month){return list.filter(function(o){return (o.date||"").slice(0,7)===month;});}
 var ST={new:["নতুন",""],sent:["পাঠানো হয়েছে","sent"],done:["ডেলিভারি হয়েছে","done"],cancel:["বাতিল","cancel"]};
-var filter="all",curId=null,curMod=null,curClient=null;
+var filter="all",curId=null,curMod=null,view="home";
 function modById(id){return S.moderators.filter(function(m){return m.id===id;})[0];}
-function clientById(id){return S.clients.filter(function(c){return c.id===id;})[0];}
-function modOrders(id,month){return S.orders.filter(function(o){return o.modId===id&&o.status!=="cancel"&&(!month||(o.date||"").slice(0,7)===month);});}
-function modEarned(m,month){var n=modOrders(m.id,month).length;return n*(+m.rate||0)+(+m.salary||0);}
-function modPaid(id,month){return S.modPayments.filter(function(p){return p.modId===id&&(!month||(p.date||"").slice(0,7)===month);}).reduce(function(a,p){return a+(+p.amount||0);},0);}
-function clientPaid(id,month){return S.clientPayments.filter(function(p){return p.clientId===id&&(!month||(p.date||"").slice(0,7)===month);}).reduce(function(a,p){return a+(+p.amount||0);},0);}
-function waNum(ph){return String(ph||"").replace(/\D/g,"").replace(/^0/,"880");}
-var DAYS=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
-function dutyText(m){return (m.dutyStart||"")&& (m.dutyEnd||"")?esc(m.dutyStart)+" – "+esc(m.dutyEnd):"duty সময় বসানো হয়নি";}
-function isOff(m,dateIso){var d=new Date(dateIso+"T12:00:00");return m.offDay!==""&&m.offDay!==undefined&&m.offDay!==null&&+m.offDay===d.getDay();}
-function onDuty(m,dateIso){return m.status==="active"&&!isOff(m,dateIso);}
-function attOf(id,date){return S.attendance.filter(function(a){return a.modId===id&&a.date===date;})[0];}
-function attMonth(id,month,status){return S.attendance.filter(function(a){return a.modId===id&&(a.date||"").slice(0,7)===month&&a.status===status;}).length;}
-var ATT={present:["উপস্থিত","done"],absent:["অনুপস্থিত","cancel"],leave:["ছুটি","sent"]};
-function perfOf(m,month){
-  var all=S.orders.filter(function(o){return o.modId===m.id;});
-  var mo=all.filter(function(o){return (o.date||"").slice(0,7)===month;});
-  var live=mo.filter(function(o){return o.status!=="cancel";});
-  var done=mo.filter(function(o){return o.status==="done";}).length;
-  var cancel=mo.filter(function(o){return o.status==="cancel";}).length;
-  var today=todayIso();
-  return {orders:live.length,sales:salesOf(mo),done:done,cancel:cancel,
-    rate:(done+cancel)?Math.round(done/(done+cancel)*100):0,
-    todayOrders:all.filter(function(o){return o.date===today&&o.status!=="cancel";}).length};
-}
-function targetHtml(m,month){
-  var t=+m.target||0;if(!t)return '<p class="dim small">দৈনিক target বসানো হয়নি</p>';
-  var pf=perfOf(m,month),days=new Date(+month.slice(0,4),+month.slice(5,7),0).getDate(),mt=t*days;
-  var tp=Math.min(100,Math.round(pf.todayOrders/t*100)),mp=Math.min(100,Math.round(pf.orders/mt*100));
-  return '<p class="small">🎯 আজকের target: <b>'+bn(pf.todayOrders)+'/'+bn(t)+'টি</b></p><div class="prog"><i style="width:'+tp+'%"></i></div>'+
-  '<p class="small">🎯 এই মাসের target: <b>'+bn(pf.orders)+'/'+bn(mt)+'টি</b></p><div class="prog"><i style="width:'+mp+'%"></i></div>';
-}
-function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.remove("hidden");setTimeout(function(){t.classList.add("hidden");},2200);}
+function modOrders(id){return S.orders.filter(function(o){return o.modId===id;});}
+function g(id){return document.getElementById(id).value.trim();}
+function toast(t){var e=document.getElementById("toast");e.textContent=t;e.classList.remove("hidden");setTimeout(function(){e.classList.add("hidden");},2200);}
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast("কপি হয়েছে ✅");});}else{var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("কপি হয়েছে ✅");}catch(e){}ta.remove();}}
+function waLink(phone,text){return "https://wa.me/"+String(phone||"").replace(/\D/g,"").replace(/^0/,"880")+(text?"?text="+encodeURIComponent(text):"");}
 
 function buyOrder(){
-  var n=document.getElementById("buyName").value.trim(),p=document.getElementById("buyPhone").value.trim();
+  var n=g("buyName"),p=g("buyPhone");
   if(!n||!p){document.getElementById("buyMsg").textContent="আগে আপনার নাম আর Phone/WhatsApp নম্বর লিখুন।";return;}
-  var msg="আমি Page Order App কিনতে চাই (৳২০০)\nনাম: "+n+"\nPhone/WhatsApp: "+p;
-  location.href="https://wa.me/8801411460900?text="+encodeURIComponent(msg);
+  location.href="https://wa.me/8801411460900?text="+encodeURIComponent("আমি Page Order App কিনতে চাই (৳২০০)\nনাম: "+n+"\nPhone/WhatsApp: "+p);
 }
 function unlock(){
-  var c=document.getElementById("codeIn").value.trim().toUpperCase();
+  var c=g("codeIn").toUpperCase();
   if(HASHES.indexOf(hashCode(c))!==-1){try{localStorage.setItem(UKEY,"1");}catch(e){}enter();}
   else document.getElementById("codeMsg").textContent="Code ঠিক হয়নি, আবার দেখে লিখুন।";
 }
@@ -302,428 +187,228 @@ function enter(){
   document.getElementById("lock").classList.add("hidden");
   document.getElementById("app").classList.remove("hidden");
   document.getElementById("nav").classList.remove("hidden");
-  document.getElementById("fDate").value=new Date().toISOString().slice(0,10);
+  document.getElementById("fDate").value=todayIso();
   show("home");
 }
 function show(v){
-  ["home","orders","new","detail","mods","moddetail","team","clients","clientdetail","khata","report","more"].forEach(function(x){
+  view=v;
+  ["home","orders","new","detail","mods","moddetail","report","more"].forEach(function(x){
     document.getElementById("v-"+x).classList.toggle("hidden",x!==v);});
-  document.querySelectorAll("#nav button[data-v]").forEach(function(b){b.classList.toggle("on",b.dataset.v===v);});
+  document.querySelectorAll("#nav button[data-v]").forEach(function(b){
+    b.classList.toggle("on",b.getAttribute("data-v")===v||(v==="detail"&&b.getAttribute("data-v")==="orders")||(v==="moddetail"&&b.getAttribute("data-v")==="mods"));});
+  if(v==="new"&&!document.getElementById("fDate").value)document.getElementById("fDate").value=todayIso();
   render();window.scrollTo(0,0);
 }
 function orderCard(o){
-  return '<button class="order" onclick="openDetail(\''+o.id+'\')"><b>'+esc(o.name)+'</b> <span class="tag '+ST[o.status][1]+'">'+ST[o.status][0]+'</span>'+
-   '<div class="dim small">📅 '+bnDate(o.date)+' • 📞 '+esc(o.phone)+(o.area?' • 📍 '+esc(o.area):'')+'</div>'+
-   '<div class="dim small">🛍️ '+esc(o.product)+(o.modId&&modById(o.modId)?' • নিয়েছে: '+esc(modById(o.modId).name):'')+'</div>'+
-  '<div>বিক্রি <b>'+taka(total(o))+'</b>'+(due(o)>0?' • <b style="color:var(--red)">বাকি '+taka(due(o))+'</b>':' • পরিশোধ হয়েছে')+'</div></button>';
+  var st=ST[o.status]||ST.new,m=o.modId?modById(o.modId):null;
+  return '<button class="order" onclick="openDetail(\''+o.id+'\')"><b>'+esc(o.name)+'</b> <span class="tag '+st[1]+'">'+st[0]+'</span>'+
+  '<div class="dim small">📅 '+bnDate(o.date)+' • 📞 '+esc(o.phone)+(o.area?' • 📍 '+esc(o.area):'')+'</div>'+
+  '<div>🛍️ '+esc(o.product)+' • বিক্রি <b>'+taka(total(o))+'</b>'+(m?' • নিয়েছে: '+esc(m.name):'')+'</div></button>';
 }
+function sorted(list){return list.slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"")||String(b.id).localeCompare(String(a.id));});}
+function custAgg(){
+  var map={};
+  S.orders.forEach(function(o){var k=o.phone||o.name;
+    map[k]=map[k]||{name:o.name,phone:o.phone,altPhone:o.altPhone||"",area:o.area||"",address:o.address||"",orders:0,bought:0,last:""};
+    var c=map[k];if(confirmed(o)){c.orders++;c.bought+=total(o);}
+    if((o.date||"")>c.last)c.last=o.date;if(o.address)c.address=o.address;if(o.area)c.area=o.area;if(o.altPhone)c.altPhone=o.altPhone;});
+  return Object.values(map).sort(function(a,b){return b.bought-a.bought;});
+}
+var TEMPLATES=[
+ {title:"শুভেচ্ছা / শুরু",body:"নমস্কার, ধন্যবাদ message করার জন্য। আপনি কোন পণ্যটি নিতে চান, বলুন, আমি details জানিয়ে দিচ্ছি।"},
+ {title:"দাম জানতে চাইলে",body:"পণ্যটির দাম ৳___। Delivery charge এলাকা অনুযায়ী ৳___। Order করতে নাম, phone নম্বর ও পুরো ঠিকানা পাঠান।"},
+ {title:"Order নেওয়া হয়েছে",body:"ধন্যবাদ! আপনার order confirm হয়েছে। মোট ৳___। পাঠানোর পর জানিয়ে দেব।"},
+ {title:"Delivery-র খবর",body:"আপনার order পাঠানো হয়েছে। সাধারণত ২-৩ দিনের মধ্যে পৌঁছাবে। Phone-টা কাছে রাখবেন, ধন্যবাদ।"},
+ {title:"English greeting",body:"Hello, thank you for your message. Please tell me which product you want, and I will share the details."},
+ {title:"English order confirm",body:"Thank you! Your order is confirmed. Total: ৳___. We will let you know after dispatch."}];
+
 function render(){
-  document.getElementById("shopName").textContent=S.shop||"আমার Page";
-  document.getElementById("shopIn").value=S.shop||"";
+  ensureData();
+  var today=todayIso(),month=today.slice(0,7);
   document.getElementById("demoBanner").classList.toggle("hidden",!S.demo);
-  var live=S.orders.filter(function(o){return o.status!=="cancel";});
-  var today=new Date().toISOString().slice(0,10),month=today.slice(0,7);
-  var sum=function(list,f){return list.reduce(function(a,o){return a+f(o);},0);};
-  document.getElementById("hDue").textContent=taka(sum(live,due));
-  var pend=S.orders.filter(function(o){return o.status==="new"||o.status==="sent";}).length;
-  document.getElementById("hPending").textContent=pend?bn(pend)+"টি order বাকি আছে":"সব order শেষ";
-  document.getElementById("hToday").textContent=taka(salesOn(S.orders,today));
-  document.getElementById("hYesterday").textContent=taka(salesOn(S.orders,daysAgoIso(1)));
+  document.getElementById("shopName").textContent=S.shop||"আমার Page";
+  var tList=onDate(S.orders,today),mList=inMonth(S.orders,month);
+  document.getElementById("hTodayCount").textContent=bn(confList(tList).length)+"টি";
+  document.getElementById("hTodaySales").textContent="আজ বিক্রি "+taka(salesOf(tList));
+  document.getElementById("hMonthCount").textContent=bn(confList(mList).length)+"টি";
+  document.getElementById("hMonthSales").textContent=taka(salesOf(mList));
+  document.getElementById("hAllCount").textContent=bn(confList(S.orders).length)+"টি";
   document.getElementById("hAllSales").textContent=taka(salesOf(S.orders));
-  var m=live.filter(function(o){return (o.date||"").slice(0,7)===month;});
-  document.getElementById("hMonth").textContent=taka(sum(m,total));
-  document.getElementById("hProfit").textContent=taka(sum(m,function(o){return (+o.price||0)-(+o.cost||0);}));
-  document.getElementById("hCount").textContent=bn(S.orders.length);
   document.getElementById("homeEmpty").classList.toggle("hidden",S.orders.length>0);
-  var modDue=S.moderators.reduce(function(a,m){return a+Math.max(0,modEarned(m,month)-modPaid(m.id,month));},0);
-  var clientDue=S.clients.reduce(function(a,c){return a+Math.max(0,(+c.monthly||0)-clientPaid(c.id,month));},0);
-  document.getElementById("hModDue").textContent=taka(modDue);
-  document.getElementById("hClientDue").textContent=taka(clientDue);
-  var duty=S.moderators.filter(function(m){return onDuty(m,today);});
-  var dutyHtml=duty.map(function(m){var a=attOf(m.id,today);
-    return '<button class="order" onclick="openMod(\''+m.id+'\')"><b>'+esc(m.name)+'</b> '+(a?'<span class="tag '+ATT[a.status][1]+'">'+ATT[a.status][0]+'</span>':'<span class="tag">attendance বাকি</span>')+
-    '<div class="dim small">🕐 '+dutyText(m)+(m.page?' • '+esc(m.page):'')+'</div></button>';}).join("")
-    ||'<p class="dim">আজ কেউ duty-তে নেই (ছুটির দিন বা Moderator যোগ হয়নি)</p>';
-  document.getElementById("homeDuty").innerHTML=dutyHtml;
-  document.getElementById("teamDuty").innerHTML=dutyHtml;
-  var lastNotice=S.notices.slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"");})[0];
-  document.getElementById("homeNotice").innerHTML=lastNotice?'<div class="order notice"><b>'+esc(lastNotice.title)+'</b><div class="dim small">📅 '+bnDate(lastNotice.date)+'</div><p>'+esc(lastNotice.body)+'</p></div>':'<p class="dim">কোনো notice নেই</p>';
-  renderTeam(today,month);
-  var fm=document.getElementById("fMod"),fc=document.getElementById("fClient");
-  var keepM=fm.value,keepC=fc.value;
-  fm.innerHTML='<option value="">নিজে নিয়েছি</option>'+S.moderators.map(function(m){return '<option value="'+m.id+'">'+esc(m.name)+'</option>';}).join("");
-  fc.innerHTML='<option value="">নিজের Page</option>'+S.clients.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+(c.page?' ('+esc(c.page)+')':'')+'</option>';}).join("");
-  fm.value=keepM;fc.value=keepC;
-  document.getElementById("modList").innerHTML=S.moderators.map(function(m){
-    var mo=modOrders(m.id,month),td=modOrders(m.id).filter(function(o){return o.date===today;}).length;
-    var earn=modEarned(m,month),paid=modPaid(m.id,month),baki=Math.max(0,earn-paid);
-    return '<button class="order" onclick="openMod(\''+m.id+'\')"><b>'+esc(m.name)+'</b> <span class="tag '+(m.status==="active"?"done":"cancel")+'">'+(m.status==="active"?"কাজ করছে":"বন্ধ আছে")+'</span>'+
-    '<div class="dim small">'+esc(m.page||"")+(m.phone?' • '+esc(m.phone):'')+'</div>'+
-    '<div class="dim small">🕐 Duty '+dutyText(m)+(m.offDay!==""&&m.offDay!==undefined?' • ছুটি: '+DAYS[+m.offDay]:'')+(m.target?' • 🎯 দিনে '+bn(m.target)+'টি':'')+'</div>'+'<div>আজ '+bn(td)+'টি • এই মাসে '+bn(mo.length)+'টি order</div>'+'<div>বিক্রি: আজ '+taka(salesOn(S.orders.filter(function(o){return o.modId===m.id;}),today))+' • এই মাসে <b>'+taka(salesMonth(S.orders.filter(function(o){return o.modId===m.id;}),month))+'</b></div>'+
-    '<div>পাবে '+taka(earn)+' • দেওয়া '+taka(paid)+(baki>0?' • <b style="color:var(--red)">বাকি '+taka(baki)+'</b>':' • পরিশোধ হয়েছে')+'</div></button>';
-  }).join("")||'<p class="dim">এখনো কোনো Moderator নেই। নিচে যোগ করুন।</p>';
-  document.getElementById("clientList").innerHTML=S.clients.map(function(c){
-    var paid=clientPaid(c.id,month),baki=Math.max(0,(+c.monthly||0)-paid);
-    var n=S.orders.filter(function(o){return o.clientId===c.id&&(o.date||"").slice(0,7)===month;}).length;
-    return '<button class="order" onclick="openClient(\''+c.id+'\')"><b>'+esc(c.name)+'</b>'+
-    '<div class="dim small">'+esc(c.page||"")+(c.phone?' • '+esc(c.phone):'')+'</div>'+
-    '<div>এই মাসে '+bn(n)+'টি order • বিক্রি <b>'+taka(salesMonth(S.orders.filter(function(o){return o.clientId===c.id;}),month))+'</b> • মাসে '+taka(c.monthly)+'</div>'+
-    '<div>পেয়েছি '+taka(paid)+(baki>0?' • <b style="color:var(--red)">বাকি '+taka(baki)+'</b>':' • পরিশোধ হয়েছে')+'</div></button>';
-  }).join("")||'<p class="dim">এখনো কোনো Client নেই। নিচে যোগ করুন।</p>';
-  var ranked=S.moderators.map(function(m){var mo=S.orders.filter(function(o){return o.modId===m.id;});
-    return {m:m,today:salesOn(mo,today),month:salesMonth(mo,month),all:salesOf(mo),n:mo.filter(function(o){return o.status!=="cancel";}).length};})
-    .sort(function(a,b){return b.month-a.month||b.all-a.all;});
-  document.getElementById("homeTopMod").innerHTML=ranked.length?ranked.slice(0,3).map(function(r,i){
-    return '<button class="order" onclick="openMod(\''+r.m.id+'\')"><b>'+bn(i+1)+'. '+esc(r.m.name)+'</b>'+
-    '<div>আজ বিক্রি '+taka(r.today)+' • এই মাসে <b>'+taka(r.month)+'</b> • সব মিলিয়ে '+taka(r.all)+' • '+bn(r.n)+'টি order</div></button>';}).join("")
-    :'<p class="dim">এখনো কোনো Moderator নেই</p>';
+  var ranked=S.moderators.map(function(m){var l=inMonth(modOrders(m.id),month);return{m:m,count:confList(l).length,sales:salesOf(l)};})
+    .sort(function(a,b){return b.sales-a.sales;});
+  document.getElementById("homeTopMod").innerHTML=ranked.length?ranked.map(function(r,i){
+    return '<button class="order" onclick="openMod(\''+r.m.id+'\')">'+(i===0&&r.sales>0?"🏆 ":"")+'<b>'+esc(r.m.name)+'</b><div>এই মাসে confirm <b>'+bn(r.count)+'টি</b> order • বিক্রি <b>'+taka(r.sales)+'</b></div></button>';}).join("")
+    :'<p class="dim">এখনো কোনো Moderator নেই। Moderator tab থেকে যোগ করুন।</p>';
   var cq=(document.getElementById("custQ").value||"").trim();
-  var custs=custAgg().filter(function(c){return !cq||c.name.indexOf(cq)>-1||(c.phone||"").indexOf(cq)>-1;});
-  document.getElementById("homeCustomers").innerHTML=custs.slice(0,10).map(custCard).join("")||'<p class="dim">কোনো customer পাওয়া যায়নি</p>';
-  document.getElementById("homeList").innerHTML=S.orders.slice(-5).reverse().map(orderCard).join("")||'<p class="dim">কোনো order নেই</p>';
-  var chips=[["all","সব"]].concat(Object.keys(ST).map(function(k){return[k,ST[k][0]];}));
+  var custs=custAgg().filter(function(c){return !cq||c.name.indexOf(cq)!==-1||String(c.phone).indexOf(cq)!==-1;});
+  document.getElementById("homeCustomers").innerHTML=(cq?custs:custs.slice(0,5)).map(function(c){
+    return '<div class="order"><b>'+esc(c.name)+'</b><div class="dim small">📞 '+esc(c.phone)+(c.altPhone?' • '+esc(c.altPhone):'')+(c.area?'<br/>📍 '+esc(c.area):'')+(c.address?'<br/>'+esc(c.address):'')+'<br/>শেষ order: '+bnDate(c.last)+'</div><div>মোট কিনেছে <b>'+taka(c.bought)+'</b> • '+bn(c.orders)+'টি confirm order</div></div>';}).join("")
+    ||'<p class="dim">কোনো customer পাওয়া যায়নি।</p>';
+  document.getElementById("homeList").innerHTML=sorted(S.orders).slice(0,10).map(orderCard).join("")||'<p class="dim">এখনো কোনো order নেই।</p>';
+  var chips=[["all","সব"],["new","নতুন"],["sent","পাঠানো"],["done","ডেলিভারি"],["cancel","বাতিল"]];
   document.getElementById("statusChips").innerHTML=chips.map(function(c){
-    return '<button class="chip'+(filter===c[0]?" on":"")+'" onclick="filter=\''+c[0]+'\';render()">'+c[1]+'</button>';}).join("");
+    return '<button class="chip'+(filter===c[0]?" on":"")+'" onclick="setFilter(\''+c[0]+'\')">'+c[1]+'</button>';}).join("");
   var q=(document.getElementById("q").value||"").trim();
-  var list=S.orders.slice().reverse().filter(function(o){
-    return (filter==="all"||o.status===filter)&&(!q||o.name.indexOf(q)>-1||o.phone.indexOf(q)>-1);});
-  document.getElementById("orderList").innerHTML=list.map(orderCard).join("")||'<p class="dim">কোনো order পাওয়া যায়নি</p>';
-  var kh={};
-  live.forEach(function(o){if(due(o)>0){var k=o.phone||o.name;kh[k]=kh[k]||{name:o.name,phone:o.phone,due:0,count:0};kh[k].due+=due(o);kh[k].count++;}});
-  document.getElementById("khataList").innerHTML=Object.values(kh).map(function(k){
-    return '<div class="order"><b>'+esc(k.name)+'</b><div class="dim small">'+esc(k.phone)+' • '+bn(k.count)+'টি order</div>'+
-    '<div style="color:var(--red)"><b>বাকি '+taka(k.due)+'</b></div><div class="row" style="margin-top:.6rem">'+
-    '<a class="btn alt" href="tel:'+esc(k.phone)+'">কল করুন</a>'+
-    '<a class="btn alt" target="_blank" href="https://wa.me/'+esc(k.phone.replace(/\D/g,"").replace(/^0/,"880"))+'?text='+encodeURIComponent("আসসালামু আলাইকুম, আপনার order-এর বাকি "+taka(k.due)+" আছে।")+'">WhatsApp তাগাদা</a></div></div>';
-  }).join("")||'<p class="dim">কারো কাছে বাকি নেই 🎉</p>';
-  var months=[],now=new Date();
-  for(var i=5;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);
-    var key=d.toISOString().slice(0,7);
-    months.push({label:d.toLocaleDateString("bn-BD",{month:"long"}),
-      sales:sum(live.filter(function(o){return (o.date||"").slice(0,7)===key;}),total)});}
-  var mx=Math.max.apply(null,months.map(function(x){return x.sales;}).concat([1]));
-  document.getElementById("report").innerHTML='<div class="card"><h2>শেষ ৬ মাসের বিক্রি</h2>'+
-    months.map(function(x){return '<p>'+esc(x.label)+' — <b>'+taka(x.sales)+'</b></p><div class="bar"><i style="width:'+Math.round(x.sales/mx*100)+'%"></i></div>';}).join("")+
-    '<h2 style="margin-top:1rem">তারিখ অনুযায়ী বিক্রি</h2>'+
-    '<p>আজ ('+bnDate(today)+'): <b>'+taka(salesOn(S.orders,today))+'</b><br/>গতকাল ('+bnDate(daysAgoIso(1))+'): <b>'+taka(salesOn(S.orders,daysAgoIso(1)))+'</b>'+
-    '<br/>এই মাসে: <b>'+taka(salesMonth(S.orders,month))+'</b><br/>সব মিলিয়ে: <b>'+taka(salesOf(S.orders))+'</b></p>'+
-    '<h2 style="margin-top:1rem">🏆 বিক্রিতে সেরা Moderator</h2>'+
-    (ranked.map(function(r,i){return '<p>'+bn(i+1)+'. <b>'+esc(r.m.name)+'</b> — আজ '+taka(r.today)+' • এই মাসে '+taka(r.month)+' • সব মিলিয়ে '+taka(r.all)+'</p>';}).join("")||'<p class="dim">Moderator নেই</p>')+
-    '<p>মোট বাকি: <b>'+taka(sum(live,due))+'</b> • মোট order: <b>'+bn(S.orders.length)+'</b></p>'+
-    '<p>Moderator-কে দেওয়া বাকি (এই মাস): <b>'+taka(modDue)+'</b></p>'+
-    '<p>Client-এর কাছে পাওনা (এই মাস): <b>'+taka(clientDue)+'</b></p>'+
-    S.moderators.map(function(m){return '<p>'+esc(m.name)+': এই মাসে '+bn(modOrders(m.id,month).length)+'টি order, পাবে '+taka(modEarned(m,month))+', বাকি '+taka(Math.max(0,modEarned(m,month)-modPaid(m.id,month)))+'</p>';}).join("")+
-    '<h2 style="margin-top:1rem">🧑‍💼 Moderator performance (এই মাস)</h2>'+perfRows(month)+'</div>';
+  var list=sorted(S.orders).filter(function(o){
+    return (filter==="all"||o.status===filter)&&(!q||o.name.indexOf(q)!==-1||String(o.phone).indexOf(q)!==-1);});
+  document.getElementById("orderList").innerHTML=list.map(orderCard).join("")||'<p class="dim">কোনো order নেই।</p>';
+  var fm=document.getElementById("fMod"),prev=fm.value;
+  fm.innerHTML='<option value="">— আমি নিজে —</option>'+S.moderators.map(function(m){
+    return '<option value="'+m.id+'">'+esc(m.name)+'</option>';}).join("");
+  fm.value=prev;
+  document.getElementById("modList").innerHTML=S.moderators.map(function(m){
+    var all=modOrders(m.id),mo=inMonth(all,month),td=onDate(all,today);
+    return '<button class="order" onclick="openMod(\''+m.id+'\')"><b>'+esc(m.name)+'</b>'+(m.page?' <span class="dim small">• '+esc(m.page)+'</span>':'')+
+    '<div>আজ confirm <b>'+bn(confList(td).length)+'টি</b> • বিক্রি <b>'+taka(salesOf(td))+'</b></div>'+
+    '<div>এই মাসে confirm <b>'+bn(confList(mo).length)+'টি</b> • বিক্রি <b>'+taka(salesOf(mo))+'</b></div></button>';}).join("")
+    ||'<p class="dim">এখনো কোনো Moderator নেই। নিচে যোগ করুন।</p>';
+  var byDate={};
+  inMonth(S.orders,month).forEach(function(o){if(!confirmed(o))return;byDate[o.date]=byDate[o.date]||{count:0,sales:0};byDate[o.date].count++;byDate[o.date].sales+=total(o);});
+  var dates=Object.keys(byDate).sort().reverse();
+  document.getElementById("report").innerHTML=
+    '<div class="grid">'+
+    '<div class="card"><div class="dim">আজ confirm order</div><div class="n">'+bn(confList(tList).length)+'টি</div><div>বিক্রি '+taka(salesOf(tList))+'</div></div>'+
+    '<div class="card"><div class="dim">এই মাসে confirm order</div><div class="n">'+bn(confList(mList).length)+'টি</div><div>বিক্রি '+taka(salesOf(mList))+'</div></div>'+
+    '<div class="card"><div class="dim">মোট confirm order</div><div class="n">'+bn(confList(S.orders).length)+'টি</div><div>বিক্রি '+taka(salesOf(S.orders))+'</div></div>'+
+    '<div class="card"><div class="dim">বাতিল order (মোট)</div><div class="n">'+bn(S.orders.filter(function(o){return o.status==="cancel";}).length)+'টি</div><div class="dim small">বাতিল order confirm/বিক্রিতে ধরা হয় না</div></div></div>'+
+    '<h2>Moderator অনুযায়ী (এই মাস)</h2>'+
+    (ranked.length?ranked.map(function(r){return '<div class="order"><b>'+esc(r.m.name)+'</b><div>confirm <b>'+bn(r.count)+'টি</b> order • বিক্রি <b>'+taka(r.sales)+'</b></div></div>';}).join(""):'<p class="dim">কোনো Moderator নেই।</p>')+
+    '<h2 style="margin-top:1rem">তারিখ অনুযায়ী বিক্রি (এই মাস)</h2>'+
+    (dates.length?dates.map(function(d){return '<div class="order"><b>'+bnDate(d)+'</b><div>confirm '+bn(byDate[d].count)+'টি order • বিক্রি <b>'+taka(byDate[d].sales)+'</b></div></div>';}).join(""):'<p class="dim">এই মাসে এখনো confirm order নেই।</p>');
+  document.getElementById("tplList").innerHTML=TEMPLATES.map(function(t,i){
+    return '<div class="order"><b>'+esc(t.title)+'</b><div class="dim small">'+esc(t.body)+'</div><button class="btn alt" style="margin-top:.5rem" onclick="copyText(TEMPLATES['+i+'].body)">কপি করুন</button></div>';}).join("");
+  var shopIn=document.getElementById("shopIn");if(document.activeElement!==shopIn)shopIn.value=S.shop||"";
 }
+function setFilter(f){filter=f;render();}
+function cur(){return S.orders.filter(function(o){return o.id===curId;})[0];}
 function saveOrder(){
-  var g=function(id){return document.getElementById(id).value.trim();};
-  if(!g("fName")||!g("fPhone")||!g("fProduct")||!g("fPrice")){
-    document.getElementById("fMsg").textContent="নাম, phone, পণ্য আর দাম অবশ্যই লিখুন।";return;}
-  S.orders.push({id:Date.now().toString(36),name:g("fName"),phone:g("fPhone"),altPhone:g("fAltPhone"),area:g("fArea"),address:g("fAddr"),
-    product:g("fProduct"),price:+g("fPrice")||0,delivery:+g("fDelivery")||0,advance:+g("fAdvance")||0,
-    cost:+g("fCost")||0,date:g("fDate")||new Date().toISOString().slice(0,10),note:g("fNote"),status:"new",modId:g("fMod"),clientId:g("fClient")});
-  S.demo=false;save();toast("Order যোগ হয়েছে ✅");
+  var name=g("fName"),phone=g("fPhone"),product=g("fProduct"),price=+g("fPrice")||0;
+  if(!name||!phone||!product||!price){document.getElementById("fMsg").textContent="নাম, phone, পণ্য আর বিক্রির টাকা অবশ্যই লিখুন।";return;}
+  document.getElementById("fMsg").textContent="";
+  S.orders.push({id:"o"+Date.now().toString(36),name:name,phone:phone,altPhone:g("fAltPhone"),area:g("fArea"),
+    address:g("fAddr"),product:product,price:price,delivery:+g("fDelivery")||0,
+    date:g("fDate")||todayIso(),note:g("fNote"),status:"new",modId:g("fMod")});
+  S.demo=false;save();
   ["fName","fPhone","fAltPhone","fArea","fAddr","fProduct","fPrice","fNote"].forEach(function(id){document.getElementById(id).value="";});
-  show("orders");
+  document.getElementById("fDelivery").value="0";document.getElementById("fTotal").textContent="";
+  toast("Order যোগ হয়েছে ✅");show("home");
 }
 function openDetail(id){
-  curId=id;var o=S.orders.filter(function(x){return x.id===id;})[0];if(!o)return;
-  var wa=o.phone.replace(/\D/g,"").replace(/^0/,"880");
-  document.getElementById("detail").innerHTML='<div class="card"><h2>'+esc(o.name)+'</h2>'+
-  '<p class="dim">📞 '+esc(o.phone)+(o.altPhone?" • "+esc(o.altPhone):"")+(o.area?"<br/>📍 "+esc(o.area):"")+(o.address?"<br/>"+esc(o.address):"")+'</p>'+
-   '<p>📅 <b>'+bnDate(o.date)+'</b> • 🛍️ <b>'+esc(o.product)+'</b> • বিক্রি <b>'+taka(total(o))+'</b></p>'+(o.modId&&modById(o.modId)?'<p>Order নিয়েছে: <b>'+esc(modById(o.modId).name)+'</b></p>':'')+(o.clientId&&clientById(o.clientId)?'<p>Client/Page: <b>'+esc(clientById(o.clientId).name)+'</b></p>':'')+
-  '<p>পণ্যের দাম: '+taka(o.price)+'<br/>Delivery: '+taka(o.delivery)+'<br/>Advance: '+taka(o.advance)+
-  '<br/><b>বাকি: '+taka(due(o))+'</b>'+(o.note?"<br/>নোট: "+esc(o.note):"")+'</p>'+
-  '<p>অবস্থা: <span class="tag '+ST[o.status][1]+'">'+ST[o.status][0]+'</span></p>'+
-  '<div class="chips">'+Object.keys(ST).map(function(k){
-    return '<button class="chip'+(o.status===k?" on":"")+'" onclick="setStatus(\''+k+'\')">'+ST[k][0]+'</button>';}).join("")+'</div>'+
-  '<div class="row"><a class="btn alt" href="tel:'+esc(o.phone)+'">কল করুন</a>'+
-  '<a class="btn alt" target="_blank" href="https://wa.me/'+wa+'">WhatsApp</a></div><div style="height:.6rem"></div>'+
-  '<button class="btn alt" onclick="copyOrder()">Order-এর details কপি করুন</button><div style="height:.6rem"></div>'+
-  '<h2 style="margin-top:1rem">তারিখ ও customer details বদলান</h2>'+
-  '<label>📅 তারিখ</label><input id="eDate" type="date" value="'+esc(o.date)+'"/>'+
+  curId=id;var o=cur();if(!o)return;
+  var st=ST[o.status]||ST.new,m=o.modId?modById(o.modId):null;
+  document.getElementById("detail").innerHTML=
+  '<h1>'+esc(o.name)+' <span class="tag '+st[1]+'">'+st[0]+'</span></h1>'+
+  '<div class="card" style="margin-top:.8rem">'+
+  '<p>📅 <b>'+bnDate(o.date)+'</b> • 🛍️ <b>'+esc(o.product)+'</b></p>'+
+  '<p>বিক্রির টাকা: '+taka(o.price)+'<br/>Delivery charge: '+taka(o.delivery)+'<br/><b>মোট বিক্রি: '+taka(total(o))+'</b>'+(o.note?"<br/>নোট: "+esc(o.note):"")+'</p>'+
+  (m?'<p>Order নিয়েছে: <b>'+esc(m.name)+'</b></p>':'')+
+  '<p>📞 '+esc(o.phone)+(o.altPhone?' • '+esc(o.altPhone):'')+(o.area?'<br/>📍 '+esc(o.area):'')+(o.address?'<br/>'+esc(o.address):'')+'</p>'+
+  '<div class="row"><a class="btn alt" href="tel:'+esc(o.phone)+'">📞 Call</a>'+
+  '<a class="btn alt" target="_blank" href="'+waLink(o.phone,"")+'">WhatsApp</a></div>'+
+  '<div style="height:.6rem"></div><button class="btn alt" onclick="copyOrder()">Order details কপি করুন</button></div>'+
+  '<h2 style="margin-top:1rem">অবস্থা বদলান</h2><div class="chips">'+
+  Object.keys(ST).map(function(k){return '<button class="chip'+(o.status===k?" on":"")+'" onclick="setStatus(\''+k+'\')">'+ST[k][0]+'</button>';}).join("")+'</div>'+
+  '<p class="dim small">বাতিল করলে এই order confirm আর বিক্রির হিসাব থেকে বাদ যাবে।</p>'+
+  '<h2 style="margin-top:1rem">Details বদলান</h2>'+
+  '<label>তারিখ</label><input id="eDate" type="date" value="'+esc(o.date||"")+'"/>'+
   '<label>Customer-এর নাম</label><input id="eName" value="'+esc(o.name)+'"/>'+
   '<label>Phone/WhatsApp</label><input id="ePhone" inputmode="tel" value="'+esc(o.phone)+'"/>'+
-  '<label>আরেকটা phone</label><input id="eAltPhone" inputmode="tel" value="'+esc(o.altPhone||"")+'"/>'+
   '<label>এলাকা / জেলা</label><input id="eArea" value="'+esc(o.area||"")+'"/>'+
   '<label>পুরো ঠিকানা</label><textarea id="eAddr" rows="2">'+esc(o.address||"")+'</textarea>'+
+  '<label>পণ্যের নাম</label><input id="eProduct" value="'+esc(o.product)+'"/>'+
+  '<div class="row"><div><label>বিক্রির টাকা (৳)</label><input id="ePrice" type="number" inputmode="numeric" value="'+(+o.price||0)+'"/></div>'+
+  '<div><label>Delivery charge (৳)</label><input id="eDelivery" type="number" inputmode="numeric" value="'+(+o.delivery||0)+'"/></div></div>'+
+  '<label>কে order নিয়েছে (Moderator)</label><select id="eMod"><option value="">— আমি নিজে —</option>'+
+  S.moderators.map(function(x){return '<option value="'+x.id+'"'+(o.modId===x.id?" selected":"")+'>'+esc(x.name)+'</option>';}).join("")+'</select>'+
+  '<label>নোট</label><input id="eNote" value="'+esc(o.note||"")+'"/>'+
   '<button class="btn gold" onclick="saveEdit()">বদলানো হিসাব রাখুন</button><div style="height:.6rem"></div>'+
-  '<button class="btn red" onclick="delOrder()">Order মুছুন</button></div>';
+  '<button class="btn red" onclick="delOrder()">Order মুছুন</button>';
   show("detail");
 }
-function cur(){return S.orders.filter(function(x){return x.id===curId;})[0];}
-function saveEdit(){var o=cur();if(!o)return;var g=function(id){return document.getElementById(id).value.trim();};
-  if(!g("eDate")||!g("eName")||!g("ePhone")){toast("তারিখ, নাম আর phone অবশ্যই লিখুন");return;}
-  o.date=g("eDate");o.name=g("eName");o.phone=g("ePhone");o.altPhone=g("eAltPhone");o.area=g("eArea");o.address=g("eAddr");
-  S.demo=false;save();openDetail(curId);toast("Details বদলানো হয়েছে ✅");}
-function setStatus(k){var o=cur();if(o){o.status=k;save();openDetail(curId);toast("অবস্থা বদলেছে");}}
-function delOrder(){if(confirm("এই order মুছে ফেলবেন?")){S.orders=S.orders.filter(function(x){return x.id!==curId;});save();show("orders");}}
-function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast("কপি হয়েছে ✅");});}
-function copyOrder(){var o=cur();if(!o)return;
-  copyText("তারিখ: "+bnDate(o.date)+"\nনাম: "+o.name+"\nPhone: "+o.phone+(o.altPhone?"\nআরেকটা phone: "+o.altPhone:"")+(o.area?"\nএলাকা: "+o.area:"")+"\nঠিকানা: "+o.address+"\nপণ্য: "+o.product+
-  "\nমোট: "+taka(total(o))+"\nAdvance: "+taka(o.advance)+"\nবাকি: "+taka(due(o)));}
-function copySummary(){
-  var month=new Date().toISOString().slice(0,7);
-  var m=S.orders.filter(function(o){return o.status!=="cancel"&&(o.date||"").slice(0,7)===month;});
-  var sales=m.reduce(function(a,o){return a+total(o);},0);
-  var md=S.moderators.reduce(function(a,x){return a+Math.max(0,modEarned(x,month)-modPaid(x.id,month));},0);
-  var cd=S.clients.reduce(function(a,x){return a+Math.max(0,(+x.monthly||0)-clientPaid(x.id,month));},0);
-  copyText(S.shop+" — এই মাসের সারাংশ\nOrder: "+bn(m.length)+"টি\nবিক্রি: "+taka(sales)+
-  "\nModerator-কে দেওয়া বাকি: "+taka(md)+"\nClient-এর কাছে পাওনা: "+taka(cd)+
-  S.moderators.map(function(x){var pf=perfOf(x,month);return "\n"+x.name+": "+bn(pf.orders)+"টি order, বিক্রি "+taka(pf.sales)+", ডেলিভারির হার "+bn(pf.rate)+"%, উপস্থিত "+bn(attMonth(x.id,month,"present"))+" দিন, বাকি "+taka(Math.max(0,modEarned(x,month)-modPaid(x.id,month)));}).join(""));}
-
+function saveEdit(){
+  var o=cur();if(!o)return;
+  o.date=g("eDate")||o.date;o.name=g("eName")||o.name;o.phone=g("ePhone")||o.phone;
+  o.area=g("eArea");o.address=g("eAddr");o.product=g("eProduct")||o.product;
+  o.price=+g("ePrice")||0;o.delivery=+g("eDelivery")||0;o.modId=g("eMod");o.note=g("eNote");
+  S.demo=false;save();openDetail(curId);toast("Details বদলানো হয়েছে ✅");
+}
+function setStatus(k){var o=cur();if(o){o.status=k;S.demo=false;save();openDetail(curId);toast("অবস্থা বদলেছে");}}
+function delOrder(){if(confirm("এই order মুছে ফেলবেন?")){S.orders=S.orders.filter(function(o){return o.id!==curId;});save();show("orders");}}
+function copyOrder(){
+  var o=cur();if(!o)return;var m=o.modId?modById(o.modId):null;
+  copyText("Order: "+o.name+"\nPhone: "+o.phone+(o.altPhone?" / "+o.altPhone:"")+
+  (o.area?"\nএলাকা: "+o.area:"")+(o.address?"\nঠিকানা: "+o.address:"")+
+  "\nপণ্য: "+o.product+"\nতারিখ: "+bnDate(o.date)+"\nমোট বিক্রি: "+taka(total(o))+
+  (m?"\nOrder নিয়েছে: "+m.name:""));
+}
 function saveMod(){
-  var g=function(id){return document.getElementById(id).value.trim();};
-  if(!g("mName")){document.getElementById("mMsg").textContent="Moderator-এর নাম অবশ্যই লিখুন।";return;}
-  S.moderators.push({id:"m"+Date.now().toString(36),name:g("mName"),phone:g("mPhone"),page:g("mPage"),
-    rate:+g("mRate")||0,salary:+g("mSalary")||0,join:g("mJoin")||new Date().toISOString().slice(0,10),status:g("mStatus"),dutyStart:g("mDutyStart"),dutyEnd:g("mDutyEnd"),offDay:g("mOffDay"),target:+g("mTarget")||0});
-  S.demo=false;save();toast("Moderator যোগ হয়েছে ✅");
-  ["mName","mPhone","mPage"].forEach(function(id){document.getElementById(id).value="";});render();
+  var name=g("mName");
+  if(!name){document.getElementById("mMsg").textContent="Moderator-এর নাম অবশ্যই লিখুন।";return;}
+  document.getElementById("mMsg").textContent="";
+  S.moderators.push({id:"m"+Date.now().toString(36),name:name,phone:g("mPhone"),page:g("mPage")});
+  S.demo=false;save();
+  ["mName","mPhone","mPage"].forEach(function(id){document.getElementById(id).value="";});
+  toast("Moderator যোগ হয়েছে ✅");render();
 }
 function openMod(id){
   curMod=id;var m=modById(id);if(!m)return;
-  var today=new Date().toISOString().slice(0,10),month=today.slice(0,7);
-  var all=modOrders(id),mo=modOrders(id,month);
-  var done=all.filter(function(o){return o.status==="done";}).length;
-  var cancel=S.orders.filter(function(o){return o.modId===id&&o.status==="cancel";}).length;
-  var earn=modEarned(m,month),paid=modPaid(id,month),baki=Math.max(0,earn-paid);
-  var pays=S.modPayments.filter(function(p){return p.modId===id;}).slice().reverse();
-  document.getElementById("modDetail").innerHTML='<div class="card"><h2>'+esc(m.name)+'</h2>'+
-  '<p class="dim">'+esc(m.phone||"")+(m.page?"<br/>Page/Client: "+esc(m.page):"")+"<br/>যোগ দিয়েছে: "+esc(m.join||"")+" • "+(m.status==="active"?"কাজ করছে":"বন্ধ আছে")+'</p>'+
-  '<p>প্রতি order: '+taka(m.rate)+' • মাসের বেতন: '+taka(m.salary)+'</p>'+
-  '<div class="grid"><div class="card"><div class="dim">আজকের order</div><div class="n">'+bn(all.filter(function(o){return o.date===today;}).length)+'টি</div></div>'+
-  '<div class="card"><div class="dim">এই মাসের order</div><div class="n">'+bn(mo.length)+'টি</div></div>'+
-  '<div class="card"><div class="dim">ডেলিভারি হয়েছে</div><div class="n">'+bn(done)+'টি</div></div>'+
-  '<div class="card"><div class="dim">বাতিল</div><div class="n">'+bn(cancel)+'টি</div></div></div>'+
-  '<div class="grid"><div class="card"><div class="dim">আজকের বিক্রি</div><div class="n">'+taka(salesOn(S.orders.filter(function(o){return o.modId===id;}),today))+'</div></div>'+
-  '<div class="card"><div class="dim">এই মাসের বিক্রি</div><div class="n">'+taka(salesMonth(S.orders.filter(function(o){return o.modId===id;}),month))+'</div></div>'+
-  '<div class="card"><div class="dim">সব মিলিয়ে বিক্রি</div><div class="n">'+taka(salesOf(S.orders.filter(function(o){return o.modId===id;})))+'</div></div></div>'+
-  '<p>এই মাসে পাবে: <b>'+taka(earn)+'</b><br/>দেওয়া হয়েছে: '+taka(paid)+'<br/><b style="color:var(--red)">বাকি পাওনা: '+taka(baki)+'</b></p>'+
-  (m.phone?'<div class="row"><a class="btn alt" href="tel:'+esc(m.phone)+'">কল করুন</a><a class="btn alt" target="_blank" href="https://wa.me/'+waNum(m.phone)+'">WhatsApp</a></div><div style="height:.6rem"></div>':'')+
-  '<div class="idcard"><div class="dim small">'+esc(S.shop||"আমার Page")+' • Moderator ID Card</div><h2 style="color:#fff">'+esc(m.name)+'</h2>'+
-  '<p>📞 '+esc(m.phone||"—")+'<br/>🏢 Page/Client: '+esc(m.page||"—")+'<br/>📅 যোগ দিয়েছে: '+bnDate(m.join)+'<br/>🕐 Duty: '+dutyText(m)+'</p></div>'+
-  '<div class="row"><button class="btn alt" onclick="copyId()">ID card-এর লেখা কপি</button><button class="btn alt" onclick="printId()">ID card print</button></div><div style="height:.8rem"></div>'+
-  '<h2>Duty ও target বদলান</h2>'+
-  '<div class="row"><div><label>Duty শুরু</label><input id="dStart" type="time" value="'+esc(m.dutyStart||"09:00")+'"/></div>'+
-  '<div><label>Duty শেষ</label><input id="dEnd" type="time" value="'+esc(m.dutyEnd||"21:00")+'"/></div></div>'+
-  '<div class="row"><div><label>সাপ্তাহিক ছুটি</label><select id="dOff"><option value="">ছুটি নেই</option>'+
-  [6,0,1,2,3,4,5].map(function(d){return '<option value="'+d+'"'+(String(m.offDay)===String(d)?' selected':'')+'>'+DAYS[d]+'</option>';}).join("")+'</select></div>'+
-  '<div><label>দৈনিক order target</label><input id="dTarget" type="number" inputmode="numeric" value="'+(+m.target||0)+'"/></div></div>'+
-  '<button class="btn alt" onclick="saveDuty()">Duty ও target রাখুন</button>'+
-  '<h2 style="margin-top:1rem">🎯 Target-এর অগ্রগতি</h2>'+targetHtml(m,month)+
-  '<h2 style="margin-top:1rem">🏆 Performance (এই মাস)</h2>'+(function(){var pf=perfOf(m,month);
-    return '<p>Order: <b>'+bn(pf.orders)+'টি</b> • বিক্রি: <b>'+taka(pf.sales)+'</b><br/>ডেলিভারি: '+bn(pf.done)+'টি • বাতিল: '+bn(pf.cancel)+'টি • ডেলিভারির হার: <b>'+bn(pf.rate)+'%</b></p>';})()+
-  '<h2 style="margin-top:1rem">✅ Attendance (এই মাস)</h2>'+
-  '<p>উপস্থিত <b>'+bn(attMonth(id,month,"present"))+' দিন</b> • অনুপস্থিত <b>'+bn(attMonth(id,month,"absent"))+' দিন</b> • ছুটি <b>'+bn(attMonth(id,month,"leave"))+' দিন</b></p>'+
-  '<div class="chips">'+Object.keys(ATT).map(function(k){var a=attOf(id,today);
-    return '<button class="chip'+(a&&a.status===k?' on':'')+'" onclick="markAtt(\''+id+'\',\''+k+'\',\''+today+'\',true)">আজ '+ATT[k][0]+'</button>';}).join("")+'</div>'+
-  '<h2 style="margin-top:1rem">🏖️ ছুটির record</h2>'+
-  (S.leaves.filter(function(l){return l.modId===id;}).slice().reverse().map(function(l){
-    return '<p>📅 '+bnDate(l.date)+' — '+esc(l.reason||"")+' <span class="tag '+(l.status==="approved"?"done":l.status==="rejected"?"cancel":"")+'">'+(l.status==="approved"?"অনুমোদিত":l.status==="rejected"?"বাতিল":"অপেক্ষায়")+'</span></p>';}).join("")||'<p class="dim">কোনো ছুটির record নেই</p>')+
-  '<h2 style="margin-top:1rem">টাকা দিন</h2><label>কত টাকা (৳)</label><input id="payAmt" type="number" inputmode="numeric"/>'+
-  '<label>তারিখ</label><input id="payDate" type="date" value="'+today+'"/>'+
-  '<label>নোট</label><input id="payNote" placeholder="যেমন: মাসের বেতন"/>'+
-  '<button class="btn gold" onclick="payMod()">টাকা দেওয়া লিখুন</button>'+
-  '<h2 style="margin-top:1rem">টাকা দেওয়ার হিসাব</h2>'+
-  (pays.map(function(p){return '<p>'+esc(p.date)+' — <b>'+taka(p.amount)+'</b>'+(p.note?' • '+esc(p.note):'')+'</p>';}).join("")||'<p class="dim">এখনো টাকা দেওয়া হয়নি</p>')+
-  '<h2 style="margin-top:1rem">তার নেওয়া order (তারিখ, customer, টাকা)</h2>'+(S.orders.filter(function(o){return o.modId===id;}).slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"");}).map(orderCard).join("")||'<p class="dim">কোনো order নেই</p>')+
-  '<button class="btn red" onclick="delMod()">Moderator মুছুন</button></div>';
+  var today=todayIso(),month=today.slice(0,7),all=modOrders(id);
+  var td=onDate(all,today),mo=inMonth(all,month);
+  function stat(label,list){return '<div class="card"><div class="dim">'+label+'</div><div class="n">'+bn(confList(list).length)+'টি</div><div>confirm order • বিক্রি <b>'+taka(salesOf(list))+'</b></div></div>';}
+  document.getElementById("modDetail").innerHTML=
+  '<h1>'+esc(m.name)+'</h1>'+
+  '<p class="dim">'+esc(m.phone||"")+(m.page?"<br/>Page: "+esc(m.page):"")+'</p>'+
+  '<div class="grid">'+stat("আজ",td)+stat("এই মাসে",mo)+stat("সব মিলিয়ে",all)+
+  '<div class="card"><div class="dim">বাতিল order (মোট)</div><div class="n">'+bn(all.filter(function(o){return o.status==="cancel";}).length)+'টি</div><div class="dim small">confirm/বিক্রিতে ধরা হয় না</div></div></div>'+
+  (m.phone?'<div class="row"><a class="btn alt" href="tel:'+esc(m.phone)+'">📞 Call</a><a class="btn alt" target="_blank" href="'+waLink(m.phone,"")+'">WhatsApp</a></div><div style="height:.6rem"></div>':'')+
+  '<h2>তারিখ অনুযায়ী order (customer details-সহ)</h2>'+
+  (sorted(all).map(orderCard).join("")||'<p class="dim">এখনো কোনো order নেয়নি।</p>')+
+  '<div style="height:1rem"></div><button class="btn red" onclick="delMod()">Moderator মুছুন</button>';
   show("moddetail");
 }
-function payMod(){
-  var a=+document.getElementById("payAmt").value||0;
-  if(a<=0){toast("টাকার পরিমাণ লিখুন");return;}
-  S.modPayments.push({id:"p"+Date.now().toString(36),modId:curMod,amount:a,
-    date:document.getElementById("payDate").value||new Date().toISOString().slice(0,10),
-    note:document.getElementById("payNote").value.trim()});
-  S.demo=false;save();openMod(curMod);toast("টাকা দেওয়া লেখা হয়েছে ✅");
-}
-function delMod(){if(confirm("এই Moderator মুছে ফেলবেন? তার order-এর হিসাব থেকে যাবে।")){
+function delMod(){if(confirm("এই Moderator মুছে ফেলবেন? তার order গুলো থেকে যাবে।")){
   S.moderators=S.moderators.filter(function(m){return m.id!==curMod;});save();show("mods");}}
-function perfRows(month){
-  var rows=S.moderators.map(function(m){return {m:m,pf:perfOf(m,month)};})
-    .sort(function(a,b){return b.pf.sales-a.pf.sales||b.pf.orders-a.pf.orders;});
-  if(!rows.length)return '<p class="dim">Moderator নেই</p>';
-  return rows.map(function(r,i){
-    return '<div class="order"><b>'+(i===0?'🏆 ':'')+bn(i+1)+'. '+esc(r.m.name)+'</b>'+
-    '<div>এই মাসে '+bn(r.pf.orders)+'টি order • বিক্রি <b>'+taka(r.pf.sales)+'</b> • ডেলিভারির হার <b>'+bn(r.pf.rate)+'%</b></div>'+
-    '<div class="dim small">ডেলিভারি '+bn(r.pf.done)+'টি • বাতিল '+bn(r.pf.cancel)+'টি • আজ '+bn(r.pf.todayOrders)+'টি order</div>'+targetHtml(r.m,month)+'</div>';
-  }).join("");
+function copySummary(){
+  var today=todayIso(),month=today.slice(0,7),mList=inMonth(S.orders,month);
+  var lines=[(S.shop||"আমার Page")+" — এই মাসের হিসাব",
+    "Confirm order: "+bn(confList(mList).length)+"টি",
+    "মোট বিক্রি: "+taka(salesOf(mList))];
+  S.moderators.forEach(function(m){var l=inMonth(modOrders(m.id),month);
+    lines.push(m.name+": confirm "+bn(confList(l).length)+"টি order, বিক্রি "+taka(salesOf(l)));});
+  copyText(lines.join("\n"));
 }
-function renderTeam(today,month){
-  var attDateEl=document.getElementById("attDate");
-  if(!attDateEl.value)attDateEl.value=today;
-  var ad=attDateEl.value;
-  document.getElementById("attList").innerHTML=S.moderators.map(function(m){
-    var a=attOf(m.id,ad);
-    return '<div class="order"><b>'+esc(m.name)+'</b> <span class="dim small">🕐 '+dutyText(m)+(isOff(m,ad)?' • আজ সাপ্তাহিক ছুটি':'')+'</span>'+
-    '<div class="dim small">এই মাসে উপস্থিত '+bn(attMonth(m.id,month,"present"))+' • অনুপস্থিত '+bn(attMonth(m.id,month,"absent"))+' • ছুটি '+bn(attMonth(m.id,month,"leave"))+' দিন</div>'+
-    '<div class="chips">'+Object.keys(ATT).map(function(k){
-      return '<button class="chip'+(a&&a.status===k?' on':'')+'" onclick="markAtt(\''+m.id+'\',\''+k+'\',\''+ad+'\')">'+ATT[k][0]+'</button>';}).join("")+'</div></div>';
-  }).join("")||'<p class="dim">আগে Moderator যোগ করুন</p>';
-  var lm=document.getElementById("leaveMod"),keep=lm.value;
-  lm.innerHTML=S.moderators.map(function(m){return '<option value="'+m.id+'">'+esc(m.name)+'</option>';}).join("");
-  if(keep)lm.value=keep;
-  if(!document.getElementById("leaveDate").value)document.getElementById("leaveDate").value=today;
-  document.getElementById("leaveList").innerHTML=S.leaves.slice().reverse().map(function(l){
-    var m=modById(l.modId);
-    return '<div class="order"><b>'+esc(m?m.name:"Moderator")+'</b> <span class="tag '+(l.status==="approved"?"done":l.status==="rejected"?"cancel":"")+'">'+(l.status==="approved"?"অনুমোদিত":l.status==="rejected"?"বাতিল":"অপেক্ষায়")+'</span>'+
-    '<div class="dim small">📅 '+bnDate(l.date)+' • '+esc(l.reason||"")+'</div>'+
-    '<div class="row" style="margin-top:.5rem"><button class="btn alt" onclick="setLeave(\''+l.id+'\',\'approved\')">অনুমোদন</button>'+
-    '<button class="btn alt" onclick="setLeave(\''+l.id+'\',\'rejected\')">বাতিল</button>'+
-    '<button class="btn alt" onclick="delLeave(\''+l.id+'\')">মুছুন</button></div></div>';
-  }).join("")||'<p class="dim">কোনো ছুটির আবেদন নেই</p>';
-  document.getElementById("noticeList").innerHTML=S.notices.slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"");}).map(function(n){
-    return '<div class="order notice"><b>'+esc(n.title)+'</b><div class="dim small">📅 '+bnDate(n.date)+'</div><p>'+esc(n.body)+'</p>'+
-    '<button class="chip" onclick="delNotice(\''+n.id+'\')">মুছুন</button></div>';
-  }).join("")||'<p class="dim">কোনো notice নেই</p>';
-  document.getElementById("tplList").innerHTML=S.templates.map(function(t){
-    return '<div class="order"><b>'+esc(t.title)+'</b><p>'+esc(t.body)+'</p>'+
-    '<div class="row"><button class="btn gold" onclick="copyTemplate(\''+t.id+'\')">কপি করুন</button>'+
-    '<button class="btn alt" onclick="editTemplate(\''+t.id+'\')">বদলান</button>'+
-    '<button class="btn alt" onclick="delTemplate(\''+t.id+'\')">মুছুন</button></div></div>';
-  }).join("")||'<p class="dim">কোনো template নেই</p>';
-  document.getElementById("perfList").innerHTML=perfRows(month);
+function saveShop(){S.shop=g("shopIn")||"আমার Page";save();render();toast("নাম বসানো হয়েছে ✅");}
+function backup(){
+  var blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="order-app-backup-"+todayIso()+".json";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
 }
-function markAtt(id,status,date,fromDetail){
-  var a=attOf(id,date);
-  if(a)a.status=status;else S.attendance.push({id:"a"+Date.now().toString(36),modId:id,date:date,status:status});
-  S.demo=false;save();toast("Attendance লেখা হয়েছে ✅");
-  if(fromDetail)openMod(id);else render();
+function restore(input){
+  var f=input.files&&input.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){try{var d=JSON.parse(r.result);if(d&&Array.isArray(d.orders)){S=d;ensureData();save();render();toast("ব্যাকআপ ফিরিয়ে আনা হয়েছে ✅");}else toast("ফাইলটা ঠিক নয়");}catch(e){toast("ফাইলটা ঠিক নয়");}};
+  r.readAsText(f);input.value="";
 }
-function saveLeave(){
-  var modId=document.getElementById("leaveMod").value,date=document.getElementById("leaveDate").value,
-      reason=document.getElementById("leaveReason").value.trim();
-  if(!modId||!date){toast("Moderator আর তারিখ বেছে নিন");return;}
-  S.leaves.push({id:"l"+Date.now().toString(36),modId:modId,date:date,reason:reason,status:"pending"});
-  S.demo=false;save();document.getElementById("leaveReason").value="";render();toast("ছুটির আবেদন লেখা হয়েছে ✅");
-}
-function setLeave(id,status){var l=S.leaves.filter(function(x){return x.id===id;})[0];
-  if(l){l.status=status;S.demo=false;save();render();toast(status==="approved"?"ছুটি অনুমোদিত ✅":"ছুটি বাতিল");}}
-function delLeave(id){S.leaves=S.leaves.filter(function(x){return x.id!==id;});save();render();}
-function saveNotice(){
-  var title=document.getElementById("noticeTitle").value.trim(),body=document.getElementById("noticeBody").value.trim();
-  if(!title||!body){toast("Notice-এর শিরোনাম আর লেখা দিন");return;}
-  S.notices.push({id:"n"+Date.now().toString(36),title:title,body:body,date:todayIso()});
-  S.demo=false;save();document.getElementById("noticeTitle").value="";document.getElementById("noticeBody").value="";
-  render();toast("Notice দেওয়া হয়েছে ✅");
-}
-function delNotice(id){S.notices=S.notices.filter(function(x){return x.id!==id;});save();render();}
-var curTpl=null;
-function copyTemplate(id){var t=S.templates.filter(function(x){return x.id===id;})[0];if(t)copyText(t.body);}
-function editTemplate(id){var t=S.templates.filter(function(x){return x.id===id;})[0];if(!t)return;
-  curTpl=id;document.getElementById("tplTitle").value=t.title;document.getElementById("tplBody").value=t.body;
-  document.getElementById("tplFormTitle").textContent="Template বদলান";
-  document.getElementById("tplCancel").classList.remove("hidden");
-  document.getElementById("tplTitle").scrollIntoView({behavior:"smooth"});}
-function cancelTplEdit(){curTpl=null;document.getElementById("tplTitle").value="";document.getElementById("tplBody").value="";
-  document.getElementById("tplFormTitle").textContent="নতুন template যোগ করুন";
-  document.getElementById("tplCancel").classList.add("hidden");}
-function saveTemplate(){
-  var title=document.getElementById("tplTitle").value.trim(),body=document.getElementById("tplBody").value.trim();
-  if(!title||!body){toast("Template-এর নাম আর লেখা দিন");return;}
-  if(curTpl){var t=S.templates.filter(function(x){return x.id===curTpl;})[0];if(t){t.title=title;t.body=body;}}
-  else S.templates.push({id:"t"+Date.now().toString(36),title:title,body:body});
-  S.demo=false;save();cancelTplEdit();render();toast("Template রাখা হয়েছে ✅");
-}
-function delTemplate(id){if(confirm("এই template মুছে ফেলবেন?")){
-  S.templates=S.templates.filter(function(x){return x.id!==id;});save();render();}}
-function saveDuty(){
-  var m=modById(curMod);if(!m)return;
-  m.dutyStart=document.getElementById("dStart").value;m.dutyEnd=document.getElementById("dEnd").value;
-  m.offDay=document.getElementById("dOff").value;m.target=+document.getElementById("dTarget").value||0;
-  S.demo=false;save();openMod(curMod);toast("Duty ও target রাখা হয়েছে ✅");
-}
-function idText(m){return (S.shop||"আমার Page")+" — Moderator ID Card\nনাম: "+m.name+"\nPhone: "+(m.phone||"—")+
-  "\nPage/Client: "+(m.page||"—")+"\nযোগ দিয়েছে: "+bnDate(m.join)+"\nDuty: "+(m.dutyStart||"—")+" – "+(m.dutyEnd||"—");}
-function copyId(){var m=modById(curMod);if(m)copyText(idText(m));}
-function printId(){var m=modById(curMod);if(!m)return;
-  var w=window.open("","_blank");
-  if(!w){toast("Print খুলতে পারিনি, ID card-এর লেখা কপি করুন");return;}
-  w.document.write("<html><head><title>ID Card</title><style>body{font-family:sans-serif}.card{width:340px;background:#0b3d2e;color:#fff;border-radius:18px;padding:22px}h2{margin:6px 0}</style></head><body>"+
-  "<div class='card'><small>"+esc(S.shop||"আমার Page")+" • Moderator ID Card</small><h2>"+esc(m.name)+"</h2>"+
-  "<p>Phone: "+esc(m.phone||"—")+"<br/>Page/Client: "+esc(m.page||"—")+"<br/>যোগ দিয়েছে: "+bnDate(m.join)+
-  "<br/>Duty: "+esc(m.dutyStart||"—")+" – "+esc(m.dutyEnd||"—")+"</p></div>"+
-  "<script>window.onload=function(){window.print();}<\/script></body></html>");
-  w.document.close();}
-function saveClient(){
-  var g=function(id){return document.getElementById(id).value.trim();};
-  if(!g("cName")){document.getElementById("cMsg").textContent="Client-এর নাম অবশ্যই লিখুন।";return;}
-  S.clients.push({id:"c"+Date.now().toString(36),name:g("cName"),page:g("cPage"),phone:g("cPhone"),monthly:+g("cMonthly")||0});
-  S.demo=false;save();toast("Client যোগ হয়েছে ✅");
-  ["cName","cPage","cPhone"].forEach(function(id){document.getElementById(id).value="";});render();
-}
-function openClient(id){
-  curClient=id;var c=clientById(id);if(!c)return;
-  var today=new Date().toISOString().slice(0,10),month=today.slice(0,7);
-  var paid=clientPaid(id,month),baki=Math.max(0,(+c.monthly||0)-paid);
-  var pays=S.clientPayments.filter(function(p){return p.clientId===id;}).slice().reverse();
-  var ords=S.orders.filter(function(o){return o.clientId===id;});
-  document.getElementById("clientDetail").innerHTML='<div class="card"><h2>'+esc(c.name)+'</h2>'+
-  '<p class="dim">'+esc(c.page||"")+(c.phone?"<br/>"+esc(c.phone):"")+'</p>'+
-  '<p>মাসে দেবে: <b>'+taka(c.monthly)+'</b><br/>এই মাসে পেয়েছি: '+taka(paid)+
-  '<br/><b style="color:var(--red)">বাকি: '+taka(baki)+'</b><br/>এই মাসে order: '+bn(ords.filter(function(o){return (o.date||"").slice(0,7)===month;}).length)+'টি</p>'+
-  '<div class="grid"><div class="card"><div class="dim">আজকের বিক্রি</div><div class="n">'+taka(salesOn(ords,today))+'</div></div>'+
-  '<div class="card"><div class="dim">এই মাসের বিক্রি</div><div class="n">'+taka(salesMonth(ords,month))+'</div></div>'+
-  '<div class="card"><div class="dim">সব মিলিয়ে বিক্রি</div><div class="n">'+taka(salesOf(ords))+'</div></div></div>'+
-  '<h2>তারিখ অনুযায়ী বিক্রি</h2>'+(function(){var by={};ords.filter(function(o){return o.status!=="cancel";}).forEach(function(o){by[o.date]=by[o.date]||{n:0,amt:0};by[o.date].n++;by[o.date].amt+=total(o);});
-    var ds=Object.keys(by).sort().reverse();return ds.length?ds.map(function(d){return '<p>📅 '+bnDate(d)+' — '+bn(by[d].n)+'টি order • <b>'+taka(by[d].amt)+'</b></p>';}).join(""):'<p class="dim">এখনো বিক্রি নেই</p>';})()+
-  '<h2 style="margin-top:1rem">এই Client/Page-এর order (customer details-সহ)</h2>'+
-  (ords.slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"");}).map(orderCard).join("")||'<p class="dim">কোনো order নেই</p>')+
-  (c.phone?'<div class="row"><a class="btn alt" href="tel:'+esc(c.phone)+'">কল করুন</a><a class="btn alt" target="_blank" href="https://wa.me/'+waNum(c.phone)+'">WhatsApp</a></div><div style="height:.6rem"></div>':'')+
-  '<h2>টাকা পেয়েছি লিখুন</h2><label>কত টাকা (৳)</label><input id="cpAmt" type="number" inputmode="numeric"/>'+
-  '<label>তারিখ</label><input id="cpDate" type="date" value="'+today+'"/>'+
-  '<label>নোট</label><input id="cpNote"/>'+
-  '<button class="btn gold" onclick="payClient()">টাকা পাওয়া লিখুন</button>'+
-  '<h2 style="margin-top:1rem">টাকা পাওয়ার হিসাব</h2>'+
-  (pays.map(function(p){return '<p>'+esc(p.date)+' — <b>'+taka(p.amount)+'</b>'+(p.note?' • '+esc(p.note):'')+'</p>';}).join("")||'<p class="dim">এখনো টাকা পাওয়া হয়নি</p>')+
-  '<button class="btn red" onclick="delClient()">Client মুছুন</button></div>';
-  show("clientdetail");
-}
-function payClient(){
-  var a=+document.getElementById("cpAmt").value||0;
-  if(a<=0){toast("টাকার পরিমাণ লিখুন");return;}
-  S.clientPayments.push({id:"p"+Date.now().toString(36),clientId:curClient,amount:a,
-    date:document.getElementById("cpDate").value||new Date().toISOString().slice(0,10),
-    note:document.getElementById("cpNote").value.trim()});
-  S.demo=false;save();openClient(curClient);toast("টাকা পাওয়া লেখা হয়েছে ✅");
-}
-function delClient(){if(confirm("এই Client মুছে ফেলবেন?")){
-  S.clients=S.clients.filter(function(c){return c.id!==curClient;});save();show("clients");}}
-function saveShop(){S.shop=document.getElementById("shopIn").value.trim()||"আমার Page";save();render();toast("নাম বসানো হয়েছে");}
 function loadDemo(){
   var t=todayIso(),y=daysAgoIso(1),d3=daysAgoIso(3);
   S={shop:"নমুনা Page",demo:true,
    moderators:[
-    {id:"dm1",name:"স্মৃতি (নমুনা)",phone:"01700000011",page:"নমুনা Page",rate:20,salary:3000,join:t,status:"active",dutyStart:"09:00",dutyEnd:"21:00",offDay:"5",target:5},
-    {id:"dm2",name:"তানভীর (নমুনা)",phone:"01800000012",page:"নমুনা Page",rate:25,salary:0,join:t,status:"active",dutyStart:"14:00",dutyEnd:"23:00",offDay:"6",target:4}],
-   clients:[{id:"dc1",name:"নমুনা Client",page:"নমুনা Page",phone:"01900000013",monthly:5000}],
-   modPayments:[{id:"dp1",modId:"dm1",amount:1500,date:t,note:"অর্ধেক বেতন"}],
-   clientPayments:[{id:"dp2",clientId:"dc1",amount:2500,date:t,note:"অর্ধেক টাকা"}],
-   attendance:[{id:"da1",modId:"dm1",date:t,status:"present"},{id:"da2",modId:"dm2",date:t,status:"present"},
-     {id:"da3",modId:"dm1",date:y,status:"present"},{id:"da4",modId:"dm2",date:y,status:"leave"}],
-   leaves:[{id:"dl1",modId:"dm2",date:daysAgoIso(-1),reason:"পারিবারিক কাজ (নমুনা)",status:"pending"}],
-   notices:[{id:"dn1",title:"আজকের duty (নমুনা)",body:"সবাই customer-এর message-এর উত্তর দ্রুত দেবেন। Order নিলে নাম, phone ও ঠিকানা ঠিকমতো লিখবেন।",date:t}],
-   templates:defaultTemplates(),
+    {id:"dm1",name:"স্মৃতি (নমুনা)",phone:"01700000011",page:"নমুনা Page"},
+    {id:"dm2",name:"তানভীর (নমুনা)",phone:"01800000012",page:"নমুনা Page"}],
    orders:[
-   {id:"d1",name:"রহিম ভাই",phone:"01700000001",altPhone:"01900000021",area:"মিরপুর, ঢাকা",address:"বাসা ১০, রোড ৫, মিরপুর",product:"পাঞ্জাবি",price:850,delivery:60,advance:200,cost:550,date:t,note:"",status:"new",modId:"dm1",clientId:"dc1"},
-   {id:"d2",name:"করিমা বেগম",phone:"01800000002",altPhone:"",area:"চট্টগ্রাম",address:"আগ্রাবাদ, চট্টগ্রাম",product:"শাড়ি",price:1450,delivery:120,advance:0,cost:950,date:y,note:"",status:"sent",modId:"dm1",clientId:"dc1"},
-   {id:"d3",name:"সুমন দাস",phone:"01900000003",altPhone:"",area:"খুলনা",address:"সোনাডাঙ্গা, খুলনা",product:"জুতা",price:990,delivery:60,advance:1050,cost:650,date:d3,note:"",status:"done",modId:"dm2",clientId:"dc1"},
-   {id:"d4",name:"রহিম ভাই",phone:"01700000001",altPhone:"01900000021",area:"মিরপুর, ঢাকা",address:"বাসা ১০, রোড ৫, মিরপুর",product:"টুপি",price:350,delivery:60,advance:410,cost:200,date:t,note:"",status:"done",modId:"dm2",clientId:"dc1"}]};
-  save();show("home");toast("নমুনা হিসাব দেখানো হচ্ছে");}
-function clearDemo(){S={shop:"আমার Page",orders:[],moderators:[],clients:[],modPayments:[],clientPayments:[],attendance:[],leaves:[],notices:[],templates:defaultTemplates(),demo:false};save();show("home");}
-function backup(){
-  var a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));
-  a.download="order-app-backup.json";a.click();}
-function restore(inp){
-  var f=inp.files[0];if(!f)return;var r=new FileReader();
-  r.onload=function(){try{var d=JSON.parse(r.result);if(d&&d.orders){S=d;ensureData();save();show("home");toast("Backup ফিরিয়ে আনা হয়েছে ✅");}}catch(e){toast("ফাইল ঠিক হয়নি");}};
-  r.readAsText(f);}
-["fPrice","fDelivery","fAdvance"].forEach(function(id){
+    {id:"d1",name:"রহিম ভাই",phone:"01700000001",altPhone:"01900000021",area:"মিরপুর, ঢাকা",address:"বাসা ১০, রোড ৫, মিরপুর",product:"পাঞ্জাবি",price:850,delivery:60,date:t,note:"",status:"new",modId:"dm1"},
+    {id:"d2",name:"করিমা বেগম",phone:"01800000002",altPhone:"",area:"চট্টগ্রাম",address:"আগ্রাবাদ, চট্টগ্রাম",product:"শাড়ি",price:1450,delivery:120,date:y,note:"",status:"sent",modId:"dm1"},
+    {id:"d3",name:"সুমন দাস",phone:"01900000003",altPhone:"",area:"খুলনা",address:"সোনাডাঙ্গা, খুলনা",product:"জুতা",price:990,delivery:60,date:d3,note:"",status:"done",modId:"dm2"},
+    {id:"d4",name:"রহিম ভাই",phone:"01700000001",altPhone:"01900000021",area:"মিরপুর, ঢাকা",address:"বাসা ১০, রোড ৫, মিরপুর",product:"টুপি",price:350,delivery:60,date:t,note:"",status:"done",modId:"dm2"}]};
+  save();show("home");toast("নমুনা হিসাব দেখানো হচ্ছে");
+}
+function clearDemo(){S={shop:"আমার Page",orders:[],moderators:[],demo:false};save();show("home");toast("নমুনা মোছা হয়েছে");}
+["fPrice","fDelivery"].forEach(function(id){
   document.getElementById(id).addEventListener("input",function(){
-    var p=+document.getElementById("fPrice").value||0,d=+document.getElementById("fDelivery").value||0,a=+document.getElementById("fAdvance").value||0;
-    document.getElementById("fDue").textContent="মোট "+taka(p+d)+" • বাকি থাকবে "+taka(Math.max(0,p+d-a));});});
+    var p=+document.getElementById("fPrice").value||0,d=+document.getElementById("fDelivery").value||0;
+    document.getElementById("fTotal").textContent=p?("মোট বিক্রি "+taka(p+d)):"";});});
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
   navigator.serviceWorker.register("sw.js").catch(function(){});}
 try{if(localStorage.getItem(UKEY)==="1")enter();else document.getElementById("lock").classList.remove("hidden");}
