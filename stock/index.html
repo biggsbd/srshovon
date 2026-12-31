@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="দোকানের stock, বিক্রি ও বাকির হিসাব রাখুন নিজের phone-এ। হিসাব এই phone-এই জমা থাকে।" />
+<meta name="theme-color" content="#0b3d2e" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Stock App" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/svg+xml" href="icon.svg" />
+<link rel="apple-touch-icon" href="icon.svg" />
+<title>দোকান Stock App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{color-scheme:light dark;--bg:#f4f7f3;--surface:#fff;--surface-alt:#eaf1ea;--text:#16241d;--dim:#5d7063;--border:#dde6dc;--accent:#0b3d2e;--accent-soft:#e3efe6;--on-accent:#fff;--gold:#e8a317;--gold-soft:#fdf0d3;--green:#178a50;--green-soft:rgba(23,138,80,.12);--red:#c23b2e;--red-soft:rgba(194,59,46,.1);--shadow:0 1px 3px rgba(11,61,46,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1512;--surface:#17211c;--surface-alt:#1e2b24;--text:#eef4ee;--dim:#9db3a4;--border:#2a3a31;--accent:#14532d;--accent-soft:#1d3325;--gold:#f0b53a;--gold-soft:#3a2f12;--green:#3ecf7e;--green-soft:rgba(62,207,126,.14);--red:#ff7a6b;--red-soft:rgba(255,122,107,.14);--shadow:none}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.45}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none;padding:0}
+button,select,input:not([type=checkbox]),textarea{min-height:2.75rem}
+h1,h2,h3{font-family:"Noto Serif Bengali","Hind Siliguri",serif;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:1rem 1rem 8.5rem}
+.dim{color:var(--dim)}.small{font-size:.85rem}.hidden{display:none!important}
+.banner{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;background:var(--gold-soft);border:1px dashed var(--gold);border-radius:1rem;padding:.75rem 1rem;margin-bottom:1rem}
+.banner p{margin:0;flex:1 1 12rem}
+.hero{position:relative;overflow:hidden;background:var(--accent);color:#fff;border-radius:1.5rem;padding:1.5rem}
+.hero::after{content:"";position:absolute;right:-2.5rem;top:-2.5rem;width:10rem;height:10rem;border-radius:50%;border:14px solid rgba(232,163,23,.28)}
+.hero .label{position:relative;margin:0;color:rgba(255,255,255,.82)}
+.hero .amount{position:relative;margin:.15rem 0 0;font-size:2.7rem;line-height:1.15;font-weight:800}
+.hero .sub{position:relative;margin:.4rem 0 0;color:rgba(255,255,255,.88)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:1rem}
+.quick button{background:var(--surface);border:1px solid var(--border);border-radius:1rem;box-shadow:var(--shadow);padding:.85rem .25rem;text-align:center;min-height:5.6rem}
+.quick button:active{transform:scale(.98)}
+.quick .dot{display:flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;margin:0 auto;border-radius:50%;font-size:1.15rem;font-weight:700}
+.quick .qlabel{display:block;margin-top:.4rem;font-size:.85rem;font-weight:600;line-height:1.25}
+section.block{margin-top:1.6rem}
+.block-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.block-head h2{font-size:1.15rem}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-top:.65rem}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:1rem;box-shadow:var(--shadow);padding:.85rem;min-width:0}
+.stat .l{color:var(--dim);font-size:.85rem}.stat .v{font-size:1.25rem;font-weight:700;margin-top:.15rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:1.5rem;box-shadow:var(--shadow);padding:1.25rem;margin-top:.65rem}
+.row{display:flex;align-items:center;gap:.8rem;padding:.8rem 0;border-bottom:1px solid var(--border);width:100%;text-align:left}
+.row:last-child{border-bottom:0}
+.avatar{display:flex;align-items:center;justify-content:center;width:2.7rem;height:2.7rem;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;flex:none}
+.grow{flex:1;min-width:0}.grow .t{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grow .s{display:block;font-size:.8rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amt{text-align:right;font-weight:700;flex:none}.amt .tag{display:block;font-size:.75rem;font-weight:600}
+.warn{color:var(--red);font-weight:700}.ok{color:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:var(--accent);color:var(--on-accent);border-radius:.8rem;padding:.8rem 1.1rem;font-weight:700;text-decoration:none}
+.btn.gold{background:var(--gold);color:#16241d}.btn.soft{background:var(--accent-soft);color:var(--text)}
+.btn.danger{background:var(--red-soft);color:var(--red)}
+.btn-block{width:100%}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0}
+.chip{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:.45rem .9rem;font-weight:600}
+.chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.search{width:100%;padding:.8rem 1rem;border:1px solid var(--border);border-radius:.9rem;background:var(--surface)}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom,0px);z-index:40}
+nav.bottom .inner{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.bottom button{padding:.55rem 0 .65rem;text-align:center;color:var(--dim);font-size:.8rem;font-weight:600}
+nav.bottom button .ic{display:block;font-size:1.25rem;line-height:1.2}
+nav.bottom button.on{color:var(--accent)}
+nav.bottom button.fab .ic{display:flex;align-items:center;justify-content:center;width:3rem;height:3rem;margin:-1.4rem auto 0;border-radius:50%;background:var(--gold);color:#16241d;font-size:1.6rem;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--surface);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:1.4rem 1.4rem 0 0;padding:1.3rem 1.2rem calc(1.3rem + env(safe-area-inset-bottom,0px))}
+.sheet h2{font-size:1.3rem;margin-bottom:.8rem}
+.field{margin:.8rem 0}.field label{display:block;font-size:.9rem;font-weight:600;color:var(--dim);margin-bottom:.35rem}
+.field input,.field select,.field textarea{width:100%;padding:.8rem 1rem;border:1px solid var(--border);border-radius:.8rem;background:var(--bg)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.error{color:var(--red);font-weight:600;min-height:1.3em}
+.sheet .btn-block{margin-top:1rem}
+.menu-btn{display:flex;width:100%;align-items:center;gap:.8rem;padding:1rem;border:1px solid var(--border);border-radius:1rem;margin:.55rem 0;background:var(--surface);font-weight:700;text-align:left}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(2rem);bottom:6rem;background:var(--accent);color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.bars{display:flex;align-items:flex-end;gap:.5rem;height:9rem;margin-top:1rem}
+.bar-col{flex:1;text-align:center;font-size:.72rem;color:var(--dim)}
+.bar-pair{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:7rem}
+.bar{width:.8rem;border-radius:.3rem .3rem 0 0;min-height:2px}
+.lock-screen{position:fixed;inset:0;z-index:100;overflow-y:auto;background:var(--bg);padding:1.2rem 1rem 2rem}
+.lock-card{max-width:30rem;margin:2rem auto 0;background:var(--surface);border:1px solid var(--border);border-radius:1.2rem;padding:1.6rem 1.3rem;box-shadow:var(--shadow);text-align:center}
+.lock-card h1{font-size:2rem;margin:.2rem 0 .4rem}
+.lock-price{font-size:1.6rem;font-weight:700;color:var(--accent);margin:.6rem 0}
+.lock-card p{color:var(--dim);line-height:1.6}
+.lock-card ul{text-align:left;line-height:1.9;margin:1rem auto;max-width:21rem;padding-left:1.2rem}
+.lock-wa{display:block;width:100%;border:0;background:#178a50;color:#fff;font-weight:700;border-radius:.8rem;padding:.9rem 1rem;margin:1rem 0;font-size:1.05rem;cursor:pointer;font-family:inherit}
+.lock-card input{width:100%;padding:.85rem 1rem;border:1px solid var(--border);border-radius:.8rem;font-size:1.05rem;text-align:center;letter-spacing:.08em;background:var(--bg)}
+.lock-open{width:100%;margin-top:.7rem;background:var(--accent);color:var(--on-accent);border:0;border-radius:.8rem;padding:.9rem 1rem;font-size:1.05rem;font-weight:700;cursor:pointer}
+.lock-error{color:var(--red);min-height:1.4em;font-weight:600}
+.lock-field{text-align:left;margin:.8rem 0}
+.lock-field label{display:block;font-weight:600;margin-bottom:.35rem}
+.lock-field input{text-align:left;letter-spacing:normal}
+</style>
+</head>
+<body>
+<div class="lock-screen hidden" id="lockScreen">
+  <div class="lock-card">
+    <div style="font-size:2.6rem" aria-hidden="true">🏪</div>
+    <h1>দোকান Stock App</h1>
+    <p>ছোট দোকানের stock, বিক্রি আর বাকির হিসাব নিজের phone-এই রাখুন।</p>
+    <div class="lock-price">দাম: ৳২০০</div>
+    <ul>
+      <li>কোন পণ্য কতটা আছে, কমে গেলে সতর্কবার্তা</li>
+      <li>বিক্রি, মাল কেনা, বাকি আর টাকা পেলাম</li>
+      <li>খাতা, দিনের ও মাসের রিপোর্ট</li>
+      <li>হিসাব এই phone-এই জমা থাকে, ব্যাকআপ ফাইলও আছে</li>
+    </ul>
+    <p>কিনতে আপনার নাম আর Phone/WhatsApp নম্বর লিখে Order করুন। WhatsApp-এ message যাবে; টাকা পেলে আপনাকে একটি code দেওয়া হবে, সেই code দিলেই app খুলবে।</p>
+    <div class="lock-field"><label for="orderName">আপনার নাম</label><input type="text" id="orderName" placeholder="নাম লিখুন" autocomplete="name" /></div>
+    <div class="lock-field"><label for="orderPhone">Phone/WhatsApp নম্বর</label><input type="tel" id="orderPhone" placeholder="01XXXXXXXXX" autocomplete="tel" inputmode="tel" /></div>
+    <button type="button" class="lock-wa" id="orderBtn">Order করুন</button>
+    <p class="lock-error" id="orderError" role="alert"></p>
+    <p>Code পেয়ে থাকলে এখানে লিখুন:</p>
+    <input type="text" id="lockCode" placeholder="STOCK-XXXXXX" autocomplete="off" autocapitalize="characters" aria-label="Unlock code" />
+    <button type="button" class="lock-open" id="lockOpen">App খুলুন</button>
+    <p class="lock-error" id="lockError" role="alert"></p>
+  </div>
+</div>
+
+<main class="wrap" id="view" aria-live="polite"></main>
+<nav class="bottom" aria-label="মূল মেনু"><div class="inner" id="bottomNav"></div></nav>
+<div id="modalRoot"></div>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="importFile" accept=".json,application/json" class="hidden" aria-label="ব্যাকআপ ফাইল বেছে নিন" />
+<script>
+/* Paid lock: simple code gate. Unlock state stays on this phone only. */
+(function () {
+  var UNLOCK_KEY = "stock-unlock-v1";
+  var HASHES = ["310c347b","26d29920","26ee43d7","43b407bc","4ce0ec4b","306cbf8d","3f4699d3","273b6e24","28d2a514","2bef527a"];
+  function hashCode(s){var h=5381;for(var i=0;i<s.length;i++)h=(((h<<5)+h)+s.charCodeAt(i))>>>0;var o=h.toString(16);while(o.length<8)o="0"+o;return o;}
+  var screen=document.getElementById("lockScreen"),unlocked=false;
+  try{unlocked=localStorage.getItem(UNLOCK_KEY)==="1";}catch(e){}
+  if(unlocked)return;
+  screen.classList.remove("hidden");document.body.style.overflow="hidden";
+  function tryOpen(){
+    var code=String(document.getElementById("lockCode").value||"").toUpperCase().replace(/\s+/g,"");
+    if(HASHES.indexOf(hashCode(code))!==-1){
+      try{localStorage.setItem(UNLOCK_KEY,"1");}catch(e){}
+      screen.classList.add("hidden");document.body.style.overflow="";
+    }else{document.getElementById("lockError").textContent="Code ঠিক হয়নি। আবার দেখে লিখুন।";}
+  }
+  document.getElementById("orderBtn").addEventListener("click",function(){
+    var name=String(document.getElementById("orderName").value||"").trim();
+    var phone=String(document.getElementById("orderPhone").value||"").trim();
+    var err=document.getElementById("orderError");
+    if(!name||!phone){err.textContent="আগে আপনার নাম আর Phone/WhatsApp নম্বর লিখুন।";return;}
+    err.textContent="";
+    var msg="আমি দোকান Stock App কিনতে চাই (৳২০০)\nনাম: "+name+"\nPhone/WhatsApp: "+phone;
+    window.open("https://wa.me/8801411460900?text="+encodeURIComponent(msg),"_blank","noopener");
+  });
+  document.getElementById("lockOpen").addEventListener("click",tryOpen);
+  document.getElementById("lockCode").addEventListener("keydown",function(e){if(e.key==="Enter")tryOpen();});
+})();
+</script>
+<script>
+"use strict";
+var KEY="stock-app-v1";
+var state=load();
+var view="home", stockQuery="", khataQuery="", txnQuery="";
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.products)return s;}catch(e){}return{shop:"",demo:false,products:[],customers:[],txns:[]};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function bn(n){return Number(n||0).toLocaleString("bn-BD",{maximumFractionDigits:2});}
+function taka(n){return "৳"+bn(Math.round(Number(n||0)));}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function monthOf(d){return String(d||"").slice(0,7);}
+function fmtDate(d){try{return new Date(d+"T00:00:00").toLocaleDateString("bn-BD",{day:"numeric",month:"short",year:"numeric"});}catch(e){return d;}}
+function prod(id){return state.products.find(function(p){return p.id===id;});}
+function cust(id){return state.customers.find(function(c){return c.id===id;});}
+function custBalance(id){var b=0;state.txns.forEach(function(t){if(t.customerId!==id)return;if(t.type==="due")b+=t.amount;if(t.type==="sale")b+=(t.dueAmt||0);if(t.type==="payment")b-=t.amount;});return b;}
+function totalDue(){return state.customers.reduce(function(s,c){return s+Math.max(0,custBalance(c.id));},0);}
+function stockValue(){return state.products.reduce(function(s,p){return s+p.qty*p.buy;},0);}
+function lowProducts(){return state.products.filter(function(p){return p.qty<=(p.low==null?5:p.low);});}
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2400);}
+var TYPE={sale:{label:"বিক্রি",icon:"🛒",color:"var(--green)"},purchase:{label:"মাল কিনলাম",icon:"📦",color:"var(--red)"},due:{label:"বাকি দিলাম",icon:"📒",color:"var(--red)"},payment:{label:"টাকা পেলাম",icon:"💵",color:"var(--green)"},income:{label:"আয়",icon:"＋",color:"var(--green)"},expense:{label:"খরচ",icon:"－",color:"var(--red)"}};
+function periodStats(prefix){
+  var sale=0,cash=0,purchase=0,income=0,expense=0,payment=0,profit=0;
+  state.txns.forEach(function(t){
+    if(prefix&&String(t.date).indexOf(prefix)!==0)return;
+    if(t.type==="sale"){sale+=t.amount;cash+=t.amount-(t.dueAmt||0);profit+=(t.profit||0);}
+    if(t.type==="purchase")purchase+=t.amount;
+    if(t.type==="income")income+=t.amount;
+    if(t.type==="expense")expense+=t.amount;
+    if(t.type==="payment")payment+=t.amount;
+  });
+  return{sale:sale,cash:cash,purchase:purchase,income:income,expense:expense,payment:payment,profit:profit};
+}
+function txnTitle(t){
+  var p=t.productId?prod(t.productId):null,c=t.customerId?cust(t.customerId):null;
+  var base=TYPE[t.type].label;
+  if(p)base+=" — "+p.name+(t.qty?" ("+bn(t.qty)+" "+esc(p.unit||"")+")":"");
+  else if(c)base+=" — "+c.name;
+  else if(t.cat)base+=" — "+t.cat;
+  if(t.type==="sale"&&t.dueAmt)base+=" (বাকি "+taka(t.dueAmt)+")";
+  return base;
+}
+function txnRow(t){
+  return '<div class="row"><div class="avatar">'+TYPE[t.type].icon+'</div><div class="grow"><span class="t">'+esc(txnTitle(t))+'</span><span class="s">'+fmtDate(t.date)+(t.note?" • "+esc(t.note):"")+'</span></div><div class="amt" style="color:'+TYPE[t.type].color+'">'+taka(t.amount)+'</div></div>';
+}
+function demoBanner(){
+  if(!state.demo)return "";
+  return '<div class="banner"><p><b>নমুনা হিসাব</b> দেখছেন। এটা আসল হিসাব নয়।</p><button class="btn gold" onclick="clearDemo()">নমুনা মুছুন</button></div>';
+}
+function render(){
+  var v=document.getElementById("view");
+  if(view==="home")v.innerHTML=homeHTML();
+  else if(view==="stock")v.innerHTML=stockHTML();
+  else if(view==="khata")v.innerHTML=khataHTML();
+  else if(view==="report")v.innerHTML=reportHTML();
+  else v.innerHTML=moreHTML();
+  renderNav();window.scrollTo(0,0);
+}
+function renderNav(){
+  var items=[["home","🏠","হোম"],["stock","📦","Stock"],["add","＋",""],["khata","📒","খাতা"],["report","📊","রিপোর্ট"]];
+  document.getElementById("bottomNav").innerHTML=items.map(function(i){
+    if(i[0]==="add")return '<button class="fab" onclick="openAddMenu()" aria-label="নতুন হিসাব"><span class="ic">＋</span></button>';
+    return '<button class="'+(view===i[0]?"on":"")+'" onclick="go(\''+i[0]+'\')"><span class="ic">'+i[1]+'</span>'+i[2]+'</button>';
+  }).join("");
+}
+function go(v){view=v;render();}
+function homeHTML(){
+  var d=periodStats(today()),m=periodStats(monthOf(today())),low=lowProducts();
+  var recent=state.txns.slice().sort(function(a,b){return b.date<a.date?-1:1;}).slice(0,6);
+  var empty=!state.products.length&&!state.txns.length;
+  var h=demoBanner();
+  h+='<div class="hero"><p class="label">'+esc(state.shop||"আমার দোকান")+' — মোট বাকি পাওনা</p><p class="amount">'+taka(totalDue())+'</p><p class="sub">Stock-এ মাল আছে '+taka(stockValue())+' • পণ্য '+bn(state.products.length)+'টি</p></div>';
+  h+='<div class="quick">'
+    +'<button onclick="openForm(\'sale\')"><span class="dot" style="background:var(--green-soft)">🛒</span><span class="qlabel">বিক্রি</span></button>'
+    +'<button onclick="openForm(\'purchase\')"><span class="dot" style="background:var(--gold-soft)">📦</span><span class="qlabel">মাল কিনলাম</span></button>'
+    +'<button onclick="openForm(\'due\')"><span class="dot" style="background:var(--red-soft)">📒</span><span class="qlabel">বাকি দিলাম</span></button>'
+    +'<button onclick="openForm(\'payment\')"><span class="dot" style="background:var(--green-soft)">💵</span><span class="qlabel">টাকা পেলাম</span></button></div>';
+  if(empty){
+    h+='<section class="block"><div class="card"><h2>শুরু করুন</h2><p class="dim">প্রথমে পণ্য যোগ করুন, তারপর বিক্রি আর বাকির হিসাব রাখুন। হিসাব এই phone-এই জমা থাকবে।</p>'
+      +'<button class="btn btn-block" onclick="openProductForm()">＋ পণ্য যোগ করুন</button>'
+      +'<button class="btn soft btn-block" style="margin-top:.6rem" onclick="loadDemo()">নমুনা হিসাব দেখুন</button>'
+      +'<button class="btn soft btn-block" style="margin-top:.6rem" onclick="document.getElementById(\'importFile\').click()">ব্যাকআপ ফাইল খুলুন</button></div></section>';
+  }
+  if(low.length){
+    h+='<section class="block"><div class="block-head"><h2>⚠️ Stock কমে গেছে</h2></div><div class="card">'
+      +low.map(function(p){return '<div class="row"><div class="grow"><span class="t">'+esc(p.name)+'</span><span class="s">আর মাত্র '+bn(p.qty)+' '+esc(p.unit||"")+' আছে</span></div><button class="btn soft" onclick="openForm(\'purchase\',\''+p.id+'\')">মাল কিনুন</button></div>';}).join("")
+      +'</div></section>';
+  }
+  h+='<section class="block"><div class="block-head"><h2>আজকের হিসাব</h2></div><div class="stats">'
+    +stat("আজ বিক্রি",taka(d.sale))+stat("আজ নগদ পেলাম",taka(d.cash+d.payment))
+    +stat("আজ মাল কেনা",taka(d.purchase))+stat("আজ খরচ",taka(d.expense))+'</div></section>';
+  h+='<section class="block"><div class="block-head"><h2>এই মাসে</h2></div><div class="stats">'
+    +stat("মাসের বিক্রি",taka(m.sale))+stat("মাসের লাভ (আনুমানিক)",taka(m.profit))
+    +stat("মাসের আয়",taka(m.income))+stat("মাসের খরচ",taka(m.expense))+'</div></section>';
+  if(recent.length)h+='<section class="block"><div class="block-head"><h2>শেষ লেনদেন</h2></div><div class="card">'+recent.map(txnRow).join("")+'</div></section>';
+  h+='<section class="block"><button class="btn soft btn-block" onclick="go(\'more\')">⚙️ দোকানের নাম, ব্যাকআপ ও আরো</button></section>';
+  return h;
+}
+function stat(l,v){return '<div class="stat"><div class="l">'+l+'</div><div class="v">'+v+'</div></div>';}
+function stockHTML(){
+  var q=stockQuery.trim().toLowerCase();
+  var list=state.products.filter(function(p){return !q||p.name.toLowerCase().indexOf(q)>-1;})
+    .sort(function(a,b){return a.qty-b.qty;});
+  var h=demoBanner()+'<h1>📦 Stock</h1><p class="dim">মোট মালের দাম (কেনা দামে) '+taka(stockValue())+'</p>'
+    +'<input class="search" placeholder="পণ্য খুঁজুন…" value="'+esc(stockQuery)+'" oninput="stockQuery=this.value;renderKeep(this)" />'
+    +'<button class="btn btn-block" style="margin-top:.7rem" onclick="openProductForm()">＋ নতুন পণ্য যোগ করুন</button>';
+  if(!list.length)h+='<div class="card"><p class="dim">কোনো পণ্য নেই। উপরের button দিয়ে পণ্য যোগ করুন।</p></div>';
+  else h+='<section class="block"><div class="card">'+list.map(function(p){
+    var low=p.qty<=(p.low==null?5:p.low);
+    return '<div class="row"><div class="avatar">📦</div><div class="grow"><span class="t">'+esc(p.name)+'</span><span class="s">কেনা '+taka(p.buy)+' • বিক্রি '+taka(p.sell)+' / '+esc(p.unit||"টি")+'</span></div>'
+      +'<div class="amt '+(low?"warn":"ok")+'">'+bn(p.qty)+' '+esc(p.unit||"")+(low?'<span class="tag">⚠️ কম আছে</span>':"")+'</div></div>'
+      +'<div class="chips"><button class="chip" onclick="openForm(\'sale\',\''+p.id+'\')">🛒 বিক্রি</button><button class="chip" onclick="openForm(\'purchase\',\''+p.id+'\')">📦 মাল কিনলাম</button><button class="chip" onclick="openProductForm(\''+p.id+'\')">✏️ বদলান</button></div>';
+  }).join("")+'</div></section>';
+  return h;
+}
+function khataHTML(){
+  var q=khataQuery.trim().toLowerCase();
+  var list=state.customers.filter(function(c){return !q||c.name.toLowerCase().indexOf(q)>-1||(c.phone||"").indexOf(q)>-1;})
+    .sort(function(a,b){return custBalance(b.id)-custBalance(a.id);});
+  var h=demoBanner()+'<h1>📒 বাকি খাতা</h1><p class="dim">মোট বাকি পাওনা '+taka(totalDue())+'</p>'
+    +'<input class="search" placeholder="নাম বা নম্বর খুঁজুন…" value="'+esc(khataQuery)+'" oninput="khataQuery=this.value;renderKeep(this)" />'
+    +'<div class="grid2" style="margin-top:.7rem"><button class="btn" onclick="openForm(\'due\')">📒 বাকি দিলাম</button><button class="btn gold" onclick="openForm(\'payment\')">💵 টাকা পেলাম</button></div>';
+  if(!list.length)h+='<div class="card"><p class="dim">খাতায় কেউ নেই। বাকি দিলে নাম এখানে আসবে।</p></div>';
+  else h+='<section class="block"><div class="card">'+list.map(function(c){
+    var b=custBalance(c.id);
+    return '<button class="row" onclick="openCustomer(\''+c.id+'\')"><div class="avatar">'+esc(c.name.slice(0,1))+'</div><div class="grow"><span class="t">'+esc(c.name)+'</span><span class="s">'+esc(c.phone||"নম্বর নেই")+'</span></div><div class="amt '+(b>0?"warn":"ok")+'">'+taka(b)+'<span class="tag">'+(b>0?"বাকি আছে":"পরিষ্কার")+'</span></div></button>';
+  }).join("")+'</div></section>';
+  return h;
+}
+function reportHTML(){
+  var m=periodStats(monthOf(today())),d=periodStats(today());
+  var months=[];for(var i=5;i>=0;i--){var dt=new Date();dt.setMonth(dt.getMonth()-i);months.push(dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0"));}
+  var max=1;months.forEach(function(mo){var s=periodStats(mo);max=Math.max(max,s.sale,s.purchase+s.expense);});
+  var q=txnQuery.trim().toLowerCase();
+  var txns=state.txns.slice().sort(function(a,b){return b.date<a.date?-1:1;})
+    .filter(function(t){return !q||txnTitle(t).toLowerCase().indexOf(q)>-1;}).slice(0,50);
+  var h=demoBanner()+'<h1>📊 রিপোর্ট</h1>'
+    +'<section class="block"><div class="block-head"><h2>আজ</h2></div><div class="stats">'
+    +stat("বিক্রি",taka(d.sale))+stat("লাভ (আনুমানিক)",taka(d.profit))+stat("মাল কেনা",taka(d.purchase))+stat("খরচ",taka(d.expense))+'</div></section>'
+    +'<section class="block"><div class="block-head"><h2>এই মাসে</h2></div><div class="stats">'
+    +stat("বিক্রি",taka(m.sale))+stat("লাভ (আনুমানিক)",taka(m.profit))+stat("আয়",taka(m.income))+stat("খরচ",taka(m.expense))
+    +stat("মাল কেনা",taka(m.purchase))+stat("বাকি পাওনা",taka(totalDue()))+'</div></section>'
+    +'<section class="block"><div class="block-head"><h2>শেষ ৬ মাস</h2></div><div class="card"><div class="bars">'
+    +months.map(function(mo){var s=periodStats(mo);var lbl=new Date(mo+"-01T00:00:00").toLocaleDateString("bn-BD",{month:"short"});
+      return '<div class="bar-col"><div class="bar-pair"><div class="bar" style="height:'+Math.round(s.sale/max*100)+'%;background:var(--green)"></div><div class="bar" style="height:'+Math.round((s.purchase+s.expense)/max*100)+'%;background:var(--red)"></div></div>'+lbl+'</div>';}).join("")
+    +'</div><p class="small dim">সবুজ = বিক্রি, লাল = মাল কেনা + খরচ</p></div></section>'
+    +'<section class="block"><div class="block-head"><h2>লেনদেন</h2></div>'
+    +'<input class="search" placeholder="লেনদেন খুঁজুন…" value="'+esc(txnQuery)+'" oninput="txnQuery=this.value;renderKeep(this)" />'
+    +'<div class="card">'+(txns.length?txns.map(txnRow).join(""):'<p class="dim">কোনো লেনদেন নেই।</p>')+'</div></section>';
+  return h;
+}
+function moreHTML(){
+  return demoBanner()+'<h1>⚙️ আরো</h1>'
+    +'<section class="block"><div class="card"><div class="field"><label>দোকানের নাম</label><input id="shopName" value="'+esc(state.shop)+'" placeholder="যেমন: আলম স্টোর" /></div>'
+    +'<button class="btn btn-block" onclick="saveShop()">নাম save করুন</button></div></section>'
+    +'<section class="block"><div class="block-head"><h2>ব্যাকআপ</h2></div><div class="card">'
+    +'<p class="dim">হিসাব এই phone-এই থাকে। মাঝে মাঝে ব্যাকআপ ফাইল নামিয়ে রাখুন, phone বদলালে কাজে লাগবে।</p>'
+    +'<button class="btn btn-block" onclick="downloadBackup()">⬇️ ব্যাকআপ ডাউনলোড</button>'
+    +'<button class="btn soft btn-block" style="margin-top:.6rem" onclick="document.getElementById(\'importFile\').click()">ব্যাকআপ ফাইল খুলুন</button>'
+    +'<button class="btn soft btn-block" style="margin-top:.6rem" onclick="copySummary()">মাসের সারাংশ কপি করুন</button></div></section>'
+    +'<section class="block"><div class="card"><p class="dim">Chrome-এর ⋮ menu থেকে <b>Install app</b> বা <b>Add to Home screen</b> বেছে নিলে home screen-এ icon আসবে। Internet ছাড়াও চলবে।</p>'
+    +(state.demo?'<button class="btn danger btn-block" onclick="clearDemo()">নমুনা হিসাব মুছুন</button>'
+      :'<button class="btn soft btn-block" onclick="loadDemo()">নমুনা হিসাব দেখুন</button>')
+    +'</div></section>';
+}
+function renderKeep(input){var v=input.value,pos=input.selectionStart;render();var n=document.querySelector(".search");if(n){n.focus();n.value=v;try{n.setSelectionRange(pos,pos);}catch(e){}}}
+</script>
+<script>
+function openSheet(html){document.getElementById("modalRoot").innerHTML='<div class="overlay" onclick="if(event.target===this)closeSheet()"><div class="sheet">'+html+'</div></div>';}
+function closeSheet(){document.getElementById("modalRoot").innerHTML="";}
+function openAddMenu(){
+  openSheet('<h2>নতুন হিসাব</h2>'
+    +'<button class="menu-btn" onclick="openForm(\'sale\')">🛒 বিক্রি</button>'
+    +'<button class="menu-btn" onclick="openForm(\'purchase\')">📦 মাল কিনলাম</button>'
+    +'<button class="menu-btn" onclick="openForm(\'due\')">📒 বাকি দিলাম</button>'
+    +'<button class="menu-btn" onclick="openForm(\'payment\')">💵 টাকা পেলাম</button>'
+    +'<button class="menu-btn" onclick="openForm(\'income\')">＋ আয়</button>'
+    +'<button class="menu-btn" onclick="openForm(\'expense\')">－ খরচ</button>'
+    +'<button class="menu-btn" onclick="openProductForm()">🏷️ নতুন পণ্য</button>');
+}
+function productOptions(sel){return state.products.map(function(p){return '<option value="'+p.id+'"'+(p.id===sel?" selected":"")+'>'+esc(p.name)+' (আছে '+bn(p.qty)+' '+esc(p.unit||"")+')</option>';}).join("");}
+function customerOptions(sel){return '<option value="">— বেছে নিন —</option>'+state.customers.map(function(c){return '<option value="'+c.id+'"'+(c.id===sel?" selected":"")+'>'+esc(c.name)+'</option>';}).join("");}
+function openForm(type,presetId){
+  var titles={sale:"🛒 বিক্রি",purchase:"📦 মাল কিনলাম",due:"📒 বাকি দিলাম",payment:"💵 টাকা পেলাম",income:"＋ আয়",expense:"－ খরচ"};
+  var h='<h2>'+titles[type]+'</h2>';
+  if((type==="sale"||type==="purchase")&&!state.products.length){
+    h+='<p class="dim">আগে পণ্য যোগ করুন।</p><button class="btn btn-block" onclick="openProductForm()">＋ পণ্য যোগ করুন</button>';
+    openSheet(h);return;
+  }
+  if(type==="sale"||type==="purchase"){
+    h+='<div class="field"><label>পণ্য</label><select id="fProduct" onchange="syncAmount(\''+type+'\')">'+productOptions(presetId)+'</select></div>'
+      +'<div class="grid2"><div class="field"><label>পরিমাণ</label><input id="fQty" type="number" inputmode="decimal" min="0" step="any" value="1" oninput="syncAmount(\''+type+'\')" /></div>'
+      +'<div class="field"><label>'+(type==="sale"?"মোট বিক্রির টাকা":"মোট কেনার টাকা")+'</label><input id="fAmount" type="number" inputmode="decimal" min="0" step="any" /></div></div>';
+  }
+  if(type==="sale"){
+    h+='<div class="field"><label>টাকা কীভাবে পেলেন?</label><select id="fPayMode" onchange="document.getElementById(\'dueFields\').classList.toggle(\'hidden\',this.value!==\'due\')"><option value="cash">নগদ টাকা পেয়েছি</option><option value="due">বাকি রেখেছি</option></select></div>'
+      +'<div id="dueFields" class="hidden">'+customerFields()+'</div>';
+  }
+  if(type==="due"||type==="payment")h+=customerFields(presetId);
+  if(type==="income"||type==="expense"){
+    var cats=type==="income"?["বিক্রি","সার্ভিস","কমিশন","অন্যান্য"]:["ভাড়া","বিদ্যুৎ বিল","যাতায়াত","মোবাইল / ইন্টারনেট","বেতন","বাজার","অন্যান্য"];
+    h+='<div class="field"><label>খাত</label><select id="fCat">'+cats.map(function(c){return '<option>'+c+'</option>';}).join("")+'</select></div>';
+  }
+  if(type!=="sale"&&type!=="purchase")
+    h+='<div class="field"><label>টাকার পরিমাণ</label><input id="fAmount" type="number" inputmode="decimal" min="0" step="any" placeholder="যেমন: ৫০০" /></div>';
+  h+='<div class="grid2"><div class="field"><label>তারিখ</label><input id="fDate" type="date" value="'+today()+'" /></div>'
+    +'<div class="field"><label>নোট (ইচ্ছা হলে)</label><input id="fNote" type="text" placeholder="ছোট করে লিখুন" /></div></div>'
+    +'<p class="error" id="fError"></p>'
+    +'<button class="btn btn-block" onclick="submitForm(\''+type+'\')">হিসাব যোগ করুন</button>';
+  openSheet(h);
+  if(type==="sale"||type==="purchase")syncAmount(type);
+}
+function customerFields(sel){
+  return '<div class="field"><label>কার নামে হিসাব?</label><select id="fCustomer">'+customerOptions(sel)+'</select></div>'
+    +'<div class="grid2"><div class="field"><label>নতুন নাম (খাতায় না থাকলে)</label><input id="fNewName" type="text" placeholder="নাম লিখুন" /></div>'
+    +'<div class="field"><label>মোবাইল নম্বর</label><input id="fNewPhone" type="tel" inputmode="tel" placeholder="01XXXXXXXXX" /></div></div>';
+}
+function syncAmount(type){
+  var p=prod(document.getElementById("fProduct").value);if(!p)return;
+  var qty=parseFloat(document.getElementById("fQty").value)||0;
+  document.getElementById("fAmount").value=Math.round(qty*(type==="sale"?p.sell:p.buy));
+}
+function resolveCustomer(){
+  var sel=document.getElementById("fCustomer"),name=(document.getElementById("fNewName").value||"").trim();
+  if(name){
+    var ex=state.customers.find(function(c){return c.name.toLowerCase()===name.toLowerCase();});
+    if(ex)return ex.id;
+    var c={id:uid(),name:name,phone:(document.getElementById("fNewPhone").value||"").trim()};
+    state.customers.push(c);return c.id;
+  }
+  return sel?sel.value:"";
+}
+function submitForm(type){
+  var err=document.getElementById("fError");
+  var amount=parseFloat(document.getElementById("fAmount").value);
+  var date=document.getElementById("fDate").value||today();
+  var note=(document.getElementById("fNote").value||"").trim();
+  if(!amount||amount<=0){err.textContent="টাকার পরিমাণ ঠিক করে লিখুন।";return;}
+  var t={id:uid(),type:type,date:date,amount:amount,note:note};
+  if(type==="sale"||type==="purchase"){
+    var p=prod(document.getElementById("fProduct").value);
+    var qty=parseFloat(document.getElementById("fQty").value);
+    if(!p||!qty||qty<=0){err.textContent="পণ্য আর পরিমাণ ঠিক করে লিখুন।";return;}
+    if(type==="sale"&&qty>p.qty){err.textContent="Stock-এ মাত্র "+bn(p.qty)+" "+(p.unit||"")+" আছে।";return;}
+    t.productId=p.id;t.qty=qty;
+    if(type==="sale"){p.qty-=qty;t.profit=amount-qty*p.buy;
+      if(document.getElementById("fPayMode").value==="due"){
+        var cid=resolveCustomer();
+        if(!cid){err.textContent="কার নামে বাকি, সেটা লিখুন।";return;}
+        t.customerId=cid;t.dueAmt=amount;
+      }
+    }else{p.qty+=qty;if(qty>0)p.buy=Math.round(amount/qty*100)/100;}
+  }
+  if(type==="due"||type==="payment"){
+    var cid2=resolveCustomer();
+    if(!cid2){err.textContent="কার নামে হিসাব, সেটা লিখুন।";return;}
+    t.customerId=cid2;
+  }
+  if(type==="income"||type==="expense")t.cat=document.getElementById("fCat").value;
+  state.txns.push(t);save();closeSheet();render();toast("হিসাব যোগ হয়েছে ✅");
+}
+function openProductForm(id){
+  var p=id?prod(id):null;
+  openSheet('<h2>'+(p?"পণ্য বদলান":"🏷️ নতুন পণ্য")+'</h2>'
+    +'<div class="field"><label>পণ্যের নাম</label><input id="pName" value="'+esc(p?p.name:"")+'" placeholder="যেমন: চাল ৫ কেজি" /></div>'
+    +'<div class="grid2"><div class="field"><label>এখন কতটা আছে</label><input id="pQty" type="number" inputmode="decimal" step="any" value="'+(p?p.qty:0)+'" /></div>'
+    +'<div class="field"><label>একক</label><input id="pUnit" value="'+esc(p?p.unit:"টি")+'" placeholder="টি / কেজি / প্যাকেট" /></div></div>'
+    +'<div class="grid2"><div class="field"><label>কেনা দাম (প্রতি একক)</label><input id="pBuy" type="number" inputmode="decimal" step="any" value="'+(p?p.buy:"")+'" /></div>'
+    +'<div class="field"><label>বিক্রির দাম (প্রতি একক)</label><input id="pSell" type="number" inputmode="decimal" step="any" value="'+(p?p.sell:"")+'" /></div></div>'
+    +'<div class="field"><label>কতটা কমলে সতর্কবার্তা দেখাবে</label><input id="pLow" type="number" inputmode="decimal" step="any" value="'+(p?(p.low==null?5:p.low):5)+'" /></div>'
+    +'<p class="error" id="pError"></p>'
+    +'<button class="btn btn-block" onclick="submitProduct(\''+(id||"")+'\')">'+(p?"Save করুন":"পণ্য যোগ করুন")+'</button>'
+    +(p?'<button class="btn danger btn-block" style="margin-top:.6rem" onclick="deleteProduct(\''+p.id+'\')">পণ্য মুছুন</button>':""));
+}
+function submitProduct(id){
+  var name=(document.getElementById("pName").value||"").trim();
+  if(!name){document.getElementById("pError").textContent="পণ্যের নাম লিখুন।";return;}
+  var data={name:name,qty:parseFloat(document.getElementById("pQty").value)||0,
+    unit:(document.getElementById("pUnit").value||"টি").trim()||"টি",
+    buy:parseFloat(document.getElementById("pBuy").value)||0,
+    sell:parseFloat(document.getElementById("pSell").value)||0,
+    low:parseFloat(document.getElementById("pLow").value)||0};
+  if(id){Object.assign(prod(id),data);}else{data.id=uid();state.products.push(data);}
+  save();closeSheet();render();toast("পণ্য save হয়েছে ✅");
+}
+function deleteProduct(id){
+  if(!confirm("এই পণ্য মুছে ফেলবেন? পুরোনো লেনদেন থেকে যাবে।"))return;
+  state.products=state.products.filter(function(p){return p.id!==id;});
+  save();closeSheet();render();toast("পণ্য মোছা হয়েছে");
+}
+function openCustomer(id){
+  var c=cust(id);if(!c)return;var b=custBalance(id);
+  var hist=state.txns.filter(function(t){return t.customerId===id;}).sort(function(a,b2){return b2.date<a.date?-1:1;});
+  var phone=(c.phone||"").replace(/[^0-9]/g,"");
+  var wa=phone?("https://wa.me/"+(phone.indexOf("880")===0?phone:"88"+phone)+"?text="+encodeURIComponent("আসসালামু আলাইকুম/নমস্কার, "+c.name+"। আপনার বাকি আছে "+taka(b)+"। সময় করে দিয়ে দিলে উপকার হয়। ধন্যবাদ।")):"";
+  openSheet('<h2>'+esc(c.name)+'</h2><p class="dim">'+esc(c.phone||"নম্বর নেই")+'</p>'
+    +'<div class="hero" style="margin-top:.8rem"><p class="label">বাকি পাওনা</p><p class="amount">'+taka(b)+'</p></div>'
+    +'<div class="grid2" style="margin-top:.8rem">'
+    +(phone?'<a class="btn soft" href="tel:'+esc(phone)+'">📞 কল করুন</a>':"")
+    +(wa?'<a class="btn" href="'+wa+'" target="_blank" rel="noopener">WhatsApp-এ তাগাদা</a>':"")+'</div>'
+    +'<div class="grid2" style="margin-top:.6rem"><button class="btn" onclick="openForm(\'due\',\''+id+'\')">📒 বাকি দিলাম</button>'
+    +'<button class="btn gold" onclick="openForm(\'payment\',\''+id+'\')">💵 টাকা পেলাম</button></div>'
+    +'<section class="block"><div class="block-head"><h2>হিসাবের ইতিহাস</h2></div><div class="card">'
+    +(hist.length?hist.map(txnRow).join(""):'<p class="dim">কোনো হিসাব নেই।</p>')+'</div></section>');
+}
+function saveShop(){state.shop=(document.getElementById("shopName").value||"").trim();save();render();toast("দোকানের নাম save হয়েছে ✅");}
+function downloadBackup(){
+  var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="stock-app-backup-"+today()+".json";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);toast("ব্যাকআপ ফাইল নামছে");
+}
+document.getElementById("importFile").addEventListener("change",function(e){
+  var f=e.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{var s=JSON.parse(r.result);
+      if(!s||!Array.isArray(s.products)||!Array.isArray(s.txns))throw new Error("bad");
+      if(!confirm("ব্যাকআপ ফাইলের হিসাব বসালে এখনকার হিসাব বদলে যাবে। বসাবেন?"))return;
+      state=s;save();render();toast("ব্যাকআপ বসানো হয়েছে ✅");
+    }catch(err){toast("ফাইলটা ঠিক নয়");}
+    e.target.value="";
+  };
+  r.readAsText(f);
+});
+function copySummary(){
+  var m=periodStats(monthOf(today()));
+  var txt=(state.shop||"আমার দোকান")+" — এই মাসের সারাংশ\nবিক্রি: "+taka(m.sale)+"\nলাভ (আনুমানিক): "+taka(m.profit)
+    +"\nমাল কেনা: "+taka(m.purchase)+"\nআয়: "+taka(m.income)+"\nখরচ: "+taka(m.expense)
+    +"\nবাকি পাওনা: "+taka(totalDue())+"\nStock-এ মাল: "+taka(stockValue());
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast("সারাংশ কপি হয়েছে ✅");});
+  else toast("কপি করা গেল না");
+}
+function loadDemo(){
+  if(state.txns.length&&!confirm("নমুনা দেখালে এখনকার হিসাব বদলে যাবে। আগে ব্যাকআপ নিন। দেখাবেন?"))return;
+  var t=today(),mo=monthOf(t);
+  var p1={id:"d1",name:"চাল ৫ কেজি",qty:18,unit:"বস্তা",buy:320,sell:360,low:5};
+  var p2={id:"d2",name:"তেল ১ লিটার",qty:3,unit:"বোতল",buy:165,sell:185,low:6};
+  var p3={id:"d3",name:"চিনি ১ কেজি",qty:25,unit:"প্যাকেট",buy:118,sell:130,low:5};
+  var c1={id:"dc1",name:"করিম মিয়া",phone:"01700000000"};
+  var c2={id:"dc2",name:"রহিমা বেগম",phone:"01800000000"};
+  state={shop:"নমুনা স্টোর",demo:true,products:[p1,p2,p3],customers:[c1,c2],txns:[
+    {id:"dt1",type:"purchase",date:mo+"-02",amount:6400,productId:"d1",qty:20},
+    {id:"dt2",type:"sale",date:t,amount:720,productId:"d1",qty:2,profit:80},
+    {id:"dt3",type:"sale",date:t,amount:370,productId:"d2",qty:2,profit:40,customerId:"dc1",dueAmt:370},
+    {id:"dt4",type:"due",date:mo+"-10",amount:500,customerId:"dc2"},
+    {id:"dt5",type:"payment",date:t,amount:200,customerId:"dc2"},
+    {id:"dt6",type:"expense",date:mo+"-05",amount:300,cat:"বিদ্যুৎ বিল"},
+    {id:"dt7",type:"income",date:mo+"-08",amount:150,cat:"কমিশন"}
+  ]};
+  save();view="home";render();toast("নমুনা হিসাব দেখছেন");
+}
+function clearDemo(){
+  if(!confirm("নমুনা হিসাব মুছে খালি থেকে শুরু করবেন?"))return;
+  state={shop:"",demo:false,products:[],customers:[],txns:[]};
+  save();view="home";render();toast("নমুনা মোছা হয়েছে");
+}
+render();
+/* Private visit counter: only a number +1, no personal data, count never shown. */
+try{fetch("https://abacus.jasoncameron.dev/hit/srshovon-stock-8618k4/visits",{mode:"no-cors"}).catch(function(){});}catch(e){}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
+</script>
+</body>
+</html>

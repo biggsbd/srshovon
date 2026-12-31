@@ -1,0 +1,1 @@
+{"background_color":"#f4f7f3","description":"দোকানের stock, বিক্রি ও বাকির হিসাব রাখুন নিজের phone-এ। হিসাব এই phone-এই জমা থাকে।","display":"standalone","icons":[{"purpose":"any","sizes":"any","src":"icon.svg","type":"image/svg+xml"}],"lang":"bn","name":"দোকান Stock App","scope":"./","short_name":"Stock App","start_url":"./","theme_color":"#0b3d2e"}
