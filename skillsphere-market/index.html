@@ -302,7 +302,8 @@ function sbErr(e){
   if (/gigs_price_check/i.test(m)) return bn?"দাম ০-এর বেশি দিন":"Price must be more than 0";
   if (/gigs_delivery_days_check/i.test(m)) return bn?"Delivery ১ থেকে ৯০ দিনের মধ্যে দিন":"Delivery must be 1 to 90 days";
   if (/check constraint|23514/i.test(m)) return bn?"কিছু তথ্য ঠিক হয়নি — নাম, বিবরণ আর দাম আবার দেখুন":"Some details are not valid — check title, description and price";
-  if (/row-level security|permission|policy/i.test(m)) return S.lang==="bn" ? "অনুমতি নেই — ঠিক role-এ login আছেন কিনা দেখুন" : "Not allowed — check you are logged in with the right role";
+  if (/infinite recursion|42P17/i.test(m)) return S.lang==="bn" ? "Message-এর server setting ঠিক করা বাকি — Admin-কে 006 file Run করতে বলুন" : "Message server setting pending — ask Admin to run file 006";
+  if (/row-level security|permission|policy/i.test(m)) return S.lang==="bn" ? "এই কাজটা এখন করা যাচ্ছে না — Login ঠিক আছে কিনা দেখে আবার চেষ্টা করুন" : "Not allowed — check login and try again";
   return m || (S.lang==="bn" ? "Server-এ সমস্যা হয়েছে" : "Server error");
 }
 function validJob(title,desc,budget){ const bn=S.lang==="bn";
@@ -520,10 +521,9 @@ async function sbOpenChat(convId){
 }
 async function sbSendText(convId, text){
   const r = await SB.client.from("messages")
-    .insert({ conversation_id:convId, sender_id:SB.user.id, body:text })
-    .select().single();
+    .insert({ conversation_id:convId, sender_id:SB.user.id, body:text });
   if (r.error) throw r.error;
-  return r.data;
+  return { conversation_id:convId, body:text };
 }
 async function sbStartConversation(otherId, otherName, firstText){
   if (!SB.on) return false;
@@ -550,10 +550,12 @@ async function sbStartConversation(otherId, otherName, firstText){
       if (theirs.data && theirs.data.length) convId = theirs.data[0].conversation_id;
     }
     if (!convId) {
+      convId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+        : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function(c){
+            const r = Math.random()*16|0; return (c==="x"?r:(r&0x3|0x8)).toString(16); });
       const conv = await SB.client.from("conversations")
-        .insert({ created_by:SB.user.id }).select().single();
+        .insert({ id:convId, created_by:SB.user.id });
       if (conv.error) throw conv.error;
-      convId = conv.data.id;
       const mem = await SB.client.from("conversation_members").insert([
         { conversation_id:convId, user_id:SB.user.id },
         { conversation_id:convId, user_id:otherId } ]);
@@ -1169,6 +1171,7 @@ function vJobs(){
 function vJobDetail(){
  const j=S.jobs.find(x=>x.id===view.id); if(!j) return `<div class="wrap"><div class="empty">${t("noData")}</div></div>`;
  const st=jobStatus(j), mine=myProposals().find(p=>p.jobId===j.id&&p.status!=="Withdrawn");
+ const ownJob=!!(j.mine||(SB.on&&SB.user&&j.clientId===SB.user.id));
  const props=proposalsFor(j.id);
  return `<div class="wrap"><section class="blk">
  <button class="btn ghost sm" data-act="go" data-v="jobs">${t("back")}</button>
@@ -1188,10 +1191,11 @@ function vJobDetail(){
    <div class="kv"><span>${t("proposals")}</span><b>${props.length}</b></div>
   </div>
   <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
-   ${st==="Open"?(mine?`<span class="badge green" style="padding:10px 14px">✓ ${t("dupProposal")}</span>`
+   ${ownJob?`<span class="badge" style="padding:10px 14px">👑 ${S.lang==="bn"?"এটা আপনার নিজের কাজ":"This is your own job"}</span>`
+     :st==="Open"?(mine?`<span class="badge green" style="padding:10px 14px">✓ ${t("dupProposal")}</span>`
      :`<button class="btn" data-act="proposalForm" data-id="${j.id}">📝 ${t("apply")}</button>`):`<span class="badge red" style="padding:10px 14px">${t("closed")}</span>`}
    <button class="btn ghost" data-act="saveJob" data-id="${j.id}">${S.savedJobs.includes(j.id)?"🔖 "+t("saved"):"🔖 "+t("save")}</button>
-   ${j.clientId&&!j.mine?`<button class="btn outline" data-act="msgClient" data-id="${j.id}">💬 ${S.lang==="bn"?"Client-কে Message":"Message client"}</button>`:""}
+   ${j.clientId&&!ownJob?`<button class="btn outline" data-act="msgClient" data-id="${j.id}">💬 ${S.lang==="bn"?"Client-কে Message":"Message client"}</button>`:""}
    <button class="btn outline" data-act="reportJob" data-id="${j.id}">🚩 ${t("report")}</button>
   </div></div>
  ${S.role!=="freelancer"?`<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px">${t("proposalsFor")}</h3>
@@ -1630,7 +1634,7 @@ document.addEventListener("click",e=>{
  else if(act==="catGigs"){ gigFilter.cat=gigFilter.cat===id?"":id; go("services"); }
  else if(act==="gigDetail"){ go("gig",{id}); }
  else if(act==="orderGig"||act==="contactSeller"){ const g=(S.gigs||[]).find(x=>x.id===id); if(!g)return;
-   if(g.mine){ toast(S.lang==="bn"?"এটা আপনার নিজের service":"This is your own service","bad"); return; }
+   if(g.mine||(SB.on&&SB.user&&g.sellerId===SB.user.id)){ toast(S.lang==="bn"?"এটা আপনার নিজের service":"This is your own service","bad"); return; }
    if(act==="orderGig"&&!(S.orders||[]).some(o=>o.gigId===id)){
      S.orders.push({id:"o"+Date.now(),gigId:id,paymentState:"Not Paid",at:Date.now()}); save(); }
    if(SB.on){ sbStartConversation(g.sellerId,g.seller,
@@ -1680,6 +1684,7 @@ document.addEventListener("click",e=>{
    if(!c){ c={id:"c"+Date.now(),with:f.name,msgs:[]}; S.conversations.unshift(c); save(); }
    go("chat",{id:c.id}); }
  else if(act==="msgClient"){ const j=S.jobs.find(x=>x.id===id); if(!j)return;
+   if(j.mine||(SB.on&&SB.user&&j.clientId===SB.user.id)){ toast(S.lang==="bn"?"এটা আপনার নিজের কাজ":"This is your own job","bad"); return; }
    if(SB.on){ sbStartConversation(j.clientId,j.by,
      (S.lang==="bn"?"নমস্কার, আপনার এই কাজটা নিয়ে কথা বলতে চাই: ":"Hello, I want to talk about this job: ")+j.title); return; }
    toast(S.lang==="bn"?"আসল client হলে Message যাবে":"Messages go to real clients","bad"); }
