@@ -1105,9 +1105,9 @@ function vGigDetail(){ const bn=S.lang==="bn";
     <div class="kv"><span>${t("reviews")}</span><b>☆☆☆☆☆ ${t("noReviews")}</b></div>
    </div>
    <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
-    ${ordered?`<span class="badge green" style="padding:12px 16px">✓ ${bn?"Order-এর জন্য message পাঠানো হয়েছে":"Order message sent"}</span>`
+    ${canDelGig(g)?`<span class="badge" style="padding:10px 14px">👑 ${bn?"এটা আপনার নিজের Service":"Your service"}</span>${delBtn("delGig",g.id)}`:ordered?`<span class="badge green" style="padding:12px 16px">✓ ${bn?"Order-এর জন্য message পাঠানো হয়েছে":"Order message sent"}</span>`
       :`<button class="btn" data-act="orderGig" data-id="${g.id}">🛒 ${bn?"Order করুন":"Order"}</button>`}
-    <button class="btn ghost" data-act="contactSeller" data-id="${g.id}">💬 ${bn?"Seller-কে message":"Message seller"}</button>
+    ${canDelGig(g)?"":`<button class="btn ghost" data-act="contactSeller" data-id="${g.id}">💬 ${bn?"Seller-কে message":"Message seller"}</button>`}
    </div>
    <div class="note warn">🛡️ ${bn?"আগে টাকা পাঠাবেন না। Payment system চালু হলে নিরাপদে টাকা যাবে।":"Never pay in advance. Safe payments come later."}</div>
   </div></div>
@@ -1196,6 +1196,7 @@ function vJobDetail(){
      :`<button class="btn" data-act="proposalForm" data-id="${j.id}">📝 ${t("apply")}</button>`):`<span class="badge red" style="padding:10px 14px">${t("closed")}</span>`}
    <button class="btn ghost" data-act="saveJob" data-id="${j.id}">${S.savedJobs.includes(j.id)?"🔖 "+t("saved"):"🔖 "+t("save")}</button>
    ${j.clientId&&!ownJob?`<button class="btn outline" data-act="msgClient" data-id="${j.id}">💬 ${S.lang==="bn"?"Client-কে Message":"Message client"}</button>`:""}
+   ${canDelJob(j)?delBtn("delJob",j.id):""}
    <button class="btn outline" data-act="reportJob" data-id="${j.id}">🚩 ${t("report")}</button>
   </div></div>
  ${S.role!=="freelancer"?`<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px">${t("proposalsFor")}</h3>
@@ -1595,6 +1596,17 @@ function pfSheet(i){
   <label class="fl">${t("workUrl")}</label><input name="url" type="text" value="${esc(p?p.url||"":"")}">
   <button class="btn block" type="submit" style="margin-top:16px">${t("saveBtn")}</button></form>`);
 }
+
+function canDelJob(j){ return !!(j && !j.sample && (j.mine || isAdmin() || (SB.on&&SB.user&&j.clientId===SB.user.id))); }
+function canDelGig(g){ return !!(g && !g.sample && (g.mine || isAdmin() || (SB.on&&SB.user&&g.sellerId===SB.user.id))); }
+function delBtn(act,id){ return `<button class="btn red sm" data-act="${act}" data-id="${id}">🗑️ ${S.lang==="bn"?"মুছে ফেলুন":"Delete"}</button>`; }
+async function sbDeleteRow(table,id){
+  if(!SB.on || !sbUuid(id)) return true;
+  const r=await SB.client.from(table).delete().eq("id",id).select("id");
+  if(r.error) throw r.error;
+  if(!r.data || !r.data.length) throw new Error("no-permission");
+  return true;
+}
 function confirmSheet(msg,act,data){
  openSheet(`${sheetHead(msg)}<div style="display:flex;gap:8px;margin-top:14px">
   <button class="btn red" style="flex:1" data-act="${act}" ${data||""}>${t("yes")}</button>
@@ -1618,7 +1630,7 @@ function processImage(file,kind,cb){
  img.src=url;
 }
 /* ============ Actions ============ */
-document.addEventListener("click",e=>{
+document.addEventListener("click",async e=>{
  const el=e.target.closest("[data-act]"); if(!el) return;
  const act=el.dataset.act, id=el.dataset.id;
  if(act==="go"){ const v=el.dataset.v;
@@ -1674,6 +1686,18 @@ document.addEventListener("click",e=>{
    if(p){ p.status=el.dataset.st; if(!p.mine) notify((S.lang==="bn"?"Proposal অবস্থা বদলেছে: ":"Proposal status: ")+p.status);
      save(); render(); toast(t("savedOk"),"good"); } }
  else if(act==="pfForm"){ pfSheet(el.dataset.i); }
+ else if(act==="delJob"){ const j=S.jobs.find(x=>x.id===id); if(!canDelJob(j)){toast(S.lang==="bn"?"অনুমতি নেই":"No permission","bad");return;}
+   confirmSheet(S.lang==="bn"?"সত্যিই এই কাজটা মুছে ফেলবেন? মুছলে আর ফেরত আসবে না।":"Really delete this job? This cannot be undone.","delJobYes",`data-id="${id}"`); }
+ else if(act==="delJobYes"){ const j=S.jobs.find(x=>x.id===id); if(!canDelJob(j)){closeSheet();return;}
+   try{ await sbDeleteRow("jobs",id); }catch(err){ closeSheet(); toast(S.lang==="bn"?"মোছা যায়নি — অনুমতি নেই বা server সমস্যা":"Could not delete — no permission or server error","bad"); return; }
+   S.jobs=S.jobs.filter(x=>x.id!==id); S.proposals=S.proposals.filter(x=>x.jobId!==id); S.savedJobs=S.savedJobs.filter(x=>x!==id);
+   if(isAdmin()) audit("Delete job", j.title); save(); closeSheet(); toast(S.lang==="bn"?"কাজ মোছা হয়েছে ✓":"Job deleted ✓","good"); go("jobs"); }
+ else if(act==="delGig"){ const g=(S.gigs||[]).find(x=>x.id===id); if(!canDelGig(g)){toast(S.lang==="bn"?"অনুমতি নেই":"No permission","bad");return;}
+   confirmSheet(S.lang==="bn"?"সত্যিই এই Service-টা মুছে ফেলবেন? মুছলে আর ফেরত আসবে না।":"Really delete this service? This cannot be undone.","delGigYes",`data-id="${id}"`); }
+ else if(act==="delGigYes"){ const g=(S.gigs||[]).find(x=>x.id===id); if(!canDelGig(g)){closeSheet();return;}
+   try{ await sbDeleteRow("gigs",id); }catch(err){ closeSheet(); toast(S.lang==="bn"?"মোছা যায়নি — অনুমতি নেই বা server সমস্যা":"Could not delete — no permission or server error","bad"); return; }
+   S.gigs=S.gigs.filter(x=>x.id!==id); S.orders=(S.orders||[]).filter(x=>x.gigId!==id);
+   if(isAdmin()) audit("Delete service", g.title); save(); closeSheet(); toast(S.lang==="bn"?"Service মোছা হয়েছে ✓":"Service deleted ✓","good"); go("services"); }
  else if(act==="pfDel"){ confirmSheet(t("confirmDel"),"pfDelYes",`data-i="${el.dataset.i}"`); }
  else if(act==="pfDelYes"){ S.portfolio.splice(Number(el.dataset.i),1); save(); closeSheet(); render(); toast(t("deletedOk"),"good"); }
  else if(act==="pickImg"){ pickKind=el.dataset.kind; document.getElementById("filePick").click(); }
