@@ -131,7 +131,7 @@ nav.bottom button.fab .ic{display:flex;align-items:center;justify-content:center
 /* Paid lock: simple code gate. Unlock state stays on this phone only. */
 (function () {
   var UNLOCK_KEY = "stock-unlock-v1";
-  var HASHES = ["310c347b","26d29920","26ee43d7","43b407bc","4ce0ec4b","306cbf8d","3f4699d3","273b6e24","28d2a514","2bef527a"];
+  var HASHES = ["310c347b","26d29920","26ee43d7","43b407bc","4ce0ec4b","306cbf8d","3f4699d3","273b6e24","28d2a514","2bef527a","35fccbf7","29d37c2f","235a4896","310d7f40","3d25de62","3cec749d","3f541c72","fb7b4924","1f881ae6","346cacce","41aa1575","17d2f860","fbc3701f","edb479fa","f3c2bc5f","401d8938","39adb9d0","f8edd71b","26782a11","f3c6da07"];
   function hashCode(s){var h=5381;for(var i=0;i<s.length;i++)h=(((h<<5)+h)+s.charCodeAt(i))>>>0;var o=h.toString(16);while(o.length<8)o="0"+o;return o;}
   var screen=document.getElementById("lockScreen"),unlocked=false;
   try{unlocked=localStorage.getItem(UNLOCK_KEY)==="1";}catch(e){}

@@ -1,6 +1,6 @@
 /* দোকান Stock App — offline cache. হিসাবের data কখনো server-এ যায় না;
    data থাকে visitor-এর phone-এর localStorage / ব্যাকআপ ফাইলে। */
-var CACHE = "stock-app-v1";
+var CACHE = "stock-app-v2";
 var FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", function (event) {
