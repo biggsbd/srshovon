@@ -280,7 +280,7 @@ footer.foot svg{width:34px;height:34px;flex:none}
    ============================================================ */
 const SUPABASE_URL = localStorage.getItem("skillsphere_sb_url")||"https://zsxmygkgrdzbzriznkkn.supabase.co";
 const SUPABASE_ANON_KEY = localStorage.getItem("skillsphere_sb_anon")||"sb_publishable__t-qe8sADf9LnJAhiddCDQ_oHx_gxEy";
-const SB = { on:false, client:null, user:null, profile:null };
+const SB = { on:false, client:null, user:null, profile:null, convs:[], unread:0, chatId:"", chatMsgs:[], msgChannel:null, msgBusy:false };
 /* Admin lock: only a server profile with role=admin (Shovon) is Admin.
    localStorage / S.role can NEVER make anyone Admin. */
 function isAdmin(){ return !!(SB.on && SB.user && SB.profile && SB.profile.role==="admin" && !SB.profile.is_suspended); }
@@ -325,11 +325,14 @@ function sbInit(){
   I18N.en.previewBar = "Server mode — real login, jobs and proposals go to Supabase.";
   I18N.bn.authNote = "আসল account — password Supabase-এ নিরাপদে থাকে, আমরা দেখতে পাই না।";
   I18N.en.authNote = "Real account — your password is stored securely by Supabase.";
-  I18N.bn.msgNote = "Message এখনো এই ফোনেই থাকে; আসল message পরের ধাপে server-এ যাবে।";
-  I18N.en.msgNote = "Messages still stay on this phone; real messaging is the next step.";
+  I18N.bn.msgNote = "আসল message server-এ যায়। Password, OTP বা টাকার তথ্য কাউকে পাঠাবেন না।";
+  I18N.en.msgNote = "Real messages go through the server. Never send passwords, OTPs or payment details.";
   SB.client.auth.onAuthStateChange(function(_ev, session){
     SB.user = session ? session.user : null;
-    if (SB.user) sbLoadMe(); else { SB.profile = null; S.loggedIn = false; if (S.role==="admin") S.role="freelancer"; save(); render(); }
+    if (SB.user) { sbLoadMe(); sbSubscribeMessages(); }
+    else { SB.profile = null; SB.convs = []; SB.unread = 0; SB.chatId = ""; SB.chatMsgs = [];
+      if (SB.msgChannel) { try { SB.client.removeChannel(SB.msgChannel); } catch(e){} SB.msgChannel = null; }
+      S.loggedIn = false; if (S.role==="admin") S.role="freelancer"; save(); render(); }
   });
   sbLoadData();
 }
@@ -354,7 +357,7 @@ async function sbLoadMe(){
     const r = await SB.client.from("client_profiles").select("*").eq("user_id", SB.user.id).single();
     if (r.data && r.data.company_name) S.me.company = r.data.company_name;
   }
-  save(); sbLoadData(); render();
+  save(); sbLoadData(); sbLoadConversations(); render();
 }
 function sbMapJob(j, names){
   return { id:j.id, remote:1, mine: SB.user && j.client_id === SB.user.id ? 1 : 0,
@@ -362,7 +365,7 @@ function sbMapJob(j, names){
     skills:j.required_skills || [], exp:j.experience_level, budget:Number(j.budget),
     currency:j.currency, type:j.payment_type, duration:j.duration || "",
     deadline:j.deadline || "", need:j.freelancers_needed, status:j.status,
-    by:(names && names[j.client_id]) || "SkillSphere Client",
+    by:(names && names[j.client_id]) || "SkillSphere Client", clientId:j.client_id,
     country:j.country || "", at:new Date(j.created_at).getTime() };
 }
 async function sbLoadData(){
@@ -435,6 +438,158 @@ async function sbLoadData(){
     }catch(e2){ /* gigs table not migrated yet: keep labelled sample gigs */ }
     save(); render();
   } catch(e){ /* keep local data if server unreachable */ }
+}
+
+/* ============ Real server messaging (participants only, RLS) ============ */
+function msgLoginFirst(){
+  toast(S.lang==="bn" ? "আগে Login করুন, তারপর Message পাঠাতে পারবেন" : "Login first to send messages", "bad");
+  go("auth", { mode:"login" });
+}
+async function sbLoadConversations(){
+  if (!SB.on || !SB.user || SB.msgBusy) return;
+  SB.msgBusy = true;
+  try {
+    const mine = await SB.client.from("conversation_members")
+      .select("conversation_id,last_read_at,is_blocked").eq("user_id", SB.user.id);
+    if (mine.error) throw mine.error;
+    const myRows = (mine.data || []).filter(function(r){ return !r.is_blocked; });
+    const ids = myRows.map(function(r){ return r.conversation_id; });
+    if (!ids.length) { SB.convs = []; SB.unread = 0; SB.msgBusy = false; render(); return; }
+    const members = await SB.client.from("conversation_members")
+      .select("conversation_id,user_id").in("conversation_id", ids);
+    if (members.error) throw members.error;
+    const otherByConv = {};
+    (members.data || []).forEach(function(m){
+      if (m.user_id !== SB.user.id) otherByConv[m.conversation_id] = m.user_id;
+    });
+    const otherIds = [...new Set(Object.values(otherByConv))];
+    let names = {};
+    if (otherIds.length) {
+      const pr = await SB.client.from("profiles").select("id,full_name").in("id", otherIds);
+      (pr.data || []).forEach(function(x){ names[x.id] = x.full_name; });
+    }
+    const msgs = await SB.client.from("messages")
+      .select("id,conversation_id,sender_id,body,created_at")
+      .in("conversation_id", ids).order("created_at", { ascending:false }).limit(500);
+    if (msgs.error) throw msgs.error;
+    const readAt = {};
+    myRows.forEach(function(r){ readAt[r.conversation_id] = r.last_read_at ? new Date(r.last_read_at).getTime() : 0; });
+    const lastByConv = {}, unreadByConv = {};
+    (msgs.data || []).forEach(function(m){
+      if (!lastByConv[m.conversation_id]) lastByConv[m.conversation_id] = m;
+      if (m.sender_id !== SB.user.id && new Date(m.created_at).getTime() > (readAt[m.conversation_id] || 0))
+        unreadByConv[m.conversation_id] = (unreadByConv[m.conversation_id] || 0) + 1;
+    });
+    SB.convs = ids.map(function(id){
+      const last = lastByConv[id];
+      return { id:id, remote:1, otherId:otherByConv[id] || "",
+        with:names[otherByConv[id]] || "SkillSphere User",
+        lastText:last ? last.body : "", lastAt:last ? new Date(last.created_at).getTime() : 0,
+        unread:unreadByConv[id] || 0 };
+    }).sort(function(a,b){ return b.lastAt - a.lastAt; });
+    SB.unread = SB.convs.reduce(function(n,c){ return n + c.unread; }, 0);
+  } catch(e) { /* keep last known inbox */ }
+  SB.msgBusy = false;
+  render();
+}
+async function sbMarkRead(convId){
+  if (!SB.on || !SB.user) return;
+  const c = SB.convs.find(function(x){ return x.id === convId; });
+  if (c && c.unread) { SB.unread = Math.max(0, SB.unread - c.unread); c.unread = 0; }
+  try { await SB.client.from("conversation_members")
+    .update({ last_read_at:new Date().toISOString() })
+    .eq("conversation_id", convId).eq("user_id", SB.user.id); } catch(e){}
+}
+async function sbOpenChat(convId){
+  if (!SB.on || !SB.user) { msgLoginFirst(); return; }
+  SB.chatId = convId; SB.chatMsgs = [];
+  go("chat", { id:convId });
+  try {
+    const r = await SB.client.from("messages")
+      .select("id,conversation_id,sender_id,body,created_at")
+      .eq("conversation_id", convId).order("created_at", { ascending:true }).limit(200);
+    if (r.error) throw r.error;
+    SB.chatMsgs = (r.data || []).map(function(m){
+      return { id:m.id, from:m.sender_id === SB.user.id ? "me" : "them",
+        text:m.body, at:new Date(m.created_at).getTime() };
+    });
+    await sbMarkRead(convId);
+  } catch(e) { toast(sbErr(e), "bad"); }
+  render();
+  const cb = document.getElementById("chatbox"); if (cb) cb.scrollTop = cb.scrollHeight;
+}
+async function sbSendText(convId, text){
+  const r = await SB.client.from("messages")
+    .insert({ conversation_id:convId, sender_id:SB.user.id, body:text })
+    .select().single();
+  if (r.error) throw r.error;
+  return r.data;
+}
+async function sbStartConversation(otherId, otherName, firstText){
+  if (!SB.on) return false;
+  if (!SB.user) { msgLoginFirst(); return true; }
+  if (!sbUuid(otherId)) {
+    toast(S.lang==="bn" ? "এটা নমুনা — আসল user হলে Message যাবে" : "Sample user — messages go to real users", "bad");
+    return true;
+  }
+  if (otherId === SB.user.id) {
+    toast(S.lang==="bn" ? "নিজেকে Message পাঠানো যায় না" : "You cannot message yourself", "bad");
+    return true;
+  }
+  try {
+    /* Reuse an existing 1-1 conversation if there is one. */
+    const mine = await SB.client.from("conversation_members")
+      .select("conversation_id").eq("user_id", SB.user.id);
+    if (mine.error) throw mine.error;
+    const myIds = (mine.data || []).map(function(r){ return r.conversation_id; });
+    let convId = "";
+    if (myIds.length) {
+      const theirs = await SB.client.from("conversation_members")
+        .select("conversation_id").eq("user_id", otherId).in("conversation_id", myIds);
+      if (theirs.error) throw theirs.error;
+      if (theirs.data && theirs.data.length) convId = theirs.data[0].conversation_id;
+    }
+    if (!convId) {
+      const conv = await SB.client.from("conversations")
+        .insert({ created_by:SB.user.id }).select().single();
+      if (conv.error) throw conv.error;
+      convId = conv.data.id;
+      const mem = await SB.client.from("conversation_members").insert([
+        { conversation_id:convId, user_id:SB.user.id },
+        { conversation_id:convId, user_id:otherId } ]);
+      if (mem.error) throw mem.error;
+    }
+    if (firstText) await sbSendText(convId, firstText);
+    await sbLoadConversations();
+    if (!SB.convs.some(function(c){ return c.id === convId; }))
+      SB.convs.unshift({ id:convId, remote:1, otherId:otherId,
+        with:otherName || "SkillSphere User", lastText:firstText || "", lastAt:Date.now(), unread:0 });
+    await sbOpenChat(convId);
+    if (firstText) toast(t("msgSent"), "good");
+  } catch(e) { toast(sbErr(e), "bad"); }
+  return true;
+}
+function sbSubscribeMessages(){
+  if (!SB.on || !SB.user || SB.msgChannel || !SB.client.channel) return;
+  try {
+    SB.msgChannel = SB.client.channel("skillsphere-messages-" + SB.user.id)
+      .on("postgres_changes", { event:"INSERT", schema:"public", table:"messages" },
+        function(payload){
+          const m = payload.new || {};
+          if (!m.id || m.sender_id === SB.user.id) return;
+          if (view.name === "chat" && SB.chatId === m.conversation_id) {
+            if (!SB.chatMsgs.some(function(x){ return x.id === m.id; }))
+              SB.chatMsgs.push({ id:m.id, from:"them", text:m.body,
+                at:new Date(m.created_at).getTime() });
+            sbMarkRead(m.conversation_id); render();
+            const cb = document.getElementById("chatbox"); if (cb) cb.scrollTop = cb.scrollHeight;
+          } else {
+            sbLoadConversations();
+            toast(S.lang==="bn" ? "নতুন Message এসেছে 💬" : "New message 💬", "good");
+          }
+        })
+      .subscribe();
+  } catch(e) { SB.msgChannel = null; }
 }
 async function sbLogout(){ if (SB.on) { try { await SB.client.auth.signOut(); } catch(e){} } }
 /* Returns true when the form was handled against Supabase. */
@@ -547,6 +702,21 @@ async function sbHandleForm(f, g){
       toast(S.lang==="bn"?"Service publish হয়েছে ✓":"Service published ✓","good");
       go("gig",{id:res.data.id}); return true;
     }
+    if (f.id === "chatForm") {
+      if (!SB.user) { msgLoginFirst(); return true; }
+      const inp = document.getElementById("chatInput");
+      const txt = (inp ? inp.value : "").trim();
+      if (!txt) return true;
+      if (txt.length > 4000) { toast(S.lang==="bn" ? "Message বেশি বড় — ছোট করে লিখুন" : "Message too long", "bad"); return true; }
+      const convId = view.id;
+      const sent = await sbSendText(convId, txt);
+      SB.chatMsgs.push({ id:sent.id, from:"me", text:txt, at:new Date(sent.created_at).getTime() });
+      const c = SB.convs.find(function(x){ return x.id === convId; });
+      if (c) { c.lastText = txt; c.lastAt = Date.now(); }
+      render(); toast(t("msgSent"), "good");
+      const cb = document.getElementById("chatbox"); if (cb) cb.scrollTop = cb.scrollHeight;
+      return true;
+    }
     if (f.id === "profileForm") {
       if (!SB.user) return false; // local preview profile
       S.me.name = g("name") || S.me.name; S.me.title = g("title");
@@ -610,7 +780,7 @@ myJobs:"আমার কাজ",applications:"আসা Proposal",shortlistedF:"
 applicationsN:"মোট আবেদন",pending:"অপেক্ষায়",activeN:"চলমান",doneN:"শেষ হয়েছে",postedN:"Post করা কাজ",openN:"Open কাজ",recvN:"আসা proposal",
 withdraw:"ফিরিয়ে নিন",withdrawn:"Withdrawn",submitted:"Submitted",underReview:"Under Review",accepted:"Accepted",rejected:"Rejected",
 addWork:"কাজ যোগ করুন",edit:"Edit",del:"মুছুন",workTitle:"কাজের নাম",workDesc:"বিবরণ",workUrl:"Link (থাকলে)",workSkills:"Skill",saveBtn:"Save করুন",
-noData:"এখনো কিছু নেই",typeMsg:"Message লিখুন…",send:"পাঠান",msgNote:"এটা preview — আসল message server (Supabase) চালু হলে যাবে। এখন message এই ফোনেই থাকে।",
+noData:"এখনো কিছু নেই",typeMsg:"Message লিখুন…",send:"পাঠান",msgNote:"আসল message server-এ যায়। Password, OTP বা টাকার তথ্য কাউকে পাঠাবেন না।",
 block:"Block",report:"Report",reported:"Report পাঠানো হয়েছে ✓",blocked:"Block করা হয়েছে",
 name:"নাম",title:"পেশা / Title",bio:"নিজের সম্পর্কে",photo:"ছবি যোগ করুন",banner:"Banner যোগ করুন",remove:"সরান",
 email:"Email",password:"Password",forgot:"Password ভুলে গেছেন?",register:"Account খুলুন",iAm:"আমি একজন",freelancer:"Freelancer",client:"Client",
@@ -671,7 +841,7 @@ myJobs:"My Jobs",applications:"Applications",shortlistedF:"Shortlisted Freelance
 applicationsN:"Total applications",pending:"Pending",activeN:"Active",doneN:"Completed",postedN:"Posted jobs",openN:"Open jobs",recvN:"Proposals received",
 withdraw:"Withdraw",withdrawn:"Withdrawn",submitted:"Submitted",underReview:"Under Review",accepted:"Accepted",rejected:"Rejected",
 addWork:"Add Work",edit:"Edit",del:"Delete",workTitle:"Project Title",workDesc:"Description",workUrl:"Project URL (optional)",workSkills:"Skills Used",saveBtn:"Save",
-noData:"Nothing here yet",typeMsg:"Type a message…",send:"Send",msgNote:"Preview — real messaging starts after the Supabase server setup. Messages stay on this phone for now.",
+noData:"Nothing here yet",typeMsg:"Type a message…",send:"Send",msgNote:"Real messages go through the server. Never send passwords, OTPs or payment details.",
 block:"Block",report:"Report",reported:"Report sent ✓",blocked:"Blocked",
 name:"Full Name",title:"Professional Title",bio:"About you",photo:"Add photo",banner:"Add banner",remove:"Remove",
 email:"Email",password:"Password",forgot:"Forgot Password?",register:"Create Account",iAm:"I am a",freelancer:"Freelancer",client:"Client",
@@ -782,7 +952,7 @@ function unreadCount(){ return realOnly(S.notifications).filter(n=>!n.read).leng
 function completion(){ const m=S.me; let n=0; const total=6;
   if(m.name)n++; if(m.title)n++; if(m.bio)n++; if(m.country)n++; if(m.skills&&m.skills.length)n++; if(m.photo)n++;
   return Math.round(n/total*100); }
-function go(name,params){ view=Object.assign({name},params||{}); try{history.replaceState(null,"","#"+name+(params&&params.mode?"-"+params.mode:""));}catch(e){} window.scrollTo(0,0); render(); }
+function go(name,params){ view=Object.assign({name},params||{}); if(name==="messages"&&SB.on&&SB.user) sbLoadConversations(); try{history.replaceState(null,"","#"+name+(params&&params.mode?"-"+params.mode:""));}catch(e){} window.scrollTo(0,0); render(); }
 function openSheet(html){ document.getElementById("sheetIn").innerHTML=html; document.getElementById("sheet").classList.add("open"); }
 function closeSheet(){ document.getElementById("sheet").classList.remove("open"); }
 function sheetHead(title){ return `<button class="xbtn" data-act="closeSheet" aria-label="Close">✕</button><h3>${esc(title)}</h3>`; }
@@ -793,16 +963,16 @@ function renderChrome(){
  const navBtn=(v,label)=>`<button data-act="go" data-v="${v}" class="${view.name===v?"on":""}">${label}</button>`;
  document.getElementById("topbar").innerHTML=`
   <button class="logo" data-act="go" data-v="home">${logoSVG()}<span>SkillSphere<small>Your Skills. Your Global Future.</small></span></button>
-  <nav class="main">${navBtn("services",S.lang==="bn"?"Service":"Services")}${navBtn("jobs",t("findJobs"))}${navBtn("freelancers",t("findTalent"))}</nav>
+  <nav class="main">${navBtn("services",S.lang==="bn"?"Service":"Services")}${navBtn("jobs",t("findJobs"))}${navBtn("freelancers",t("findTalent"))}${navBtn("messages","💬 "+t("messages")+(SB.unread?" ("+SB.unread+")":""))}</nav>
   <div class="topright">
    <button class="iconbtn" data-act="lang" aria-label="Language">${S.lang==="bn"?"EN":"বাং"}</button>
    <button class="iconbtn" data-act="theme" aria-label="Theme">${S.theme==="dark"?"☀️":"🌙"}</button>
    ${S.loggedIn?`<button class="userchip" data-act="go" data-v="dashboard"><span class="avatar">${initials(S.me.name||"S")}</span><span>${esc(S.me.name||"")}</span></button><button class="btn ghost sm" data-act="logout">${t("logout")}</button>`
               :`<button class="btn ghost sm" data-act="go" data-v="auth" data-mode="login">${t("login")}</button><button class="btn sm" data-act="go" data-v="auth" data-mode="register">${t("register")}</button>`}
   </div>`;
- const bn=(v,icon,label)=>`<button data-act="go" data-v="${v}" class="${view.name===v?"on":""}"><span class="bi">${icon}</span>${label}${v==="notifications"&&unreadCount()?`<span class="dot">${unreadCount()}</span>`:""}</button>`;
+ const bn=(v,icon,label)=>`<button data-act="go" data-v="${v}" class="${view.name===v||(v==="messages"&&view.name==="chat")?"on":""}"><span class="bi">${icon}</span>${label}${v==="messages"&&SB.unread?`<span class="dot">${SB.unread}</span>`:""}${v==="notifications"&&unreadCount()?`<span class="dot">${unreadCount()}</span>`:""}</button>`;
  document.getElementById("bottomnav").innerHTML=
-  bn("home","🏠",t("home"))+bn("services","🛍️","Service")+bn("jobs","💼",t("jobs"))+bn("dashboard","📊",t("dash"));
+  bn("home","🏠",t("home"))+bn("services","🛍️","Service")+bn("jobs","💼",t("jobs"))+bn("messages","💬","Message")+bn("dashboard","📊",t("dash"));
  const fl=(v,label)=>`<div><button data-act="go" data-v="${v}">${label}</button></div>`;
  document.getElementById("foot").innerHTML=`<footer class="foot"><div class="wrap"><div class="footgrid">
   <div><div style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:18px">${logoSVG()} SkillSphere</div>
@@ -1021,6 +1191,7 @@ function vJobDetail(){
    ${st==="Open"?(mine?`<span class="badge green" style="padding:10px 14px">✓ ${t("dupProposal")}</span>`
      :`<button class="btn" data-act="proposalForm" data-id="${j.id}">📝 ${t("apply")}</button>`):`<span class="badge red" style="padding:10px 14px">${t("closed")}</span>`}
    <button class="btn ghost" data-act="saveJob" data-id="${j.id}">${S.savedJobs.includes(j.id)?"🔖 "+t("saved"):"🔖 "+t("save")}</button>
+   ${j.clientId&&!j.mine?`<button class="btn outline" data-act="msgClient" data-id="${j.id}">💬 ${S.lang==="bn"?"Client-কে Message":"Message client"}</button>`:""}
    <button class="btn outline" data-act="reportJob" data-id="${j.id}">🚩 ${t("report")}</button>
   </div></div>
  ${S.role!=="freelancer"?`<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px">${t("proposalsFor")}</h3>
@@ -1310,20 +1481,38 @@ function vAdmin(){
 function audit(action,detail){ S.audit.push({action,detail,at:Date.now()}); }
 /* ============ Messages / Notifications ============ */
 function vMessages(){
- return `<div class="wrap"><section class="blk"><h2>💬 ${t("messages")}</h2>
- <div class="note">${t("msgNote")}</div>
- <div class="card">${realOnly(S.conversations).length?realOnly(S.conversations).map(c=>{
-   const last=c.msgs[c.msgs.length-1];
+ const bn=S.lang==="bn";
+ if(SB.on&&!SB.user) return `<div class="wrap"><section class="blk"><h2>💬 ${t("messages")}</h2>
+  <div class="card empty"><span class="big">💬</span><b>${bn?"আগে Login করুন":"Login first"}</b>
+  ${bn?"Login করলে আপনার আসল Message এখানে দেখাবে।":"Your real messages will show here after login."}<br>
+  <button class="btn" data-act="go" data-v="auth" data-mode="login">${t("login")}</button>
+  <button class="btn ghost" data-act="go" data-v="auth" data-mode="register">${t("register")}</button></div></section></div>`;
+ const list=SB.on?SB.convs:realOnly(S.conversations).map(c=>({id:c.id,with:c.with,sample:c.sample,
+   lastText:c.msgs.length?c.msgs[c.msgs.length-1].text:"",lastAt:c.msgs.length?c.msgs[c.msgs.length-1].at:0,unread:0}));
+ return `<div class="wrap"><section class="blk"><h2>💬 ${t("messages")}${SB.unread?` <span class="badge red">${SB.unread} ${bn?"নতুন":"new"}</span>`:""}</h2>
+ <div class="note">🛡️ ${t("msgNote")}</div>
+ <div class="card">${list.length?list.map(c=>{
    return `<button class="listrow" data-act="chat" data-id="${c.id}">
     <div class="avatar" style="width:46px;height:46px;font-size:16px">${initials(c.with)}</div>
-    <div style="flex:1;min-width:0"><b>${esc(c.with)}</b>${sampleBadge(c)}
-     <div class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${last?esc(last.text):""}</div></div>
-    <span class="small muted">${last?fmtTime(last.at):""}</span></button>`;}).join("")
-  :`<div class="empty"><span class="big">💬</span>${t("noData")}</div>`}</div></section></div>`;
+    <div style="flex:1;min-width:0"><b>${esc(c.with)}</b>${sampleBadge(c)}${c.unread?` <span class="badge red">${c.unread}</span>`:""}
+     <div class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.lastText||(bn?"এখনো message নেই — কথা শুরু করুন":"No messages yet — say hello"))}</div></div>
+    <span class="small muted">${c.lastAt?fmtTime(c.lastAt):""}</span></button>`;}).join("")
+  :`<div class="empty"><span class="big">💬</span><b>${bn?"এখনো কোনো Message নেই":"No messages yet"}</b>
+    ${bn?"Service বা কাজ পছন্দ করে seller/client-কে Message পাঠান।":"Pick a service or job and message the seller or client."}<br>
+    <button class="btn" data-act="go" data-v="services">🛍️ ${bn?"Service দেখুন":"See services"}</button>
+    <button class="btn ghost" data-act="go" data-v="jobs">💼 ${t("findJobs")}</button></div>`}</div></section></div>`;
 }
 function vChat(){
- const c=S.conversations.find(x=>x.id===view.id);
- if(!c) return `<div class="wrap"><div class="empty">${t("noData")}</div></div>`;
+ const bn=S.lang==="bn";
+ if(SB.on&&!SB.user) return `<div class="wrap"><div class="card empty"><span class="big">💬</span><b>${bn?"আগে Login করুন":"Login first"}</b><br>
+  <button class="btn" data-act="go" data-v="auth" data-mode="login">${t("login")}</button></div></div>`;
+ const rc=SB.on?SB.convs.find(x=>x.id===view.id):null;
+ const lc=!SB.on?S.conversations.find(x=>x.id===view.id):null;
+ const c=rc||lc;
+ if(!c) return `<div class="wrap"><section class="blk">
+  <button class="btn ghost sm" data-act="go" data-v="messages">${t("back")}</button>
+  <div class="card empty" style="margin-top:12px"><span class="big">💬</span>${bn?"Message লোড হচ্ছে… না এলে Inbox থেকে আবার খুলুন।":"Loading messages… reopen from the inbox if needed."}</div></section></div>`;
+ const msgs=rc?SB.chatMsgs:c.msgs;
  return `<div class="wrap"><section class="blk">
  <button class="btn ghost sm" data-act="go" data-v="messages">${t("back")}</button>
  <div class="card" style="margin-top:12px">
@@ -1331,10 +1520,11 @@ function vChat(){
    <div class="grow"><b>${esc(c.with)}</b>${sampleBadge(c)}<div class="small muted">${t("convWith")} ${esc(c.with)}</div></div>
    <button class="btn outline sm" data-act="blockConv" data-id="${c.id}">🚫 ${t("block")}</button>
    <button class="btn outline sm" data-act="reportConv" data-id="${c.id}">🚩 ${t("report")}</button></div>
-  <div class="note">${t("msgNote")}</div>
-  <div class="chatbox" id="chatbox">${c.msgs.map(m=>`<div class="msg ${m.from==="me"?"me":""}">${esc(m.text)}
-    <time>${fmtTime(m.at)}${m.from==="me"?" ✓✓":""}</time></div>`).join("")}</div>
-  <form id="chatForm" class="chatbar"><input id="chatInput" type="text" placeholder="${t("typeMsg")}" autocomplete="off">
+  <div class="note">🛡️ ${t("msgNote")}</div>
+  <div class="chatbox" id="chatbox">${msgs.length?msgs.map(m=>`<div class="msg ${m.from==="me"?"me":""}">${esc(m.text)}
+    <time>${fmtTime(m.at)}${m.from==="me"?" ✓✓":""}</time></div>`).join("")
+   :`<div class="empty"><span class="big">👋</span>${bn?"নমস্কার বলে কথা শুরু করুন।":"Say hello to start."}</div>`}</div>
+  <form id="chatForm" class="chatbar"><input id="chatInput" type="text" maxlength="4000" placeholder="${t("typeMsg")}" autocomplete="off">
    <button class="btn" type="submit">${t("send")} ➤</button></form>
  </div></section></div>`;
 }
@@ -1440,8 +1630,11 @@ document.addEventListener("click",e=>{
  else if(act==="catGigs"){ gigFilter.cat=gigFilter.cat===id?"":id; go("services"); }
  else if(act==="gigDetail"){ go("gig",{id}); }
  else if(act==="orderGig"||act==="contactSeller"){ const g=(S.gigs||[]).find(x=>x.id===id); if(!g)return;
+   if(g.mine){ toast(S.lang==="bn"?"এটা আপনার নিজের service":"This is your own service","bad"); return; }
    if(act==="orderGig"&&!(S.orders||[]).some(o=>o.gigId===id)){
-     S.orders.push({id:"o"+Date.now(),gigId:id,paymentState:"Not Paid",at:Date.now()}); }
+     S.orders.push({id:"o"+Date.now(),gigId:id,paymentState:"Not Paid",at:Date.now()}); save(); }
+   if(SB.on){ sbStartConversation(g.sellerId,g.seller,
+     act==="orderGig"?(S.lang==="bn"?"নমস্কার, আপনার এই service-টা নিতে চাই: ":"Hello, I want this service: ")+g.title+" ("+gigPrice(g)+")":""); return; }
    let c=S.conversations.find(x=>x.with===g.seller);
    if(!c){ c={id:"c"+Date.now(),with:g.seller,msgs:[]}; S.conversations.unshift(c); }
    c.msgs.push({from:"me",text:(S.lang==="bn"?"নমস্কার, আপনার এই service-টা নিতে চাই: ":"Hello, I want this service: ")+g.title+" ("+gigPrice(g)+")",at:Date.now()});
@@ -1462,7 +1655,7 @@ document.addEventListener("click",e=>{
  else if(act==="authMode"){ go("auth",{mode:el.dataset.mode}); }
  else if(act==="togglePw"){ const i=document.getElementById("pwInput"); if(i){ i.type=i.type==="password"?"text":"password"; el.textContent=i.type==="password"?(S.lang==="bn"?"দেখুন":"Show"):(S.lang==="bn"?"লুকান":"Hide"); } }
  else if(act==="regRole"){ S.role=el.dataset.r==="client"?"client":"freelancer"; save(); render(); }
- else if(act==="logout"){ sbLogout(); SB.user=null; SB.profile=null; S.loggedIn=false; if(S.role==="admin")S.role="freelancer"; save(); toast(t("logout"),"good"); go("home"); }
+ else if(act==="logout"){ sbLogout(); SB.user=null; SB.profile=null; SB.convs=[]; SB.unread=0; SB.chatId=""; SB.chatMsgs=[]; S.loggedIn=false; if(S.role==="admin")S.role="freelancer"; save(); toast(t("logout"),"good"); go("home"); }
  else if(act==="editJob"){ go("postjob",{editId:id}); }
  else if(act==="jobStatus"){ S.jobStatus[id]=el.dataset.st; save(); render(); toast(t("savedOk"),"good"); }
  else if(act==="adminJob"){ if(!isAdmin()){toast(S.lang==="bn"?"অনুমতি নেই — শুধু Admin":"Admin only","bad");return;} S.jobStatus[id]=el.dataset.st;
@@ -1482,17 +1675,28 @@ document.addEventListener("click",e=>{
  else if(act==="pickImg"){ pickKind=el.dataset.kind; document.getElementById("filePick").click(); }
  else if(act==="removeImg"){ S.me[el.dataset.kind]=""; save(); render(); toast(t("deletedOk"),"good"); }
  else if(act==="msgFree"){ const f=S.freelancers.find(x=>x.id===id); if(!f)return;
+   if(SB.on){ sbStartConversation(f.id,f.name,""); return; }
    let c=S.conversations.find(x=>x.with===f.name);
    if(!c){ c={id:"c"+Date.now(),with:f.name,msgs:[]}; S.conversations.unshift(c); save(); }
    go("chat",{id:c.id}); }
- else if(act==="chat"){ go("chat",{id}); }
- else if(act==="blockConv"){ const c=S.conversations.find(x=>x.id===id);
+ else if(act==="msgClient"){ const j=S.jobs.find(x=>x.id===id); if(!j)return;
+   if(SB.on){ sbStartConversation(j.clientId,j.by,
+     (S.lang==="bn"?"নমস্কার, আপনার এই কাজটা নিয়ে কথা বলতে চাই: ":"Hello, I want to talk about this job: ")+j.title); return; }
+   toast(S.lang==="bn"?"আসল client হলে Message যাবে":"Messages go to real clients","bad"); }
+ else if(act==="chat"){ if(SB.on&&sbUuid(id)){ sbOpenChat(id); } else go("chat",{id}); }
+ else if(act==="blockConv"){
+   if(SB.on&&sbUuid(id)&&SB.user){
+     SB.client.from("conversation_members").update({is_blocked:true})
+       .eq("conversation_id",id).eq("user_id",SB.user.id)
+       .then(()=>{ SB.convs=SB.convs.filter(x=>x.id!==id); render(); });
+     toast(t("blocked"),"good"); go("messages"); return; }
+   const c=S.conversations.find(x=>x.id===id);
    S.conversations=S.conversations.filter(x=>x.id!==id); if(c)S.blocked.push(c.with);
    save(); toast(t("blocked"),"good"); go("messages"); }
  else if(act==="reportConv"||act==="reportJob"||act==="reportFree"){
    const about=act==="reportJob"?(S.jobs.find(x=>x.id===id)||{}).title
      :act==="reportFree"?(S.freelancers.find(x=>x.id===id)||{}).name
-     :(S.conversations.find(x=>x.id===id)||{}).with;
+     :((SB.convs.find(x=>x.id===id)||S.conversations.find(x=>x.id===id)||{}).with);
    S.reports.push({id:"r"+Date.now(),about:about||id,reason:S.lang==="bn"?"User report করেছে":"Reported by user",at:Date.now(),status:"Open"});
    save(); toast(t("reported"),"good"); }
  else if(act==="markRead"){ S.notifications.forEach(n=>n.read=true); save(); render(); }
