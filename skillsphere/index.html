@@ -78,8 +78,8 @@ textarea{min-height:84px;resize:vertical}
 .cam{margin-top:10px}
 .muted{color:var(--muted)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
-.bottomnav button{border:0;background:transparent;color:var(--muted);font-weight:800;padding:9px 2px 11px;font-size:14px;min-height:60px}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.bottomnav button{border:0;background:transparent;color:var(--muted);font-weight:800;padding:9px 1px 11px;font-size:13px;min-height:60px}
 .bottomnav button .ic{display:block;font-size:21px;line-height:1.15}
 .bottomnav button.active{color:var(--royal)}
 #toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:96px;z-index:99;background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
@@ -87,6 +87,14 @@ textarea{min-height:84px;resize:vertical}
 footer{margin:40px 0 10px;color:var(--muted);text-align:center;font-size:14px}
 .hiddenfile{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 .like.liked{color:#d6336c;border-color:#d6336c}
+/* admin profile: gold on dark navy, distinct from member profile */
+.adminbadge{display:inline-block;background:linear-gradient(90deg,#b8860b,#f2c94c);color:#142B69;border-radius:999px;padding:5px 14px;font-weight:900;font-size:14px;letter-spacing:.02em}
+.adminhead{border:2px solid #d9a92c}
+.adminbanner{background:linear-gradient(120deg,#0d1530,#142B69 55%,#8a6d1f)}
+.adminavatar{background:linear-gradient(135deg,#b8860b,#f2c94c);color:#142B69;border-color:#f2c94c}
+.admincard{border-left:6px solid #d9a92c}
+.btn.wa{background:#1faa55;color:#fff}
+.btn.gold{background:linear-gradient(90deg,#b8860b,#f2c94c);color:#142B69}
 /* code lock: app stays hidden until a correct code is entered */
 body:not(.unlocked) header,body:not(.unlocked) main,body:not(.unlocked) .bottomnav{display:none!important}
 body.unlocked #lockScreen{display:none}
@@ -147,6 +155,9 @@ body.unlocked #lockScreen{display:none}
     </div>
   </div>
   <div class="card notice"><h3 data-i="honestTitle">আগে জেনে নিন</h3><p data-i="honestBody">এটা SkillSphere-এর website version। আপনার প্রোফাইল, ছবি, শেখার progress আর portfolio এই ফোনেই জমা থাকে — এখনো server account নেই। Community আর Project-এ যা দেখছেন তা demo (নমুনা)। আসল login আর server পরে আসবে।</p></div>
+  <div class="card admincard" style="margin-top:16px"><span class="adminbadge">👑 <span data-i="adminBadge">Admin / Founder</span></span>
+  <h3>Shovon Roy</h3><p data-i="adminHomeSub">SkillSphere-এর Founder ও Admin-এর আলাদা profile দেখুন।</p>
+  <p style="margin-top:14px"><button class="btn gold small" type="button" onclick="go('admin')" data-i="adminOpen">Admin profile খুলুন</button></p></div>
   <div class="stats" id="stats"></div>
   <section><h2 data-i="features">মূল সুবিধা</h2><p class="sub" data-i="featuresSub">শেখা থেকে কাজ দেখানো — সব এক জায়গায়।</p><div class="grid c4" id="featureGrid"></div></section>
   <section><h2 data-i="popSkills">জনপ্রিয় skill</h2><p class="sub" data-i="popSkillsSub">একটাতে চাপ দিলে সেই বিষয়ের course দেখাবে।</p><div class="chips" id="skillChips"></div></section>
@@ -225,6 +236,49 @@ body.unlocked #lockScreen{display:none}
     <div class="card notice" style="margin-top:16px"><h3 data-i="limitsTitle">এখনকার সীমা</h3><p data-i="limitsBody">তথ্য শুধু এই ফোনে থাকে, server account এখনো নেই। Community আর Project demo। আসল login, server আর সবার সাথে যোগাযোগ পরে আসবে — তখন এই প্রোফাইল সেখানে নেওয়া যাবে।</p></div>
   </section>
 </div>
+<!-- ADMIN PROFILE (separate from member profile) -->
+<div class="view" id="view-admin">
+  <section><h2 data-i="adminTitle">অ্যাডমিন প্রোফাইল</h2><p class="sub" data-i="adminSub">SkillSphere-এর Founder ও Admin — member profile থেকে আলাদা।</p>
+    <div class="phead adminhead">
+      <div class="banner adminbanner" id="adminBannerBox">
+        <button class="pill" type="button" id="adminBannerBtn">🖼 <span data-i="adminAddBanner">Admin banner যোগ করো</span></button>
+      </div>
+      <div class="pbody">
+        <div class="avatar adminavatar" id="adminAvatarBox">SR</div>
+        <div class="row cam">
+          <button class="pill" type="button" id="adminAvatarBtn">📷 <span data-i="adminAddPhoto">Admin ছবি যোগ করো</span></button>
+          <button class="pill" type="button" id="adminAvatarRemove" data-i="removePhoto">ছবি সরাও</button>
+          <button class="pill" type="button" id="adminBannerRemove" data-i="removeBanner">ব্যানার সরাও</button>
+        </div>
+        <p style="margin:16px 0 8px"><span class="adminbadge">👑 <span data-i="adminBadge2">Admin / Founder</span></span></p>
+        <h3 style="font-size:27px;margin:0 0 2px">Shovon Roy</h3>
+        <p class="muted" style="margin:0" data-i="adminRole">Founder &amp; Admin, SkillSphere · Freelancer Shovon Digital Agency</p>
+        <p style="margin:14px 0 0" data-i="adminBio">নমস্কার! আমি Shovon Roy। SkillSphere বানিয়েছি যাতে সবাই skill শিখতে, নিজের কাজ দেখাতে আর একসাথে project করতে পারে। আমার কাজ: Social Media Marketing, Graphics Design (Canva), Data Entry আর YouTube SEO। অভিজ্ঞতা এক বছরের কম, প্রতিদিন শিখছি।</p>
+        <p style="margin:14px 0 0">
+          <span class="tag">Social Media Marketing</span> <span class="tag">Graphics Design (Canva)</span>
+          <span class="tag">Data Entry</span> <span class="tag">YouTube SEO</span>
+        </p>
+        <p class="row" style="margin-top:18px">
+          <a class="btn wa" href="https://wa.me/8801411460900?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20SkillSphere%20%E0%A6%A8%E0%A6%BF%E0%A7%9F%E0%A7%87%20%E0%A6%95%E0%A6%A5%E0%A6%BE%20%E0%A6%AC%E0%A6%B2%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener" data-i="adminWhatsApp">WhatsApp-এ message করুন</a>
+          <a class="btn ghost" href="https://srshovon.bond/" target="_blank" rel="noopener" data-i="adminWebsite">আমার website</a>
+        </p>
+        <p class="muted" style="margin:12px 0 0">WhatsApp: +8801411460900 · https://srshovon.bond/</p>
+      </div>
+    </div>
+    <input class="hiddenfile" type="file" id="adminAvatarFile" accept="image/*">
+    <input class="hiddenfile" type="file" id="adminBannerFile" accept="image/*">
+    <section><h2 data-i="adminPanel">Admin panel</h2><p class="sub" data-i="adminPanelSub">এই ফোনের হিসাব — শুধু এই ফোনের তথ্য।</p>
+      <div class="stats" id="adminStats"></div>
+      <div class="card admincard">
+        <p data-i="adminNote">এখন website version-এ Admin panel-এ শুধু এই ফোনের হিসাব দেখা যায়। সব user দেখা, post যাচাই আর moderation-এর পুরো Admin control আসবে পরে server version-এ — তখন Admin সবার তথ্য দেখতে ও নিয়ন্ত্রণ করতে পারবে।</p>
+        <p style="margin-top:16px" class="row">
+          <button class="btn gold" type="button" id="adminBackupBtn" data-i="backup2">ব্যাকআপ ডাউনলোড করো</button>
+          <button class="btn ghost" type="button" onclick="go('profile')" data-i="adminMember">Member profile দেখুন</button>
+        </p>
+      </div>
+    </section>
+  </section>
+</div>
 <footer>SkillSphere — Learn. Create. Connect. Grow.<br><span data-i="footerNote">Website version · তথ্য এই ফোনেই থাকে</span></footer>
 </main>
 <nav class="bottomnav" id="bottomnav"></nav>
@@ -237,11 +291,12 @@ var store={
   set:function(k,v){try{window.localStorage.setItem(k,v);return true}catch(e){return false}}
 };
 var KEY="skillsphere-web-v1";
-var state={lang:"bn",theme:"light",profile:{name:"",country:"",bio:"",skills:"",avatar:"",banner:""},
+var state={lang:"bn",theme:"light",profile:{name:"",country:"",bio:"",skills:"",avatar:"",banner:""},admin:{avatar:"",banner:""},
   progress:{},bookmarks:{},portfolio:[],likes:{},joined:{}};
 try{var saved=JSON.parse(store.get(KEY)||"null");if(saved&&typeof saved==="object"){
   for(var k in state){if(saved[k]!==undefined)state[k]=saved[k]}
   if(!state.profile)state.profile={name:"",country:"",bio:"",skills:"",avatar:"",banner:""};
+  if(!state.admin)state.admin={avatar:"",banner:""};
 }}catch(e){}
 function save(){return store.set(KEY,JSON.stringify(state))}
 function $(id){return document.getElementById(id)}
@@ -269,7 +324,17 @@ yourName:"আপনার নাম",country:"দেশ",bio:"নিজের �
 backup:"ব্যাকআপ ডাউনলোড করো",backupNote:"ব্যাকআপ ফাইলে আপনার প্রোফাইল, progress আর portfolio থাকবে — নিজের কাছে রেখে দিন।",
 limitsTitle:"এখনকার সীমা",limitsBody:"তথ্য শুধু এই ফোনে থাকে, server account এখনো নেই। Community আর Project demo। আসল login, server আর সবার সাথে যোগাযোগ পরে আসবে — তখন এই প্রোফাইল সেখানে নেওয়া যাবে।",
 footerNote:"Website version · তথ্য এই ফোনেই থাকে",
-navHome:"হোম",navLearn:"শিখুন",navCreate:"তৈরি করুন",navProfile:"প্রোফাইল",
+navHome:"হোম",navLearn:"শিখুন",navCreate:"তৈরি করুন",navProfile:"প্রোফাইল",navAdmin:"অ্যাডমিন",
+adminBadge:"Admin / Founder",adminBadge2:"Admin / Founder",adminHomeSub:"SkillSphere-এর Founder ও Admin-এর আলাদা profile দেখুন।",adminOpen:"Admin profile খুলুন",
+adminTitle:"অ্যাডমিন প্রোফাইল",adminSub:"SkillSphere-এর Founder ও Admin — member profile থেকে আলাদা।",
+adminAddBanner:"Admin banner যোগ করো",adminAddPhoto:"Admin ছবি যোগ করো",
+adminRole:"Founder & Admin, SkillSphere · Freelancer Shovon Digital Agency",
+adminBio:"নমস্কার! আমি Shovon Roy। SkillSphere বানিয়েছি যাতে সবাই skill শিখতে, নিজের কাজ দেখাতে আর একসাথে project করতে পারে। আমার কাজ: Social Media Marketing, Graphics Design (Canva), Data Entry আর YouTube SEO। অভিজ্ঞতা এক বছরের কম, প্রতিদিন শিখছি।",
+adminWhatsApp:"WhatsApp-এ message করুন",adminWebsite:"আমার website",
+adminPanel:"Admin panel",adminPanelSub:"এই ফোনের হিসাব — শুধু এই ফোনের তথ্য।",
+adminNote:"এখন website version-এ Admin panel-এ শুধু এই ফোনের হিসাব দেখা যায়। সব user দেখা, post যাচাই আর moderation-এর পুরো Admin control আসবে পরে server version-এ — তখন Admin সবার তথ্য দেখতে ও নিয়ন্ত্রণ করতে পারবে।",
+backup2:"ব্যাকআপ ডাউনলোড করো",adminMember:"Member profile দেখুন",
+stCoursesDone:"সম্পূর্ণ course",stProfilePct:"Member profile %",
 stCourses:"Course",stCats:"বিষয়",stDone:"শেষ করা lesson",stWorks:"আমার কাজ",
 all:"সব",lessons:"lesson",done:"শেষ",undo:"ফেরত",bookmark:"Bookmark",bookmarked:"Bookmark করা",
 complete:"সম্পূর্ণ",like:"ভালো লাগল",join:"আগ্রহ দেখাও",joined:"আগ্রহ সংরক্ষিত (demo)",
@@ -300,7 +365,17 @@ yourName:"Your name",country:"Country",bio:"About you",skills:"Skills (separate 
 backup:"Download backup",backupNote:"The backup file holds your profile, progress and portfolio — keep it safe.",
 limitsTitle:"Current limits",limitsBody:"Data stays only on this phone; there is no server account yet. Community and Projects are demo. Real login, server and connecting with everyone come later.",
 footerNote:"Website version · data stays on this phone",
-navHome:"Home",navLearn:"Learn",navCreate:"Create",navProfile:"Profile",
+navHome:"Home",navLearn:"Learn",navCreate:"Create",navProfile:"Profile",navAdmin:"Admin",
+adminBadge:"Admin / Founder",adminBadge2:"Admin / Founder",adminHomeSub:"See the separate profile of the Founder & Admin of SkillSphere.",adminOpen:"Open Admin profile",
+adminTitle:"Admin Profile",adminSub:"Founder & Admin of SkillSphere — separate from the member profile.",
+adminAddBanner:"Add admin banner",adminAddPhoto:"Add admin photo",
+adminRole:"Founder & Admin, SkillSphere · Freelancer Shovon Digital Agency",
+adminBio:"Hello! I am Shovon Roy. I built SkillSphere so everyone can learn skills, show their work and build projects together. My work: Social Media Marketing, Graphics Design (Canva), Data Entry and YouTube SEO. Experience is less than one year, and I learn every day.",
+adminWhatsApp:"Message on WhatsApp",adminWebsite:"My website",
+adminPanel:"Admin panel",adminPanelSub:"This phone's numbers — only this phone's data.",
+adminNote:"In this website version the Admin panel shows only this phone's numbers. Full admin control — seeing all users, checking posts and moderation — comes later with the server version.",
+backup2:"Download backup",adminMember:"See member profile",
+stCoursesDone:"Courses completed",stProfilePct:"Member profile %",
 stCourses:"Courses",stCats:"Categories",stDone:"Lessons done",stWorks:"My works",
 all:"All",lessons:"lessons",done:"Done",undo:"Undo",bookmark:"Bookmark",bookmarked:"Bookmarked",
 complete:"complete",like:"Like",join:"Show interest",joined:"Interest saved (demo)",
@@ -349,14 +424,14 @@ var activeCat=-1,currentView="home";
 /* ---------- rendering ---------- */
 function doneCount(){var n=0;for(var id in state.progress)n+=(state.progress[id]||[]).length;return n}
 function renderNav(){
-  var items=[["home","🏠",t("navHome")],["learn","🎓",t("navLearn")],["create","➕",t("navCreate")],["profile","👤",t("navProfile")]];
+  var items=[["home","🏠",t("navHome")],["learn","🎓",t("navLearn")],["create","➕",t("navCreate")],["profile","👤",t("navProfile")],["admin","👑",t("navAdmin")]];
   $("bottomnav").innerHTML=items.map(function(i){
     return '<button type="button" class="'+(currentView===i[0]?"active":"")+'" onclick="go(\''+i[0]+'\')"><span class="ic">'+i[1]+"</span>"+esc(i[2])+"</button>"}).join("");
   $("topnav").innerHTML=items.map(function(i){
     return '<button type="button" class="'+(currentView===i[0]?"active":"")+'" onclick="go(\''+i[0]+'\')">'+esc(i[2])+"</button>"}).join("");
 }
 function go(view){currentView=view;
-  ["home","learn","create","profile"].forEach(function(v){$("view-"+v).classList.toggle("active",v===view)});
+  ["home","learn","create","profile","admin"].forEach(function(v){$("view-"+v).classList.toggle("active",v===view)});
   renderNav();window.scrollTo(0,0);return false}
 function postCard(p){var liked=!!state.likes[p.id];
   return '<div class="card"><span class="demo">DEMO</span><h3>'+esc(p.name)+"</h3><p>"+esc(p.text)+
@@ -429,32 +504,45 @@ function renderProfile(){
   if(document.activeElement!==$("inBio"))$("inBio").value=p.bio||"";
   if(document.activeElement!==$("inSkills"))$("inSkills").value=p.skills||"";
 }
+function renderAdmin(){
+  var a=state.admin||{avatar:"",banner:""};
+  $("adminBannerBox").style.backgroundImage=a.banner?("url("+a.banner+")"):"";
+  var av=$("adminAvatarBox");
+  av.style.backgroundImage=a.avatar?("url("+a.avatar+")"):"";
+  av.textContent=a.avatar?"":"SR";
+  var coursesDone=COURSES.filter(function(c){return (state.progress[c.id]||[]).length>=c.lessons.length}).length;
+  var p=state.profile,score=0;
+  ["name","country","bio","skills","avatar","banner"].forEach(function(f){if(p[f])score++});
+  $("adminStats").innerHTML=[[coursesDone,t("stCoursesDone")],[doneCount(),t("stDone")],
+    [state.portfolio.length,t("stWorks")],[Math.round(score/6*100)+"%",t("stProfilePct")]].map(function(s){
+    return '<div class="stat"><b>'+s[0]+"</b><span>"+esc(s[1])+"</span></div>"}).join("");
+}
 function applyText(){
   document.documentElement.lang=state.lang;
   document.querySelectorAll("[data-i]").forEach(function(el){el.textContent=t(el.getAttribute("data-i"))});
   $("langBtn").textContent=state.lang==="bn"?"EN":"বাংলা";
   $("themeBtn").textContent=state.theme==="dark"?"☀️":"🌙";
 }
-function renderAll(){applyText();renderNav();renderHome();renderLearn();renderCreate();renderProfile()}
+function renderAll(){applyText();renderNav();renderHome();renderLearn();renderCreate();renderProfile();renderAdmin()}
 
 /* ---------- actions ---------- */
 function toggleLesson(id,i){var arr=state.progress[id]||[];var at=arr.indexOf(i);
   if(at>-1)arr.splice(at,1);else arr.push(i);
-  state.progress[id]=arr;save();renderLearn();renderHome()}
+  state.progress[id]=arr;save();renderLearn();renderHome();renderAdmin()}
 function toggleBookmark(id){state.bookmarks[id]=!state.bookmarks[id];save();renderLearn()}
 function toggleLike(id){state.likes[id]=!state.likes[id];save();renderHome();renderCreate()}
 function toggleJoin(id){state.joined[id]=!state.joined[id];save();renderHome();renderCreate();
   if(state.joined[id])toast(t("joined"))}
-function deleteWork(i){state.portfolio.splice(i,1);save();renderCreate();renderHome();toast(t("workDeleted"))}
+function deleteWork(i){state.portfolio.splice(i,1);save();renderCreate();renderHome();renderAdmin();toast(t("workDeleted"))}
 $("addWork").addEventListener("click",function(){
   var title=$("workTitle").value.trim();
   if(!title){toast(t("needTitle"));$("workTitle").focus();return}
   state.portfolio.unshift({title:title,desc:$("workDesc").value.trim(),cat:parseInt($("workCat").value,10)||0});
-  save();$("workTitle").value="";$("workDesc").value="";renderCreate();renderHome();toast(t("workAdded"))});
+  save();$("workTitle").value="";$("workDesc").value="";renderCreate();renderHome();renderAdmin();toast(t("workAdded"))});
 $("saveProfile").addEventListener("click",function(){
   state.profile.name=$("inName").value.trim();state.profile.country=$("inCountry").value.trim();
   state.profile.bio=$("inBio").value.trim();state.profile.skills=$("inSkills").value.trim();
-  save();renderProfile();toast(t("profileSaved"))});
+  save();renderProfile();renderAdmin();toast(t("profileSaved"))});
 $("langBtn").addEventListener("click",function(){state.lang=state.lang==="bn"?"en":"bn";save();renderAll()});
 $("themeBtn").addEventListener("click",function(){
   state.theme=state.theme==="dark"?"light":"dark";
@@ -495,12 +583,40 @@ $("avatarRemove").addEventListener("click",function(){
   state.profile.avatar="";save();renderProfile();toast(t("photoRemoved"))});
 $("bannerRemove").addEventListener("click",function(){
   state.profile.banner="";save();renderProfile();toast(t("bannerRemoved"))});
-$("backupBtn").addEventListener("click",function(){
+function downloadBackup(){
   var blob=new Blob([JSON.stringify({app:"SkillSphere website version",exported:new Date().toISOString(),data:state},null,2)],
     {type:"application/json"});
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);
   a.download="skillsphere-backup.json";document.body.appendChild(a);a.click();
-  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)});
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)}
+$("backupBtn").addEventListener("click",downloadBackup);
+$("adminBackupBtn").addEventListener("click",downloadBackup);
+
+/* ---------- admin picture & banner (stored on this phone) ---------- */
+$("adminAvatarBtn").addEventListener("click",function(){$("adminAvatarFile").click()});
+$("adminBannerBtn").addEventListener("click",function(){$("adminBannerFile").click()});
+$("adminAvatarFile").addEventListener("change",function(){
+  readImage(this.files&&this.files[0],420,function(data){
+    if(!data){toast(t("imgFail"));return}
+    if(!state.admin)state.admin={avatar:"",banner:""};
+    state.admin.avatar=data;
+    if(!save()){state.admin.avatar="";toast(t("imgFail"));return}
+    renderAdmin();toast(t("photoSaved"))});
+  this.value=""});
+$("adminBannerFile").addEventListener("change",function(){
+  readImage(this.files&&this.files[0],1100,function(data){
+    if(!data){toast(t("imgFail"));return}
+    if(!state.admin)state.admin={avatar:"",banner:""};
+    state.admin.banner=data;
+    if(!save()){state.admin.banner="";toast(t("imgFail"));return}
+    renderAdmin();toast(t("bannerSaved"))});
+  this.value=""});
+$("adminAvatarRemove").addEventListener("click",function(){
+  if(!state.admin)state.admin={avatar:"",banner:""};
+  state.admin.avatar="";save();renderAdmin();toast(t("photoRemoved"))});
+$("adminBannerRemove").addEventListener("click",function(){
+  if(!state.admin)state.admin={avatar:"",banner:""};
+  state.admin.banner="";save();renderAdmin();toast(t("bannerRemoved"))});
 
 /* ---------- install ---------- */
 var installPrompt=null;
