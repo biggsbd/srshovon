@@ -193,7 +193,7 @@ table.tbl th,table.tbl td{text-align:left;padding:9px 6px;border-bottom:1px soli
    আসল job আর proposal server-এ যাবে।
    ============================================================ */
 const SUPABASE_URL = localStorage.getItem("skillsphere_sb_url")||"https://zsxmygkgrdzbzriznkkn.supabase.co";
-const SUPABASE_ANON_KEY = localStorage.getItem("skillsphere_sb_anon")||"";
+const SUPABASE_ANON_KEY = localStorage.getItem("skillsphere_sb_anon")||"sb_publishable__t-qe8sADf9LnJAhiddCDQ_oHx_gxEy";
 const SB = { on:false, client:null, user:null, profile:null };
 function sbUuid(x){ return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(x||"")); }
 function sbErr(e){
@@ -1376,7 +1376,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
 </div></div>
 <script>
 function saveSbSetup(){var k=document.getElementById('sbkey').value.trim();var u=document.getElementById('sburl').value.trim();if(!k){alert('Key paste করো');return;}localStorage.setItem('skillsphere_sb_anon',k);localStorage.setItem('skillsphere_sb_url',u);location.reload();}
-if(new URLSearchParams(location.search).get('setup')==='1'&&!localStorage.getItem('skillsphere_sb_anon')){document.getElementById('sbsetup').style.display='block';}
+if(new URLSearchParams(location.search).get('setup')==='1'&&!SUPABASE_ANON_KEY){document.getElementById('sbsetup').style.display='block';}
 </script>
 </body>
 </html>
