@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SkillSphere — Your Skills. Your Global Future.</title>
+<meta name="description" content="SkillSphere international freelancing marketplace. Find work, hire talent, build your future.">
+<meta name="theme-color" content="#142B55">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --navy:#142B55; --purple:#7657E8; --blue:#3987FF; --bg:#F5F7FC; --card:#FFFFFF;
+  --text:#172033; --muted:#5B6577; --line:#E3E8F2; --green:#16A34A; --red:#DC2626;
+  --amber:#D97706; --chip:#EEF2FB; --shadow:0 6px 24px rgba(20,43,85,.08);
+  --grad:linear-gradient(135deg,#142B55 0%,#3B3FA8 55%,#7657E8 100%);
+}
+html[data-theme="dark"]{
+  --bg:#0D1526; --card:#16213C; --text:#EDF1FA; --muted:#9AA7C2; --line:#26345A;
+  --chip:#1E2C4E; --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5}
+a{color:var(--blue);text-decoration:none}
+button{font:inherit;cursor:pointer}
+img{max-width:100%}
+.wrap{max-width:1100px;margin:0 auto;padding:0 14px}
+header.top{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;gap:10px;padding:10px 14px;max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:var(--text);background:none;border:0;padding:0}
+.logo svg{width:34px;height:34px;flex:none}
+.logo small{display:block;font-size:9.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+nav.main{display:none;gap:4px;margin-left:8px}
+nav.main button{background:none;border:0;padding:8px 10px;border-radius:10px;font-weight:600;color:var(--text)}
+nav.main button:hover,nav.main button.on{background:var(--chip);color:var(--purple)}
+.topright{margin-left:auto;display:flex;align-items:center;gap:6px}
+.iconbtn{background:var(--chip);border:0;width:38px;height:38px;border-radius:12px;font-size:16px;color:var(--text);position:relative;flex:none}
+.iconbtn .dot{position:absolute;top:5px;right:5px;background:var(--red);color:#fff;font-size:10px;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:11px 18px;font-weight:700;background:var(--purple);color:#fff;font-size:14.5px}
+.btn.blue{background:var(--blue)} .btn.navy{background:var(--navy)}
+.btn.ghost{background:var(--chip);color:var(--text)}
+.btn.outline{background:transparent;border:1.5px solid var(--line);color:var(--text)}
+.btn.green{background:var(--green)} .btn.red{background:var(--red)}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:10px}
+.btn.block{width:100%}
+.btn:active{transform:scale(.98)}
+.hero{background:var(--grad);color:#fff;border-radius:0 0 26px 26px;padding:34px 0 30px}
+.hero h1{font-size:29px;line-height:1.22;margin:0 0 10px;font-weight:800}
+.hero p{margin:0 0 18px;opacity:.92;max-width:560px}
+.searchbar{display:flex;gap:8px;background:#fff;border-radius:16px;padding:6px;box-shadow:var(--shadow)}
+.searchbar input{flex:1;border:0;outline:0;font:inherit;padding:9px 10px;min-width:0;color:#172033;background:transparent}
+.heroBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.heroBtns .btn.white{background:#fff;color:var(--navy)}
+.heroBtns .btn.glass{background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+.previewbar{background:#FFF7E6;color:#7A4A00;border-bottom:1px solid #F3DFB2;font-size:12.5px;padding:7px 14px;text-align:center;font-weight:600}
+html[data-theme="dark"] .previewbar{background:#3A2E10;color:#F5D48A;border-color:#5A4718}
+section.blk{padding:26px 0 6px}
+.blk h2{font-size:20px;margin:0 0 4px}
+.blk .sub{color:var(--muted);margin:0 0 14px;font-size:13.5px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c4{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:900px){nav.main{display:flex}.hero h1{font-size:40px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+button.card{text-align:left;width:100%;color:var(--text)}
+.catcard{display:flex;align-items:center;gap:12px}
+.catcard .ic{width:46px;height:46px;border-radius:14px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;flex:none}
+.catcard b{display:block;font-size:14.5px}
+.catcard span{color:var(--muted);font-size:12.5px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--purple)}
+.badge.sample{background:#FFF1D6;color:#92600A}
+html[data-theme="dark"] .badge.sample{background:#4A380F;color:#F5D48A}
+.badge.green{background:#E2F6E9;color:var(--green)} .badge.red{background:#FDE4E4;color:var(--red)}
+.badge.amber{background:#FDF0DC;color:var(--amber)} .badge.blue{background:#E1EDFF;color:#1D63D8}
+.jobcard h3{margin:6px 0 4px;font-size:16px}
+.jobcard p{margin:0;color:var(--muted);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:12.5px;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:var(--chip);border:0;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--text)}
+.chip.on{background:var(--purple);color:#fff}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:contain;background:var(--navy)}
+.frow{display:flex;gap:12px;align-items:flex-start}
+.frow .grow{flex:1;min-width:0}
+.muted{color:var(--muted)} .small{font-size:12.5px}
+.filters{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.filters .row{display:flex;gap:8px;flex-wrap:wrap}
+select,input[type=text],input[type=email],input[type=password],input[type=number],input[type=date],input[type=url],input[type=tel],textarea{
+  width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit;outline:none}
+select:focus,input:focus,textarea:focus{border-color:var(--purple)}
+label.fl{display:block;font-weight:700;font-size:13px;margin:14px 0 6px}
+.err{color:var(--red);font-size:12.5px;margin-top:4px;display:none}
+.note{background:var(--chip);border-radius:14px;padding:12px 14px;font-size:13px;margin:14px 0}
+.note.warn{background:#FFF7E6;color:#7A4A00}
+html[data-theme="dark"] .note.warn{background:#3A2E10;color:#F5D48A}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;color:var(--text);font-size:13.5px}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:640px){.statgrid{grid-template-columns:repeat(4,1fr)}}
+.stat b{font-size:24px;display:block}
+.stat span{color:var(--muted);font-size:12.5px}
+.progress{height:10px;background:var(--chip);border-radius:6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:6px}
+.listrow{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);width:100%;background:none;border-top:0;border-left:0;border-right:0;text-align:left;color:var(--text)}
+.listrow:last-child{border-bottom:0}
+.unread{background:var(--chip);border-radius:14px;padding-left:10px;padding-right:10px}
+.chatbox{display:flex;flex-direction:column;gap:8px;padding:6px 0 14px}
+.msg{max-width:82%;padding:10px 13px;border-radius:16px;background:var(--card);border:1px solid var(--line);align-self:flex-start}
+.msg.me{align-self:flex-end;background:var(--purple);color:#fff;border-color:var(--purple)}
+.msg time{display:block;font-size:10.5px;opacity:.65;margin-top:3px}
+.chatbar{position:sticky;bottom:74px;display:flex;gap:8px;background:var(--bg);padding:8px 0}
+@media(min-width:900px){.chatbar{bottom:10px}}
+.faq{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:9px;overflow:hidden}
+.faq button{width:100%;background:none;border:0;text-align:left;padding:14px 16px;font-weight:700;color:var(--text);display:flex;justify-content:space-between;gap:10px}
+.faq .a{padding:0 16px 14px;color:var(--muted);display:none}
+.faq.open .a{display:block}
+footer.foot{background:var(--navy);color:#C9D4EE;margin-top:36px;padding:30px 0 96px}
+footer.foot a,footer.foot button{color:#fff;background:none;border:0;padding:3px 0;font-size:14px;text-align:left}
+footer.foot h4{color:#fff;margin:0 0 8px}
+.footgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(min-width:800px){.footgrid{grid-template-columns:2fr 1fr 1fr 1fr}footer.foot{padding-bottom:34px}}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav.bottom button{flex:1;background:none;border:0;color:var(--muted);font-size:11px;font-weight:700;padding:5px 2px;border-radius:12px;position:relative}
+nav.bottom button .bi{display:block;font-size:20px;line-height:1.15}
+nav.bottom button.on{color:var(--purple);background:var(--chip)}
+nav.bottom .dot{position:absolute;top:2px;right:calc(50% - 18px);background:var(--red);color:#fff;font-size:10px;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+@media(min-width:900px){nav.bottom{display:none}}
+main{padding-bottom:84px}
+@media(min-width:900px){main{padding-bottom:20px}}
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:92px;z-index:99;background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.bad{background:var(--red)} #toast.good{background:var(--green)}
+.sheet{position:fixed;inset:0;z-index:80;background:rgba(10,18,38,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.sheet .in{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px 26px}
+@media(min-width:700px){.sheet{align-items:center}.sheet .in{border-radius:22px}}
+.sheet h3{margin:0 0 6px;font-size:18px}
+.xbtn{float:right;background:var(--chip);border:0;width:34px;height:34px;border-radius:11px;color:var(--text);font-size:15px}
+.rolebar{display:flex;gap:6px;align-items:center}
+.rolebar select{width:auto;padding:8px 10px;font-size:13px;font-weight:700}
+@media(max-width:560px){
+ .logo small{display:none}.logo{font-size:15.5px;gap:6px}.logo svg{width:28px;height:28px}
+ .topin{gap:6px;padding:9px 10px;flex-wrap:wrap}.topright{gap:4px}
+ .iconbtn{width:34px;height:34px;font-size:14px;border-radius:10px}
+ .rolebar{order:3;width:100%}
+ .rolebar select{width:100%;padding:8px 10px;font-size:13px}
+ .topright .btn.sm{padding:7px 9px;font-size:12.5px}
+}
+.banner{height:120px;border-radius:18px;background:var(--grad);position:relative;overflow:hidden}
+.banner img{width:100%;height:100%;object-fit:contain;background:var(--navy)}
+.pfhead{margin-top:-34px;position:relative;padding:0 4px}
+.pfhead .avatar{width:84px;height:84px;font-size:30px;border:4px solid var(--bg)}
+.pfgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:700px){.pfgrid{grid-template-columns:repeat(3,1fr)}}
+.pfitem img,.pfitem .noimg{width:100%;height:120px;object-fit:contain;background:var(--navy);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:34px}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+table.tbl th,table.tbl td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.empty{text-align:center;color:var(--muted);padding:30px 14px}
+.empty .big{font-size:40px;display:block;margin-bottom:8px}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv:last-child{border-bottom:0}
+.kv b{text-align:right}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;padding:8px;border-radius:10px;font-weight:700;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+.stars{color:#F59E0B;letter-spacing:2px}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin" id="topbar"></div></header>
+<div class="previewbar" id="previewbar"></div>
+<main id="app"></main>
+<div id="foot"></div>
+<nav class="bottom" id="bottomnav"></nav>
+<div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
+<div id="toast"></div>
+<input type="file" id="filePick" accept="image/*" style="display:none">
+<script src="supabase.js"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script>
+"use strict";
+/* ============================================================
+   Supabase integration (SkillSphere Marketplace)
+   ------------------------------------------------------------
+   শোভন, server চালু করতে নিচের দুইটা ঘরে বসাও:
+   1) SUPABASE_URL      = তোমার project-এর URL
+                          (Supabase Dashboard → Settings → API)
+   2) SUPABASE_ANON_KEY = anon / publishable key (একই page-এ)
+   ⚠️ service_role / secret key এখানে কখনো বসাবে না, chat-এও না।
+   দুইটা ঘর খালি থাকলে app আগের মতো local preview mode-এ চলবে
+   (নমুনা তথ্য, তথ্য এই ফোনেই থাকে)। ঘর ভরলেই আসল login,
+   আসল job আর proposal server-এ যাবে।
+   ============================================================ */
+const SUPABASE_URL = localStorage.getItem("skillsphere_sb_url")||"https://zsxmygkgrdzbzriznkkn.supabase.co";
+const SUPABASE_ANON_KEY = localStorage.getItem("skillsphere_sb_anon")||"";
+const SB = { on:false, client:null, user:null, profile:null };
+function sbUuid(x){ return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(x||"")); }
+function sbErr(e){
+  const m = (e && (e.message || e.error_description)) || String(e || "");
+  if (/duplicate|unique|23505/i.test(m)) return t("dupProposal");
+  if (/Invalid login credentials/i.test(m)) return S.lang==="bn" ? "Email বা password ঠিক হয়নি" : "Wrong email or password";
+  if (/already registered/i.test(m)) return S.lang==="bn" ? "এই email-এ account আছে, Login করুন" : "Account exists, please login";
+  if (/row-level security|permission|policy/i.test(m)) return S.lang==="bn" ? "অনুমতি নেই — ঠিক role-এ login আছেন কিনা দেখুন" : "Not allowed — check you are logged in with the right role";
+  return m || (S.lang==="bn" ? "Server-এ সমস্যা হয়েছে" : "Server error");
+}
+function sbInit(){
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !window.supabase) return; // local preview mode
+  try { SB.client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }
+  catch(e){ return; }
+  SB.on = true;
+  I18N.bn.previewBar = "Server mode — আসল login, job আর proposal Supabase-এ যাচ্ছে।";
+  I18N.en.previewBar = "Server mode — real login, jobs and proposals go to Supabase.";
+  I18N.bn.authNote = "আসল account — password Supabase-এ নিরাপদে থাকে, আমরা দেখতে পাই না।";
+  I18N.en.authNote = "Real account — your password is stored securely by Supabase.";
+  I18N.bn.msgNote = "Message এখনো এই ফোনেই থাকে; আসল message পরের ধাপে server-এ যাবে।";
+  I18N.en.msgNote = "Messages still stay on this phone; real messaging is the next step.";
+  SB.client.auth.onAuthStateChange(function(_ev, session){
+    SB.user = session ? session.user : null;
+    if (SB.user) sbLoadMe(); else { S.loggedIn = false; save(); render(); }
+  });
+  sbLoadData();
+}
+async function sbLoadMe(){
+  if (!SB.on || !SB.user) return;
+  const { data, error } = await SB.client.from("profiles").select("*").eq("id", SB.user.id).single();
+  if (error || !data) return;
+  SB.profile = data;
+  S.loggedIn = true;
+  S.role = data.role;
+  S.me.name = data.full_name || S.me.name;
+  S.me.country = data.country || S.me.country;
+  S.me.bio = data.bio || S.me.bio;
+  S.me.email = SB.user.email || S.me.email;
+  if (data.avatar_url) S.me.photo = data.avatar_url;
+  if (data.banner_url) S.me.banner = data.banner_url;
+  if (data.role === "freelancer") {
+    const r = await SB.client.from("freelancer_profiles").select("*").eq("user_id", SB.user.id).single();
+    if (r.data && r.data.title) S.me.title = r.data.title;
+  }
+  if (data.role === "client") {
+    const r = await SB.client.from("client_profiles").select("*").eq("user_id", SB.user.id).single();
+    if (r.data && r.data.company_name) S.me.company = r.data.company_name;
+  }
+  save(); sbLoadData(); render();
+}
+function sbMapJob(j, names){
+  return { id:j.id, remote:1, mine: SB.user && j.client_id === SB.user.id ? 1 : 0,
+    title:j.title, cat:j.category_id || "digital", desc:j.description,
+    skills:j.required_skills || [], exp:j.experience_level, budget:Number(j.budget),
+    currency:j.currency, type:j.payment_type, duration:j.duration || "",
+    deadline:j.deadline || "", need:j.freelancers_needed, status:j.status,
+    by:(names && names[j.client_id]) || "SkillSphere Client",
+    country:j.country || "", at:new Date(j.created_at).getTime() };
+}
+async function sbLoadData(){
+  if (!SB.on) return;
+  try {
+    const jr = await SB.client.from("jobs").select("*")
+      .in("status", ["Open","In Progress","Completed"])
+      .order("created_at", { ascending:false }).limit(50);
+    let rows = jr.data || [];
+    if (SB.user) {
+      const own = await SB.client.from("jobs").select("*")
+        .eq("client_id", SB.user.id).order("created_at", { ascending:false });
+      (own.data || []).forEach(function(j){
+        if (!rows.some(function(x){ return x.id === j.id; })) rows.unshift(j);
+      });
+    }
+    const ids = [...new Set(rows.map(function(j){ return j.client_id; }))];
+    let names = {};
+    if (ids.length) {
+      const pr = await SB.client.from("profiles").select("id,full_name").in("id", ids);
+      (pr.data || []).forEach(function(p){ names[p.id] = p.full_name; });
+    }
+    S.jobs = rows.map(function(j){ return sbMapJob(j, names); });
+    S.jobStatus = {};
+    const fr = await SB.client.from("profiles").select("*")
+      .eq("role", "freelancer").eq("is_suspended", false).limit(50);
+    const fids = (fr.data || []).map(function(p){ return p.id; });
+    let fps = {};
+    if (fids.length) {
+      const r2 = await SB.client.from("freelancer_profiles").select("*").in("user_id", fids);
+      (r2.data || []).forEach(function(x){ fps[x.user_id] = x; });
+    }
+    S.freelancers = (fr.data || [])
+      .filter(function(p){ return !SB.user || p.id !== SB.user.id; })
+      .map(function(p){
+        const fp = fps[p.id] || {};
+        return { id:p.id, remote:1, name:p.full_name || "Freelancer",
+          title:fp.title || "", country:p.country || "", bio:p.bio || "",
+          skills:[], cat:"digital", completion:50, portfolio:[] };
+      });
+    if (SB.user) {
+      const pr2 = await SB.client.from("proposals").select("*")
+        .eq("freelancer_id", SB.user.id).order("created_at", { ascending:false });
+      S.proposals = S.proposals.filter(function(p){ return !p.mine; }).concat(
+        (pr2.data || []).map(function(p){
+          return { id:p.id, remote:1, jobId:p.job_id, mine:1, from:S.me.name,
+            cover:p.cover_letter, budget:p.proposed_budget, delivery:p.delivery_time,
+            exp:p.relevant_experience, link:(p.portfolio_links || [])[0] || "",
+            status:p.status, at:new Date(p.created_at).getTime() };
+        }));
+    }
+    save(); render();
+  } catch(e){ /* keep local data if server unreachable */ }
+}
+async function sbLogout(){ if (SB.on) { try { await SB.client.auth.signOut(); } catch(e){} } }
+/* Returns true when the form was handled against Supabase. */
+async function sbHandleForm(f, g){
+  if (!SB.on) return false;
+  try {
+    if (f.id === "authForm") {
+      const mode = view.mode || "login", email = g("email");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById("emailErr").style.display = "block"; return true;
+      }
+      if (mode === "forgot") {
+        const { error } = await SB.client.auth.resetPasswordForEmail(email,
+          { redirectTo: location.href.split("#")[0] });
+        toast(error ? sbErr(error)
+          : (S.lang==="bn" ? "Reset link email-এ পাঠানো হয়েছে ✓" : "Reset link sent ✓"),
+          error ? "bad" : "good");
+        return true;
+      }
+      if (g("password").length < 6) {
+        document.getElementById("pwErr").style.display = "block"; return true;
+      }
+      if (mode === "register") {
+        const role = S.role === "client" ? "client" : "freelancer";
+        const { data, error } = await SB.client.auth.signUp({
+          email: email, password: g("password"),
+          options: { data: { full_name: g("name"), role: role } }
+        });
+        if (error) { toast(sbErr(error), "bad"); return true; }
+        S.me.name = g("name") || S.me.name; S.me.email = email; save();
+        if (!data.session) {
+          toast(S.lang==="bn" ? "Email-এ confirm link গেছে, চাপ দিয়ে তারপর Login করুন"
+                              : "Check your email to confirm, then login", "good");
+          go("auth", { mode:"login" }); return true;
+        }
+        toast(t("welcome") + ", " + S.me.name + " ✓", "good");
+        dashTab = "overview"; go("dashboard"); return true;
+      }
+      const { error } = await SB.client.auth.signInWithPassword(
+        { email: email, password: g("password") });
+      if (error) { toast(sbErr(error), "bad"); return true; }
+      S.me.email = email; save();
+      toast(t("welcome") + " ✓", "good");
+      dashTab = "overview"; go("dashboard"); return true;
+    }
+    if (f.id === "postJobForm") {
+      if (!SB.user) { toast(S.lang==="bn" ? "আগে Client account-এ Login করুন" : "Login as a client first", "bad"); go("auth",{mode:"login"}); return true; }
+      const row = { client_id: SB.user.id, title: g("title"), category_id: g("cat"),
+        description: g("desc"),
+        required_skills: g("skills").split(",").map(function(s){return s.trim();}).filter(Boolean),
+        experience_level: g("exp"), budget: Number(g("budget")) || 0,
+        currency: g("currency"), payment_type: g("type"), duration: g("duration"),
+        deadline: g("deadline") || null, freelancers_needed: Number(g("need")) || 1,
+        country: S.me.country || "", status: "Open" };
+      let res;
+      if (view.editId && sbUuid(view.editId)) {
+        delete row.client_id; delete row.status;
+        res = await SB.client.from("jobs").update(row).eq("id", view.editId)
+          .select().single();
+      } else if (view.editId) {
+        toast(S.lang==="bn" ? "নমুনা কাজ server-এ edit হয় না" : "Sample jobs cannot be edited on the server", "bad");
+        return true;
+      } else {
+        res = await SB.client.from("jobs").insert(row).select().single();
+      }
+      if (res.error) { toast(sbErr(res.error), "bad"); return true; }
+      await sbLoadData();
+      toast(t("jobPosted"), "good"); go("job", { id: res.data.id }); return true;
+    }
+    if (f.id === "proposalForm") {
+      const jobId = f.dataset.job;
+      if (!SB.user) { closeSheet(); toast(S.lang==="bn" ? "আগে Freelancer account-এ Login করুন" : "Login as a freelancer first", "bad"); go("auth",{mode:"login"}); return true; }
+      if (!sbUuid(jobId)) { closeSheet(); toast(S.lang==="bn" ? "এটা নমুনা কাজ, আসল কাজে proposal যাবে" : "Sample job — proposals go to real jobs", "bad"); return true; }
+      const dup = await SB.client.from("proposals").select("id")
+        .eq("job_id", jobId).eq("freelancer_id", SB.user.id)
+        .in("status", ["Submitted","Under Review","Shortlisted","Accepted"]);
+      if (dup.data && dup.data.length) { closeSheet(); toast(t("dupProposal"), "bad"); return true; }
+      const { error } = await SB.client.from("proposals").insert({
+        job_id: jobId, freelancer_id: SB.user.id, cover_letter: g("cover"),
+        proposed_budget: Number(g("budget")) || 0, delivery_time: g("delivery"),
+        relevant_experience: g("exp"),
+        portfolio_links: g("link") ? [g("link")] : [], status: "Submitted" });
+      if (error) { toast(sbErr(error), "bad"); return true; }
+      notify(S.lang==="bn" ? "আপনার proposal পাঠানো হয়েছে" : "Your proposal was sent");
+      save(); closeSheet(); await sbLoadData();
+      dashTab = "proposals"; go("dashboard"); toast(t("proposalSent"), "good");
+      return true;
+    }
+    if (f.id === "profileForm") {
+      if (!SB.user) return false; // local preview profile
+      S.me.name = g("name") || S.me.name; S.me.title = g("title");
+      S.me.country = g("country"); S.me.company = g("company"); S.me.bio = g("bio");
+      S.me.skills = g("skills").split(",").map(function(s){return s.trim();}).filter(Boolean);
+      const r1 = await SB.client.from("profiles").upsert({
+        id: SB.user.id, role: (SB.profile && SB.profile.role) || S.role,
+        full_name: S.me.name, country: S.me.country, bio: S.me.bio });
+      if (r1.error) { toast(sbErr(r1.error), "bad"); return true; }
+      if (S.role === "client") {
+        await SB.client.from("client_profiles").upsert(
+          { user_id: SB.user.id, company_name: S.me.company });
+      } else if (S.role === "freelancer") {
+        await SB.client.from("freelancer_profiles").upsert(
+          { user_id: SB.user.id, title: S.me.title });
+        if (S.me.skills.length) {
+          const sk = await SB.client.from("skills").select("id,name")
+            .in("name", S.me.skills);
+          const rows = (sk.data || []).map(function(x){
+            return { user_id: SB.user.id, skill_id: x.id }; });
+          if (rows.length) await SB.client.from("user_skills").upsert(rows);
+        }
+      }
+      save(); render(); toast(t("savedOk"), "good"); return true;
+    }
+  } catch(e) { toast(sbErr(e), "bad"); return true; }
+  return false;
+}
+
+/* ============ i18n ============ */
+const I18N={
+bn:{findJobs:"কাজ খুঁজুন",findTalent:"Freelancer খুঁজুন",categories:"Category",login:"Login",join:"Join করুন",logout:"Logout",
+heroH:"কাজ খুঁজুন। দক্ষ মানুষ নিন। ভবিষ্যৎ গড়ুন।",heroP:"SkillSphere-এ বিশ্বের দক্ষ freelancer-দের সঙ্গে যুক্ত হোন আর global সুযোগ খুঁজুন — আপনার বিশ্বস্ত freelancing marketplace।",
+searchPh:"কাজ খুঁজুন… যেমন: logo design",search:"খুঁজুন",exploreJobs:"কাজ দেখুন",findFreelancers:"Freelancer দেখুন",
+popCat:"জনপ্রিয় Category",popCatSub:"Category-তে চাপ দিলে সেই কাজগুলো দেখাবে",featJobs:"বাছাই করা কাজ",featFree:"বাছাই করা Freelancer",
+sample:"নমুনা",sampleNote:"এগুলো নমুনা তথ্য — আসল user এলে এখানে আসল কাজ দেখাবে।",
+how:"SkillSphere কীভাবে কাজ করে",why:"কেন SkillSphere",safety:"নিরাপত্তা ও বিশ্বাস",faq:"সাধারণ প্রশ্ন",
+how1t:"১. Account খুলুন",how1p:"Freelancer বা Client হিসেবে profile বানান, skill আর portfolio যোগ করুন।",
+how2t:"২. কাজ খুঁজুন বা কাজ দিন",how2p:"Client কাজ post করে, freelancer proposal পাঠায়। দুই পক্ষই যাচাই করে বেছে নেয়।",
+how3t:"৩. কাজ শেষে review",how3p:"কাজ শেষ হলে সৎ review দিন। টাকা লেনদেন পরে নিরাপদ payment system এলে চালু হবে।",
+why1t:"Global সুযোগ",why1p:"বাংলাদেশসহ সারা বিশ্বের client আর freelancer এক জায়গায়।",
+why2t:"সহজ বাংলা + English",why2p:"দুই ভাষাতেই ব্যবহার করা যায়, ফোন থেকেই সব কাজ।",
+why3t:"সৎ profile",why3p:"ভুয়া review বা ভুয়া badge নেই — যা সত্যি, তাই দেখায়।",
+safe1t:"Password কাউকে দেবেন না",safe1p:"SkillSphere কখনো password বা OTP চাইবে না।",
+safe2t:"আগে টাকা পাঠাবেন না",safe2p:"অচেনা কাউকে কাজের আগে টাকা বা ID ছবি পাঠাবেন না।",
+safe3t:"Report করুন",safe3p:"সন্দেহজনক account দেখলে report করুন, Admin দেখবে।",
+jobs:"কাজ",allCat:"সব Category",allExp:"সব অভিজ্ঞতা",beginner:"Beginner",intermediate:"Intermediate",expert:"Expert",
+allType:"সব ধরন",fixed:"Fixed দাম",hourly:"ঘণ্টা হিসেবে",allBudget:"সব বাজেট",budget:"বাজেট",deadline:"শেষ তারিখ",
+postedBy:"দিয়েছেন",proposals:"proposal",save:"Save",saved:"Saved ✓",apply:"Proposal পাঠান",jobDetail:"কাজের বিবরণ",
+coverLetter:"Cover letter (কেন আপনি এই কাজের জন্য ভালো)",yourBudget:"আপনার দাম",delivery:"কত দিনে দেবেন",exp:"আপনার অভিজ্ঞতা",
+pfLink:"Portfolio link (থাকলে)",sendProposal:"Proposal পাঠান",dupProposal:"আপনি এই কাজে আগেই proposal পাঠিয়েছেন।",
+proposalSent:"Proposal পাঠানো হয়েছে ✓",required:"এই ঘরটা পূরণ করুন",validEmail:"ঠিক email লিখুন",
+freelancers:"Freelancer",shortlist:"Shortlist",shortlisted:"Shortlisted ✓",viewProfile:"Profile দেখুন",message:"Message",
+skills:"Skill",portfolio:"Portfolio",completion:"Profile সম্পূর্ণ",country:"দেশ",reviews:"Review",noReviews:"এখনো কোনো review নেই।",
+postJob:"কাজ post করুন",jobTitle:"কাজের নাম",category:"Category",desc:"বিবরণ",reqSkills:"দরকারি skill (কমা দিয়ে লিখুন)",
+expLevel:"অভিজ্ঞতার level",currency:"Currency",payType:"দামের ধরন",duration:"কাজের সময়",needCount:"কয়জন freelancer লাগবে",
+publishJob:"কাজ publish করুন",jobPosted:"কাজ post হয়েছে ✓",status:"অবস্থা",open:"Open",closed:"Closed",
+dashboard:"Dashboard",overview:"সারসংক্ষেপ",myProposals:"আমার Proposal",activeProj:"চলমান Project",doneProj:"শেষ Project",
+messages:"Message",notifications:"Notification",profileSet:"Profile setting",accountSet:"Account setting",
+myJobs:"আমার কাজ",applications:"আসা Proposal",shortlistedF:"Shortlisted Freelancer",
+applicationsN:"মোট আবেদন",pending:"অপেক্ষায়",activeN:"চলমান",doneN:"শেষ হয়েছে",postedN:"Post করা কাজ",openN:"Open কাজ",recvN:"আসা proposal",
+withdraw:"ফিরিয়ে নিন",withdrawn:"Withdrawn",submitted:"Submitted",underReview:"Under Review",accepted:"Accepted",rejected:"Rejected",
+addWork:"কাজ যোগ করুন",edit:"Edit",del:"মুছুন",workTitle:"কাজের নাম",workDesc:"বিবরণ",workUrl:"Link (থাকলে)",workSkills:"Skill",saveBtn:"Save করুন",
+noData:"এখনো কিছু নেই",typeMsg:"Message লিখুন…",send:"পাঠান",msgNote:"এটা preview — আসল message server (Supabase) চালু হলে যাবে। এখন message এই ফোনেই থাকে।",
+block:"Block",report:"Report",reported:"Report পাঠানো হয়েছে ✓",blocked:"Block করা হয়েছে",
+name:"নাম",title:"পেশা / Title",bio:"নিজের সম্পর্কে",photo:"ছবি যোগ করুন",banner:"Banner যোগ করুন",remove:"সরান",
+email:"Email",password:"Password",forgot:"Password ভুলে গেছেন?",register:"Account খুলুন",iAm:"আমি একজন",freelancer:"Freelancer",client:"Client",
+authNote:"এটা preview — আসল account/login Supabase project setup-এর পর চালু হবে। এখন তথ্য এই ফোনেই থাকে, password কোথাও পাঠানো হয় না।",
+forgotNote:"আসল password reset Supabase চালু হলে email-এ যাবে। এখন preview-তে reset হয় না।",
+sendReset:"Reset link পাঠান",resetSent:"Preview: আসল reset email server চালু হলে যাবে।",
+welcome:"স্বাগতম",admin:"Admin",users:"User",reports:"Report",audit:"Audit log",moderate:"Moderation",
+suspend:"Suspend",restore:"ফিরিয়ে আনুন",approve:"Approve",reject:"Reject",closeJob:"কাজ বন্ধ করুন",reopen:"আবার খুলুন",
+adminNote:"Preview Admin — আসল Admin ক্ষমতা server-side role check দিয়ে হবে, frontend-এর কথায় নয়।",
+previewMode:"Preview mode",roleView:"দেখুন:",backup:"Backup নামান",restoreData:"Backup খুলুন",resetDemo:"নমুনা তথ্য reset",
+about:"আমাদের সম্পর্কে",contact:"যোগাযোগ",help:"Help Center",terms:"Terms",privacy:"Privacy",guidelines:"Community নিয়ম",
+home:"হোম",talent:"Talent",dash:"Dashboard",notif:"Notification",markRead:"সব পড়া হয়েছে",paymentState:"Payment অবস্থা",notPaid:"Not Paid",
+recJobs:"আপনার জন্য কাজ",recentNotif:"সাম্প্রতিক notification",viewAll:"সব দেখুন",back:"← ফিরে যান",
+searchFreePh:"নাম বা skill দিয়ে খুঁজুন…",allSkills:"সব skill",sortNew:"নতুন আগে",sortBudget:"বাজেট বেশি আগে",
+confirmDel:"সত্যিই মুছবেন?",yes:"হ্যাঁ",no:"না",savedOk:"Save হয়েছে ✓",deletedOk:"মোছা হয়েছে",
+editJob:"কাজ edit করুন",proposalsFor:"এই কাজে আসা proposal",noProposals:"এখনো কোনো proposal আসেনি।",
+shortlistBtn:"Shortlist করুন",accept:"Accept",shortlistP:"Shortlist",rejectP:"Reject",
+totalUsers:"মোট user (নমুনা+আপনি)",totalJobs:"মোট কাজ",totalProposals:"মোট proposal",totalReports:"মোট report",
+settings:"Setting",language:"ভাষা",theme:"Dark mode",dark:"Dark",light:"Light",
+catJobs:"টি কাজ",joined:"যোগ দিয়েছেন",company:"Company",website:"Website",
+faq1q:"SkillSphere-এ কাজ পেতে টাকা লাগবে?",faq1a:"না। Account খোলা আর proposal পাঠানো free। কেউ joining fee চাইলে দেবেন না, report করুন।",
+faq2q:"টাকা কীভাবে পাবো?",faq2a:"এখন payment system চালু হয়নি। নিরাপদ payment পরে আসবে, তখন নিয়ম জানানো হবে। এর আগে অচেনা কাউকে টাকা পাঠাবেন না।",
+faq3q:"আমি কি বাংলায় ব্যবহার করতে পারব?",faq3a:"হ্যাঁ, উপরের বাংলা/EN বাটনে ভাষা বদলানো যায়।",
+faq4q:"ভুয়া কাজ বুঝব কীভাবে?",faq4a:"আগে টাকা, ID ছবি বা password চাইলে সেটা ভুয়া। Report করুন।",
+previewBar:"Preview — নমুনা তথ্যসহ। আসল login/database Supabase setup-এর পর চালু হবে।",
+msgSent:"Message পাঠানো হয়েছে ✓",convWith:"এর সঙ্গে কথা",unread:"পড়া হয়নি",
+addPhoto:"ছবি বেছে নিন",imgTooBig:"ছবি অনেক বড়, ছোট ছবি দিন",storageFull:"ফোনে জায়গা ভরে গেছে — আগের ছবি সরিয়ে আবার চেষ্টা করুন।",
+yourProfile:"আপনার profile",editProfile:"Profile edit করুন",works:"টি কাজ",seeJobs:"কাজগুলো দেখুন"},
+en:{findJobs:"Find Jobs",findTalent:"Find Talent",categories:"Categories",login:"Login",join:"Join SkillSphere",logout:"Logout",
+heroH:"Find Work. Hire Talent. Build Your Future.",heroP:"Connect with talented professionals and discover global opportunities through SkillSphere, your trusted freelancing marketplace.",
+searchPh:"Search jobs… e.g. logo design",search:"Search",exploreJobs:"Explore Jobs",findFreelancers:"Find Freelancers",
+popCat:"Popular Categories",popCatSub:"Tap a category to see its jobs",featJobs:"Featured Jobs",featFree:"Featured Freelancers",
+sample:"Sample",sampleNote:"Sample data — real jobs will appear here when real users join.",
+how:"How SkillSphere Works",why:"Why Choose SkillSphere",safety:"Safety and Trust",faq:"Frequently Asked Questions",
+how1t:"1. Create an account",how1p:"Build a Freelancer or Client profile with skills and portfolio.",
+how2t:"2. Find work or post a job",how2p:"Clients post jobs, freelancers send proposals. Both sides choose carefully.",
+how3t:"3. Review after work",how3p:"Leave an honest review. Payments start later with a safe payment system.",
+why1t:"Global opportunities",why1p:"Clients and freelancers from Bangladesh and worldwide in one place.",
+why2t:"English + বাংলা",why2p:"Use it in both languages, fully from your phone.",
+why3t:"Honest profiles",why3p:"No fake reviews or fake badges — only what is true.",
+safe1t:"Never share your password",safe1p:"SkillSphere will never ask for your password or OTP.",
+safe2t:"Never pay in advance",safe2p:"Do not send money or ID photos to strangers before work.",
+safe3t:"Report problems",safe3p:"Report suspicious accounts and Admin will review.",
+jobs:"Jobs",allCat:"All Categories",allExp:"All levels",beginner:"Beginner",intermediate:"Intermediate",expert:"Expert",
+allType:"All types",fixed:"Fixed Price",hourly:"Hourly",allBudget:"All budgets",budget:"Budget",deadline:"Deadline",
+postedBy:"Posted by",proposals:"proposals",save:"Save",saved:"Saved ✓",apply:"Submit Proposal",jobDetail:"Job Details",
+coverLetter:"Cover letter (why you fit this job)",yourBudget:"Your price",delivery:"Delivery time",exp:"Relevant experience",
+pfLink:"Portfolio link (optional)",sendProposal:"Send Proposal",dupProposal:"You already sent a proposal for this job.",
+proposalSent:"Proposal sent ✓",required:"This field is required",validEmail:"Enter a valid email",
+freelancers:"Freelancers",shortlist:"Shortlist",shortlisted:"Shortlisted ✓",viewProfile:"View Profile",message:"Message",
+skills:"Skills",portfolio:"Portfolio",completion:"Profile completion",country:"Country",reviews:"Reviews",noReviews:"No reviews yet.",
+postJob:"Post a Job",jobTitle:"Job Title",category:"Category",desc:"Description",reqSkills:"Required skills (comma separated)",
+expLevel:"Experience Level",currency:"Currency",payType:"Payment Type",duration:"Project Duration",needCount:"Freelancers needed",
+publishJob:"Publish Job",jobPosted:"Job posted ✓",status:"Status",open:"Open",closed:"Closed",
+dashboard:"Dashboard",overview:"Overview",myProposals:"My Proposals",activeProj:"Active Projects",doneProj:"Completed Projects",
+messages:"Messages",notifications:"Notifications",profileSet:"Profile Settings",accountSet:"Account Settings",
+myJobs:"My Jobs",applications:"Applications",shortlistedF:"Shortlisted Freelancers",
+applicationsN:"Total applications",pending:"Pending",activeN:"Active",doneN:"Completed",postedN:"Posted jobs",openN:"Open jobs",recvN:"Proposals received",
+withdraw:"Withdraw",withdrawn:"Withdrawn",submitted:"Submitted",underReview:"Under Review",accepted:"Accepted",rejected:"Rejected",
+addWork:"Add Work",edit:"Edit",del:"Delete",workTitle:"Project Title",workDesc:"Description",workUrl:"Project URL (optional)",workSkills:"Skills Used",saveBtn:"Save",
+noData:"Nothing here yet",typeMsg:"Type a message…",send:"Send",msgNote:"Preview — real messaging starts after the Supabase server setup. Messages stay on this phone for now.",
+block:"Block",report:"Report",reported:"Report sent ✓",blocked:"Blocked",
+name:"Full Name",title:"Professional Title",bio:"About you",photo:"Add photo",banner:"Add banner",remove:"Remove",
+email:"Email",password:"Password",forgot:"Forgot Password?",register:"Create Account",iAm:"I am a",freelancer:"Freelancer",client:"Client",
+authNote:"Preview — real accounts/login start after Supabase project setup. Data stays on this phone; your password is never sent anywhere.",
+forgotNote:"Real password reset will email you after Supabase setup. It does not work in preview.",
+sendReset:"Send Reset Link",resetSent:"Preview: real reset email comes after server setup.",
+welcome:"Welcome",admin:"Admin",users:"Users",reports:"Reports",audit:"Audit Log",moderate:"Moderation",
+suspend:"Suspend",restore:"Restore",approve:"Approve",reject:"Reject",closeJob:"Close Job",reopen:"Reopen",
+adminNote:"Preview Admin — real admin power uses server-side role checks, never frontend claims.",
+previewMode:"Preview mode",roleView:"View as:",backup:"Download Backup",restoreData:"Restore Backup",resetDemo:"Reset sample data",
+about:"About Us",contact:"Contact Us",help:"Help Center",terms:"Terms and Conditions",privacy:"Privacy Policy",guidelines:"Community Guidelines",
+home:"Home",talent:"Talent",dash:"Dashboard",notif:"Notifications",markRead:"Mark all read",paymentState:"Payment state",notPaid:"Not Paid",
+recJobs:"Recommended jobs",recentNotif:"Recent notifications",viewAll:"View all",back:"← Back",
+searchFreePh:"Search by name or skill…",allSkills:"All skills",sortNew:"Newest first",sortBudget:"Highest budget",
+confirmDel:"Really delete?",yes:"Yes",no:"No",savedOk:"Saved ✓",deletedOk:"Deleted",
+editJob:"Edit Job",proposalsFor:"Proposals for this job",noProposals:"No proposals yet.",
+shortlistBtn:"Shortlist",accept:"Accept",shortlistP:"Shortlist",rejectP:"Reject",
+totalUsers:"Total users (sample+you)",totalJobs:"Total jobs",totalProposals:"Total proposals",totalReports:"Total reports",
+settings:"Settings",language:"Language",theme:"Dark mode",dark:"Dark",light:"Light",
+catJobs:"jobs",joined:"Joined",company:"Company",website:"Website",
+faq1q:"Does it cost money to get work on SkillSphere?",faq1a:"No. Accounts and proposals are free. Never pay a joining fee — report anyone who asks.",
+faq2q:"How will I get paid?",faq2a:"Payments are not active yet. A safe payment system comes later. Never send money to strangers before that.",
+faq3q:"Can I use it in Bengali?",faq3a:"Yes — switch language with the বাংলা/EN button at the top.",
+faq4q:"How do I spot a fake job?",faq4a:"If they ask for advance money, ID photos or passwords, it is fake. Report it.",
+previewBar:"Preview with sample data. Real login/database starts after Supabase setup.",
+msgSent:"Message sent ✓",convWith:"Conversation with",unread:"unread",
+addPhoto:"Choose image",imgTooBig:"Image too large, choose a smaller one",storageFull:"Phone storage full — remove an old image and try again.",
+yourProfile:"Your profile",editProfile:"Edit Profile",works:"works",seeJobs:"See jobs"}};
+/* ============ Data ============ */
+const CATS=[
+ {id:"graphic",icon:"🎨",bn:"Graphic Design",en:"Graphic Design",skills:["Logo","Canva","Banner","Poster"]},
+ {id:"digital",icon:"📣",bn:"Digital Marketing",en:"Digital Marketing",skills:["Facebook Ads","SEO","Content"]},
+ {id:"video",icon:"🎬",bn:"Video Editing",en:"Video Editing",skills:["CapCut","Reels","YouTube"]},
+ {id:"web",icon:"💻",bn:"Web Development",en:"Web Development",skills:["HTML","WordPress","React"]},
+ {id:"app",icon:"📱",bn:"App Development",en:"App Development",skills:["Android","Flutter","PWA"]},
+ {id:"data",icon:"⌨️",bn:"Data Entry",en:"Data Entry",skills:["Excel","Google Sheets","Typing"]},
+ {id:"ai",icon:"🤖",bn:"AI & Automation",en:"AI & Automation",skills:["Chatbot","Automation","AI Tools"]},
+ {id:"writing",icon:"✍️",bn:"Content Writing",en:"Content Writing",skills:["Blog","Caption","Copywriting"]},
+ {id:"seo",icon:"🔎",bn:"SEO Services",en:"SEO Services",skills:["Keyword","Backlink","YouTube SEO"]},
+ {id:"social",icon:"📲",bn:"Social Media Management",en:"Social Media Management",skills:["Posting","Moderator","Page"]},
+ {id:"va",icon:"🧑‍💼",bn:"Virtual Assistance",en:"Virtual Assistance",skills:["Inbox","Research","Support"]},
+ {id:"translation",icon:"🌐",bn:"Translation Services",en:"Translation Services",skills:["Bangla-English","Subtitles"]}];
+function seed(){
+ const now=Date.now(), d=864e5;
+ return {
+  lang:"bn", theme:"light", role:"freelancer", loggedIn:false,
+  me:{name:"Shovon Roy",title:"Social Media Marketer | Canva Designer",country:"Bangladesh",
+      bio:"নমস্কার, আমি শোভন রায়। Social Media Marketing, Canva Graphics Design, Data Entry আর YouTube SEO-র কাজ করি।",
+      skills:["Social Media Marketing","Canva","Data Entry","YouTube SEO"],photo:"",banner:"",email:"",company:"Freelancer Shovon Digital Agency"},
+  jobs:[
+   {id:"sj1",sample:1,title:"Facebook page-এর জন্য ১০টি Canva post design",cat:"graphic",desc:"ছোট কাপড়ের page-এর জন্য মাসে ১০টি সুন্দর post design লাগবে। Canva দিয়ে করতে হবে, লেখা আমরা দেব।",skills:["Canva","Poster"],exp:"beginner",budget:3000,currency:"BDT",type:"fixed",duration:"1 month",deadline:"2027-01-15",need:1,status:"Open",by:"Sample Client — Dhaka Fashion",country:"Bangladesh",at:now-1*d},
+   {id:"sj2",sample:1,title:"Social media manager for small restaurant",cat:"social",desc:"Post 3 times a week, reply to comments, make reel ideas. Bengali and simple English.",skills:["Posting","Moderator"],exp:"intermediate",budget:8000,currency:"BDT",type:"fixed",duration:"Monthly",deadline:"2027-01-20",need:1,status:"Open",by:"Sample Client — Food House",country:"Bangladesh",at:now-2*d},
+   {id:"sj3",sample:1,title:"Excel data entry — 500 product list clean করা",cat:"data",desc:"Google Sheets-এ product নাম, দাম আর stock ঠিক করে সাজাতে হবে। ভুল ধরা পড়লে ঠিক করে দিতে হবে।",skills:["Excel","Google Sheets"],exp:"beginner",budget:2000,currency:"BDT",type:"fixed",duration:"3 days",deadline:"2027-01-10",need:2,status:"Open",by:"Sample Client — Online Shop BD",country:"Bangladesh",at:now-3*d},
+   {id:"sj4",sample:1,title:"YouTube video title, tag, description (SEO)",cat:"seo",desc:"প্রতি সপ্তাহে ২টি video-র title, tag আর description লিখতে হবে।",skills:["YouTube SEO","Keyword"],exp:"beginner",budget:1500,currency:"BDT",type:"fixed",duration:"Monthly",deadline:"2027-01-25",need:1,status:"Open",by:"Sample Client — Tech Channel",country:"Bangladesh",at:now-4*d},
+   {id:"sj5",sample:1,title:"Logo design for new tea brand",cat:"graphic",desc:"Clean modern logo, 3 options, final files PNG and source. Brand colors green and gold.",skills:["Logo"],exp:"intermediate",budget:120,currency:"USD",type:"fixed",duration:"1 week",deadline:"2027-01-18",need:1,status:"Open",by:"Sample Client — Tea Co (UK)",country:"United Kingdom",at:now-5*d},
+   {id:"sj6",sample:1,title:"Short reel editing — 8 reels per month",cat:"video",desc:"CapCut দিয়ে ছোট reel edit, caption আর music সহ। Raw video আমরা দেব।",skills:["CapCut","Reels"],exp:"beginner",budget:4000,currency:"BDT",type:"fixed",duration:"Monthly",deadline:"2027-01-22",need:1,status:"Open",by:"Sample Client — Beauty Page",country:"Bangladesh",at:now-6*d}],
+  freelancers:[
+   {id:"sf1",sample:1,name:"Sample — Rina Akter",title:"Canva Graphic Designer",country:"Bangladesh",bio:"Canva দিয়ে social media post, banner আর poster design করি।",skills:["Canva","Poster","Banner"],cat:"graphic",completion:80,portfolio:[{title:"Sample post design",desc:"নমুনা কাজ",cat:"graphic"}]},
+   {id:"sf2",sample:1,name:"Sample — Arif Hossain",title:"Data Entry Specialist",country:"Bangladesh",bio:"Excel আর Google Sheets-এ দ্রুত আর নির্ভুল data entry।",skills:["Excel","Google Sheets","Typing"],cat:"data",completion:70,portfolio:[{title:"Sample product list",desc:"নমুনা কাজ",cat:"data"}]},
+   {id:"sf3",sample:1,name:"Sample — Maria Gomez",title:"Social Media Manager",country:"Spain",bio:"I manage Instagram and Facebook pages for small brands.",skills:["Posting","Content"],cat:"social",completion:90,portfolio:[{title:"Sample content plan",desc:"Sample work",cat:"social"}]},
+   {id:"sf4",sample:1,name:"Sample — Tanvir Islam",title:"Video Editor (Reels)",country:"Bangladesh",bio:"CapCut দিয়ে reel আর short video edit করি।",skills:["CapCut","Reels","YouTube"],cat:"video",completion:65,portfolio:[{title:"Sample reel edit",desc:"নমুনা কাজ",cat:"video"}]}],
+  proposals:[], portfolio:[], savedJobs:[], savedFree:[], blocked:[],
+  conversations:[
+   {id:"sc1",sample:1,with:"Sample Client — Dhaka Fashion",msgs:[
+     {from:"them",text:"নমস্কার, আপনার Canva কাজের নমুনা দেখতে পারি?",at:now-2*36e5},
+     {from:"me",text:"নমস্কার! অবশ্যই, portfolio থেকে দেখে নিন।",at:now-1*36e5}]}],
+  notifications:[
+   {id:"sn1",sample:1,text:"নমুনা: নতুন কাজ post হয়েছে — Canva post design",at:now-5*36e5,read:false},
+   {id:"sn2",sample:1,text:"নমুনা: SkillSphere-এ স্বাগতম! Profile সম্পূর্ণ করুন।",at:now-26*36e5,read:true}],
+  reports:[{id:"sr1",sample:1,about:"Sample User — spam message",reason:"বারবার একই message পাঠাচ্ছে (নমুনা)",at:now-2*d,status:"Open"}],
+  audit:[], suspended:{}, jobStatus:{}
+ };
+}
+const KEY="skillsphere-mp-v1";
+let S;
+try{ S=JSON.parse(localStorage.getItem(KEY))||seed(); }catch(e){ S=seed(); }
+if(!S.jobs) S=seed();
+let view={name:"home"}, jobFilter={q:"",cat:"",exp:"",type:"",budget:"",sort:"new"}, freeFilter={q:"",cat:""};
+let dashTab="overview", adminTab="overview", faqOpen=-1;
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast(t("storageFull"),"bad");} }
+function t(k){ return (I18N[S.lang]&&I18N[S.lang][k])||I18N.en[k]||k; }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function catName(id){ const c=CATS.find(x=>x.id===id); return c?(S.lang==="bn"?c.bn:c.en):id; }
+function catIcon(id){ const c=CATS.find(x=>x.id===id); return c?c.icon:"💼"; }
+function money(j){ return (j.currency==="BDT"?"৳":j.currency+" ")+Number(j.budget).toLocaleString("en-IN")+(j.type==="hourly"?"/hr":""); }
+function fmtDate(ts){ const d=new Date(ts); return d.toLocaleDateString(S.lang==="bn"?"bn-BD":"en-GB",{day:"numeric",month:"short",year:"numeric"}); }
+function fmtTime(ts){ return new Date(ts).toLocaleString(S.lang==="bn"?"bn-BD":"en-GB",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}); }
+function initials(n){ return n.replace(/^Sample — /,"").split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase(); }
+function toast(msg,kind){ const el=document.getElementById("toast"); el.textContent=msg; el.className="show "+(kind||"");
+  clearTimeout(el._t); el._t=setTimeout(()=>{el.className="";},2600); }
+function logoSVG(){ return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#142B55"/><stop offset=".55" stop-color="#3987FF"/><stop offset="1" stop-color="#7657E8"/></linearGradient></defs><circle cx="32" cy="32" r="26" fill="none" stroke="url(#lg)" stroke-width="4"/><ellipse cx="32" cy="32" rx="26" ry="11" fill="none" stroke="url(#lg)" stroke-width="2.4"/><ellipse cx="32" cy="32" rx="11" ry="26" fill="none" stroke="url(#lg)" stroke-width="2.4"/><path d="M42 24c-2-3-6-4-9-3-4 1-6 4-5 7 1 4 6 4 9 5 3 1 5 2 4 5-1 3-5 4-8 3-3-1-5-3-6-5" fill="none" stroke="#7657E8" stroke-width="4.4" stroke-linecap="round"/><circle cx="50" cy="16" r="4" fill="#3987FF"/><circle cx="14" cy="48" r="4" fill="#7657E8"/></svg>`; }
+function sampleBadge(x){ return x&&x.sample?` <span class="badge sample">${t("sample")}</span>`:""; }
+function statusBadge(st){ const m={Open:"green",Closed:"red",Rejected:"red",Submitted:"blue","Under Review":"amber",Shortlisted:"amber",Accepted:"green",Withdrawn:"red",Draft:"amber","In Progress":"blue",Completed:"green"};
+  return `<span class="badge ${m[st]||""}">${esc(st)}</span>`; }
+function jobStatus(j){ return S.jobStatus[j.id]||j.status; }
+function myProposals(){ return S.proposals.filter(p=>p.mine); }
+function proposalsFor(jobId){ return S.proposals.filter(p=>p.jobId===jobId); }
+function unreadCount(){ return S.notifications.filter(n=>!n.read).length; }
+function completion(){ const m=S.me; let n=0; const total=6;
+  if(m.name)n++; if(m.title)n++; if(m.bio)n++; if(m.country)n++; if(m.skills&&m.skills.length)n++; if(m.photo)n++;
+  return Math.round(n/total*100); }
+function go(name,params){ view=Object.assign({name},params||{}); window.scrollTo(0,0); render(); }
+function openSheet(html){ document.getElementById("sheetIn").innerHTML=html; document.getElementById("sheet").classList.add("open"); }
+function closeSheet(){ document.getElementById("sheet").classList.remove("open"); }
+function sheetHead(title){ return `<button class="xbtn" data-act="closeSheet" aria-label="Close">✕</button><h3>${esc(title)}</h3>`; }
+/* ============ Chrome ============ */
+function renderChrome(){
+ document.documentElement.lang=S.lang; document.documentElement.dataset.theme=S.theme;
+ document.getElementById("previewbar").textContent="⚠ "+t("previewBar");
+ const navBtn=(v,label)=>`<button data-act="go" data-v="${v}" class="${view.name===v?"on":""}">${label}</button>`;
+ document.getElementById("topbar").innerHTML=`
+  <button class="logo" data-act="go" data-v="home">${logoSVG()}<span>SkillSphere<small>Your Skills. Your Global Future.</small></span></button>
+  <nav class="main">${navBtn("jobs",t("findJobs"))}${navBtn("freelancers",t("findTalent"))}${navBtn("categories",t("categories"))}</nav>
+  <div class="topright">
+   <button class="iconbtn" data-act="lang" aria-label="Language">${S.lang==="bn"?"EN":"বাং"}</button>
+   <button class="iconbtn" data-act="theme" aria-label="Theme">${S.theme==="dark"?"☀️":"🌙"}</button>
+   <button class="iconbtn" data-act="go" data-v="notifications" aria-label="${t("notifications")}">🔔${unreadCount()?`<span class="dot">${unreadCount()}</span>`:""}</button>
+   ${S.loggedIn?`<button class="btn ghost sm" data-act="go" data-v="dashboard">${t("dashboard")}</button>`
+              :`<button class="btn sm" data-act="go" data-v="auth" data-mode="login">${t("login")}</button>`}
+  </div>
+  <div class="rolebar" title="${t("previewMode")}"><span class="small muted" style="font-weight:700">${t("previewMode")} · ${t("roleView")}</span><select id="roleSel" aria-label="${t("roleView")}">
+     <option value="freelancer" ${S.role==="freelancer"?"selected":""}>👤 ${t("freelancer")}</option>
+     <option value="client" ${S.role==="client"?"selected":""}>💼 ${t("client")}</option>
+     <option value="admin" ${S.role==="admin"?"selected":""}>👑 ${t("admin")}</option></select></div>`;
+ const bn=(v,icon,label)=>`<button data-act="go" data-v="${v}" class="${view.name===v?"on":""}"><span class="bi">${icon}</span>${label}${v==="notifications"&&unreadCount()?`<span class="dot">${unreadCount()}</span>`:""}</button>`;
+ document.getElementById("bottomnav").innerHTML=
+  bn("home","🏠",t("home"))+bn("jobs","💼",t("jobs"))+bn("freelancers","👥",t("talent"))+bn("messages","💬",t("messages"))+bn("dashboard","📊",t("dash"));
+ const fl=(v,label)=>`<div><button data-act="go" data-v="${v}">${label}</button></div>`;
+ document.getElementById("foot").innerHTML=`<footer class="foot"><div class="wrap"><div class="footgrid">
+  <div><div style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:18px">${logoSVG()} SkillSphere</div>
+   <p class="small" style="opacity:.85">Your Skills. Your Global Future.<br>Empowering people worldwide to turn their skills into opportunities.</p></div>
+  <div><h4>SkillSphere</h4>${fl("jobs",t("findJobs"))}${fl("freelancers",t("findTalent"))}${fl("categories",t("categories"))}${fl("postjob",t("postJob"))}</div>
+  <div><h4>${t("help")}</h4>${fl("about",t("about"))}${fl("contact",t("contact"))}${fl("help",t("help"))}${fl("faq",t("faq"))}</div>
+  <div><h4>Legal</h4>${fl("terms",t("terms"))}${fl("privacy",t("privacy"))}${fl("guidelines",t("guidelines"))}</div>
+ </div><p class="small" style="opacity:.7;margin-top:22px">© 2026 SkillSphere — ${t("previewMode")}. ${t("sampleNote")}</p></div></footer>`;
+ document.getElementById("roleSel").onchange=e=>{ S.role=e.target.value; save();
+   toast(t("previewMode")+": "+e.target.value); if(view.name==="dashboard"){dashTab="overview";} render(); };
+}
+/* ============ Cards ============ */
+function jobCard(j){ const st=jobStatus(j);
+ return `<div class="card jobcard">
+  <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+   <span class="badge">${catIcon(j.cat)} ${esc(catName(j.cat))}</span><span>${statusBadge(st)}${sampleBadge(j)}</span></div>
+  <h3>${esc(j.title)}</h3><p>${esc(j.desc)}</p>
+  <div class="chips">${(j.skills||[]).map(s=>`<button class="chip" data-act="skillJobs" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+  <div class="meta"><span>💰 <b>${money(j)}</b></span><span>📈 ${t(j.exp)||esc(j.exp)}</span><span>📅 ${esc(j.deadline||"")}</span>
+   <span>👤 ${esc(j.by)}</span><span>📝 ${proposalsFor(j.id).length} ${t("proposals")}</span></div>
+  <div style="display:flex;gap:8px;margin-top:13px">
+   <button class="btn sm" data-act="jobDetail" data-id="${j.id}">${t("jobDetail")}</button>
+   <button class="btn ghost sm" data-act="saveJob" data-id="${j.id}">${S.savedJobs.includes(j.id)?"🔖 "+t("saved"):"🔖 "+t("save")}</button>
+  </div></div>`;
+}
+function freeCard(f){
+ return `<div class="card"><div class="frow">
+  <div class="avatar">${initials(f.name)}</div>
+  <div class="grow"><b>${esc(f.name)}</b>${sampleBadge(f)}<div class="muted small">${esc(f.title)} · 🌍 ${esc(f.country)}</div>
+   <div class="small" style="margin-top:4px">${esc(f.bio)}</div>
+   <div class="chips">${(f.skills||[]).map(s=>`<button class="chip" data-act="skillFree" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+   <div class="meta"><span>${t("completion")}: <b>${f.completion||0}%</b></span><span>${t("reviews")}: ${t("noReviews")}</span></div>
+  </div></div>
+  <div style="display:flex;gap:8px;margin-top:13px;flex-wrap:wrap">
+   <button class="btn sm" data-act="freeDetail" data-id="${f.id}">${t("viewProfile")}</button>
+   <button class="btn ghost sm" data-act="saveFree" data-id="${f.id}">${S.savedFree.includes(f.id)?"⭐ "+t("shortlisted"):"⭐ "+t("shortlist")}</button>
+   <button class="btn outline sm" data-act="msgFree" data-id="${f.id}">💬 ${t("message")}</button>
+  </div></div>`;
+}
+/* ============ Home ============ */
+function vHome(){
+ const open=S.jobs.filter(j=>jobStatus(j)==="Open");
+ const feat=open.slice(0,4), featF=S.freelancers.slice(0,4);
+ const faq=[["faq1q","faq1a"],["faq2q","faq2a"],["faq3q","faq3a"],["faq4q","faq4a"]];
+ return `
+ <div class="hero"><div class="wrap">
+  <h1>${t("heroH")}</h1><p>${t("heroP")}</p>
+  <form id="heroSearch" class="searchbar"><input id="heroQ" type="text" placeholder="${t("searchPh")}" value="${esc(jobFilter.q)}">
+   <button class="btn" type="submit">🔎 ${t("search")}</button></form>
+  <div class="heroBtns">
+   <button class="btn white" data-act="go" data-v="freelancers">${t("findFreelancers")}</button>
+   <button class="btn glass" data-act="go" data-v="jobs">${t("exploreJobs")}</button>
+   <button class="btn glass" data-act="go" data-v="postjob">＋ ${t("postJob")}</button>
+  </div></div></div>
+ <div class="wrap">
+ <section class="blk"><h2>${t("popCat")}</h2><p class="sub">${t("popCatSub")}</p>
+  <div class="grid c3">${CATS.map(c=>{const n=open.filter(j=>j.cat===c.id).length;
+    return `<button class="card catcard" data-act="catJobs" data-id="${c.id}"><span class="ic">${c.icon}</span>
+     <span><b>${S.lang==="bn"?c.bn:c.en}</b><span>${n} ${t("catJobs")} · ${c.skills.slice(0,2).join(", ")}</span></span></button>`;}).join("")}</div></section>
+ <section class="blk"><h2>${t("featJobs")} <span class="badge sample">${t("sample")}</span></h2><p class="sub">${t("sampleNote")}</p>
+  <div class="grid c2">${feat.map(jobCard).join("")||`<div class="card empty">${t("noData")}</div>`}</div>
+  <div style="margin-top:14px"><button class="btn outline" data-act="go" data-v="jobs">${t("viewAll")} →</button></div></section>
+ <section class="blk"><h2>${t("featFree")} <span class="badge sample">${t("sample")}</span></h2><p class="sub">${t("sampleNote")}</p>
+  <div class="grid c2">${featF.map(freeCard).join("")}</div>
+  <div style="margin-top:14px"><button class="btn outline" data-act="go" data-v="freelancers">${t("viewAll")} →</button></div></section>
+ <section class="blk"><h2>${t("how")}</h2><div class="grid c3" style="margin-top:12px">
+  ${[1,2,3].map(i=>`<div class="card"><h3 style="margin:0 0 6px">${t("how"+i+"t")}</h3><p class="muted" style="margin:0">${t("how"+i+"p")}</p></div>`).join("")}</div></section>
+ <section class="blk"><h2>${t("why")}</h2><div class="grid c3" style="margin-top:12px">
+  ${[1,2,3].map(i=>`<div class="card"><h3 style="margin:0 0 6px">${["🌍","🗣️","✅"][i-1]} ${t("why"+i+"t")}</h3><p class="muted" style="margin:0">${t("why"+i+"p")}</p></div>`).join("")}</div></section>
+ <section class="blk"><h2>🛡️ ${t("safety")}</h2><div class="grid c3" style="margin-top:12px">
+  ${[1,2,3].map(i=>`<div class="card"><h3 style="margin:0 0 6px">${t("safe"+i+"t")}</h3><p class="muted" style="margin:0">${t("safe"+i+"p")}</p></div>`).join("")}</div></section>
+ <section class="blk"><h2>${t("faq")}</h2><div style="margin-top:12px">
+  ${faq.map((f,i)=>`<div class="faq ${faqOpen===i?"open":""}"><button data-act="faq" data-i="${i}">${t(f[0])}<span>${faqOpen===i?"−":"＋"}</span></button>
+   <div class="a">${t(f[1])}</div></div>`).join("")}</div></section>
+ </div>`;
+}
+/* ============ Jobs ============ */
+function filteredJobs(){
+ let list=S.jobs.slice();
+ const q=jobFilter.q.trim().toLowerCase();
+ if(q) list=list.filter(j=>(j.title+" "+j.desc+" "+(j.skills||[]).join(" ")+" "+catName(j.cat)).toLowerCase().includes(q));
+ if(jobFilter.cat) list=list.filter(j=>j.cat===jobFilter.cat);
+ if(jobFilter.exp) list=list.filter(j=>j.exp===jobFilter.exp);
+ if(jobFilter.type) list=list.filter(j=>j.type===jobFilter.type);
+ if(jobFilter.budget){ const [lo,hi]=jobFilter.budget.split("-").map(Number);
+   list=list.filter(j=>j.currency==="BDT"&&j.budget>=lo&&(hi?j.budget<=hi:true)); }
+ list.sort((a,b)=>jobFilter.sort==="budget"?b.budget-a.budget:b.at-a.at);
+ return list;
+}
+function vJobs(){
+ const list=filteredJobs();
+ const opt=(v,label,cur)=>`<option value="${v}" ${cur===v?"selected":""}>${label}</option>`;
+ return `<div class="wrap"><section class="blk"><h2>💼 ${t("findJobs")}</h2>
+ <p class="sub">${list.length} ${t("catJobs")} · ${t("sampleNote")}</p>
+ <div class="filters">
+  <form id="jobSearchForm" class="searchbar" style="border:1.5px solid var(--line)">
+   <input id="jobQ" type="text" placeholder="${t("searchPh")}" value="${esc(jobFilter.q)}">
+   <button class="btn sm" type="submit">🔎 ${t("search")}</button></form>
+  <div class="row">
+   <select id="fCat" style="flex:1;min-width:150px">${opt("",t("allCat"),jobFilter.cat)}${CATS.map(c=>opt(c.id,(S.lang==="bn"?c.bn:c.en),jobFilter.cat)).join("")}</select>
+   <select id="fExp" style="flex:1;min-width:130px">${opt("",t("allExp"),jobFilter.exp)}${opt("beginner",t("beginner"),jobFilter.exp)}${opt("intermediate",t("intermediate"),jobFilter.exp)}${opt("expert",t("expert"),jobFilter.exp)}</select>
+  </div><div class="row">
+   <select id="fType" style="flex:1;min-width:130px">${opt("",t("allType"),jobFilter.type)}${opt("fixed",t("fixed"),jobFilter.type)}${opt("hourly",t("hourly"),jobFilter.type)}</select>
+   <select id="fBudget" style="flex:1;min-width:130px">${opt("",t("allBudget")+" (৳)",jobFilter.budget)}${opt("0-2000","৳0–2,000",jobFilter.budget)}${opt("2000-5000","৳2,000–5,000",jobFilter.budget)}${opt("5000-","৳5,000+",jobFilter.budget)}</select>
+   <select id="fSort" style="flex:1;min-width:130px">${opt("new",t("sortNew"),jobFilter.sort)}${opt("budget",t("sortBudget"),jobFilter.sort)}</select>
+  </div>
+  <div class="chips">${CATS.slice(0,6).map(c=>`<button class="chip ${jobFilter.cat===c.id?"on":""}" data-act="catJobs" data-id="${c.id}">${c.icon} ${S.lang==="bn"?c.bn:c.en}</button>`).join("")}
+   ${jobFilter.q||jobFilter.cat||jobFilter.exp||jobFilter.type||jobFilter.budget?`<button class="chip" data-act="clearFilters">✕ ${S.lang==="bn"?"সব মুছুন":"Clear"}</button>`:""}</div>
+ </div>
+ <div class="grid c2">${list.map(jobCard).join("")||`<div class="card empty"><span class="big">🔎</span>${t("noData")}</div>`}</div>
+ </section></div>`;
+}
+function vJobDetail(){
+ const j=S.jobs.find(x=>x.id===view.id); if(!j) return `<div class="wrap"><div class="empty">${t("noData")}</div></div>`;
+ const st=jobStatus(j), mine=myProposals().find(p=>p.jobId===j.id&&p.status!=="Withdrawn");
+ const props=proposalsFor(j.id);
+ return `<div class="wrap"><section class="blk">
+ <button class="btn ghost sm" data-act="go" data-v="jobs">${t("back")}</button>
+ <div class="card" style="margin-top:12px">
+  <span class="badge">${catIcon(j.cat)} ${esc(catName(j.cat))}</span> ${statusBadge(st)}${sampleBadge(j)}
+  <h2 style="margin:10px 0 6px;font-size:22px">${esc(j.title)}</h2>
+  <p class="muted" style="margin:0">${esc(j.desc)}</p>
+  <div class="chips">${(j.skills||[]).map(s=>`<button class="chip" data-act="skillJobs" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+  <div style="margin-top:14px">
+   <div class="kv"><span>${t("budget")}</span><b>${money(j)} (${j.type==="hourly"?t("hourly"):t("fixed")})</b></div>
+   <div class="kv"><span>${t("expLevel")}</span><b>${t(j.exp)||esc(j.exp)}</b></div>
+   <div class="kv"><span>${t("duration")}</span><b>${esc(j.duration||"-")}</b></div>
+   <div class="kv"><span>${t("deadline")}</span><b>${esc(j.deadline||"-")}</b></div>
+   <div class="kv"><span>${t("needCount")}</span><b>${j.need||1}</b></div>
+   <div class="kv"><span>${t("postedBy")}</span><b>${esc(j.by)} · 🌍 ${esc(j.country||"")}</b></div>
+   <div class="kv"><span>${t("paymentState")}</span><b>${t("notPaid")} <span class="muted small">(preview)</span></b></div>
+   <div class="kv"><span>${t("proposals")}</span><b>${props.length}</b></div>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+   ${st==="Open"?(mine?`<span class="badge green" style="padding:10px 14px">✓ ${t("dupProposal")}</span>`
+     :`<button class="btn" data-act="proposalForm" data-id="${j.id}">📝 ${t("apply")}</button>`):`<span class="badge red" style="padding:10px 14px">${t("closed")}</span>`}
+   <button class="btn ghost" data-act="saveJob" data-id="${j.id}">${S.savedJobs.includes(j.id)?"🔖 "+t("saved"):"🔖 "+t("save")}</button>
+   <button class="btn outline" data-act="reportJob" data-id="${j.id}">🚩 ${t("report")}</button>
+  </div></div>
+ ${S.role!=="freelancer"?`<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px">${t("proposalsFor")}</h3>
+   ${props.length?props.map(p=>proposalRow(p,true)).join(""):`<p class="muted" style="margin:0">${t("noProposals")}</p>`}</div>`:""}
+ </section></div>`;
+}
+function proposalRow(p,manage){
+ const j=S.jobs.find(x=>x.id===p.jobId);
+ return `<div class="listrow" style="align-items:flex-start"><div class="avatar" style="width:42px;height:42px;font-size:15px">${initials(p.from||S.me.name)}</div>
+ <div class="grow" style="flex:1;min-width:0"><b>${esc(p.from||S.me.name)}</b>${p.sample?` <span class="badge sample">${t("sample")}</span>`:""} ${statusBadge(p.status)}
+  <div class="small muted">${j?esc(j.title)+" · ":""}💰 ${esc(p.budget)} · ⏱ ${esc(p.delivery)} · ${fmtTime(p.at)}</div>
+  <div class="small" style="margin-top:3px">${esc(p.cover)}</div>
+  ${p.exp?`<div class="small muted">${t("exp")}: ${esc(p.exp)}</div>`:""}
+  ${p.link?`<div class="small">🔗 ${esc(p.link)}</div>`:""}
+  <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+   ${manage&&p.status!=="Accepted"&&p.status!=="Rejected"&&p.status!=="Withdrawn"?`
+     <button class="btn green sm" data-act="propStatus" data-id="${p.id}" data-st="Accepted">✓ ${t("accept")}</button>
+     <button class="btn ghost sm" data-act="propStatus" data-id="${p.id}" data-st="Shortlisted">⭐ ${t("shortlistP")}</button>
+     <button class="btn outline sm" data-act="propStatus" data-id="${p.id}" data-st="Rejected">${t("rejectP")}</button>`:""}
+   ${p.mine&&p.status!=="Withdrawn"?`<button class="btn outline sm" data-act="propStatus" data-id="${p.id}" data-st="Withdrawn">${t("withdraw")}</button>`:""}
+  </div></div></div>`;
+}
+/* ============ Freelancers ============ */
+function vFreelancers(){
+ let list=S.freelancers.filter(f=>!S.suspended[f.id]);
+ const q=freeFilter.q.trim().toLowerCase();
+ if(q) list=list.filter(f=>(f.name+" "+f.title+" "+(f.skills||[]).join(" ")).toLowerCase().includes(q));
+ if(freeFilter.cat) list=list.filter(f=>f.cat===freeFilter.cat);
+ const opt=(v,label,cur)=>`<option value="${v}" ${cur===v?"selected":""}>${label}</option>`;
+ return `<div class="wrap"><section class="blk"><h2>👥 ${t("findFreelancers")}</h2>
+ <p class="sub">${list.length} ${t("freelancers")} · ${t("sampleNote")}</p>
+ <div class="filters"><form id="freeSearchForm" class="searchbar" style="border:1.5px solid var(--line)">
+   <input id="freeQ" type="text" placeholder="${t("searchFreePh")}" value="${esc(freeFilter.q)}">
+   <button class="btn sm" type="submit">🔎 ${t("search")}</button></form>
+  <select id="freeCat">${opt("",t("allCat"),freeFilter.cat)}${CATS.map(c=>opt(c.id,(S.lang==="bn"?c.bn:c.en),freeFilter.cat)).join("")}</select></div>
+ <div class="grid c2">${list.map(freeCard).join("")||`<div class="card empty"><span class="big">👥</span>${t("noData")}</div>`}</div>
+ </section></div>`;
+}
+function vFreeDetail(){
+ const f=S.freelancers.find(x=>x.id===view.id); if(!f) return `<div class="wrap"><div class="empty">${t("noData")}</div></div>`;
+ return `<div class="wrap"><section class="blk">
+ <button class="btn ghost sm" data-act="go" data-v="freelancers">${t("back")}</button>
+ <div class="card" style="margin-top:12px"><div class="banner"></div>
+  <div class="pfhead"><div class="avatar">${initials(f.name)}</div></div>
+  <h2 style="margin:8px 0 2px">${esc(f.name)}${sampleBadge(f)}</h2>
+  <div class="muted">${esc(f.title)} · 🌍 ${esc(f.country)}</div>
+  <p style="margin:10px 0">${esc(f.bio)}</p>
+  <b class="small">${t("skills")}</b>
+  <div class="chips">${(f.skills||[]).map(s=>`<button class="chip" data-act="skillFree" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+  <div style="margin-top:14px"><div class="small" style="display:flex;justify-content:space-between"><span>${t("completion")}</span><b>${f.completion||0}%</b></div>
+   <div class="progress"><i style="width:${f.completion||0}%"></i></div></div>
+  <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+   <button class="btn" data-act="msgFree" data-id="${f.id}">💬 ${t("message")}</button>
+   <button class="btn ghost" data-act="saveFree" data-id="${f.id}">${S.savedFree.includes(f.id)?"⭐ "+t("shortlisted"):"⭐ "+t("shortlist")}</button>
+   <button class="btn outline" data-act="reportFree" data-id="${f.id}">🚩 ${t("report")}</button>
+  </div></div>
+ <section class="blk"><h2>${t("portfolio")}</h2><div class="pfgrid" style="margin-top:12px">
+  ${(f.portfolio||[]).map(p=>`<div class="card pfitem"><div class="noimg">${catIcon(p.cat)}</div>
+    <b style="display:block;margin-top:9px">${esc(p.title)}${sampleBadge(f)}</b><span class="muted small">${esc(p.desc||"")}</span></div>`).join("")
+    ||`<div class="card empty">${t("noData")}</div>`}</div></section>
+ <section class="blk"><h2>${t("reviews")}</h2><div class="card" style="margin-top:12px"><span class="stars">☆☆☆☆☆</span>
+  <p class="muted" style="margin:6px 0 0">${t("noReviews")}</p></div></section>
+ </section></div>`;
+}
+function vCategories(){
+ const open=S.jobs.filter(j=>jobStatus(j)==="Open");
+ return `<div class="wrap"><section class="blk"><h2>🗂️ ${t("categories")}</h2><p class="sub">${t("popCatSub")}</p>
+ <div class="grid c3">${CATS.map(c=>`<div class="card"><div class="catcard"><span class="ic">${c.icon}</span>
+   <span><b>${S.lang==="bn"?c.bn:c.en}</b><span>${open.filter(j=>j.cat===c.id).length} ${t("catJobs")}</span></span></div>
+  <div class="chips">${c.skills.map(s=>`<button class="chip" data-act="skillJobs" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+  <button class="btn ghost sm" style="margin-top:12px" data-act="catJobs" data-id="${c.id}">${t("seeJobs")} →</button></div>`).join("")}</div>
+ </section></div>`;
+}
+/* ============ Post Job ============ */
+function vPostJob(){
+ const j=view.editId?S.jobs.find(x=>x.id===view.editId):null;
+ const v=(k,d)=>esc(j?j[k]:(d||""));
+ return `<div class="wrap"><section class="blk"><h2>＋ ${j?t("editJob"):t("postJob")}</h2>
+ <p class="sub">${S.lang==="bn"?"কাজের বিবরণ পরিষ্কার করে লিখুন। আগাম টাকা বা joining fee চাওয়া যাবে না।":"Describe the job clearly. Never ask for advance money or joining fees."}</p>
+ <form id="postJobForm" class="card">
+  <label class="fl">${t("jobTitle")} *</label><input name="title" type="text" value="${v("title")}" required>
+  <label class="fl">${t("category")} *</label>
+  <select name="cat">${CATS.map(c=>`<option value="${c.id}" ${j&&j.cat===c.id?"selected":""}>${c.icon} ${S.lang==="bn"?c.bn:c.en}</option>`).join("")}</select>
+  <label class="fl">${t("desc")} *</label><textarea name="desc" rows="4" required>${v("desc")}</textarea>
+  <label class="fl">${t("reqSkills")}</label><input name="skills" type="text" value="${esc(j?(j.skills||[]).join(", "):"")}" placeholder="Canva, Poster">
+  <label class="fl">${t("expLevel")}</label>
+  <select name="exp">${["beginner","intermediate","expert"].map(e=>`<option value="${e}" ${j&&j.exp===e?"selected":""}>${t(e)}</option>`).join("")}</select>
+  <div class="grid c2">
+   <div><label class="fl">${t("budget")} *</label><input name="budget" type="number" min="1" value="${v("budget")}" required></div>
+   <div><label class="fl">${t("currency")}</label><select name="currency">${["BDT","USD","EUR","GBP","INR"].map(c=>`<option ${j&&j.currency===c?"selected":""}>${c}</option>`).join("")}</select></div>
+   <div><label class="fl">${t("payType")}</label><select name="type">
+     <option value="fixed" ${j&&j.type==="fixed"?"selected":""}>${t("fixed")}</option>
+     <option value="hourly" ${j&&j.type==="hourly"?"selected":""}>${t("hourly")}</option></select></div>
+   <div><label class="fl">${t("duration")}</label><input name="duration" type="text" value="${v("duration")}" placeholder="1 month"></div>
+   <div><label class="fl">${t("deadline")}</label><input name="deadline" type="date" value="${v("deadline")}"></div>
+   <div><label class="fl">${t("needCount")}</label><input name="need" type="number" min="1" max="20" value="${v("need",1)}"></div>
+  </div>
+  <div class="note warn">🛡️ ${t("safe2p")}</div>
+  <button class="btn block" type="submit">${j?t("saveBtn"):t("publishJob")}</button>
+ </form></section></div>`;
+}
+/* ============ Auth ============ */
+function vAuth(){
+ const mode=view.mode||"login";
+ const segBtn=(m,label)=>`<button type="button" class="${mode===m?"on":""}" data-act="authMode" data-mode="${m}">${label}</button>`;
+ return `<div class="wrap"><section class="blk" style="max-width:480px;margin:0 auto">
+ <div style="text-align:center;margin-bottom:14px">${logoSVG()}<h2 style="margin:6px 0 0">SkillSphere</h2>
+ <p class="muted small" style="margin:2px 0">Your Skills. Your Global Future.</p></div>
+ <div class="seg">${segBtn("login",t("login"))}${segBtn("register",t("register"))}${segBtn("forgot",t("forgot"))}</div>
+ <form id="authForm" class="card" style="margin-top:14px">
+  ${mode==="register"?`<label class="fl">${t("name")} *</label><input name="name" type="text" value="${esc(S.me.name)}" required>
+   <label class="fl">${t("iAm")}</label><div class="seg" id="regRole">
+    <button type="button" class="${S.role!=="client"?"on":""}" data-act="regRole" data-r="freelancer">👤 ${t("freelancer")}</button>
+    <button type="button" class="${S.role==="client"?"on":""}" data-act="regRole" data-r="client">💼 ${t("client")}</button></div>`:""}
+  <label class="fl">${t("email")} *</label><input name="email" type="email" value="${esc(S.me.email)}" required>
+  <div class="err" id="emailErr">${t("validEmail")}</div>
+  ${mode!=="forgot"?`<label class="fl">${t("password")} *</label><input name="password" type="password" minlength="6" required>
+   <div class="err" id="pwErr">${S.lang==="bn"?"কমপক্ষে ৬ অক্ষর দিন":"At least 6 characters"}</div>`:`<div class="note warn">${t("forgotNote")}</div>`}
+  <button class="btn block" type="submit" style="margin-top:18px">${mode==="login"?t("login"):mode==="register"?t("register"):t("sendReset")}</button>
+  <div class="note">${t("authNote")}</div>
+ </form></section></div>`;
+}
+/* ============ Dashboards ============ */
+function dashTabs(list){ return `<div class="tabs">${list.map(x=>`<button class="${dashTab===x[0]?"on":""}" data-act="dashTab" data-tab="${x[0]}">${x[1]}</button>`).join("")}</div>`; }
+function statCard(n,label,icon){ return `<div class="card stat"><span>${icon} ${label}</span><b>${n}</b></div>`; }
+function vDashboard(){
+ if(S.role==="admin") return vAdmin();
+ if(S.role==="client") return vClientDash();
+ return vFreeDash();
+}
+function vFreeDash(){
+ const mine=myProposals();
+ const pending=mine.filter(p=>["Submitted","Under Review","Shortlisted"].includes(p.status)).length;
+ const active=mine.filter(p=>p.status==="Accepted").length;
+ let body="";
+ if(dashTab==="overview"){
+  body=`<div class="statgrid">
+   ${statCard(completion()+"%",t("completion"),"👤")}${statCard(mine.length,t("applicationsN"),"📝")}
+   ${statCard(pending,t("pending"),"⏳")}${statCard(active,t("activeN"),"🚀")}</div>
+  <div class="card" style="margin-top:14px"><div class="small" style="display:flex;justify-content:space-between">
+   <span>${t("completion")}</span><b>${completion()}%</b></div><div class="progress"><i style="width:${completion()}%"></i></div>
+   <button class="btn ghost sm" style="margin-top:12px" data-act="dashTab" data-tab="profile">${t("editProfile")}</button></div>
+  <section class="blk"><h2>${t("recJobs")}</h2><div class="grid c2" style="margin-top:12px">
+   ${S.jobs.filter(j=>jobStatus(j)==="Open").slice(0,2).map(jobCard).join("")}</div></section>
+  <section class="blk"><h2>${t("recentNotif")}</h2><div class="card" style="margin-top:12px">
+   ${S.notifications.slice(0,3).map(notifRow).join("")||`<p class="muted">${t("noData")}</p>`}
+   <button class="btn ghost sm" data-act="go" data-v="notifications">${t("viewAll")} →</button></div></section>`;
+ } else if(dashTab==="proposals"){
+  body=`<div class="card">${mine.length?mine.slice().reverse().map(p=>proposalRow(p,false)).join("")
+    :`<div class="empty"><span class="big">📝</span>${t("noData")}<br><button class="btn sm" style="margin-top:10px" data-act="go" data-v="jobs">${t("findJobs")}</button></div>`}</div>`;
+ } else if(dashTab==="projects"){
+  const acc=mine.filter(p=>p.status==="Accepted");
+  body=`<div class="grid c2">${acc.map(p=>{const j=S.jobs.find(x=>x.id===p.jobId);return j?jobCard(j):"";}).join("")
+    ||`<div class="card empty"><span class="big">🚀</span>${t("activeProj")}: 0 · ${t("doneProj")}: 0</div>`}</div>
+   <div class="note">${t("paymentState")}: ${t("notPaid")} — ${S.lang==="bn"?"payment system পরে আসবে।":"payments come later."}</div>`;
+ } else if(dashTab==="portfolio"){
+  body=`<button class="btn" data-act="pfForm">＋ ${t("addWork")}</button>
+  <div class="pfgrid" style="margin-top:14px">${S.portfolio.map((p,i)=>`
+   <div class="card pfitem">${p.img?`<img src="${p.img}" alt="">`:`<div class="noimg">${catIcon(p.cat)}</div>`}
+    <b style="display:block;margin-top:9px">${esc(p.title)}</b>
+    <span class="muted small">${esc(catName(p.cat))} · ${fmtDate(p.at)}</span>
+    <div class="small">${esc(p.desc||"")}</div>
+    ${p.url?`<div class="small">🔗 ${esc(p.url)}</div>`:""}
+    <div class="chips">${(p.skills||[]).map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+     <button class="btn ghost sm" data-act="pfForm" data-i="${i}">${t("edit")}</button>
+     <button class="btn outline sm" data-act="pfDel" data-i="${i}">${t("del")}</button></div></div>`).join("")
+   ||`<div class="card empty"><span class="big">🖼️</span>${t("noData")}</div>`}</div>`;
+ } else if(dashTab==="profile"){ body=profileForm(); }
+ else if(dashTab==="settings"){ body=settingsCard(); }
+ return `<div class="wrap"><section class="blk"><h2>📊 ${t("dashboard")} — ${t("freelancer")}</h2>
+ <p class="sub">${t("welcome")}, ${esc(S.me.name)} · <span class="badge">${t("previewMode")}</span></p>
+ ${dashTabs([["overview",t("overview")],["proposals",t("myProposals")],["projects",t("activeProj")],["portfolio",t("portfolio")],["profile",t("profileSet")],["settings",t("accountSet")]])}
+ ${body}</section></div>`;
+}
+function profileForm(){
+ const m=S.me;
+ return `<form id="profileForm" class="card">
+  <div class="banner">${m.banner?`<img src="${m.banner}" alt="">`:""}</div>
+  <div class="pfhead"><div class="avatar">${m.photo?`<img src="${m.photo}" alt="">`:initials(m.name)}</div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+   <button type="button" class="btn ghost sm" data-act="pickImg" data-kind="photo">📷 ${t("photo")}</button>
+   ${m.photo?`<button type="button" class="btn outline sm" data-act="removeImg" data-kind="photo">${t("remove")}</button>`:""}
+   <button type="button" class="btn ghost sm" data-act="pickImg" data-kind="banner">🖼️ ${t("banner")}</button>
+   ${m.banner?`<button type="button" class="btn outline sm" data-act="removeImg" data-kind="banner">${t("remove")}</button>`:""}
+  </div>
+  <label class="fl">${t("name")}</label><input name="name" type="text" value="${esc(m.name)}">
+  <label class="fl">${t("title")}</label><input name="title" type="text" value="${esc(m.title)}">
+  <label class="fl">${t("country")}</label><input name="country" type="text" value="${esc(m.country)}">
+  <label class="fl">${t("company")}</label><input name="company" type="text" value="${esc(m.company||"")}">
+  <label class="fl">${t("bio")}</label><textarea name="bio" rows="3">${esc(m.bio)}</textarea>
+  <label class="fl">${t("skills")} (কমা দিয়ে)</label><input name="skills" type="text" value="${esc((m.skills||[]).join(", "))}">
+  <button class="btn block" type="submit" style="margin-top:16px">${t("saveBtn")}</button></form>`;
+}
+function settingsCard(){
+ return `<div class="card">
+  <div class="kv"><span>${t("language")}</span><b><button class="btn ghost sm" data-act="lang">${S.lang==="bn"?"English":"বাংলা"}</button></b></div>
+  <div class="kv"><span>${t("theme")}</span><b><button class="btn ghost sm" data-act="theme">${S.theme==="dark"?"☀️ "+t("light"):"🌙 "+t("dark")}</button></b></div>
+  <div class="kv"><span>${t("email")}</span><b>${esc(S.me.email||"-")}</b></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+   <button class="btn ghost sm" data-act="backup">⬇ ${t("backup")}</button>
+   <label class="btn ghost sm" style="cursor:pointer">⬆ ${t("restoreData")}<input type="file" id="restorePick" accept=".json" style="display:none"></label>
+   <button class="btn outline sm" data-act="resetDemo">↺ ${t("resetDemo")}</button>
+   ${S.loggedIn?`<button class="btn red sm" data-act="logout">${t("logout")}</button>`:`<button class="btn sm" data-act="go" data-v="auth" data-mode="login">${t("login")}</button>`}
+  </div>
+  <div class="note">${t("authNote")}</div></div>`;
+}
+function vClientDash(){
+ const myJobs=S.jobs.filter(j=>j.mine);
+ const recv=S.proposals.filter(p=>myJobs.some(j=>j.id===p.jobId));
+ let body="";
+ if(dashTab==="overview"){
+  body=`<div class="statgrid">${statCard(myJobs.length,t("postedN"),"💼")}
+   ${statCard(myJobs.filter(j=>jobStatus(j)==="Open").length,t("openN"),"🟢")}
+   ${statCard(recv.length,t("recvN"),"📝")}${statCard(S.savedFree.length,t("shortlistedF"),"⭐")}</div>
+  <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+   <button class="btn" data-act="go" data-v="postjob">＋ ${t("postJob")}</button>
+   <button class="btn ghost" data-act="go" data-v="freelancers">${t("findFreelancers")}</button></div>
+  <section class="blk"><h2>${t("recentNotif")}</h2><div class="card" style="margin-top:12px">
+   ${S.notifications.slice(0,3).map(notifRow).join("")||`<p class="muted">${t("noData")}</p>`}</div></section>`;
+ } else if(dashTab==="myjobs"){
+  body=`<button class="btn" data-act="go" data-v="postjob">＋ ${t("postJob")}</button>
+  <div class="grid c2" style="margin-top:14px">${myJobs.map(j=>`
+   <div>${jobCard(j)}<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+    <button class="btn ghost sm" data-act="editJob" data-id="${j.id}">${t("edit")}</button>
+    ${jobStatus(j)==="Open"?`<button class="btn outline sm" data-act="jobStatus" data-id="${j.id}" data-st="Closed">${t("closeJob")}</button>`
+      :`<button class="btn green sm" data-act="jobStatus" data-id="${j.id}" data-st="Open">${t("reopen")}</button>`}
+    <button class="btn outline sm" data-act="jobDetail" data-id="${j.id}">${t("applications")} (${proposalsFor(j.id).length})</button>
+   </div></div>`).join("")||`<div class="card empty"><span class="big">💼</span>${t("noData")}</div>`}</div>`;
+ } else if(dashTab==="applications"){
+  body=`<div class="card">${recv.length?recv.slice().reverse().map(p=>proposalRow(p,true)).join("")
+   :`<div class="empty"><span class="big">📝</span>${t("noProposals")}</div>`}</div>`;
+ } else if(dashTab==="shortlisted"){
+  const list=S.freelancers.filter(f=>S.savedFree.includes(f.id));
+  body=`<div class="grid c2">${list.map(freeCard).join("")||`<div class="card empty"><span class="big">⭐</span>${t("noData")}</div>`}</div>`;
+ } else if(dashTab==="profile"){ body=profileForm(); }
+ else if(dashTab==="settings"){ body=settingsCard(); }
+ return `<div class="wrap"><section class="blk"><h2>📊 ${t("dashboard")} — ${t("client")}</h2>
+ <p class="sub">${t("welcome")}, ${esc(S.me.name)} · <span class="badge">${t("previewMode")}</span></p>
+ ${dashTabs([["overview",t("overview")],["myjobs",t("myJobs")],["applications",t("applications")],["shortlisted",t("shortlistedF")],["profile",t("profileSet")],["settings",t("accountSet")]])}
+ ${body}</section></div>`;
+}
+function vAdmin(){
+ let body="";
+ if(adminTab==="overview"){
+  body=`<div class="statgrid">${statCard(S.freelancers.length+1,t("totalUsers"),"👥")}
+   ${statCard(S.jobs.length,t("totalJobs"),"💼")}${statCard(S.proposals.length,t("totalProposals"),"📝")}
+   ${statCard(S.reports.filter(r=>r.status==="Open").length,t("totalReports"),"🚩")}</div>
+  <div class="note warn">👑 ${t("adminNote")}</div>`;
+ } else if(adminTab==="users"){
+  body=`<div class="card">${S.freelancers.map(f=>`<div class="listrow"><div class="avatar" style="width:42px;height:42px;font-size:15px">${initials(f.name)}</div>
+   <div style="flex:1;min-width:0"><b>${esc(f.name)}</b>${sampleBadge(f)} ${S.suspended[f.id]?statusBadge("Rejected"):""}
+   <div class="small muted">${esc(f.title)} · 🌍 ${esc(f.country)}</div></div>
+   ${S.suspended[f.id]?`<button class="btn green sm" data-act="suspend" data-id="${f.id}" data-on="0">${t("restore")}</button>`
+     :`<button class="btn red sm" data-act="suspend" data-id="${f.id}" data-on="1">${t("suspend")}</button>`}</div>`).join("")}</div>`;
+ } else if(adminTab==="jobs"){
+  body=`<div class="card">${S.jobs.map(j=>`<div class="listrow"><div style="flex:1;min-width:0">
+   <b>${esc(j.title)}</b>${sampleBadge(j)} ${statusBadge(jobStatus(j))}
+   <div class="small muted">${esc(j.by)} · ${money(j)} · ${fmtDate(j.at)}</div></div>
+   <div style="display:flex;gap:6px;flex-wrap:wrap">
+    ${jobStatus(j)!=="Open"?`<button class="btn green sm" data-act="adminJob" data-id="${j.id}" data-st="Open">✓ ${t("approve")}</button>`:""}
+    ${jobStatus(j)!=="Rejected"?`<button class="btn red sm" data-act="adminJob" data-id="${j.id}" data-st="Rejected">✕ ${t("reject")}</button>`:""}
+   </div></div>`).join("")}</div>`;
+ } else if(adminTab==="reports"){
+  body=`<div class="card">${S.reports.length?S.reports.slice().reverse().map(r=>`
+   <div class="listrow"><div style="flex:1;min-width:0"><b>${esc(r.about)}</b>${sampleBadge(r)} ${statusBadge(r.status==="Open"?"Under Review":"Completed")}
+   <div class="small muted">${esc(r.reason)} · ${fmtTime(r.at)}</div></div>
+   ${r.status==="Open"?`<button class="btn green sm" data-act="reportDone" data-id="${r.id}">✓ ${S.lang==="bn"?"সমাধান":"Resolve"}</button>`:""}
+   </div>`).join(""):`<div class="empty">${t("noData")}</div>`}</div>`;
+ } else if(adminTab==="reviews"){
+  body=`<div class="card empty"><span class="big">⭐</span>${t("noReviews")}<br><span class="small">${S.lang==="bn"?"আসল review শুধু শেষ হওয়া project-এর পর আসবে।":"Real reviews come only after completed projects."}</span></div>`;
+ } else if(adminTab==="audit"){
+  body=`<div class="card">${S.audit.length?S.audit.slice().reverse().map(a=>`
+   <div class="listrow"><div style="flex:1"><b>${esc(a.action)}</b><div class="small muted">${esc(a.detail)} · ${fmtTime(a.at)}</div></div></div>`).join("")
+   :`<div class="empty"><span class="big">🧾</span>${t("noData")}</div>`}</div>`;
+ }
+ const tabs=[["overview",t("overview")],["users",t("users")],["jobs",t("jobs")],["reports",t("reports")],["reviews",t("reviews")],["audit",t("audit")]];
+ return `<div class="wrap"><section class="blk"><h2>👑 ${t("admin")} ${t("dashboard")}</h2>
+ <p class="sub"><span class="badge amber">${t("previewMode")}</span> ${t("adminNote")}</p>
+ <div class="tabs">${tabs.map(x=>`<button class="${adminTab===x[0]?"on":""}" data-act="adminTab" data-tab="${x[0]}">${x[1]}</button>`).join("")}</div>
+ ${body}</section></div>`;
+}
+function audit(action,detail){ S.audit.push({action,detail,at:Date.now()}); }
+/* ============ Messages / Notifications ============ */
+function vMessages(){
+ return `<div class="wrap"><section class="blk"><h2>💬 ${t("messages")}</h2>
+ <div class="note">${t("msgNote")}</div>
+ <div class="card">${S.conversations.length?S.conversations.map(c=>{
+   const last=c.msgs[c.msgs.length-1];
+   return `<button class="listrow" data-act="chat" data-id="${c.id}">
+    <div class="avatar" style="width:46px;height:46px;font-size:16px">${initials(c.with)}</div>
+    <div style="flex:1;min-width:0"><b>${esc(c.with)}</b>${sampleBadge(c)}
+     <div class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${last?esc(last.text):""}</div></div>
+    <span class="small muted">${last?fmtTime(last.at):""}</span></button>`;}).join("")
+  :`<div class="empty"><span class="big">💬</span>${t("noData")}</div>`}</div></section></div>`;
+}
+function vChat(){
+ const c=S.conversations.find(x=>x.id===view.id);
+ if(!c) return `<div class="wrap"><div class="empty">${t("noData")}</div></div>`;
+ return `<div class="wrap"><section class="blk">
+ <button class="btn ghost sm" data-act="go" data-v="messages">${t("back")}</button>
+ <div class="card" style="margin-top:12px">
+  <div class="frow"><div class="avatar" style="width:46px;height:46px;font-size:16px">${initials(c.with)}</div>
+   <div class="grow"><b>${esc(c.with)}</b>${sampleBadge(c)}<div class="small muted">${t("convWith")} ${esc(c.with)}</div></div>
+   <button class="btn outline sm" data-act="blockConv" data-id="${c.id}">🚫 ${t("block")}</button>
+   <button class="btn outline sm" data-act="reportConv" data-id="${c.id}">🚩 ${t("report")}</button></div>
+  <div class="note">${t("msgNote")}</div>
+  <div class="chatbox" id="chatbox">${c.msgs.map(m=>`<div class="msg ${m.from==="me"?"me":""}">${esc(m.text)}
+    <time>${fmtTime(m.at)}${m.from==="me"?" ✓✓":""}</time></div>`).join("")}</div>
+  <form id="chatForm" class="chatbar"><input id="chatInput" type="text" placeholder="${t("typeMsg")}" autocomplete="off">
+   <button class="btn" type="submit">${t("send")} ➤</button></form>
+ </div></section></div>`;
+}
+function notifRow(n){ return `<div class="listrow ${n.read?"":"unread"}"><span style="font-size:19px">${n.read?"🔔":"🆕"}</span>
+ <div style="flex:1;min-width:0"><div class="small">${esc(n.text)}${sampleBadge(n)}</div>
+ <div class="small muted">${fmtTime(n.at)}${n.read?"":" · "+t("unread")}</div></div></div>`; }
+function vNotifications(){
+ return `<div class="wrap"><section class="blk"><h2>🔔 ${t("notifications")}</h2>
+ <div style="margin:10px 0"><button class="btn ghost sm" data-act="markRead">✓ ${t("markRead")}</button></div>
+ <div class="card">${S.notifications.length?S.notifications.slice().reverse().map(notifRow).join("")
+  :`<div class="empty"><span class="big">🔔</span>${t("noData")}</div>`}</div></section></div>`;
+}
+function notify(text){ S.notifications.push({id:"n"+Date.now(),text,at:Date.now(),read:false}); }
+/* ============ Static pages ============ */
+const PAGES={
+ about:{bn:["আমাদের সম্পর্কে","SkillSphere একটি international freelancing marketplace। আমাদের লক্ষ্য: সারা বিশ্বের মানুষ যেন নিজের skill দিয়ে সুযোগ তৈরি করতে পারে। Tagline: Your Skills. Your Global Future."],
+        en:["About Us","SkillSphere is an international freelancing marketplace. Our mission: empowering people worldwide to turn their skills into opportunities."]},
+ contact:{bn:["যোগাযোগ","প্রশ্ন থাকলে message করুন: WhatsApp +8801411460900 · Website: srshovon.bond"],
+        en:["Contact Us","Questions? Message us: WhatsApp +8801411460900 · Website: srshovon.bond"]},
+ help:{bn:["Help Center","১. Account খুলুন। ২. Profile সম্পূর্ণ করুন। ৩. কাজ খুঁজে proposal পাঠান, বা client হলে কাজ post করুন। সমস্যা হলে report করুন। কখনো password/OTP কাউকে দেবেন না।"],
+        en:["Help Center","1. Create an account. 2. Complete your profile. 3. Find jobs and send proposals, or post a job as a client. Report problems. Never share passwords or OTPs."]},
+ terms:{bn:["Terms","SkillSphere ব্যবহার মানে: সৎ তথ্য দেবেন, ভুয়া কাজ/review দেবেন না, আগাম টাকা চাইবেন না, অন্যের ক্ষতি করবেন না। নিয়ম ভাঙলে account suspend হতে পারে। Payment system চালু হলে আলাদা নিয়ম জানানো হবে।"],
+        en:["Terms and Conditions","Using SkillSphere means: give honest information, no fake jobs or reviews, never demand advance money, do not harm others. Accounts may be suspended for breaking rules. Payment terms will be announced when payments launch."]},
+ privacy:{bn:["Privacy","আপনার তথ্য শুধু SkillSphere চালানোর জন্য ব্যবহার হবে। Password কখনো plain text-এ রাখা হবে না। আপনার তথ্য বিক্রি করা হবে না। Account মুছতে চাইলে যোগাযোগ করুন।"],
+        en:["Privacy Policy","Your data is used only to run SkillSphere. Passwords are never stored in plain text. We never sell your data. Contact us to delete your account."]},
+ guidelines:{bn:["Community নিয়ম","ভদ্র ভাষা ব্যবহার করুন। Spam, ভুয়া প্রতিশ্রুতি, আগাম টাকা চাওয়া, password চাওয়া — এসব নিষেধ। সন্দেহ হলে report করুন।"],
+        en:["Community Guidelines","Be polite. No spam, fake promises, advance-money demands, or password requests. Report anything suspicious."]}};
+function vPage(){
+ if(view.name==="faq"){
+  const faq=[["faq1q","faq1a"],["faq2q","faq2a"],["faq3q","faq3a"],["faq4q","faq4a"]];
+  return `<div class="wrap"><section class="blk"><h2>${t("faq")}</h2><div style="margin-top:12px">
+   ${faq.map((f,i)=>`<div class="faq ${faqOpen===i?"open":""}"><button data-act="faq" data-i="${i}">${t(f[0])}<span>${faqOpen===i?"−":"＋"}</span></button>
+    <div class="a">${t(f[1])}</div></div>`).join("")}</div></section></div>`;
+ }
+ const p=PAGES[view.name]||PAGES.about; const c=p[S.lang]||p.en;
+ return `<div class="wrap"><section class="blk" style="max-width:720px"><h2>${esc(c[0])}</h2>
+ <div class="card" style="margin-top:12px"><p style="margin:0">${esc(c[1])}</p></div></section></div>`;
+}
+/* ============ Sheets / Forms ============ */
+function proposalSheet(jobId){
+ const j=S.jobs.find(x=>x.id===jobId); if(!j) return;
+ openSheet(`${sheetHead(t("apply"))}<p class="muted small" style="margin:0">${esc(j.title)} · 💰 ${money(j)}</p>
+ <form id="proposalForm" data-job="${j.id}">
+  <label class="fl">${t("coverLetter")} *</label><textarea name="cover" rows="4" required></textarea>
+  <div class="grid c2"><div><label class="fl">${t("yourBudget")} *</label><input name="budget" type="text" placeholder="৳3,000" required></div>
+  <div><label class="fl">${t("delivery")} *</label><input name="delivery" type="text" placeholder="3 days" required></div></div>
+  <label class="fl">${t("exp")}</label><input name="exp" type="text">
+  <label class="fl">${t("pfLink")}</label><input name="link" type="text" placeholder="https://">
+  <div class="note warn">🛡️ ${t("safe1p")} ${t("safe2p")}</div>
+  <button class="btn block" type="submit">${t("sendProposal")}</button></form>`);
+}
+let pfImg="";
+function pfSheet(i){
+ const p=(i!=null&&i!=="")?S.portfolio[Number(i)]:null; pfImg=p?p.img||"":"";
+ openSheet(`${sheetHead(p?t("edit"):t("addWork"))}
+ <form id="pfForm" data-i="${p?i:""}">
+  <div class="pfitem">${pfImg?`<img id="pfPrev" src="${pfImg}" alt="">`:`<div class="noimg" id="pfPrev">🖼️</div>`}</div>
+  <button type="button" class="btn ghost sm" style="margin-top:10px" data-act="pickImg" data-kind="pf">📷 ${t("addPhoto")}</button>
+  <label class="fl">${t("workTitle")} *</label><input name="title" type="text" value="${esc(p?p.title:"")}" required>
+  <label class="fl">${t("category")}</label>
+  <select name="cat">${CATS.map(c=>`<option value="${c.id}" ${p&&p.cat===c.id?"selected":""}>${c.icon} ${S.lang==="bn"?c.bn:c.en}</option>`).join("")}</select>
+  <label class="fl">${t("workDesc")}</label><textarea name="desc" rows="3">${esc(p?p.desc||"":"")}</textarea>
+  <label class="fl">${t("workSkills")} (কমা দিয়ে)</label><input name="skills" type="text" value="${esc(p?(p.skills||[]).join(", "):"")}">
+  <label class="fl">${t("workUrl")}</label><input name="url" type="text" value="${esc(p?p.url||"":"")}">
+  <button class="btn block" type="submit" style="margin-top:16px">${t("saveBtn")}</button></form>`);
+}
+function confirmSheet(msg,act,data){
+ openSheet(`${sheetHead(msg)}<div style="display:flex;gap:8px;margin-top:14px">
+  <button class="btn red" style="flex:1" data-act="${act}" ${data||""}>${t("yes")}</button>
+  <button class="btn ghost" style="flex:1" data-act="closeSheet">${t("no")}</button></div>`);
+}
+/* ============ Image fit-whole ============ */
+let pickKind="";
+function processImage(file,kind,cb){
+ if(!file||!/^image\//.test(file.type)){ toast(t("imgTooBig"),"bad"); return; }
+ const img=new Image(), url=URL.createObjectURL(file);
+ img.onload=()=>{ try{
+   const W=kind==="banner"?1200:800, H=kind==="banner"?560:800;
+   const cv=document.createElement("canvas"); cv.width=W; cv.height=H;
+   const cx=cv.getContext("2d");
+   cx.fillStyle="#142B55"; cx.fillRect(0,0,W,H);
+   const sc=Math.min(W/img.width,H/img.height), w=img.width*sc, h=img.height*sc;
+   cx.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+   URL.revokeObjectURL(url); cb(cv.toDataURL("image/jpeg",.85));
+ }catch(e){ toast(t("imgTooBig"),"bad"); } };
+ img.onerror=()=>toast(t("imgTooBig"),"bad");
+ img.src=url;
+}
+/* ============ Actions ============ */
+document.addEventListener("click",e=>{
+ const el=e.target.closest("[data-act]"); if(!el) return;
+ const act=el.dataset.act, id=el.dataset.id;
+ if(act==="go"){ const v=el.dataset.v;
+   if(v==="dashboard") dashTab="overview";
+   go(v, el.dataset.mode?{mode:el.dataset.mode}:{}); }
+ else if(act==="lang"){ S.lang=S.lang==="bn"?"en":"bn"; save(); render(); }
+ else if(act==="theme"){ S.theme=S.theme==="dark"?"light":"dark"; save(); render(); }
+ else if(act==="faq"){ const i=Number(el.dataset.i); faqOpen=faqOpen===i?-1:i; render(); }
+ else if(act==="catJobs"){ jobFilter.cat=jobFilter.cat===id?"":id; go("jobs"); }
+ else if(act==="skillJobs"){ jobFilter.q=el.dataset.s; jobFilter.cat=""; go("jobs"); }
+ else if(act==="skillFree"){ freeFilter.q=el.dataset.s; freeFilter.cat=""; go("freelancers"); }
+ else if(act==="clearFilters"){ jobFilter={q:"",cat:"",exp:"",type:"",budget:"",sort:"new"}; render(); }
+ else if(act==="jobDetail"){ go("job",{id}); }
+ else if(act==="freeDetail"){ go("freelancer",{id}); }
+ else if(act==="saveJob"){ const i=S.savedJobs.indexOf(id);
+   if(i>=0)S.savedJobs.splice(i,1); else S.savedJobs.push(id); save(); render();
+   toast(i>=0?t("deletedOk"):t("savedOk"),"good"); }
+ else if(act==="saveFree"){ const i=S.savedFree.indexOf(id);
+   if(i>=0)S.savedFree.splice(i,1); else S.savedFree.push(id); save(); render();
+   toast(i>=0?t("deletedOk"):t("savedOk"),"good"); }
+ else if(act==="proposalForm"){ proposalSheet(id); }
+ else if(act==="closeSheet"){ closeSheet(); }
+ else if(act==="dashTab"){ dashTab=el.dataset.tab; render(); }
+ else if(act==="adminTab"){ adminTab=el.dataset.tab; render(); }
+ else if(act==="authMode"){ go("auth",{mode:el.dataset.mode}); }
+ else if(act==="regRole"){ S.role=el.dataset.r; save(); render(); }
+ else if(act==="logout"){ sbLogout(); S.loggedIn=false; save(); toast(t("logout"),"good"); go("home"); }
+ else if(act==="editJob"){ go("postjob",{editId:id}); }
+ else if(act==="jobStatus"){ S.jobStatus[id]=el.dataset.st; save(); render(); toast(t("savedOk"),"good"); }
+ else if(act==="adminJob"){ S.jobStatus[id]=el.dataset.st;
+   const j=S.jobs.find(x=>x.id===id); audit("Job "+el.dataset.st, j?j.title:id); save(); render(); toast(t("savedOk"),"good"); }
+ else if(act==="suspend"){ const on=el.dataset.on==="1";
+   if(on)S.suspended[id]=1; else delete S.suspended[id];
+   const f=S.freelancers.find(x=>x.id===id); audit(on?"Suspend user":"Restore user", f?f.name:id);
+   save(); render(); toast(t("savedOk"),"good"); }
+ else if(act==="reportDone"){ const r=S.reports.find(x=>x.id===id);
+   if(r){r.status="Resolved"; audit("Resolve report",r.about);} save(); render(); toast(t("savedOk"),"good"); }
+ else if(act==="propStatus"){ const p=S.proposals.find(x=>x.id===id);
+   if(p){ p.status=el.dataset.st; if(!p.mine) notify((S.lang==="bn"?"Proposal অবস্থা বদলেছে: ":"Proposal status: ")+p.status);
+     save(); render(); toast(t("savedOk"),"good"); } }
+ else if(act==="pfForm"){ pfSheet(el.dataset.i); }
+ else if(act==="pfDel"){ confirmSheet(t("confirmDel"),"pfDelYes",`data-i="${el.dataset.i}"`); }
+ else if(act==="pfDelYes"){ S.portfolio.splice(Number(el.dataset.i),1); save(); closeSheet(); render(); toast(t("deletedOk"),"good"); }
+ else if(act==="pickImg"){ pickKind=el.dataset.kind; document.getElementById("filePick").click(); }
+ else if(act==="removeImg"){ S.me[el.dataset.kind]=""; save(); render(); toast(t("deletedOk"),"good"); }
+ else if(act==="msgFree"){ const f=S.freelancers.find(x=>x.id===id); if(!f)return;
+   let c=S.conversations.find(x=>x.with===f.name);
+   if(!c){ c={id:"c"+Date.now(),with:f.name,msgs:[]}; S.conversations.unshift(c); save(); }
+   go("chat",{id:c.id}); }
+ else if(act==="chat"){ go("chat",{id}); }
+ else if(act==="blockConv"){ const c=S.conversations.find(x=>x.id===id);
+   S.conversations=S.conversations.filter(x=>x.id!==id); if(c)S.blocked.push(c.with);
+   save(); toast(t("blocked"),"good"); go("messages"); }
+ else if(act==="reportConv"||act==="reportJob"||act==="reportFree"){
+   const about=act==="reportJob"?(S.jobs.find(x=>x.id===id)||{}).title
+     :act==="reportFree"?(S.freelancers.find(x=>x.id===id)||{}).name
+     :(S.conversations.find(x=>x.id===id)||{}).with;
+   S.reports.push({id:"r"+Date.now(),about:about||id,reason:S.lang==="bn"?"User report করেছে":"Reported by user",at:Date.now(),status:"Open"});
+   save(); toast(t("reported"),"good"); }
+ else if(act==="markRead"){ S.notifications.forEach(n=>n.read=true); save(); render(); }
+ else if(act==="backup"){ const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+   const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+   a.download="skillsphere-backup.json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+   toast(t("savedOk"),"good"); }
+ else if(act==="resetDemo"){ confirmSheet(t("confirmDel"),"resetYes"); }
+ else if(act==="resetYes"){ const keep={lang:S.lang,theme:S.theme}; S=seed(); S.lang=keep.lang; S.theme=keep.theme;
+   save(); closeSheet(); go("home"); toast(t("savedOk"),"good"); }
+});
+document.getElementById("sheet").addEventListener("click",e=>{ if(e.target.id==="sheet") closeSheet(); });
+document.getElementById("filePick").addEventListener("change",e=>{
+ const f=e.target.files[0]; e.target.value=""; if(!f) return;
+ processImage(f,pickKind,data=>{
+   if(pickKind==="pf"){ pfImg=data; const pv=document.getElementById("pfPrev");
+     if(pv){ const img=document.createElement("img"); img.id="pfPrev"; img.src=data; pv.replaceWith(img); } }
+   else { S.me[pickKind]=data; save(); render(); }
+   toast(t("savedOk"),"good"); });
+});
+/* ============ Form handling (delegated) ============ */
+document.addEventListener("submit",async e=>{
+ const f=e.target; e.preventDefault();
+ const fd=new FormData(f), g=k=>String(fd.get(k)||"").trim();
+ if(SB.on && await sbHandleForm(f,g)) return;
+ if(f.id==="heroSearch"){ jobFilter.q=document.getElementById("heroQ").value; go("jobs"); }
+ else if(f.id==="jobSearchForm"){ jobFilter.q=document.getElementById("jobQ").value; render(); }
+ else if(f.id==="freeSearchForm"){ freeFilter.q=document.getElementById("freeQ").value; render(); }
+ else if(f.id==="proposalForm"){
+   const jobId=f.dataset.job;
+   if(myProposals().some(p=>p.jobId===jobId&&p.status!=="Withdrawn")){ closeSheet(); toast(t("dupProposal"),"bad"); return; }
+   S.proposals.push({id:"p"+Date.now(),jobId,mine:1,from:S.me.name,cover:g("cover"),budget:g("budget"),
+     delivery:g("delivery"),exp:g("exp"),link:g("link"),status:"Submitted",at:Date.now()});
+   notify(S.lang==="bn"?"আপনার proposal পাঠানো হয়েছে":"Your proposal was sent");
+   save(); closeSheet(); dashTab="proposals"; go("dashboard"); toast(t("proposalSent"),"good");
+ }
+ else if(f.id==="postJobForm"){
+   const data={title:g("title"),cat:g("cat"),desc:g("desc"),
+     skills:g("skills").split(",").map(s=>s.trim()).filter(Boolean),exp:g("exp"),
+     budget:Number(g("budget"))||0,currency:g("currency"),type:g("type"),duration:g("duration"),
+     deadline:g("deadline"),need:Number(g("need"))||1};
+   if(view.editId){ const j=S.jobs.find(x=>x.id===view.editId); Object.assign(j,data); save();
+     toast(t("savedOk"),"good"); go("job",{id:j.id}); }
+   else{ const j=Object.assign({id:"j"+Date.now(),mine:1,status:"Open",by:S.me.name,
+       country:S.me.country,at:Date.now()},data);
+     S.jobs.unshift(j); notify(S.lang==="bn"?"আপনার কাজ post হয়েছে: "+j.title:"Your job is live: "+j.title);
+     save(); toast(t("jobPosted"),"good"); go("job",{id:j.id}); }
+ }
+ else if(f.id==="authForm"){
+   const email=g("email"), mode=view.mode||"login";
+   const emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+   document.getElementById("emailErr").style.display=emailOk?"none":"block";
+   if(!emailOk) return;
+   if(mode!=="forgot"&&g("password").length<6){ document.getElementById("pwErr").style.display="block"; return; }
+   if(mode==="forgot"){ toast(t("resetSent")); return; }
+   if(mode==="register"&&g("name")) S.me.name=g("name");
+   S.me.email=email; S.loggedIn=true; save();
+   toast(t("welcome")+", "+S.me.name+" ✓","good"); dashTab="overview"; go("dashboard");
+ }
+ else if(f.id==="profileForm"){
+   S.me.name=g("name")||S.me.name; S.me.title=g("title"); S.me.country=g("country");
+   S.me.company=g("company"); S.me.bio=g("bio");
+   S.me.skills=g("skills").split(",").map(s=>s.trim()).filter(Boolean);
+   save(); render(); toast(t("savedOk"),"good");
+ }
+ else if(f.id==="pfForm"){
+   const item={title:g("title"),cat:g("cat"),desc:g("desc"),
+     skills:g("skills").split(",").map(s=>s.trim()).filter(Boolean),url:g("url"),
+     img:pfImg,at:Date.now()};
+   if(f.dataset.i!==""){ item.at=S.portfolio[Number(f.dataset.i)].at; S.portfolio[Number(f.dataset.i)]=item; }
+   else S.portfolio.unshift(item);
+   save(); closeSheet(); render(); toast(t("savedOk"),"good");
+ }
+ else if(f.id==="chatForm"){
+   const inp=document.getElementById("chatInput"), txt=inp.value.trim(); if(!txt) return;
+   const c=S.conversations.find(x=>x.id===view.id); if(!c) return;
+   c.msgs.push({from:"me",text:txt,at:Date.now()}); save(); render(); toast(t("msgSent"),"good");
+   const cb=document.getElementById("chatbox"); if(cb) cb.scrollTop=cb.scrollHeight;
+ }
+});
+document.addEventListener("change",e=>{
+ const id=e.target.id;
+ if(id==="fCat"){jobFilter.cat=e.target.value;render();}
+ else if(id==="fExp"){jobFilter.exp=e.target.value;render();}
+ else if(id==="fType"){jobFilter.type=e.target.value;render();}
+ else if(id==="fBudget"){jobFilter.budget=e.target.value;render();}
+ else if(id==="fSort"){jobFilter.sort=e.target.value;render();}
+ else if(id==="freeCat"){freeFilter.cat=e.target.value;render();}
+ else if(id==="restorePick"){ const file=e.target.files[0]; if(!file)return;
+   const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result);
+     if(d&&d.jobs&&d.me){ S=d; save(); render(); toast(t("savedOk"),"good"); }
+     else toast(t("noData"),"bad"); }catch(err){ toast(t("noData"),"bad"); } };
+   r.readAsText(file); }
+});
+/* ============ Render ============ */
+function render(){
+ renderChrome();
+ const v=view.name; let html="";
+ if(v==="home")html=vHome();
+ else if(v==="jobs")html=vJobs();
+ else if(v==="job")html=vJobDetail();
+ else if(v==="freelancers")html=vFreelancers();
+ else if(v==="freelancer")html=vFreeDetail();
+ else if(v==="categories")html=vCategories();
+ else if(v==="postjob")html=vPostJob();
+ else if(v==="auth")html=vAuth();
+ else if(v==="dashboard")html=vDashboard();
+ else if(v==="messages")html=vMessages();
+ else if(v==="chat")html=vChat();
+ else if(v==="notifications")html=vNotifications();
+ else html=vPage();
+ document.getElementById("app").innerHTML=html;
+}
+sbInit();
+render();
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+ navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+<div id="sbsetup" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,15,35,.92);padding:20px;overflow:auto">
+<div style="max-width:480px;margin:40px auto;background:#fff;color:#172033;border-radius:18px;padding:22px;font-family:sans-serif">
+<h2 style="margin:0 0 8px">SkillSphere Server Setup</h2>
+<p style="margin:0 0 14px;line-height:1.5">শোভন, Supabase API page থেকে <b>anon / publishable key</b> copy করে নিচে paste করো। service_role / secret key দেবে না। Key শুধু এই ফোনেই থাকবে।</p>
+<label style="font-weight:700">Project URL</label>
+<input id="sburl" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0 14px;border:1px solid #ccc;border-radius:10px" value="https://zsxmygkgrdzbzriznkkn.supabase.co">
+<label style="font-weight:700">Anon / Publishable Key</label>
+<textarea id="sbkey" rows="4" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0 14px;border:1px solid #ccc;border-radius:10px" placeholder="এখানে paste করো"></textarea>
+<button onclick="saveSbSetup()" style="width:100%;padding:14px;border:0;border-radius:12px;background:#7657E8;color:#fff;font-size:17px;font-weight:700">Server চালু করো</button>
+<button onclick="document.getElementById('sbsetup').style.display='none'" style="width:100%;padding:12px;margin-top:10px;border:1px solid #ccc;border-radius:12px;background:#fff">পরে করব</button>
+</div></div>
+<script>
+function saveSbSetup(){var k=document.getElementById('sbkey').value.trim();var u=document.getElementById('sburl').value.trim();if(!k){alert('Key paste করো');return;}localStorage.setItem('skillsphere_sb_anon',k);localStorage.setItem('skillsphere_sb_url',u);location.reload();}
+if(new URLSearchParams(location.search).get('setup')==='1'||!localStorage.getItem('skillsphere_sb_anon')){document.getElementById('sbsetup').style.display='block';}
+</script>
+</body>
+</html>
