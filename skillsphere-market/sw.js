@@ -1,5 +1,5 @@
 /* SkillSphere Marketplace — service worker (network-first, offline fallback) */
-const CACHE = "skillsphere-market-v2";
+const CACHE = "skillsphere-market-v3";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
