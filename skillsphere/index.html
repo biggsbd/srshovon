@@ -95,6 +95,11 @@ footer{margin:40px 0 10px;color:var(--muted);text-align:center;font-size:14px}
 .admincard{border-left:6px solid #d9a92c}
 .btn.wa{background:#1faa55;color:#fff}
 .btn.gold{background:linear-gradient(90deg,#b8860b,#f2c94c);color:#142B69}
+/* admin mode: edit controls + panel only after secret Admin code */
+body:not(.adminmode) .adminonly{display:none!important}
+body.adminmode .adminlockbox{display:none!important}
+.adminlockbox label{margin-top:14px}
+.adminlockbox .btn{margin-top:16px;width:100%}
 /* code lock: app stays hidden until a correct code is entered */
 body:not(.unlocked) header,body:not(.unlocked) main,body:not(.unlocked) .bottomnav{display:none!important}
 body.unlocked #lockScreen{display:none}
@@ -241,11 +246,11 @@ body.unlocked #lockScreen{display:none}
   <section><h2 data-i="adminTitle">অ্যাডমিন প্রোফাইল</h2><p class="sub" data-i="adminSub">SkillSphere-এর Founder ও Admin — member profile থেকে আলাদা।</p>
     <div class="phead adminhead">
       <div class="banner adminbanner" id="adminBannerBox">
-        <button class="pill" type="button" id="adminBannerBtn">🖼 <span data-i="adminAddBanner">Admin banner যোগ করো</span></button>
+        <button class="pill adminonly" type="button" id="adminBannerBtn">🖼 <span data-i="adminAddBanner">Admin banner যোগ করো</span></button>
       </div>
       <div class="pbody">
         <div class="avatar adminavatar" id="adminAvatarBox">SR</div>
-        <div class="row cam">
+        <div class="row cam adminonly">
           <button class="pill" type="button" id="adminAvatarBtn">📷 <span data-i="adminAddPhoto">Admin ছবি যোগ করো</span></button>
           <button class="pill" type="button" id="adminAvatarRemove" data-i="removePhoto">ছবি সরাও</button>
           <button class="pill" type="button" id="adminBannerRemove" data-i="removeBanner">ব্যানার সরাও</button>
@@ -267,13 +272,22 @@ body.unlocked #lockScreen{display:none}
     </div>
     <input class="hiddenfile" type="file" id="adminAvatarFile" accept="image/*">
     <input class="hiddenfile" type="file" id="adminBannerFile" accept="image/*">
-    <section><h2 data-i="adminPanel">Admin panel</h2><p class="sub" data-i="adminPanelSub">এই ফোনের হিসাব — শুধু এই ফোনের তথ্য।</p>
-      <div class="stats" id="adminStats"></div>
+    <div class="card admincard adminlockbox" style="margin-top:16px">
+      <h3 data-i="adminLockTitle">🔒 Admin code</h3>
+      <p class="muted" data-i="adminLockSub">Admin ছবি/banner বদলানো আর Admin panel শুধু Admin-এর জন্য। Admin code দিলে খুলবে।</p>
+      <label for="adminCode" data-i="adminCodeLabel">Admin code লিখুন</label>
+      <input type="password" id="adminCode" placeholder="ADMIN-XXXXXX" autocomplete="off" autocapitalize="characters">
+      <button class="btn gold" type="button" id="adminUnlockBtn" data-i="adminUnlock">Admin mode খুলুন</button>
+      <p class="lockerr" id="adminCodeError" role="alert"></p>
+    </div>
+    <section class="adminonly" id="adminPanelSection"><h2 data-i="adminPanel">Admin panel</h2><p class="sub" data-i="adminPanelSub">এই ফোনের হিসাব — শুধু এই ফোনের তথ্য।</p>
+      <p class="muted" data-i="adminModeOn">Admin mode চালু আছে ✅</p><div class="stats" id="adminStats"></div>
       <div class="card admincard">
         <p data-i="adminNote">এখন website version-এ Admin panel-এ শুধু এই ফোনের হিসাব দেখা যায়। সব user দেখা, post যাচাই আর moderation-এর পুরো Admin control আসবে পরে server version-এ — তখন Admin সবার তথ্য দেখতে ও নিয়ন্ত্রণ করতে পারবে।</p>
         <p style="margin-top:16px" class="row">
           <button class="btn gold" type="button" id="adminBackupBtn" data-i="backup2">ব্যাকআপ ডাউনলোড করো</button>
           <button class="btn ghost" type="button" onclick="go('profile')" data-i="adminMember">Member profile দেখুন</button>
+          <button class="btn ghost" type="button" id="adminLockBtn" data-i="adminLockBtn">Admin lock / লক করুন</button>
         </p>
       </div>
     </section>
@@ -288,9 +302,15 @@ body.unlocked #lockScreen{display:none}
 /* ---------- safe storage (webviews may block localStorage) ---------- */
 var store={
   get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},
-  set:function(k,v){try{window.localStorage.setItem(k,v);return true}catch(e){return false}}
+  set:function(k,v){try{window.localStorage.setItem(k,v);return true}catch(e){return false}},
+  remove:function(k){try{window.localStorage.removeItem(k);return true}catch(e){return false}}
 };
 var KEY="skillsphere-web-v1";
+var ADMIN_KEY="skillsphere-admin-unlock-v1";
+var adminMode=false;
+try{adminMode=store.get(ADMIN_KEY)==="1"}catch(e){adminMode=false}
+function isAdmin(){return adminMode===true}
+function applyAdminMode(){document.body.classList.toggle("adminmode",isAdmin())}
 var state={lang:"bn",theme:"light",profile:{name:"",country:"",bio:"",skills:"",avatar:"",banner:""},admin:{avatar:"",banner:""},
   progress:{},bookmarks:{},portfolio:[],likes:{},joined:{}};
 try{var saved=JSON.parse(store.get(KEY)||"null");if(saved&&typeof saved==="object"){
@@ -334,6 +354,11 @@ adminWhatsApp:"WhatsApp-এ message করুন",adminWebsite:"আমার web
 adminPanel:"Admin panel",adminPanelSub:"এই ফোনের হিসাব — শুধু এই ফোনের তথ্য।",
 adminNote:"এখন website version-এ Admin panel-এ শুধু এই ফোনের হিসাব দেখা যায়। সব user দেখা, post যাচাই আর moderation-এর পুরো Admin control আসবে পরে server version-এ — তখন Admin সবার তথ্য দেখতে ও নিয়ন্ত্রণ করতে পারবে।",
 backup2:"ব্যাকআপ ডাউনলোড করো",adminMember:"Member profile দেখুন",
+adminLockTitle:"🔒 Admin code",adminLockSub:"Admin ছবি/banner বদলানো আর Admin panel শুধু Admin-এর জন্য। Admin code দিলে খুলবে।",
+adminCodeLabel:"Admin code লিখুন",adminUnlock:"Admin mode খুলুন",adminLockBtn:"Admin lock / লক করুন",
+adminModeOn:"Admin mode চালু আছে ✅",adminWrong:"Admin code ঠিক হয়নি। আবার দেখে লিখুন।",
+adminNeedCode:"আগে Admin code লিখুন।",adminOnlyToast:"এটা শুধু Admin-এর জন্য। আগে Admin code দিন।",
+adminUnlockedToast:"Admin mode খুলেছে ✅",adminLockedToast:"Admin mode লক করা হয়েছে 🔒",
 stCoursesDone:"সম্পূর্ণ course",stProfilePct:"Member profile %",
 stCourses:"Course",stCats:"বিষয়",stDone:"শেষ করা lesson",stWorks:"আমার কাজ",
 all:"সব",lessons:"lesson",done:"শেষ",undo:"ফেরত",bookmark:"Bookmark",bookmarked:"Bookmark করা",
@@ -375,6 +400,11 @@ adminWhatsApp:"Message on WhatsApp",adminWebsite:"My website",
 adminPanel:"Admin panel",adminPanelSub:"This phone's numbers — only this phone's data.",
 adminNote:"In this website version the Admin panel shows only this phone's numbers. Full admin control — seeing all users, checking posts and moderation — comes later with the server version.",
 backup2:"Download backup",adminMember:"See member profile",
+adminLockTitle:"🔒 Admin code",adminLockSub:"Changing the admin photo/banner and the Admin panel are for the Admin only. Enter the Admin code to unlock.",
+adminCodeLabel:"Enter Admin code",adminUnlock:"Unlock Admin mode",adminLockBtn:"Admin lock / Lock now",
+adminModeOn:"Admin mode is on ✅",adminWrong:"That Admin code is not correct. Check it and try again.",
+adminNeedCode:"Enter the Admin code first.",adminOnlyToast:"This is for the Admin only. Enter the Admin code first.",
+adminUnlockedToast:"Admin mode unlocked ✅",adminLockedToast:"Admin mode locked 🔒",
 stCoursesDone:"Courses completed",stProfilePct:"Member profile %",
 stCourses:"Courses",stCats:"Categories",stDone:"Lessons done",stWorks:"My works",
 all:"All",lessons:"lessons",done:"Done",undo:"Undo",bookmark:"Bookmark",bookmarked:"Bookmarked",
@@ -504,7 +534,7 @@ function renderProfile(){
   if(document.activeElement!==$("inBio"))$("inBio").value=p.bio||"";
   if(document.activeElement!==$("inSkills"))$("inSkills").value=p.skills||"";
 }
-function renderAdmin(){
+function renderAdmin(){applyAdminMode();
   var a=state.admin||{avatar:"",banner:""};
   $("adminBannerBox").style.backgroundImage=a.banner?("url("+a.banner+")"):"";
   var av=$("adminAvatarBox");
@@ -590,12 +620,13 @@ function downloadBackup(){
   a.download="skillsphere-backup.json";document.body.appendChild(a);a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)}
 $("backupBtn").addEventListener("click",downloadBackup);
-$("adminBackupBtn").addEventListener("click",downloadBackup);
+$("adminBackupBtn").addEventListener("click",function(){if(!isAdmin()){toast(t("adminOnlyToast"));return}downloadBackup()});
 
 /* ---------- admin picture & banner (stored on this phone) ---------- */
-$("adminAvatarBtn").addEventListener("click",function(){$("adminAvatarFile").click()});
-$("adminBannerBtn").addEventListener("click",function(){$("adminBannerFile").click()});
+$("adminAvatarBtn").addEventListener("click",function(){if(!isAdmin()){toast(t("adminOnlyToast"));return}$("adminAvatarFile").click()});
+$("adminBannerBtn").addEventListener("click",function(){if(!isAdmin()){toast(t("adminOnlyToast"));return}$("adminBannerFile").click()});
 $("adminAvatarFile").addEventListener("change",function(){
+  if(!isAdmin()){this.value="";toast(t("adminOnlyToast"));return}
   readImage(this.files&&this.files[0],420,function(data){
     if(!data){toast(t("imgFail"));return}
     if(!state.admin)state.admin={avatar:"",banner:""};
@@ -604,6 +635,7 @@ $("adminAvatarFile").addEventListener("change",function(){
     renderAdmin();toast(t("photoSaved"))});
   this.value=""});
 $("adminBannerFile").addEventListener("change",function(){
+  if(!isAdmin()){this.value="";toast(t("adminOnlyToast"));return}
   readImage(this.files&&this.files[0],1100,function(data){
     if(!data){toast(t("imgFail"));return}
     if(!state.admin)state.admin={avatar:"",banner:""};
@@ -612,9 +644,11 @@ $("adminBannerFile").addEventListener("change",function(){
     renderAdmin();toast(t("bannerSaved"))});
   this.value=""});
 $("adminAvatarRemove").addEventListener("click",function(){
+  if(!isAdmin()){toast(t("adminOnlyToast"));return}
   if(!state.admin)state.admin={avatar:"",banner:""};
   state.admin.avatar="";save();renderAdmin();toast(t("photoRemoved"))});
 $("adminBannerRemove").addEventListener("click",function(){
+  if(!isAdmin()){toast(t("adminOnlyToast"));return}
   if(!state.admin)state.admin={avatar:"",banner:""};
   state.admin.banner="";save();renderAdmin();toast(t("bannerRemoved"))});
 
@@ -650,7 +684,26 @@ var UNLOCK_KEY="skillsphere-unlock-v1";
 var HASHES=["29bc635d", "2e9e97b7", "30c26424", "30f86a75", "330549c6", "37d9b8c3", "39730b30", "39ec8d97", "3a566d9b", "3a0a2f41", "3bb6f4b1", "54a925d0", "5a90e0e9", "63fb8023", "65633cce", "68d8371a", "69ce33ea", "6a3f850f", "6b143de6", "6c57d1aa", "70bb484c", "74559ba7", "77b91ac7", "7cabe376", "7d0cb764", "7d7a0053", "7db9ae54", "80118556", "83516d6d", "86eb2be6"];
 function hashCode(str){var h=5381;for(var i=0;i<str.length;i++){h=(((h<<5)+h)+str.charCodeAt(i))>>>0}
   var out=h.toString(16);while(out.length<8)out="0"+out;return out}
-function enterApp(){document.body.classList.add("unlocked");renderAll();go("home")}
+/* secret Admin code: hash only; plain code never in page */
+var ADMIN_HASH="6bdd8c05438999ab";
+function hashAdminCode(str){var s="skillsphere-admin-v1:"+str;var h1=5381,h2=52711;
+  for(var r=0;r<5000;r++){for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);
+    h1=(((h1<<5)+h1)^c)>>>0;h2=(((h2<<5)-h2)+c+r)>>>0}}
+  function hex(h){var out=h.toString(16);while(out.length<8)out="0"+out;return out}
+  return hex(h1)+hex(h2)}
+function tryAdminUnlock(){
+  var code=String($("adminCode").value||"").toUpperCase().replace(/\s+/g,"");
+  if(!code){$("adminCodeError").textContent=t("adminNeedCode");return}
+  if(hashAdminCode(code)===ADMIN_HASH){
+    adminMode=true;store.set(ADMIN_KEY,"1");$("adminCode").value="";
+    $("adminCodeError").textContent="";applyAdminMode();renderAdmin();toast(t("adminUnlockedToast"));
+  }else{$("adminCodeError").textContent=t("adminWrong")}}
+function lockAdminMode(){
+  adminMode=false;store.remove(ADMIN_KEY);applyAdminMode();renderAdmin();toast(t("adminLockedToast"))}
+$("adminUnlockBtn").addEventListener("click",tryAdminUnlock);
+$("adminCode").addEventListener("keydown",function(e){if(e.key==="Enter")tryAdminUnlock()});
+$("adminLockBtn").addEventListener("click",lockAdminMode);
+function enterApp(){document.body.classList.add("unlocked");applyAdminMode();renderAll();go("home")}
 $("lockOrder").addEventListener("click",function(){
   var name=$("lockName").value.trim(),phone=$("lockPhone").value.trim();
   if(!name||!phone){$("lockError").textContent="আগে আপনার নাম আর Phone/WhatsApp নম্বর লিখুন।";return}
