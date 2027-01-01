@@ -14,22 +14,22 @@
 <meta property="og:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta property="og:description" content="Freelancing marketplace: client কাজ post করবেন, freelancer proposal পাঠাবেন, Service-এ অনুরোধ পাঠাতে পারবেন।">
 <meta property="og:url" content="https://srshovon.bond/skillsphere-market/">
-<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=35">
+<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=39">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:description" content="Find work. Hire talent. Build your future. Freelancing marketplace by Shovon Roy.">
-<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=35">
+<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=39">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=35","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=35","slogan":"Your Skills. Your Global Future."}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=39","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=39","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v37">
+<meta name="app-version" content="skillsphere-market-v39">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="manifest" href="manifest.webmanifest?v=35">
+<link rel="manifest" href="manifest.webmanifest?v=39">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="icon.svg?v=35" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=35">
+<link rel="icon" href="icon.svg?v=39" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg?v=39">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SkillSphere"><meta name="color-scheme" content="light dark">
 <script>try{var _s=JSON.parse(localStorage.getItem("skillsphere-mp-v1")||"{}");var _m=(_s.settings&&_s.settings.themeMode)||"system";var _t=_m==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):_m;document.documentElement.dataset.theme=_t;if(_s.lang)document.documentElement.lang=_s.lang;}catch(e){}</script>
 <style>
@@ -543,7 +543,7 @@ img{max-width:100%}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=35"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=39"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -747,7 +747,7 @@ function isLogged(){ return !!(S.loggedIn||SB.user); }
 function canHire(){ if(isSuspended())return false; return !isLogged() || effRole()==="client" || effRole()==="admin"; }
 /* Freelancer (or guest) may send a proposal; a logged-in client may not. */
 function canPropose(){ if(isSuspended())return false; return !isLogged() || effRole()==="freelancer" || effRole()==="admin"; }
-/* ===== Free bid credits (v36 preview): 20 proposals / freelancer / calendar
+/* ===== Free bid credits (v36 preview): 15 proposals / freelancer / calendar
    month (Asia/Dhaka month boundary, same as SQL 025). Existing proposals
    sent this month count. Admin is NOT charged (operator/seller testing);
    Client needs no bids. Bonus bids granted by Admin add to that month only
@@ -755,7 +755,7 @@ function canPropose(){ if(isSuspended())return false; return !isLogged() || effR
    Server (SQL 025 trigger) is the real enforcement; this UI count is a
    friendly pre-check + display. RPC my_bid_status wins when available,
    local count of own proposals is the fallback. ===== */
-const FREE_BIDS_PER_MONTH=20;
+const FREE_BIDS_PER_MONTH=15;
 function bidMonthKey(ts){ try{ const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit"}).formatToParts(new Date(ts));
   const y=parts.find(x=>x.type==="year").value, m=parts.find(x=>x.type==="month").value; return y+"-"+m;
  }catch(e){ const d=new Date(ts); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); } }
@@ -773,25 +773,53 @@ function bidStatusLocal(now){
 function bidStatus(){
   if(isAdmin()) return {isAdmin:true,freeLimit:FREE_BIDS_PER_MONTH,bonus:0,allowance:null,used:null,remaining:null,source:"admin"};
   const r=SB.bidStatus;
+  /* Expiry (SQL 029): paid package runs 30 days from Admin Approve
+     (starts_at -> expires_at), NOT the calendar month. After
+     expires_at the server returns Free + 15 bids; this guard flips
+     the label to Free at once even if the page stayed open past
+     expiry, and remembers what expired. Free bids are separate:
+     20 per Asia/Dhaka calendar month, fresh 15 on the 1st. */
+  const expAt=r?(r.expiresAt||r.resetsAt):null;
+  if(r&&r.packageId&&r.packageId!=="free"&&expAt&&Date.now()>=new Date(expAt).getTime()){
+    const loc=bidStatusLocal();
+    return Object.assign({},loc,{packageId:"free",isUnlimited:false,
+      expiredPackage:r.packageId,expiredAt:expAt,source:"expired"}); }
+  if(r&&r.packageId&&r.packageId!=="free") return r; /* active 30-day package, any calendar month */
   if(r&&bidMonthKey(Date.now())===r.monthKey) return r;
-  return bidStatusLocal(); }
-function bidLimitMsg(){ return S.lang==="bn"
-  ? "এই মাসের "+FREE_BIDS_PER_MONTH+"টা free bid শেষ। পরের মাসের ১ তারিখে আবার "+FREE_BIDS_PER_MONTH+"টা free bid পাবেন। Bid কেনা এখনো চালু হয়নি (শীঘ্রই আসছে) — Payment: Not Paid, এখন টাকা পাঠাবেন না।"
-  : "Your "+FREE_BIDS_PER_MONTH+" free bids for this month are used up. You get "+FREE_BIDS_PER_MONTH+" again on the 1st of next month. Buying bids is not live yet (coming soon) — Payment: Not Paid, do not pay now."; }
+  const loc2=bidStatusLocal();
+  if(r&&r.expiredPackage) return Object.assign({},loc2,{packageId:"free",
+    expiredPackage:r.expiredPackage,expiredAt:r.expiredAt||null,source:"expired"});
+  return loc2; }
+function bidLimitMsg(){ const bn=S.lang==="bn", b=bidStatus();
+  if(b.packageId&&b.packageId!=="free") return bn
+    ? "এই package-এর bid শেষ। মেয়াদ শেষ: "+membershipExpiryLabel(b)+"। মেয়াদ শেষ হলে Free Membership-এ মাসে "+FREE_BIDS_PER_MONTH+"টা free bid পাবেন, অথবা বড় package কিনতে পারেন (Approve-এর দিন থেকে 30 দিন)।"
+    : "This package's bids are used up. It ends: "+membershipExpiryLabel(b)+". After expiry you return to Free Membership with "+FREE_BIDS_PER_MONTH+" free bids per month, or buy a bigger package (30 days from approval).";
+  return bn
+  ? "এই মাসের "+FREE_BIDS_PER_MONTH+"টা free bid শেষ। পরের মাসের ১ তারিখে আবার নতুন "+FREE_BIDS_PER_MONTH+"টা free bid পাবেন, অথবা bid package কিনতে পারেন (Approve-এর দিন থেকে 30 দিন চলবে)।"
+  : "Your "+FREE_BIDS_PER_MONTH+" free bids for this month are used up. You get a fresh "+FREE_BIDS_PER_MONTH+" on the 1st of next month, or buy a bid package (runs 30 days from approval)."; }
 async function sbLoadBidStatus(force){
   if(!(SB.on&&SB.client&&SB.user)||isAdmin()||effRole()!=="freelancer") return null;
   if(SB.bidStatusBusy&&!force) return SB.bidStatus||null;
   SB.bidStatusBusy=true;
+  const _prevPkg=SB.bidStatus?SB.bidStatus.packageId:null;
   try{ const r=await SB.client.rpc("my_bid_status");
     if(!r.error&&r.data){ const d=Array.isArray(r.data)?r.data[0]:r.data;
       if(d){ SB.bidStatus={isAdmin:!!d.is_admin,freeLimit:Number(d.free_limit||FREE_BIDS_PER_MONTH),
         bonus:Number(d.bonus||0),allowance:d.allowance==null?null:Number(d.allowance),
         used:Number(d.used||0),remaining:d.remaining==null?null:Math.max(0,Number(d.remaining)),
-        packageId:d.package_id||"free",isUnlimited:!!d.is_unlimited,
+        packageId:d.package_id||"free",packageBids:d.package_bids==null?null:Number(d.package_bids),
+        resetsAt:d.resets_at||null,startsAt:d.package_starts_at||null,
+        expiresAt:d.package_expires_at||null,
+        expiredPackage:d.expired_package_id||null,expiredAt:d.expired_at||null,
+        isUnlimited:!!d.is_unlimited,
         dailyCap:d.daily_cap==null?null:Number(d.daily_cap),usedToday:Number(d.used_today||0),
         monthKey:bidMonthKey(Date.now()),source:"server"}; } }
   }catch(e){ /* SQL 025 not run yet: local count fallback stays */ }
-  SB.bidStatusBusy=false; return SB.bidStatus||null; }
+  SB.bidStatusBusy=false;
+  /* Membership label sync: Account/Profile/Dashboard must show the
+     purchased package name, so repaint once server package is known. */
+  if(SB.bidStatus&&SB.bidStatus.packageId!==_prevPkg&&typeof render==="function") render();
+  return SB.bidStatus||null; }
 
 /* ===== Bid packages (v36 preview, prices set by Shovon) =====
    Payment number below is ONLY for buying bids/packages - never for
@@ -800,30 +828,62 @@ async function sbLoadBidStatus(force){
    real submit activates only when live + SQL 027 is run. */
 const BID_PAY_NUMBER="01703955895"; /* bKash + Nagad, same number, public for bid/package payment only */
 const BID_PACKAGES=[
- {id:"free",nameBn:"Free",nameEn:"Free",bids:20,price:0},
+ {id:"free",nameBn:"Free",nameEn:"Free",bids:15,price:0},
  {id:"basic",nameBn:"Basic",nameEn:"Basic",bids:40,price:100},
  {id:"pro",nameBn:"Pro",nameEn:"Pro",bids:70,price:200},
  {id:"premium",nameBn:"Premium",nameEn:"Premium",bids:150,price:500},
  {id:"unlimited",nameBn:"Unlimited",nameEn:"Unlimited",bids:null,price:1000,dailyCap:30}];
 let bidPkgSel="basic", bidPayDemo=null;
-function bidPkgById(id){ return BID_PACKAGES.find(x=>x.id===id)||BID_PACKAGES[1]; }
+function bidPkgById(id){ return BID_PACKAGES.find(x=>x.id===id)||BID_PACKAGES[0]; }
+/* Membership = the package the user actually holds (server
+   my_bid_status.package_id). Paid package: 30 days from Admin
+   Approve (package_expires_at, exact date + time Asia/Dhaka).
+   Free: 20 bids per calendar month, fresh 15 on the 1st.
+   Admin Shovon = Pro, no charge. Client = Free Client Account. */
+function membershipExpiryLabel(b){
+  const bn=S.lang==="bn";
+  const paid=b&&b.packageId&&b.packageId!=="free";
+  const at=b?(b.expiresAt||(paid?b.resetsAt:null)):null;
+  if(at){ const d=new Date(at);
+    if(!isNaN(d)) return new Intl.DateTimeFormat(bn?"bn-BD":"en-GB",
+      {timeZone:"Asia/Dhaka",day:"numeric",month:"long",year:"numeric",
+       hour:"numeric",minute:"2-digit"}).format(d); }
+  return bidResetLabel(); }
+function membershipInfo(){
+  const bn=S.lang==="bn", role=effRole();
+  if(role==="admin") return {id:"pro",name:"Pro",label:"⭐ Pro Membership",
+    expiry:null,note:bn?"কোনো টাকা কাটে না, bid unlimited":"No charge, unlimited bids"};
+  if(role==="client") return {id:"free",name:"Free",label:bn?"Free Client Account":"Free Client Account",
+    expiry:null,note:bn?"কোনো টাকা কাটে না":"No charge"};
+  const b=bidStatus(), pk=bidPkgById(b.packageId||"free");
+  const name=bn?pk.nameBn:pk.nameEn;
+  const expiredName=b.expiredPackage?(bn?bidPkgById(b.expiredPackage).nameBn:bidPkgById(b.expiredPackage).nameEn):null;
+  return {id:pk.id,name:name,label:name+" Membership",expiry:membershipExpiryLabel(b),
+    expiredPackage:expiredName,expiredAt:b.expiredAt||null,
+    bids:pk.bids,price:pk.price,
+    note:pk.id==="free"?(bn?"প্রতি মাসে 15টা free bid, মাসের ১ তারিখে নতুন 15টা":"15 free bids per calendar month, fresh 15 on the 1st")
+      :(bn?("মেয়াদ শেষ: "+membershipExpiryLabel(b)):("Ends: "+membershipExpiryLabel(b)))}; }
+function membershipBadgeHtml(){
+  const m=membershipInfo();
+  return `<span class="badge green">${esc(m.label)}${m.id!=="free"&&m.expiry?(" · "+esc(S.lang==="bn"?"মেয়াদ শেষ: ":"Ends: ")+esc(m.expiry)):""}</span>`; }
 function bidPackagesHtml(){
   const bn=S.lang==="bn";
   const cards=BID_PACKAGES.map(pk=>{
     const cur=pk.id===(bidStatus().packageId||"free"), sel=bidPkgSel===pk.id;
-    const bidsTxt=pk.bids===null?(bn?"Unlimited bid":"Unlimited bids"):(pk.bids+(bn?"টা bid":" bids"));
+    const bidsTxt=pk.id==="free"?(bn?"প্রতি মাসে 15টা free bid":"15 free bids per calendar month")
+      :pk.bids===null?(bn?"30 দিন Unlimited bid":"Unlimited bids for 30 days"):(bn?("30 দিনে "+pk.bids+"টা bid"):(pk.bids+" bids for 30 days"));
     return `<div style="border:${sel?"2px solid var(--purple,#6d28d9)":"1px solid var(--line,#e5e7eb)"};border-radius:14px;padding:12px;min-width:0">
      <b>${bn?pk.nameBn:pk.nameEn}</b>${cur?` <span class="badge green">${bn?"এখনকার package":"Current package"}</span>`:""}
-     <div style="font-size:20px;font-weight:800;margin:4px 0">৳${pk.price}<span class="muted small">/${bn?"মাস":"month"}</span></div>
-     <div class="small">${bidsTxt}${bn?" প্রতি মাসে":" per month"}</div>
-     ${pk.dailyCap?`<div class="muted small" style="margin-top:4px">${bn?("Fair-use: দিনে সর্বোচ্চ "+pk.dailyCap+"টা Proposal (spam আটকাতে)। মাসে সীমা নেই, কিন্তু দিনের সীমা আছে।"):("Fair use: max "+pk.dailyCap+" proposals/day (anti-spam). No monthly cap, daily cap applies.")}</div>`:""}
+     <div style="font-size:20px;font-weight:800;margin:4px 0">৳${pk.price}<span class="muted small">${pk.id==="free"?"":(bn?"/30 দিন":"/30 days")}</span></div>
+     <div class="small">${bidsTxt}</div>
+     ${pk.dailyCap?`<div class="muted small" style="margin-top:4px">${bn?("Fair-use: দিনে সর্বোচ্চ "+pk.dailyCap+"টা Proposal (spam আটকাতে)। 30 দিনে মোট সীমা নেই, কিন্তু দিনের সীমা আছে।"):("Fair use: max "+pk.dailyCap+" proposals/day (anti-spam). No total cap in the 30 days, daily cap applies.")}</div>`:""}
      ${cur?`<button class="btn ghost sm" type="button" disabled aria-disabled="true" style="margin-top:8px">✓ ${bn?"চালু আছে":"Active"}</button>`
           :`<button class="btn ${sel?"":"ghost"} sm" type="button" data-act="bidPkg" data-id="${pk.id}" style="margin-top:8px">${sel?"✓ ":""}${bn?"এই package বেছে নিন":"Choose this package"}</button>`}
     </div>`; }).join("");
   const pk=bidPkgById(bidPkgSel);
   return `<div style="border-top:1px solid var(--line,#e5e7eb);margin-top:12px;padding-top:12px">
-   <b>🎟️ ${bn?"মাসিক Bid Package":"Monthly Bid Packages"}</b>
-   <p class="muted small" style="margin:6px 0">${bn?"সবার জন্য Free package (মাসে ২০টা bid) চালু। বেশি bid চাইলে নিচের package কিনতে পারবেন — Admin টাকা যাচাই করে Approve করলে bid যোগ হবে।":"Everyone gets Free (20 bids/month). Buy a package below for more bids — added after Admin verifies payment and approves."}</p>
+   <b>🎟️ ${bn?"Bid Package (30 দিন)":"Bid Packages (30 days)"}</b>
+   <p class="muted small" style="margin:6px 0">${bn?"সবার জন্য Free: প্রতি মাসে 15টা free bid, মাসের ১ তারিখে নতুন 15টা। কেনা package চলবে Admin Approve করার দিন থেকে ঠিক 30 দিন — মাসের শেষে শেষ হবে না। মেয়াদ শেষ হলে আবার Free (মাসে 15টা)।":"Free for everyone: 15 free bids per calendar month, fresh 15 on the 1st. A bought package runs exactly 30 days from Admin approval — it does not end at month-end. After expiry you return to Free (15/month)."}</p>
    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0">${cards}</div>
    <div class="note" style="margin:10px 0">
     <b>${bn?"কীভাবে কিনবেন":"How to buy"}</b>
@@ -831,7 +891,7 @@ function bidPackagesHtml(){
      <li>${bn?"উপরে package বেছে নিন।":"Choose a package above."}</li>
      <li>${bn?("bKash বা Nagad-এ <b>Send Money</b> করুন এই number-এ:"):("Send Money via bKash or Nagad to:")} <b style="font-size:17px;letter-spacing:.5px">${BID_PAY_NUMBER}</b>
        <button class="btn ghost sm" type="button" data-act="copyBidPayNumber">📋 ${bn?"Number copy করুন":"Copy number"}</button><br>
-       ${bn?("পাঠানোর পরিমাণ: <b>৳"+pk.price+"</b> ("+pk.nameBn+" package, মাসে "+(pk.bids===null?"Unlimited":pk.bids+"টা")+" bid)।"):("Amount to send: <b>৳"+pk.price+"</b> ("+pk.nameEn+" package).")}</li>
+       ${bn?("পাঠানোর পরিমাণ: <b>৳"+pk.price+"</b> ("+pk.nameBn+" package, Approve-এর দিন থেকে 30 দিন, "+(pk.bids===null?"Unlimited":pk.bids+"টা")+" bid)।"):("Amount to send: <b>৳"+pk.price+"</b> ("+pk.nameEn+" package, 30 days from approval).")}</li>
      <li>${bn?"নিচের form-এ আপনার sender number আর Transaction ID দিন — status হবে <b>Pending</b>।":"Enter your sender number and Transaction ID below — status: <b>Pending</b>."}</li>
      <li>${bn?"Admin আসল টাকা এসেছে কিনা যাচাই করে <b>Approve</b> করলে তবেই bid যোগ হবে; Reject হলে bid যোগ হবে না। শুধু screenshot পাঠালেই হবে না — screenshot payment-এর প্রমাণ নয়।":"Admin verifies the real money arrived, then Approves — bids are added only after approval. A screenshot alone is not proof of payment."}</li>
     </ol>
@@ -849,7 +909,7 @@ function bidPackagesHtml(){
     <label class="fl">Transaction ID</label>
     <input id="bidPayTxn" type="text" maxlength="40" placeholder="${bn?"যেমন: 9HX7K2ABCD":"e.g. 9HX7K2ABCD"}" style="width:100%;padding:11px;border:1px solid var(--line,#e5e7eb);border-radius:12px;background:var(--card,#fff);color:inherit;box-sizing:border-box">
     <button class="btn block" type="button" data-act="bidPaySubmit" style="margin-top:12px">${bn?("জমা দিন — ৳"+pk.price+" ("+pk.nameBn+")"):("Submit — ৳"+pk.price+" ("+pk.nameEn+")")}</button>
-    <p class="muted small" style="margin:6px 0 0">${bn?"জমা দিলে request Admin-এর কাছে যাবে (Status: Pending)। Admin আসল টাকা যাচাই করে Approve করলেই bid যোগ হবে।":"Submitting sends the request to Admin (Status: Pending). Bids are added only after Admin verifies and approves."}</p>
+    <p class="muted small" style="margin:6px 0 0">${bn?"জমা দিলে request Admin-এর কাছে যাবে (Status: Pending)। Admin আসল টাকা যাচাই করে Approve করলেই package চালু হবে, সেই দিন থেকে 30 দিন।":"Submitting sends the request to Admin (Status: Pending). The package starts on Admin approval and runs 30 days from that day."}</p>
     ${bidPayMineHtml()}
    </div></div>`; }
 
@@ -940,13 +1000,14 @@ function bidCardHtml(){
    ${pend===0?`<p class="muted small" style="margin:8px 0 0">${bn?"এখন কোনো Pending request নেই।":"No pending requests right now."}</p>`:""}</div>`; }
   const left=b.remaining, total=b.allowance;
   if(b.isUnlimited) return `<div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">🎟️ ${bn?"আমার Bid":"My Bids"}</h3>
-   <p style="margin:0;font-size:18px"><b>♾️ Unlimited ${bn?"package":"package"}</b></p>
-   <p class="muted small" style="margin:6px 0 0">${bn?("Fair-use: দিনে সর্বোচ্চ "+(b.dailyCap||30)+"টা Proposal (spam আটকাতে)। আজ পাঠিয়েছেন "+(b.usedToday||0)+"টা। Package শেষ: "+bidResetLabel()+"।"):("Fair use: max "+(b.dailyCap||30)+" proposals/day. Sent today: "+(b.usedToday||0)+". Ends: "+bidResetLabel()+".")}</p>
+   <p style="margin:0;font-size:18px"><b>♾️ Unlimited Membership</b></p>
+   <p class="muted small" style="margin:6px 0 0">${bn?("Fair-use: দিনে সর্বোচ্চ "+(b.dailyCap||30)+"টা Proposal (spam আটকাতে)। আজ পাঠিয়েছেন "+(b.usedToday||0)+"টা। মেয়াদ শেষ: "+membershipExpiryLabel(b)+"।"):("Fair use: max "+(b.dailyCap||30)+" proposals/day. Sent today: "+(b.usedToday||0)+". Ends: "+membershipExpiryLabel(b)+".")}</p>
    ${bidPackagesHtml()}</div>`;
   return `<div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">🎟️ ${bn?"আমার Bid":"My Bids"}</h3>
-   <p style="margin:0;font-size:18px"><b>${bn?"এই মাসে বাকি bid":"Bids left this month"}: ${left}/${total}</b>${b.bonus?` <span class="badge green">+${b.bonus} ${bn?"bonus bid":"bonus bids"}</span>`:""}</p>
+   <p style="margin:0;font-size:18px"><b>${esc(membershipInfo().label)}</b> · <b>${bn?"বাকি bid":"Bids left"}: ${left}/${total}</b>${b.bonus?` <span class="badge green">+${b.bonus} ${bn?"bonus bid":"bonus bids"}</span>`:""}</p>
    <div class="progress" style="margin-top:8px"><i style="width:${total?Math.round(left/total*100):0}%"></i></div>
-   <p class="muted small" style="margin:8px 0 0">${bn?("প্রতি মাসে "+FREE_BIDS_PER_MONTH+"টা free bid — ১টা Proposal পাঠালে ১টা bid যায়। এই মাসে পাঠিয়েছেন "+b.used+"টা। আবার নতুন bid পাবেন: "+bidResetLabel()+"।"):("You get "+FREE_BIDS_PER_MONTH+" free bids every month — 1 proposal uses 1 bid. Sent this month: "+b.used+". New bids on: "+bidResetLabel()+".")}</p>
+   <p class="muted small" style="margin:8px 0 0">${bn?("১টা Proposal পাঠালে ১টা bid যায়। "+(membershipInfo().id==="free"?"এই মাসে":"এই package-এ")+" পাঠিয়েছেন "+b.used+"টা। "+(membershipInfo().id==="free"?"আবার নতুন free bid পাবেন: ":"মেয়াদ শেষ: ")+membershipExpiryLabel(b)+"।"):("1 proposal uses 1 bid. Sent "+(membershipInfo().id==="free"?"this month":"in this package")+": "+b.used+". "+(membershipInfo().id==="free"?"New free bids on: ":"Ends: ")+membershipExpiryLabel(b)+".")}</p>
+   ${b.expiredPackage?`<div class="note warn" style="margin-top:10px">⏰ ${bn?("আপনার আগের "+esc(bidPkgById(b.expiredPackage).nameBn)+" package-এর 30 দিনের মেয়াদ শেষ হয়ে গেছে। এখন Free Membership — প্রতি মাসে 15টা free bid, মাসের ১ তারিখে নতুন 15টা। আবার বেশি bid চাইলে নিচের package কিনুন (Approve থেকে 30 দিন)।"):("Your previous "+esc(bidPkgById(b.expiredPackage).nameEn)+" package's 30 days have ended. You are now on Free Membership — 15 free bids per calendar month, fresh 15 on the 1st. Buy a package below for more (30 days from approval).")}</div>`:""}
    ${left<=0?`<div class="note warn" role="alert" style="margin-top:10px">⛔ ${bidLimitMsg()}</div>`:""}
    ${bidPackagesHtml()}</div>`; }
 function bidSheetLineHtml(){
@@ -955,7 +1016,7 @@ function bidSheetLineHtml(){
   const b=bidStatus();
   if(b.isUnlimited) return `♾️ <b>Unlimited</b> · ${bn?("আজ "+(b.usedToday||0)+"/"+(b.dailyCap||30)+"টা Proposal"):("Today "+(b.usedToday||0)+"/"+(b.dailyCap||30)+" proposals")}`;
   return b.remaining>0
-    ? `🎟️ <b>${bn?"এই মাসে বাকি bid":"Bids left this month"}: ${b.remaining}/${b.allowance}</b> · ${bn?"এই Proposal পাঠালে ১টা bid যাবে":"Sending this proposal uses 1 bid"}`
+    ? `🎟️ <b>${bn?"বাকি bid":"Bids left"}: ${b.remaining}/${b.allowance}</b> · ${bn?"এই Proposal পাঠালে ১টা bid যাবে":"Sending this proposal uses 1 bid"}`
     : `⛔ ${bidLimitMsg()}`; }
 
 /* ===== Role visibility (professional marketplace split) =====
@@ -2505,7 +2566,7 @@ async function sbHandleForm(f, g){
       notify(S.lang==="bn" ? "আপনার proposal পাঠানো হয়েছে" : "Your proposal was sent");
       save(); closeSheet(); await sbLoadData({force:true}); SB.bidStatus=null; await sbLoadBidStatus(true);
       dashTab = "proposals"; go("dashboard");
-      toast(t("proposalSent")+(isAdmin()?"":(bidStatus().isUnlimited?(S.lang==="bn"?" · Unlimited package":" · Unlimited package"):(S.lang==="bn"?(" · এই মাসে বাকি bid: "+bidStatus().remaining+"/"+bidStatus().allowance):(" · Bids left this month: "+bidStatus().remaining+"/"+bidStatus().allowance)))), "good");
+      toast(t("proposalSent")+(isAdmin()?"":(bidStatus().isUnlimited?(S.lang==="bn"?" · Unlimited package":" · Unlimited package"):(S.lang==="bn"?(" · বাকি bid: "+bidStatus().remaining+"/"+bidStatus().allowance):(" · Bids left: "+bidStatus().remaining+"/"+bidStatus().allowance)))), "good");
       return true;
     }
     if (f.id === "gigForm") {
@@ -3943,7 +4004,7 @@ function vPersonProfile(){
   <button class="btn ghost sm" data-act="go" data-v="${person.isSelf?"account":role==="client"?"jobs":canFindFreelancers()?"freelancers":"home"}">${t("back")}</button>
   <div class="card" style="margin-top:12px"><div class="banner" ${person.isSelf?`data-act="editMyProfile" role="button" aria-label="${bn?"Banner বদলাতে Profile Edit খুলুন":"Tap to edit banner"}" style="cursor:pointer;${safeImgUrl(person.banner)?`background-image:url(&quot;${esc(safeImgUrl(person.banner))}&quot;);background-size:cover;background-position:center`:""}"`:safeImgUrl(person.banner)?`style="background-image:url(&quot;${esc(safeImgUrl(person.banner))}&quot;);background-size:cover;background-position:center"`:""}>${person.isSelf?`<span class="badge" style="position:absolute;right:10px;bottom:10px">🖼️ ${bn?"Banner বদলান":"Change banner"}</span>`:""}</div>
    <div class="pfhead" ${person.isSelf?`data-act="editMyProfile" role="button" aria-label="${bn?"ছবি বদলাতে Profile Edit খুলুন":"Tap to edit photo"}" style="cursor:pointer"`:""}>${avatarHtml(person.name,person.photo)}</div>
-   <h2 style="margin:8px 0 2px">${esc(person.name)}${usernameHtml(person.username)}${sampleBadge(person)} <span class="badge">${roleBadge}</span></h2>
+   <h2 style="margin:8px 0 2px">${esc(person.name)}${usernameHtml(person.username)}${sampleBadge(person)} <span class="badge">${roleBadge}</span>${person.isSelf&&(role==="freelancer"||role==="admin")?" "+membershipBadgeHtml():""}</h2>
    <div class="muted">${esc(person.title||"")}${person.country?" · 🌍 "+esc(person.country):""}</div><div style="margin-top:4px">${presenceHtml(person.lastSeen,person.isSelf)}</div>
    <div class="meta" style="margin-top:8px">
      ${showGigs?`<span>🛍️ <b>${gigs.length}</b> Service</span>`:""}
@@ -4215,10 +4276,10 @@ function vAccount(){
   <h2 style="margin:0 0 4px">${bn?"আমার Account":"Account"}</h2>
   <div class="accthead">${myAvatar()}
    <div><h2>${esc(S.me.name||"")}</h2><div class="acctuser">@${esc(acctUsername())}</div>
-   <div style="margin-top:6px"><span class="badge">${roleLabel}</span> ${role==="client"?`<span class="badge green">${bn?"Free Client Account — কোনো টাকা কাটে না":"Free Client Account"}</span>`:role==="admin"?`<span class="badge green">${bn?"⭐ Pro Membership — কোনো টাকা কাটে না":"⭐ Pro Membership"}</span>`:`<span class="badge green">${bn?"Free Membership — কোনো টাকা কাটে না":"Free Membership"}</span>`}</div></div></div>
+   <div style="margin-top:6px"><span class="badge">${roleLabel}</span> ${membershipBadgeHtml()}</div></div></div>
   <div class="acctlist">
    ${row("👤",bn?"Profile দেখুন":"View profile","acctProfile")}
-   ${role==="freelancer"||role==="admin"?row("🛡️",bn?"Membership (সদস্য)":"Membership","acctMembership"):""}
+   ${role==="freelancer"||role==="admin"?`<button class="acctrow" data-act="acctMembership"><span class="ai">🛡️</span><span class="grow">${bn?"Membership (সদস্য)":"Membership"}<div class="acctnote">${esc(membershipInfo().label)}${membershipInfo().expiredPackage?(" · "+(bn?("আগের "+membershipInfo().expiredPackage+" package-এর মেয়াদ শেষ"):("Previous "+membershipInfo().expiredPackage+" package expired"))):membershipInfo().expiry?(" · "+(bn?"মেয়াদ শেষ: ":"Ends: ")+esc(membershipInfo().expiry)):""}</div></span><span class="chev">›</span></button>`:""}
    ${role==="freelancer"?`<button class="acctrow" data-act="go" data-v="creategig"><span class="ai">🛍️</span><span class="grow">${bn?"আমার নিজের Service দিন":"Add my Service"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="jobs"><span class="ai">💼</span><span class="grow">${bn?"কাজ খুঁজুন":"Find work"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="dashboard"><span class="ai">📝</span><span class="grow">${bn?"আমার Proposal ও Dashboard":"My proposals & dashboard"}</span><span class="chev">›</span></button>`:""}
    ${role==="client"?`<button class="acctrow" data-act="go" data-v="postjob"><span class="ai">📣</span><span class="grow">${bn?"কাজ post করুন":"Post a job"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="dashboard"><span class="ai">📋</span><span class="grow">${bn?"আমার কাজ ও Proposal":"My jobs & proposals"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="freelancers"><span class="ai">👥</span><span class="grow">${bn?"Freelancer খুঁজুন":"Find freelancers"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="services"><span class="ai">🛍️</span><span class="grow">${bn?"Service দেখুন":"Browse Services"}</span><span class="chev">›</span></button>`:""}
    ${role==="admin"?`<button class="acctrow" data-act="go" data-v="dashboard"><span class="ai">👑</span><span class="grow">Admin Dashboard</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="freelancers"><span class="ai">👥</span><span class="grow">${bn?"Freelancer খুঁজুন":"Find freelancers"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="services"><span class="ai">🛍️</span><span class="grow">Service</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="jobs"><span class="ai">💼</span><span class="grow">${bn?"কাজ খুঁজুন":"Find work"}</span><span class="chev">›</span></button>`:""}
@@ -5212,7 +5273,12 @@ document.addEventListener("click",async e=>{
    go(v, el.dataset.mode?{mode:el.dataset.mode}:{}); }
  else if(act==="acctProfile"){ go("person",{id:"me"}); }
  else if(act==="editMyProfile"){ if(isAdmin()){adminTab="settings";} else dashTab="profile"; go("dashboard"); }
- else if(act==="acctMembership"){ const pro=isAdmin(); openSheet(`${sheetHead("Membership")}<p><b>${pro?"⭐ Pro Membership":"Free Membership"}</b></p><p class="muted">${pro?(S.lang==="bn"?"আপনার Pro Membership চালু আছে। কোনো টাকা কাটবে না, bid unlimited।":"Your Pro Membership is active. No money will be charged and bids are unlimited."):(S.lang==="bn"?"এখন আপনি Free member। মাসে 20টা free bid পাবেন।":"You are on Free membership with 20 free bids per month.")}</p><button class="btn block" data-act="closeSheet">${t("close")||"Close"}</button>`); }
+ else if(act==="acctMembership"){ const m=membershipInfo(), bn=S.lang==="bn", b=bidStatus();
+   const bidsTxt=isAdmin()?(bn?"bid unlimited, কোনো টাকা কাটবে না":"unlimited bids, no charge")
+     :m.id==="unlimited"?(bn?("Unlimited bid, দিনে সর্বোচ্চ "+(b.dailyCap||30)+"টা Proposal"):("Unlimited bids, max "+(b.dailyCap||30)+" proposals/day"))
+     :m.id==="free"?(bn?("প্রতি মাসে 15টা free bid, বাকি "+(b.remaining!=null?b.remaining:"—")+"টা, মাসের ১ তারিখে নতুন 15টা"):("15 free bids per calendar month, "+(b.remaining!=null?b.remaining:"—")+" left, fresh 15 on the 1st"))
+     :(bn?("30 দিনে "+(b.allowance!=null?b.allowance:m.bids)+"টা bid, বাকি "+(b.remaining!=null?b.remaining:"—")+"টা"):((b.allowance!=null?b.allowance:m.bids)+" bids for 30 days, "+(b.remaining!=null?b.remaining:"—")+" left"));
+   openSheet(`${sheetHead("Membership")}<p><b>${esc(m.label)}</b></p><p class="muted">${bn?"এখন আপনার":"You are on"} ${esc(m.label)} — ${esc(bidsTxt)}.${m.expiredPackage?("<br>⏰ "+(bn?("আগের "+esc(m.expiredPackage)+" package-এর মেয়াদ শেষ হয়ে গেছে, তাই এখন Free।"):("Your previous "+esc(m.expiredPackage)+" package expired, so you are back on Free."))):m.expiry?("<br>"+(bn?"মেয়াদ শেষ: ":"Ends: ")+"<b>"+esc(m.expiry)+"</b>"):""}</p><button class="btn block" data-act="go" data-v="dashboard">${bn?"🎟️ Bid Package দেখুন":"🎟️ View bid packages"}</button><button class="btn ghost block" data-act="closeSheet" style="margin-top:8px">${t("close")||"Close"}</button>`); }
  else if(act==="payDisabled"){ toast(S.lang==="bn"?"Payment এখনো চালু হয়নি":"Payments are not live yet","bad"); }
  else if(act==="acctSupport"){ go("help"); }
  else if(act==="acctTerms"){ go("terms"); }
@@ -5971,10 +6037,10 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v37"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v37","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v39"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v39","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=35",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.register("sw.js?v=39",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 
