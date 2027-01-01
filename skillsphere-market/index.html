@@ -14,23 +14,22 @@
 <meta property="og:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta property="og:description" content="Freelancing marketplace: client কাজ post করবেন, freelancer proposal পাঠাবেন, Service কিনতে পারবেন।">
 <meta property="og:url" content="https://srshovon.bond/skillsphere-market/">
-<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=26">
-
+<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=27">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:description" content="Find work. Hire talent. Build your future. Freelancing marketplace by Shovon Roy.">
-<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=26">
+<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=27">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=26","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=26","slogan":"Your Skills. Your Global Future."}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=27","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=27","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v26">
+<meta name="app-version" content="skillsphere-market-v27">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="manifest" href="manifest.webmanifest?v=26">
+<link rel="manifest" href="manifest.webmanifest?v=27">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="icon.svg?v=26" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=26">
+<link rel="icon" href="icon.svg?v=27" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg?v=27">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SkillSphere"><meta name="color-scheme" content="light dark">
 <script>try{var _s=JSON.parse(localStorage.getItem("skillsphere-mp-v1")||"{}");var _m=(_s.settings&&_s.settings.themeMode)||"system";var _t=_m==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):_m;document.documentElement.dataset.theme=_t;if(_s.lang)document.documentElement.lang=_s.lang;}catch(e){}</script>
 <style>
@@ -520,7 +519,7 @@ html[data-theme="dark"] .suspendedbar{background:#3B1116;color:#FCA5A5}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=26"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=27"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -537,9 +536,113 @@ html[data-theme="dark"] .suspendedbar{background:#3B1116;color:#FCA5A5}
    ============================================================ */
 const SUPABASE_URL = "https://zsxmygkgrdzbzriznkkn.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable__t-qe8sADf9LnJAhiddCDQ_oHx_gxEy";
-const SB = { on:false, recoveryPending:false, client:null, user:null, profile:null, convs:[], unread:0, chatId:"", chatMsgs:[], chatHasOlder:false, chatMissing:"", chatLoading:false, mfaAutoChecked:false, chatOtherReadAt:0, msgChannel:null, msgBusy:false, adminStats:null, adminStatsBusy:false, notifs:[], convsLoaded:false, notifsLoaded:false, truncated:{}, explicitLogout:false, dataState:"idle", dataError:"", dataLoadedAt:0, settingsUpdatedAt:"", auditRows:null };
+const SB = { on:false, hardFail:false, confirmPending:false, authCallbackType:"", blockLoadFailed:false, blockWarned:false, loadGen:0, meGen:0, convGen:0, notifGen:0, blockedGen:0, startingConvs:{}, recoveryPending:false, client:null, user:null, profile:null, convs:[], unread:0, chatId:"", chatMsgs:[], chatHasOlder:false, chatMissing:"", chatLoading:false, mfaAutoChecked:false, chatOtherReadAt:0, msgChannel:null, msgBusy:false, adminStats:null, adminStatsBusy:false, notifs:[], convsLoaded:false, notifsLoaded:false, truncated:{}, explicitLogout:false, dataState:"idle", dataError:"", dataLoadedAt:0, settingsUpdatedAt:"", auditRows:null };
 const LIST_LIMITS={jobs:50,services:50,freelancers:50};
 let pendingRoute=null, pendingRestore=null;
+/* ===== Batch1 v27 helpers: account purge, backup sanitize, form drafts ===== */
+function isPlainObj(x){ return !!x && typeof x==="object" && !Array.isArray(x); }
+function storedOwnerId(){ try{ return localStorage.getItem("skillsphere_owner_id")||""; }catch(e){ return ""; } }
+function setStoredOwnerId(id){ try{ if(id)localStorage.setItem("skillsphere_owner_id",id); else localStorage.removeItem("skillsphere_owner_id"); }catch(e){} }
+function purgeAccountStorage(removeAuthToken){
+  try{
+    const kill=[];
+    for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(!k)continue;
+      if(k==="skillsphere-mp-v1"||k==="skillsphere_owner_id")continue;
+      if(k.indexOf("skillsphere")===0)kill.push(k);
+      else if(removeAuthToken && /^sb-.*-auth-token$/.test(k))kill.push(k);
+    }
+    kill.forEach(k=>localStorage.removeItem(k));
+  }catch(e){}
+  try{ sessionStorage.removeItem("skillsphere_proposal_draft");
+       sessionStorage.removeItem("skillsphere_form_drafts_v27"); }catch(e){}
+}
+const FORM_DRAFT_KEY="skillsphere_form_drafts_v27";
+function readFormDrafts(){ try{ const d=JSON.parse(sessionStorage.getItem(FORM_DRAFT_KEY)||"{}"); return isPlainObj(d)?d:{}; }catch(e){ return {}; } }
+function writeFormDrafts(d){ try{ sessionStorage.setItem(FORM_DRAFT_KEY,JSON.stringify(d)); }catch(e){} }
+function formDraftKey(f){
+  if(!f||!f.id)return "";
+  if(["heroSearch","jobSearchForm","gigSearchForm","freeSearchForm","adminUserSearchForm","mfaLoginForm","mfaVerifyForm","setPasswordForm"].includes(f.id))return "";
+  let extra="";
+  if(f.id==="proposalForm")extra=f.dataset.job||"";
+  else if(f.id==="reviewForm")extra=f.dataset.project||"";
+  else if(f.id==="pfForm")extra=f.dataset.i||"";
+  else if(f.id==="chatForm")extra=f.dataset.conv||(typeof view!=="undefined"?view.id||"":"");
+  else if(f.id==="postJobForm"||f.id==="gigForm")extra=(typeof view!=="undefined"&&view.editId)||"new";
+  else if(f.id==="authForm")extra=""; /* email/name draft survives login<->register switch; password never saved */
+  return f.id+"|"+extra;
+}
+function saveFormDraft(f){
+  const key=formDraftKey(f); if(!key)return;
+  const values={};
+  [...f.querySelectorAll("input,textarea,select")].forEach(el=>{
+    if(!el.name||el.type==="password"||el.type==="file"||el.type==="hidden"||el.type==="submit")return;
+    if(/password|pass|otp|code/i.test(el.name)&&f.id!=="authForm")return;
+    values[el.name]=(el.type==="checkbox"||el.type==="radio")?!!el.checked:String(el.value==null?"":el.value).slice(0,8000);
+  });
+  const all=readFormDrafts(); all[key]={at:Date.now(),values};
+  const keys=Object.keys(all); if(keys.length>30)keys.sort((a,b)=>(all[a].at||0)-(all[b].at||0)).slice(0,keys.length-30).forEach(k=>delete all[k]);
+  writeFormDrafts(all);
+}
+function clearFormDraft(f){ const key=formDraftKey(f); if(!key)return; const all=readFormDrafts(); delete all[key]; writeFormDrafts(all); }
+function restoreFormDrafts(root){
+  const all=readFormDrafts(); let changed=false;
+  (root||document).querySelectorAll("form").forEach(f=>{
+    const key=formDraftKey(f); if(!key)return;
+    const d=all[key]; if(!d||!isPlainObj(d.values))return;
+    if(Date.now()-(d.at||0)>24*3600*1000){ delete all[key]; changed=true; return; }
+    [...f.querySelectorAll("input,textarea,select")].forEach(el=>{
+      if(!el.name||el.type==="password"||el.type==="file")return;
+      if(!Object.prototype.hasOwnProperty.call(d.values,el.name))return;
+      if(el.type==="checkbox"||el.type==="radio")el.checked=!!d.values[el.name];
+      else el.value=d.values[el.name];
+    });
+  });
+  if(changed)writeFormDrafts(all);
+}
+const BACKUP_DROP_KEYS=new Set(["email","phone","loginHistory","password","token","access_token","refresh_token","conversations","notifications","reports","audit","__proto__","constructor","prototype"]);
+function deepStripBackup(v,depth){
+  depth=depth||0; if(depth>6)return null;
+  if(Array.isArray(v))return v.slice(0,500).map(x=>deepStripBackup(x,depth+1));
+  if(isPlainObj(v)){ const o={}; Object.keys(v).slice(0,80).forEach(k=>{
+    if(BACKUP_DROP_KEYS.has(k))return; o[k]=deepStripBackup(v[k],depth+1); }); return o; }
+  if(typeof v==="string")return v.slice(0,8000);
+  if(typeof v==="number"||typeof v==="boolean"||v==null)return v;
+  return null;
+}
+function sanitizeBackupData(src){
+  if(!isPlainObj(src))throw new Error("bad backup");
+  const lists=["jobs","gigs","proposals","projects","orders","hireRequests","freelancers","portfolio","savedJobs","savedFree","blocked"];
+  lists.forEach(k=>{ if(src[k]!=null&&!Array.isArray(src[k]))throw new Error("bad backup list "+k); });
+  if(!Array.isArray(src.jobs)||!isPlainObj(src.me))throw new Error("bad backup shape");
+  ["jobs","gigs"].forEach(k=>{ (src[k]||[]).forEach(x=>{ if(!isPlainObj(x))throw new Error("bad backup item"); }); });
+  const out={lang:src.lang==="en"?"en":"bn",theme:src.theme==="dark"?"dark":"light",
+    role:src.role==="client"?"client":"freelancer",loggedIn:false,
+    conversations:[],notifications:[],reports:[],audit:[],suspended:{},jobStatus:{},profileStats:{}};
+  const me=isPlainObj(src.me)?src.me:{};
+  out.me={name:String(me.name||"").slice(0,120),title:String(me.title||"").slice(0,160),
+    country:String(me.country||"").slice(0,80),bio:String(me.bio||"").slice(0,2000),
+    skills:Array.isArray(me.skills)?me.skills.filter(x=>typeof x==="string").slice(0,20):[],
+    photo:(typeof me.photo==="string"&&me.photo.length<900000)?me.photo:"",
+    banner:(typeof me.banner==="string"&&me.banner.length<900000)?me.banner:"",
+    email:"",company:String(me.company||"").slice(0,160)};
+  const st=isPlainObj(src.settings)?src.settings:{};
+  out.settings={};
+  ["experience","education","social","visibility","country","timezone","dateFormat","themeMode","availability","prefCats","workPrefs","companyInfo","hiringPrefs","clientCats","jobPostPrefs","city"].forEach(k=>{
+    if(typeof st[k]==="string")out.settings[k]=st[k].slice(0,2000); });
+  if(isPlainObj(st.notif))out.settings.notif=deepStripBackup(st.notif);
+  if(isPlainObj(st.privacy))out.settings.privacy=deepStripBackup(st.privacy);
+  lists.forEach(k=>{ out[k]=deepStripBackup(Array.isArray(src[k])?src[k]:[]); });
+  out.savedJobs=out.savedJobs.filter(x=>typeof x==="string").slice(0,500);
+  out.savedFree=out.savedFree.filter(x=>typeof x==="string").slice(0,500);
+  out.blocked=out.blocked.filter(x=>typeof x==="string").slice(0,200);
+  return out;
+}
+function validateBackupEnvelope(d){
+  if(!isPlainObj(d)||d.app!=="SkillSphere"||!isPlainObj(d.data))throw new Error("bad backup envelope");
+  const ver=Number(d.version);
+  if(!isFinite(ver)||ver<1||ver>27)throw new Error("bad backup version");
+  return {data:sanitizeBackupData(d.data),exportedAt:d.exportedAt||"",version:ver};
+}
 function getProposalDraft(){ try{return JSON.parse(sessionStorage.getItem("skillsphere_proposal_draft")||"null");}catch(e){return null;} }
 function setProposalDraft(d){ try{sessionStorage.setItem("skillsphere_proposal_draft",JSON.stringify(d));}catch(e){} }
 function clearProposalDraft(){ try{sessionStorage.removeItem("skillsphere_proposal_draft");}catch(e){} }
@@ -754,9 +857,11 @@ function adminPresence(u){
 }
 async function sbLoadNotifications(){
   if(!SB.on || !SB.user) return;
+  const _gen=++SB.notifGen, _uid=SB.user.id;
   try{
     const r = await SB.client.from("notifications").select("*")
       .eq("user_id", SB.user.id).order("created_at",{ascending:false}).limit(51);
+    if(_gen!==SB.notifGen||!SB.user||SB.user.id!==_uid)return;
     if(!r.error && r.data){
       SB.notifs = r.data.slice(0,50).map(function(n){ return {id:n.id, remote:1, text:n.text, type:n.type||"", link:n.link||"",
         at:new Date(n.created_at).getTime(), read:!!n.is_read}; });
@@ -771,6 +876,7 @@ async function sbLoadNotifications(){
    If the table/trigger is not run yet, the message still goes; no fake success. */
 async function sbCreateOrder(g){
   if(isSuspended()) return {ok:false,suspended:true};
+  if(isBlockedId(g&&g.sellerId)) return {ok:false,blocked:true};
   if(g.status&&g.status!=="Open") return {ok:false,closed:true};
   if(!SB.on||!SB.user||!sbUuid(g.id)||!sbUuid(g.sellerId)||g.sellerId===SB.user.id||!(Number(g.price)>0)) return {ok:false,skipped:true};
   try{
@@ -797,6 +903,7 @@ async function sbCreateOrder(g){
 }
 async function sbCreateHire(freelancerId,title,gigId){
   if(isSuspended()) return {ok:false,suspended:true};
+  if(isBlockedId(freelancerId)) return {ok:false,blocked:true};
   const _g=(S.gigs||[]).find(x=>x.id===gigId); if(_g&&_g.status&&_g.status!=="Open") return {ok:false,closed:true};
   if(!SB.on||!SB.user||!sbUuid(freelancerId)||freelancerId===SB.user.id) return {ok:false,skipped:true};
   try{
@@ -857,14 +964,38 @@ function clearLocalAccount(){
   SB.user=null; SB.profile=null; SB.adminStats=null; SB.adminUsers=null;
   SB.notifs=[]; SB.convs=[]; SB.unread=0; SB.chatId=""; SB.chatMsgs=[];
   SB.blockedUsers=[]; SB.mfaPending=false; SB.chatMissing=""; SB.mfaAutoChecked=false;
+  SB.blockLoadFailed=false; SB.blockWarned=false; SB.startingConvs={};
+  SB.loadGen++; SB.meGen++; SB.convGen++; SB.notifGen++; SB.blockedGen++;
+  SB.chatGen=(SB.chatGen||0)+1;
   const lang=S.lang, theme=S.theme, themeMode=S.settings&&S.settings.themeMode;
+  const seedData=seed();
   S.loggedIn=false; S.role="freelancer";
   S.me={name:"",title:"",country:"",bio:"",skills:[],photo:"",banner:"",email:"",company:""};
   S.settings=JSON.parse(JSON.stringify(SETDEF));
+  S.jobs=seedData.jobs; S.gigs=seedData.gigs; S.freelancers=seedData.freelancers;
   S.proposals=[]; S.projects=[]; S.orders=[]; S.hireRequests=[];
   S.savedJobs=[]; S.savedFree=[]; S.blocked=[]; S.portfolio=[];
-  S.conversations=[]; S.notifications=[]; S.reports=[]; S.jobStatus={}; S.suspended={};
-  S.lang=lang; S.theme=theme; if(themeMode)S.settings.themeMode=themeMode; SB.convsLoaded=false; SB.notifsLoaded=false; save();
+  S.conversations=[]; S.notifications=[]; S.reports=[]; S.audit=[];
+  S.jobStatus={}; S.suspended={}; S.profileStats={};
+  S.lang=lang; S.theme=theme; if(themeMode)S.settings.themeMode=themeMode;
+  SB.convsLoaded=false; SB.notifsLoaded=false;
+  try{ regDraft={}; }catch(e){}
+  pendingRestore=null;
+  purgeAccountStorage(false);
+  setStoredOwnerId("");
+  save();
+}
+function purgeIfAccountChanged(newUser){
+  if(!newUser)return false;
+  const prev=storedOwnerId();
+  const legacyMismatch=!prev && S.loggedIn && S.me && S.me.email && newUser.email &&
+    String(S.me.email).toLowerCase()!==String(newUser.email).toLowerCase();
+  if((prev&&prev!==newUser.id)||legacyMismatch){
+    const u=newUser; clearLocalAccount(); SB.user=u; setStoredOwnerId(u.id);
+    return true;
+  }
+  setStoredOwnerId(newUser.id);
+  return false;
 }
 function notifAllowed(text){
   const n=(S.settings&&S.settings.notif)||{}; const x=String(text||"").toLowerCase();
@@ -975,21 +1106,28 @@ function validGig(title,desc,price,days){ const bn=S.lang==="bn";
   if(!(Number(price)>0)) return bn?"দাম ০-এর বেশি দিন":"Price must be more than 0";
   if(!(Number.isInteger(Number(days))&&Number(days)>=1&&Number(days)<=90)) return bn?"Delivery ১ থেকে ৯০ দিনের মধ্যে দিন":"Delivery must be 1 to 90 days";
   return ""; }
-function sbIsRecoveryUrl(){
+function sbAuthCallbackType(){
   try{
     const h=new URLSearchParams((location.hash||"").replace(/^#/,""));
     const q=new URLSearchParams(location.search||"");
-    return h.get("type")==="recovery" || q.get("type")==="recovery";
+    return h.get("type")||q.get("type")||"";
+  }catch(e){ return ""; }
+}
+function sbIsRecoveryUrl(){ return sbAuthCallbackType()==="recovery"; }
+const RECOVERY_TTL_MS=15*60*1000;
+function sbRecoveryFlagFresh(){
+  try{
+    const at=Number(localStorage.getItem("skillsphere_recovery_pending")||0);
+    if(at>0 && Date.now()-at>=0 && Date.now()-at<RECOVERY_TTL_MS)return true;
+    if(at>0)localStorage.removeItem("skillsphere_recovery_pending");
+    return false;
   }catch(e){ return false; }
 }
-function sbRecoveryFlagFresh(){
-  try{ return Number(localStorage.getItem("skillsphere_recovery_pending")||0)>0; }
-  catch(e){ return false; }
-}
-function sbSetRecoveryPending(on){
+function sbSetRecoveryPending(on,force){
   SB.recoveryPending=!!on;
   try{
-    if(on) localStorage.setItem("skillsphere_recovery_pending",String(Date.now()));
+    if(on){ if(force||!sbRecoveryFlagFresh())
+      localStorage.setItem("skillsphere_recovery_pending",String(Date.now())); }
     else localStorage.removeItem("skillsphere_recovery_pending");
   }catch(e){}
   if(on){ S.loggedIn=false; view={name:"auth",mode:"recovery"}; }
@@ -998,15 +1136,23 @@ function sbInit(){
   /* Email reset link: lock to new-password page BEFORE any auto-login.
      Supabase creates a session from the link, but the user must set a
      new password first; SIGNED_IN / INITIAL_SESSION must not skip it. */
-  if (sbIsRecoveryUrl() || sbRecoveryFlagFresh()) sbSetRecoveryPending(true);
+  SB.authCallbackType=sbAuthCallbackType();
+  if (SB.authCallbackType==="recovery") sbSetRecoveryPending(true,true);
+  else if (["signup","email_change","magiclink","invite"].includes(SB.authCallbackType)) {
+    /* Email-confirm link is NOT a password reset: never lock to recovery. */
+    sbSetRecoveryPending(false); SB.confirmPending=true;
+  }
+  else if (sbRecoveryFlagFresh()) sbSetRecoveryPending(true);
   if ((location.hash||"").includes("error=") && (location.hash||"").includes("otp_expired")) {
     sbSetRecoveryPending(false); view={name:"auth",mode:"forgot"};
     setTimeout(function(){ toast(S.lang==="bn" ? "Reset link-এর সময় শেষ — আবার Password ভুলে গেছেন থেকে নতুন link নিন" : "Reset link expired — request a new one from Forgot Password", "bad");
       try{history.replaceState({view},'',location.pathname+"#auth-forgot");}catch(e){} }, 900);
   }
-  if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !window.supabase) return; // local preview mode
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !window.supabase || !window.supabase.createClient) {
+    SB.hardFail=true; SB.on=false; return; /* no fake local success */
+  }
   try { SB.client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }
-  catch(e){ return; }
+  catch(e){ SB.hardFail=true; SB.on=false; return; }
   SB.on = true;
   I18N.bn.previewBar = "Server mode — আসল login, job আর proposal Supabase-এ যাচ্ছে।";
   I18N.en.previewBar = "Server mode — real login, jobs and proposals go to Supabase.";
@@ -1016,6 +1162,25 @@ function sbInit(){
   I18N.en.msgNote = "Real messages go through the server. Never send passwords, OTPs or payment details.";
   SB.client.auth.onAuthStateChange(function(_ev, session){
     SB.user = session ? session.user : null;
+    if (_ev === "PASSWORD_RECOVERY") sbSetRecoveryPending(true,true);
+    if (SB.confirmPending && _ev!=="PASSWORD_RECOVERY") {
+      SB.confirmPending=false; sbSetRecoveryPending(false);
+      if (SB.user) {
+        purgeIfAccountChanged(SB.user);
+        toast(S.lang==="bn" ? "Email confirm হয়েছে ✓ স্বাগতম!" : "Email confirmed ✓ Welcome!", "good");
+        try{ history.replaceState(null,"",location.pathname+"#dashboard"); }catch(e){}
+        sbLoadMe(); sbSubscribeMessages(); goAfterAuth(); return;
+      }
+      toast(S.lang==="bn" ? "Email confirm হয়েছে ✓ এখন Login করুন" : "Email confirmed ✓ Please login now", "good");
+      view={name:"auth",mode:"login"}; render(); return;
+    }
+    if (SB.recoveryPending && !sbRecoveryFlagFresh() && _ev!=="PASSWORD_RECOVERY") {
+      sbSetRecoveryPending(false);
+      if (SB.user) { try{ SB.client.auth.signOut(); }catch(e){} SB.user=null; }
+      view={name:"auth",mode:"forgot"};
+      toast(S.lang==="bn" ? "Reset link-এর সময় শেষ — নতুন link নিন" : "Reset link expired — request a new one", "bad");
+      render(); return;
+    }
     if (_ev === "PASSWORD_RECOVERY" || SB.recoveryPending) {
       /* Email reset link: session exists only to change the password.
          Stay locked on the new-password form; no dashboard/home yet. */
@@ -1028,13 +1193,16 @@ function sbInit(){
       render(); return;
     }
     if (SB.user) {
+      purgeIfAccountChanged(SB.user);
       if(_ev==="SIGNED_IN"){ try{ S.settings.loginHistory=[{at:Date.now(),device:String(navigator.userAgent||"").slice(0,90)}].concat(S.settings.loginHistory||[]).slice(0,10); save(); }catch(e){} }
       sbLoadMe(); sbSubscribeMessages(); }
     else if (SB.explicitLogout) { SB.explicitLogout=false; clearLocalAccount(); render(); }
     else { SB.user=null;
+      /* Session ended/expired (not just explicit logout): purge previous account data. */
+      if (S.loggedIn || storedOwnerId()) clearLocalAccount();
       const needLogin=["dashboard","account","messages","chat","notifications","postjob","creategig"];
       if(needLogin.includes(view.name)&&!pendingRoute){
-        pendingRoute={name:view.name,params:view.id?{id:view.id}:{}};
+        pendingRoute={name:view.name,params:Object.assign(view.id?{id:view.id}:{},view.editId?{editId:view.editId}:{})};
         view={name:"auth",mode:"login"};
         try{history.replaceState({view},'',location.pathname+"#auth-login");}catch(e){}
       }
@@ -1125,11 +1293,15 @@ async function sbLoadPortfolio(){
 }
 async function sbLoadMe(){
   if (!SB.on || !SB.user) return;
+  purgeIfAccountChanged(SB.user);
+  const _meGen=++SB.meGen, _meUid=SB.user.id;
+  const _meStale=()=>_meGen!==SB.meGen||!SB.user||SB.user.id!==_meUid;
   let data=null, error=null;
   { const rpc = await SB.client.rpc("my_profile");
     if (!rpc.error && rpc.data) data = rpc.data;
-    else { const r = await SB.client.from("profiles").select("*").eq("id", SB.user.id).single();
+    else { const r = await SB.client.from("profiles").select("*").eq("id", _meUid).single();
            data = r.data; error = r.error; } }
+  if (_meStale()) return;
   if (error || !data) { SB.profile = null; if (S.role==="admin") S.role="freelancer"; render(); return; }
   SB.profile = data;
   S.loggedIn = true;
@@ -1137,11 +1309,12 @@ async function sbLoadMe(){
   S.me.name = data.full_name || S.me.name;
   S.me.country = data.country || S.me.country;
   S.me.bio = data.bio || S.me.bio;
-  S.me.email = SB.user.email || S.me.email;
+  S.me.email = (SB.user&&SB.user.email) || S.me.email;
   S.me.photo = data.avatar_url || "";
   if (data.banner_url) S.me.banner = data.banner_url;
   if (data.role === "freelancer" || data.role === "admin") {
-    const r = await SB.client.from("freelancer_profiles").select("*").eq("user_id", SB.user.id).single();
+    const r = await SB.client.from("freelancer_profiles").select("*").eq("user_id", _meUid).single();
+    if (_meStale()) return;
     if (r.data) { if(r.data.title) S.me.title = r.data.title;
       if(Array.isArray(r.data.skills)) S.me.skills = r.data.skills;
       if(r.data.experience) S.settings.experience = r.data.experience;
@@ -1150,13 +1323,15 @@ async function sbLoadMe(){
       if(r.data.visibility) S.settings.visibility = r.data.visibility; }
   }
   if (data.role === "client" || data.role === "admin") {
-    const r = await SB.client.from("client_profiles").select("*").eq("user_id", SB.user.id).single();
+    const r = await SB.client.from("client_profiles").select("*").eq("user_id", _meUid).single();
+    if (_meStale()) return;
     if (r.data) { if(r.data.company_name) S.me.company = r.data.company_name;
       if(r.data.business_description) S.settings.companyInfo = r.data.business_description;
       if(r.data.website) S.settings.social = r.data.website;
       if(r.data.visibility) S.settings.visibility = r.data.visibility; }
   }
-  try { const us = await SB.client.from("user_settings").select("*").eq("user_id", SB.user.id).maybeSingle();
+  try { const us = await SB.client.from("user_settings").select("*").eq("user_id", _meUid).maybeSingle();
+    if (_meStale()) return;
     if (us.data) { if(us.data.phone) S.settings.phone = us.data.phone;
       if(us.data.settings && typeof us.data.settings==="object"){
         const keepLang=S.lang;
@@ -1167,7 +1342,13 @@ async function sbLoadMe(){
         if(us.data.settings.theme) S.theme=us.data.settings.theme;
       } }
   } catch(e) { /* user_settings comes with SQL 016 */ }
-  save(); sbStartPresence(); sbLoadData(); sbLoadSaved(); sbLoadConversations(); sbLoadNotifications(); sbSubscribeNotifications(); sbLoadBlocked(); if(isAdmin()){ sbLoadAdminStats(); sbLoadReports(); } render(); sbMfaGate();
+  if (_meStale()) return;
+  save(); sbStartPresence(); sbLoadData(); sbLoadSaved(); sbLoadConversations(); sbLoadNotifications(); sbSubscribeNotifications(); sbLoadBlocked(); if(isAdmin()){ sbLoadAdminStats(); sbLoadReports(); }
+  /* Direct-link role gate once the real role is known (first load included). */
+  { const allow=routeAllowed(view.name);
+    if(!allow.ok&&!allow.notice&&(view.name==="postjob"||view.name==="creategig")){
+      toast(allow.msg,"bad"); go("home"); sbMfaGate(); return; } }
+  render(); sbMfaGate();
 }
 function sbMapJob(j, names){
   return { id:j.id, remote:1, mine: SB.user && j.client_id === SB.user.id ? 1 : 0,
@@ -1190,11 +1371,14 @@ async function sbNames(ids, cols){
 }
 async function sbLoadData(){
   if (!SB.on) return;
+  const _gen=++SB.loadGen, _uid=SB.user?SB.user.id:"";
+  const _stale=()=>_gen!==SB.loadGen||(SB.user?SB.user.id:"")!==_uid;
   SB.dataState="loading";
   try {
     let jq = SB.client.from("jobs").select("*");
     if (!isAdmin()) jq = jq.in("status", ["Open","In Progress","Completed"]);
     const jr = await jq.order("created_at", { ascending:false }).limit(501);
+    if(_stale())return;
     SB.truncated.jobs=(jr.data||[]).length>500; if(jr.data)jr.data=jr.data.slice(0,500);
     if(jr.error) throw jr.error;
     let rows = jr.data || [];
@@ -1212,7 +1396,10 @@ async function sbLoadData(){
       rows.slice().sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at);}).forEach(function(j){
         const k=[j.client_id,String(j.title||"").trim().toLowerCase(),String(j.description||"").trim(),j.budget,j.currency].join("|");
         const prev=seen[k];
-        if(prev && Math.abs(new Date(prev.created_at)-new Date(j.created_at))<10*60*1000) return;
+        if(prev && Math.abs(new Date(prev.created_at)-new Date(j.created_at))<10*60*1000){
+          if(isAdmin()){ j._dupSuspect=1; kept.push(j); } /* Admin must see + delete duplicates */
+          return;
+        }
         seen[k]=j; kept.push(j);
       });
       rows=kept;
@@ -1222,7 +1409,8 @@ async function sbLoadData(){
     if (ids.length) {
       (await sbNames(ids,"id,full_name,avatar_url,banner_url")).forEach(function(p){ names[p.id] = p; });
     }
-    S.jobs = rows.map(function(j){ return sbMapJob(j, names); });
+    if(_stale())return;
+    S.jobs = rows.map(function(j){ const m=sbMapJob(j, names); if(j._dupSuspect)m.dupSuspect=1; return m; });
     try{ const pc=await SB.client.from("job_proposal_counts").select("*").limit(1000);
       if(!pc.error&&pc.data){ const cmap={}; pc.data.forEach(x=>cmap[x.job_id]=Number(x.proposal_count)||0);
         S.jobs.forEach(j=>{ if(cmap[j.id]!=null)j.proposalCount=cmap[j.id]; }); }
@@ -1241,6 +1429,7 @@ async function sbLoadData(){
     } else {
       (fr.data || []).forEach(function(x){ fps[x.id] = x; });
     }
+    if(_stale())return;
     S.freelancers = (fr.data || [])
       .filter(function(p){ return !SB.user || p.id !== SB.user.id; })
       .filter(function(p){ const fp=fps[p.id]||{}; const vis=fp.visibility||"public";
@@ -1256,6 +1445,7 @@ async function sbLoadData(){
           title:fp.title || "", country:p.country || "", bio:(fp.bio!=null?fp.bio:p.bio) || "",
           completedProjects:Number(fp.completed_projects)||0,
           skills:skills, cat:fp.category_id || "", availability:fp.availability||"", experience:fp.experience||"", education:fp.education||"",
+          rolePublic:p.role_public||fp.role_public||"freelancer",
           completion:Math.round(fields.filter(Boolean).length/7*100), portfolio:[] };
       });
     if (SB.user) {
@@ -1277,6 +1467,7 @@ async function sbLoadData(){
         const pp = { data: await sbNames(pids) };
         (pp.data || []).forEach(function(x){ pnames[x.id] = x; });
       }
+    if(_stale())return;
       S.proposals = propRows.map(function(p){
         const mine = p.freelancer_id === SB.user.id;
         return { id:p.id, remote:1, jobId:p.job_id, mine:mine?1:0,
@@ -1394,15 +1585,18 @@ async function sbLoadData(){
         const seenG={}; const remoteDedup=remote.filter(function(g){
           const k=[g.sellerId,String(g.title||"").trim().toLowerCase(),String(g.desc||"").trim(),g.price,g.currency].join("|");
           const prev=seenG[k];
-          if(prev&&Math.abs(prev.at-g.at)<10*60*1000)return false;
+          if(prev&&Math.abs(prev.at-g.at)<10*60*1000){
+            if(isAdmin()){ g.dupSuspect=1; return true; }
+            return false; }
           seenG[k]=g; return true; });
         const mineLocal=(S.gigs||[]).filter(function(x){return x.mine&&!x.remote;});
         S.gigs=remoteDedup.concat(mineLocal).filter(function(x){return !x.sample;});
       }
     }catch(e2){ SB.dataState="error"; SB.dataError=sbErr(e2); S.gigs=(S.gigs||[]).filter(x=>!x.sample); }
+    if(_stale())return;
     SB.dataState="ready"; SB.dataError=""; SB.dataLoadedAt=Date.now();
     save(); render(); sbLoadPortfolio(); sbLoadDeepLinkTarget();
-  } catch(e){ SB.dataState="error"; SB.dataError=sbErr(e); render(); }
+  } catch(e){ if(_stale())return; SB.dataState="error"; SB.dataError=sbErr(e); render(); }
 }
 
 async function sbLoadDeepLinkTarget(){
@@ -1437,42 +1631,69 @@ function msgLoginFirst(){
   go("auth", { mode:"login" });
 }
 async function sbLoadConversations(){
-  if (!SB.on || !SB.user || SB.msgBusy) return;
+  if (!SB.on || !SB.user) return;
+  if (SB.msgBusy) { SB.convReload=true; return; }
   SB.msgBusy = true;
+  const _gen=++SB.convGen, _uid=SB.user.id;
+  const _stale=()=>_gen!==SB.convGen||!SB.user||SB.user.id!==_uid;
   try {
     const mine = await SB.client.from("conversation_members")
-      .select("conversation_id,last_read_at,is_blocked").eq("user_id", SB.user.id);
+      .select("conversation_id,last_read_at,is_blocked").eq("user_id", _uid);
     if (mine.error) throw mine.error;
+    if (_stale()) { SB.msgBusy=false; return; }
     const myRows = (mine.data || []).filter(function(r){ return !r.is_blocked; });
     const ids = myRows.map(function(r){ return r.conversation_id; });
     if (!ids.length) { SB.convs = []; SB.unread = 0; SB.convsLoaded=true; SB.msgBusy = false; render(); return; }
     const members = await SB.client.from("conversation_members")
       .select("conversation_id,user_id,last_read_at").in("conversation_id", ids);
     if (members.error) throw members.error;
+    if (_stale()) { SB.msgBusy=false; return; }
     const otherByConv = {}, otherReadByConv = {};
     (members.data || []).forEach(function(m){
-      if (m.user_id !== SB.user.id){ otherByConv[m.conversation_id] = m.user_id;
+      if (m.user_id !== _uid){ otherByConv[m.conversation_id] = m.user_id;
         otherReadByConv[m.conversation_id] = m.last_read_at ? new Date(m.last_read_at).getTime() : 0; }
     });
-    const otherIds = [...new Set(Object.values(otherByConv))];
+    /* Blocked people's old chats stay hidden even if the member row was not flagged. */
+    const visibleIds = ids.filter(function(id){ return !isBlockedId(otherByConv[id]); });
+    const otherIds = [...new Set(visibleIds.map(function(id){ return otherByConv[id]; }).filter(Boolean))];
     let names = {};
     if (otherIds.length) {
       const pr = { data: await sbNames(otherIds) };
       (pr.data || []).forEach(function(x){ names[x.id] = x; });
     }
-    const msgs = await SB.client.from("messages")
-      .select("id,conversation_id,sender_id,body,created_at")
-      .in("conversation_id", ids).order("created_at", { ascending:false }).limit(500);
-    if (msgs.error) throw msgs.error;
+    if (_stale()) { SB.msgBusy=false; return; }
     const readAt = {};
     myRows.forEach(function(r){ readAt[r.conversation_id] = r.last_read_at ? new Date(r.last_read_at).getTime() : 0; });
     const lastByConv = {}, unreadByConv = {};
-    (msgs.data || []).forEach(function(m){
-      if (!lastByConv[m.conversation_id]) lastByConv[m.conversation_id] = m;
-      if (m.sender_id !== SB.user.id && new Date(m.created_at).getTime() > (readAt[m.conversation_id] || 0))
-        unreadByConv[m.conversation_id] = (unreadByConv[m.conversation_id] || 0) + 1;
-    });
-    SB.convs = ids.map(function(id){
+    if (visibleIds.length<=60) {
+      /* Per-conversation last message + unread: a global 500 cap miscounts busy inboxes. */
+      for(let _ci=0;_ci<visibleIds.length;_ci+=10){
+      await Promise.all(visibleIds.slice(_ci,_ci+10).map(async function(id){
+        const last = await SB.client.from("messages")
+          .select("id,conversation_id,sender_id,body,created_at")
+          .eq("conversation_id",id).order("created_at",{ascending:false}).order("id",{ascending:false}).limit(1);
+        if(!last.error&&last.data&&last.data[0])lastByConv[id]=last.data[0];
+        const un = await SB.client.from("messages").select("id",{count:"exact",head:true})
+          .eq("conversation_id",id).neq("sender_id",_uid)
+          .gt("created_at",new Date(readAt[id]||0).toISOString());
+        unreadByConv[id]=(!un.error&&un.count)?un.count:0;
+      }));
+      if(_stale()){ SB.msgBusy=false; return; }
+      }
+    } else {
+      SB.truncated.messages=true;
+      const msgs = await SB.client.from("messages")
+        .select("id,conversation_id,sender_id,body,created_at")
+        .in("conversation_id", visibleIds).order("created_at", { ascending:false }).limit(500);
+      if (msgs.error) throw msgs.error;
+      (msgs.data || []).forEach(function(m){
+        if (!lastByConv[m.conversation_id]) lastByConv[m.conversation_id] = m;
+        if (m.sender_id !== _uid && new Date(m.created_at).getTime() > (readAt[m.conversation_id] || 0))
+          unreadByConv[m.conversation_id] = (unreadByConv[m.conversation_id] || 0) + 1;
+      });
+    }
+    if (_stale()) { SB.msgBusy=false; return; }
+    SB.convs = visibleIds.map(function(id){
       const last = lastByConv[id];
       return { id:id, remote:1, otherId:otherByConv[id] || "",
         with:(names[otherByConv[id]]||{}).full_name || "SkillSphere User", photo:(names[otherByConv[id]]||{}).avatar_url || "",
@@ -1481,8 +1702,10 @@ async function sbLoadConversations(){
     }).sort(function(a,b){ return b.lastAt - a.lastAt; });
     SB.unread = SB.convs.reduce(function(n,c){ return n + c.unread; }, 0);
   } catch(e) { /* keep last known inbox */ }
+  if (_stale()) { SB.msgBusy=false; return; }
   SB.convsLoaded=true; SB.msgBusy = false;
   render();
+  if (SB.convReload) { SB.convReload=false; setTimeout(()=>sbLoadConversations(),0); }
   if(view.name==="chat"&&view.id&&SB.chatId!==view.id&&SB.chatMissing!==view.id)
     setTimeout(()=>sbOpenChat(view.id),0);
 }
@@ -1497,7 +1720,7 @@ async function sbMarkRead(convId){
 function mapChatMsg(m){ return {id:m.id,from:m.sender_id===SB.user.id?"me":"them",text:m.body,at:new Date(m.created_at).getTime()}; }
 async function sbOpenChat(convId){
   if (!SB.on || !SB.user) { msgLoginFirst(); return; }
-  SB.chatId = convId; SB.chatMissing=""; SB.chatLoading=true; const _chatGen=(SB.chatGen=(SB.chatGen||0)+1); SB.chatMsgs = []; SB.chatHasOlder=false;
+  SB.chatId = convId; SB.chatMissing=""; SB.chatBlocked=""; SB.chatLoading=true; const _chatGen=(SB.chatGen=(SB.chatGen||0)+1); SB.chatMsgs = []; SB.chatHasOlder=false;
   const conv=(SB.convs||[]).find(c=>c.id===convId);
   SB.chatOtherReadAt=conv?(conv.otherReadAt||0):0;
   if(view.name!=="chat"||view.id!==convId)go("chat",{id:convId});
@@ -1510,6 +1733,9 @@ async function sbOpenChat(convId){
       return;
     }
     { const other=mem.data.find(m=>m.user_id!==SB.user.id);
+      if(other&&isBlockedId(other.user_id)){
+        if(SB.chatGen===_chatGen){ SB.chatMissing=convId; SB.chatBlocked=convId; SB.chatLoading=false; SB.chatMsgs=[]; render(); }
+        return; }
       if(other)SB.chatOtherReadAt=other.last_read_at?new Date(other.last_read_at).getTime():0; }
     const r = await SB.client.from("messages")
       .select("id,conversation_id,sender_id,body,created_at")
@@ -1534,7 +1760,8 @@ async function sbLoadOlderChat(){
     const r=await SB.client.from("messages")
       .select("id,conversation_id,sender_id,body,created_at")
       .eq("conversation_id",SB.chatId)
-      .lt("created_at",new Date(oldest.at).toISOString())
+      .or("created_at.lt."+new Date(oldest.at).toISOString()+
+          ",and(created_at.eq."+new Date(oldest.at).toISOString()+",id.lt."+oldest.id+")")
       .order("created_at",{ascending:false}).order("id",{ascending:false}).limit(101);
     if(r.error)throw r.error;
     if(SB.chatGen!==_chatGen||SB.chatId!==convId){SB.chatLoadingOlder=false;return;} const rows=r.data||[]; SB.chatHasOlder=rows.length>100;
@@ -1569,6 +1796,14 @@ async function sbSendText(convId, text, clientMsgId){
   return r.data;
 }
 async function sbStartConversation(otherId, otherName, firstText){
+  const _lockKey=String(otherId||"");
+  if(_lockKey&&SB.startingConvs[_lockKey])return SB.startingConvs[_lockKey];
+  const _p=sbStartConversationInner(otherId,otherName,firstText);
+  if(_lockKey){ SB.startingConvs[_lockKey]=_p;
+    _p.finally(()=>{ if(SB.startingConvs[_lockKey]===_p)delete SB.startingConvs[_lockKey]; }); }
+  return _p;
+}
+async function sbStartConversationInner(otherId, otherName, firstText){
   if (isBlockedId(otherId)) { toast(S.lang==="bn" ? "এই user-কে আপনি Block করেছেন — Settings থেকে Unblock করুন" : "You blocked this user — unblock in Settings", "bad"); return true; }
   if (!SB.on) return false;
   if (!SB.user) { msgLoginFirst(); return true; }
@@ -1594,13 +1829,25 @@ async function sbStartConversation(otherId, otherName, firstText){
       .select("conversation_id").eq("user_id", SB.user.id);
     if (mine.error) throw mine.error;
     const myIds = (mine.data || []).map(function(r){ return r.conversation_id; });
-    let convId = "";
+    let convId = "", convExisted=false;
     if (myIds.length) {
       const theirs = await SB.client.from("conversation_members")
         .select("conversation_id").eq("user_id", otherId).in("conversation_id", myIds);
       if (theirs.error) throw theirs.error;
-      if (theirs.data && theirs.data.length) convId = theirs.data[0].conversation_id;
+      const cand=[...new Set((theirs.data||[]).map(r=>r.conversation_id))];
+      if (cand.length) {
+        /* Reuse only an exact 1-1 conversation, never a group that contains both. */
+        const allMem = await SB.client.from("conversation_members")
+          .select("conversation_id,user_id").in("conversation_id",cand);
+        if (!allMem.error && allMem.data) {
+          const byConv={};
+          allMem.data.forEach(m=>{ (byConv[m.conversation_id]=byConv[m.conversation_id]||[]).push(m.user_id); });
+          convId = cand.find(id=>{ const u=byConv[id]||[];
+            return u.length===2&&u.includes(SB.user.id)&&u.includes(otherId); })||"";
+        } else convId = cand[0];
+      }
     }
+    if (convId) convExisted=true;
     if (!convId) {
       convId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
         : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function(c){
@@ -1613,7 +1860,17 @@ async function sbStartConversation(otherId, otherName, firstText){
         { conversation_id:convId, user_id:otherId } ]);
       if (mem.error) throw mem.error;
     }
-    if (firstText) await sbSendText(convId, firstText);
+    if (firstText) {
+      /* Greeting only once: existing conversation with messages gets no repeat. */
+      let sendGreeting=!convExisted;
+      if (convExisted) {
+        const ex=await SB.client.from("messages").select("id")
+          .eq("conversation_id",convId).limit(1);
+        sendGreeting=!ex.error&&(!ex.data||!ex.data.length);
+      }
+      if (sendGreeting) await sbSendText(convId, firstText);
+      else firstText="";
+    }
     await sbLoadConversations();
     if (!SB.convs.some(function(c){ return c.id === convId; }))
       SB.convs.unshift({ id:convId, remote:1, otherId:otherId,
@@ -1651,7 +1908,9 @@ function sbSubscribeMessages(){
       .subscribe();
   } catch(e) { SB.msgChannel = null; }
 }
-async function sbLogout(){ SB.explicitLogout=true; sbUnsubscribeAll(); if (SB.on) { try { await SB.client.auth.signOut(); } catch(e){} } }
+async function sbLogout(){ SB.explicitLogout=true; sbUnsubscribeAll();
+  if (SB.on&&SB.client) { try { await SB.client.auth.signOut(); } catch(e){} }
+  purgeAccountStorage(true); setStoredOwnerId(""); }
 /* Returns true when the form was handled against Supabase. */
 async function sbHandleForm(f, g){
   if (!SB.on) return false;
@@ -1672,6 +1931,9 @@ async function sbHandleForm(f, g){
         return true;
       }
       if (mode === "recovery") {
+        if (!sbRecoveryFlagFresh()) { sbSetRecoveryPending(false);
+          toast(S.lang==="bn" ? "Reset link-এর সময় শেষ — নতুন link নিন" : "Reset link expired — request a new one", "bad");
+          go("auth",{mode:"forgot"}); return true; }
         const pw2 = g("password2", true);
         if (pw.length < 6) { {const pe=document.getElementById("pwErr"); if(pe) pe.style.display="block"; return true;} }
         if (pw !== pw2) { toast(S.lang==="bn" ? "দুই জায়গায় একই password দিন" : "Passwords do not match", "bad"); return true; }
@@ -1688,6 +1950,10 @@ async function sbHandleForm(f, g){
       }
       if (mode === "register") {
         const role = S.role === "client" ? "client" : "freelancer";
+        /* Never copy a previous user's settings/phone into a new account. */
+        if (storedOwnerId() || (S.me.email && S.me.email.toLowerCase()!==email)) {
+          clearLocalAccount(); S.role=role;
+        }
         const d = regCollect(g, role);
         const vErr = regValidate(d, role);
         if (vErr) { toast(vErr, "bad"); return true; }
@@ -1729,9 +1995,10 @@ async function sbHandleForm(f, g){
             }
             /* phone + city stay private in user_settings (own account + Admin only, SQL 016/017) */
             const us=await SB.client.from("user_settings").upsert({ user_id: data.user.id,
-              phone: d.phone, settings: Object.assign({}, S.settings, { city: d.city,
-                prefCats: role==="freelancer" ? d.category : (S.settings.prefCats||""),
-                clientCats: role==="client" ? d.category : (S.settings.clientCats||"") }),
+              phone: d.phone, settings: Object.assign({}, JSON.parse(JSON.stringify(SETDEF)),
+                { lang:S.lang, city: d.city,
+                prefCats: role==="freelancer" ? d.category : "",
+                clientCats: role==="client" ? d.category : "" }),
               updated_at: new Date().toISOString() });
             if(us.error)throw us.error;
           } catch(e) { regSaveFailed=true; }
@@ -1756,6 +2023,7 @@ async function sbHandleForm(f, g){
         error = retry.error;
       }
       if (error) { toast(sbErr(error), "bad"); return true; }
+      clearFormDraft(f);
       S.me.email = email; save();
       toast(t("welcome") + " ✓", "good");
       goAfterAuth(); return true;
@@ -1795,6 +2063,7 @@ async function sbHandleForm(f, g){
         res = await SB.client.from("jobs").insert(row).select().single();
       }
       if (res.error) { toast(sbErr(res.error), "bad"); return true; }
+      clearFormDraft(f);
       await sbLoadData();
       toast(t("jobPosted"), "good"); go("job", { id: res.data.id }); return true;
     }
@@ -1821,7 +2090,7 @@ async function sbHandleForm(f, g){
         relevant_experience: g("exp").slice(0,2000),
         portfolio_links: link ? [link] : [], status: "Submitted" });
       if (error) { toast(sbErr(error), "bad"); return true; }
-      clearProposalDraft();
+      clearProposalDraft(); clearFormDraft(f);
       notify(S.lang==="bn" ? "আপনার proposal পাঠানো হয়েছে" : "Your proposal was sent");
       save(); closeSheet(); await sbLoadData();
       dashTab = "proposals"; go("dashboard"); toast(t("proposalSent"), "good");
@@ -1835,7 +2104,13 @@ async function sbHandleForm(f, g){
         description:g("desc"),price:parseMoney(g("price")),currency:g("currency")||"BDT",
         delivery_days:Number(g("days"))||3,status:"Open"};
       let res;
+      if(view.editId && !sbUuid(view.editId)){
+        toast(S.lang==="bn"?"নমুনা Service server-এ edit হয় না":"Sample services cannot be edited on the server","bad");
+        return true;
+      }
       if(view.editId && sbUuid(view.editId)){
+        const existing=(S.gigs||[]).find(x=>x.id===view.editId);
+        if(existing&&!existing.mine){ toast(S.lang==="bn"?"শুধু নিজের Service edit করতে পারবেন":"You can only edit your own service","bad"); return true; }
         const upd=Object.assign({},row); delete upd.seller_id; delete upd.status;
         res=await SB.client.from("gigs").update(upd).eq("id",view.editId).eq("seller_id",SB.user.id).select().single();
       } else {
@@ -1854,6 +2129,7 @@ async function sbHandleForm(f, g){
         if(/does not exist|schema cache|42P01/i.test(em)) return false; /* table missing: save on this phone, labelled */
         toast(sbErr(res.error),"bad"); return true;
       }
+      clearFormDraft(f);
       await sbLoadData();
       toast(S.lang==="bn"?"Service publish হয়েছে ✓":"Service published ✓","good");
       go("gig",{id:res.data.id}); return true;
@@ -1864,6 +2140,7 @@ async function sbHandleForm(f, g){
       const proj = (S.projects||[]).find(function(x){ return x.id===projectId; });
       if (!proj || proj.sample || !sbUuid(projectId)) { closeSheet(); toast(S.lang==="bn" ? "নমুনা project-এ review হয় না — আসল শেষ হওয়া কাজে review যাবে" : "Sample projects cannot be reviewed — reviews go to real completed work", "bad"); return true; }
       if (proj.status !== "Completed") { toast(S.lang==="bn" ? "আগে কাজ শেষ হয়েছে mark করুন, তারপর review" : "Mark the work completed first, then review", "bad"); return true; }
+      if (isBlockedId(proj.freelancerId)) { toast(S.lang==="bn" ? "Block করা user-এর Review দেওয়া যাবে না — আগে Unblock করুন" : "Unblock this user before reviewing", "bad"); return true; }
       const rating = Number(g("rating")) || 0;
       if (rating < 1 || rating > 5) { toast(S.lang==="bn" ? "১ থেকে ৫-এর মধ্যে rating দিন" : "Choose a rating from 1 to 5", "bad"); return true; }
       const { error } = await SB.client.from("reviews").insert({
@@ -1882,16 +2159,23 @@ async function sbHandleForm(f, g){
       if (!txt) return true;
       if (txt.length > 4000) { toast(S.lang==="bn" ? "Message বেশি বড় — ছোট করে লিখুন" : "Message too long", "bad"); return true; }
       const convId = view.id;
+      if(!convId||SB.chatId!==convId){ toast(S.lang==="bn"?"আগে conversation খুলুন":"Open the conversation first","bad"); return true; }
+      const _conv=(SB.convs||[]).find(x=>x.id===convId);
+      if(_conv&&isBlockedId(_conv.otherId)){ toast(S.lang==="bn"?"Block করা user-কে Message পাঠানো যাবে না":"You blocked this user","bad"); return true; }
       if(inp)inp.value="";
+      clearFormDraft(f);
       let sent;
       try{ sent = await sbSendText(convId, txt, newClientMsgId()); }
-      catch(e){ if(inp)inp.value=txt; throw e; }
-      if(!SB.chatMsgs.some(x=>x.id===sent.id))
+      catch(e){ const i2=document.getElementById("chatInput");
+        if(i2&&view.name==="chat"&&view.id===convId)i2.value=txt; throw e; }
+      if(sent.conversation_id&&sent.conversation_id!==convId)throw new Error("message conversation mismatch");
+      /* Only show it if the user is still looking at that same conversation. */
+      if(view.name==="chat"&&view.id===convId&&SB.chatId===convId&&!SB.chatMsgs.some(x=>x.id===sent.id))
         SB.chatMsgs.push({ id:sent.id, from:"me", text:sent.body||txt, at:new Date(sent.created_at).getTime() });
       const c = SB.convs.find(function(x){ return x.id === convId; });
       if (c) { c.lastText = txt; c.lastAt = Date.now(); }
       render(); toast(t("msgSent"), "good");
-      const cb = document.getElementById("chatbox"); if (cb) cb.scrollTop = cb.scrollHeight;
+      const cb = document.getElementById("chatbox"); if (cb&&view.id===convId) cb.scrollTop = cb.scrollHeight;
       return true;
     }
     if (f.id === "profileForm") {
@@ -2099,21 +2383,83 @@ function seed(){
  };
 }
 const KEY="skillsphere-mp-v1";
-let S;
-try{ S=JSON.parse(localStorage.getItem(KEY))||seed(); }catch(e){ S=seed(); }
-if(!S.jobs) S=seed();
+let S, corruptState=false;
+try{
+  const _raw=localStorage.getItem(KEY);
+  const _parsed=_raw?JSON.parse(_raw):null;
+  if(_parsed==null) S=seed();
+  else if(!isPlainObj(_parsed)) throw new Error("corrupt state");
+  else S=_parsed;
+}catch(e){
+  corruptState=true;
+  try{ const _raw=localStorage.getItem(KEY);
+    if(_raw)localStorage.setItem("skillsphere_corrupt_backup_v27",String(_raw).slice(0,200000)); }catch(e2){}
+  S=seed();
+}
 if(!S.loggedIn && S.me && S.me.name==="Shovon Roy" && !S.me.email){
   S.me={name:"",title:"",country:"",bio:"",skills:[],photo:"",banner:"",email:"",company:""};
 }
 let view={name:"home"}, jobFilter={q:"",cat:"",exp:"",type:"",budget:"",sort:"new"}, freeFilter={q:"",cat:"",avail:"",exp:"",sort:"new"}, gigFilter={q:"",cat:"",sort:"new",maxDays:""};
-if(!S.gigs)S.gigs=seed().gigs; if(!S.orders)S.orders=[]; if(!S.hireRequests)S.hireRequests=[]; if(!S.projects)S.projects=[]; if(!S.reviews)S.reviews=[]; if(!S.profileStats)S.profileStats={};
+/* Type-sanitize every field: one corrupt field must never white-page the app. */
+(function sanitizeState(){
+  const base=seed();
+  const listKeys=["jobs","gigs","freelancers","orders","hireRequests","projects","reviews","proposals","portfolio","conversations","notifications","reports","audit"];
+  listKeys.forEach(k=>{
+    if(S[k]==null){ S[k]=base[k]||[]; return; }
+    if(!Array.isArray(S[k])){ corruptState=true; S[k]=base[k]||[]; return; }
+    const before=S[k].length;
+    S[k]=S[k].filter(x=>isPlainObj(x)).slice(0,600);
+    if(S[k].length!==before)corruptState=true;
+  });
+  ["savedJobs","savedFree","blocked"].forEach(k=>{
+    if(S[k]==null){ S[k]=[]; return; }
+    if(!Array.isArray(S[k])){ corruptState=true; S[k]=[]; return; }
+    S[k]=S[k].filter(x=>typeof x==="string").slice(0,500);
+  });
+  if(!isPlainObj(S.me)){ if(S.me!=null)corruptState=true; S.me=base.me; }
+  else S.me=Object.assign({},base.me,S.me);
+  if(!Array.isArray(S.me.skills))S.me.skills=[];
+  ["name","title","country","bio","photo","banner","email","company"].forEach(k=>{
+    if(typeof S.me[k]!=="string")S.me[k]=""; });
+  if(S.settings!=null&&!isPlainObj(S.settings)){ corruptState=true; S.settings={}; }
+  ["profileStats","suspended","jobStatus"].forEach(k=>{
+    if(!isPlainObj(S[k])){ if(S[k]!=null)corruptState=true; S[k]={}; } });
+  if(S.lang!=="bn"&&S.lang!=="en")S.lang="bn";
+  if(S.theme!=="light"&&S.theme!=="dark")S.theme="light";
+  if(!["client","freelancer","admin"].includes(S.role))S.role="freelancer";
+  S.loggedIn=!!S.loggedIn;
+  S.notifications=S.notifications.slice(0,50);
+  S.audit=S.audit.slice(0,100);
+})();
 let dashTab="overview", adminTab="overview", faqOpen=-1, setSec="account";
 let adminUserQ="", adminUserRole="all";
 let regDraft={}; /* registration details draft, kept when switching Freelancer/Client */
 const SETDEF={phone:"",experience:"",education:"",social:"",visibility:"public",country:"Bangladesh",timezone:"Asia/Dhaka",dateFormat:"dmy",themeMode:"system",notif:{messages:true,jobs:true,proposals:true,projects:true,reviews:true,email:false,push:false},privacy:{showEmail:false,showPhone:false,searchable:true},availability:"available",prefCats:"",workPrefs:"",companyInfo:"",hiringPrefs:"",clientCats:"",jobPostPrefs:"",blocked:[],deactivated:false,loginHistory:[]};
-S.settings=Object.assign({},SETDEF,S.settings||{}); S.settings.notif=Object.assign({},SETDEF.notif,(S.settings||{}).notif||{}); S.settings.privacy=Object.assign({},SETDEF.privacy,(S.settings||{}).privacy||{});
-if(!S.blocked)S.blocked=[];
-function save(){ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast(t("storageFull"),"bad");} }
+S.settings=Object.assign({},SETDEF,isPlainObj(S.settings)?S.settings:{});
+S.settings.notif=Object.assign({},SETDEF.notif,isPlainObj(S.settings.notif)?S.settings.notif:{});
+S.settings.privacy=Object.assign({},SETDEF.privacy,isPlainObj(S.settings.privacy)?S.settings.privacy:{});
+if(!Array.isArray(S.settings.blocked))S.settings.blocked=[];
+if(!Array.isArray(S.settings.loginHistory))S.settings.loginHistory=[];
+S.settings.loginHistory=S.settings.loginHistory.slice(0,10);
+if(typeof S.settings.phone!=="string")S.settings.phone="";
+function save(){
+  try{
+    if(Array.isArray(S.notifications)&&S.notifications.length>50)S.notifications=S.notifications.slice(-50);
+    if(Array.isArray(S.audit)&&S.audit.length>100)S.audit=S.audit.slice(-100);
+    if(S.settings&&Array.isArray(S.settings.loginHistory))S.settings.loginHistory=S.settings.loginHistory.slice(0,10);
+    localStorage.setItem(KEY,JSON.stringify(S));
+  }catch(e){
+    try{ /* quota: retry without large embedded images instead of losing everything */
+      const slim=JSON.parse(JSON.stringify(S));
+      if(slim.me){ if(String(slim.me.photo||"").length>200000)slim.me.photo="";
+                   if(String(slim.me.banner||"").length>200000)slim.me.banner=""; }
+      (slim.portfolio||[]).forEach(x=>{ if(String(x.img||"").length>200000)x.img=""; });
+      slim.conversations=[]; slim.notifications=(slim.notifications||[]).slice(-20);
+      localStorage.setItem(KEY,JSON.stringify(slim));
+      toast(t("storageFull"),"bad");
+    }catch(e2){ toast(t("storageFull"),"bad"); }
+  }
+}
 function t(k){ return (I18N[S.lang]&&I18N[S.lang][k])||I18N.en[k]||k; }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function catName(id){ const c=CATS.find(x=>x.id===id); return c?(S.lang==="bn"?c.bn:c.en):id; }
@@ -2178,8 +2524,13 @@ function routeHash(v){ v=v||view;
   if((v.name==="person"||v.name==="freelancer")&&v.id)return "#profile/"+encodeURIComponent(v.id);
   if(v.name==="chat"&&v.id)return "#chat/"+encodeURIComponent(v.id);
   if(v.name==="auth")return "#auth-"+(v.mode||"login");
+  if((v.name==="postjob"||v.name==="creategig")&&v.editId)
+    return "#"+v.name+"/edit/"+encodeURIComponent(v.editId);
   return "#"+v.name; }
 function parseRouteHash(){ const h=(location.hash||"").replace(/^#/,"");
+  const em=h.match(/^(postjob|creategig)\/edit\/(.+)$/);
+  if(em){ let id; try{id=decodeURIComponent(em[2]);}catch(e){return {name:"home"};}
+    return {name:em[1],editId:id}; }
   const m=h.match(/^(job|service|profile|chat)\/(.+)$/);
   if(m){ let id; try{id=decodeURIComponent(m[2]);}catch(e){return {name:"home"};}
     if(m[1]==="job")return {name:"job",id};
@@ -2210,6 +2561,11 @@ function routeAllowed(name){
 function go(name,params,opts){
  opts=opts||{};
  if(SB.mfaPending && name!=="auth"){ toast(S.lang==="bn"?"আগে 2FA code দিয়ে যাচাই করুন":"Verify your 2FA code first","bad"); sbMfaGate(); return; }
+ if(SB.recoveryPending && !sbRecoveryFlagFresh()){
+   sbSetRecoveryPending(false);
+   toast(S.lang==="bn"?"Reset link-এর সময় শেষ — নতুন link নিন":"Reset link expired — request a new one","bad");
+   view={name:"auth",mode:"forgot"}; render(); return;
+ }
  if(SB.recoveryPending && !(name==="auth"&&params&&params.mode==="recovery")){
    view={name:"auth",mode:"recovery"};
    toast(S.lang==="bn"?"আগে নতুন password দিয়ে save করুন":"Save a new password first","bad");
@@ -2245,7 +2601,7 @@ window.addEventListener("popstate",function(){
   render();
 });
 let _sheetReturnFocus=null;
-function openSheet(html){ _sheetReturnFocus=document.activeElement; const sh=document.getElementById("sheet"); sh.setAttribute("role","dialog"); sh.setAttribute("aria-modal","true"); document.getElementById("sheetIn").innerHTML=html; associateLabels(sh); sh.classList.add("open"); const f=sh.querySelector("input,select,textarea,button:not(.xbtn),button"); if(f)setTimeout(()=>f.focus(),30); }
+function openSheet(html){ _sheetReturnFocus=document.activeElement; const sh=document.getElementById("sheet"); sh.setAttribute("role","dialog"); sh.setAttribute("aria-modal","true"); document.getElementById("sheetIn").innerHTML=html; associateLabels(sh); restoreFormDrafts(sh); sh.classList.add("open"); const f=sh.querySelector("input,select,textarea,button:not(.xbtn),button"); if(f)setTimeout(()=>f.focus(),30); }
 function closeSheet(){ if(SB.mfaPending)return; document.getElementById("sheet").classList.remove("open"); if(_sheetReturnFocus&&_sheetReturnFocus.focus)_sheetReturnFocus.focus(); }
 document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&document.getElementById("sheet").classList.contains("open"))closeSheet(); });
 function sheetHead(title){ return `<button class="xbtn" data-act="closeSheet" aria-label="Close">✕</button><h3>${esc(title)}</h3>`; }
@@ -2308,7 +2664,7 @@ function gigPostBadge(){ return `<span class="badge" style="background:#E8F5E9;c
 function jobCard(j){ const st=jobStatus(j);
  return `<div class="card jobcard">
   <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
-   <span>${jobPostBadge()} <span class="badge">${catIcon(j.cat)} ${esc(catName(j.cat))}</span></span><span>${statusBadge(st)}${sampleBadge(j)}</span></div>
+   <span>${jobPostBadge()} <span class="badge">${catIcon(j.cat)} ${esc(catName(j.cat))}</span></span><span>${statusBadge(st)}${sampleBadge(j)}${j.dupSuspect&&isAdmin()?` <span class="badge red">⚠ Duplicate?</span>`:""}</span></div>
   <h3>${esc(j.title)}</h3><p>${esc(j.desc)}</p>
   <div class="chips">${(j.skills||[]).map(s=>`<button class="chip" data-act="skillJobs" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
   <div class="meta"><span>💰 <b>${money(j)}</b></span><span>📈 ${t(j.exp)||esc(j.exp)}</span>${j.deadline?`<span>📅 ${esc(fmtDate(Date.parse(j.deadline))||j.deadline)}</span>`:""}
@@ -2458,7 +2814,7 @@ function gigCard(g){ const bn=S.lang==="bn";
   <div style="padding:10px 14px 0">${gigPostBadge()}</div>
   <div class="gigbody">
    <div class="seller">${avatarHtml(g.seller,g.sellerPhoto||(g.mine?S.me.photo:""))}
-    <span><button data-act="personDetail" data-id="${esc(g.mine?"me":(g.sellerId||g.seller))}" title="${S.lang==="bn"?"Freelancer-এর Profile ও Service দেখুন":"View freelancer profile and services"}" style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left"><b>${esc(g.seller)} ›</b></button>${sampleBadge(g)}${g.localOnly?` <span class="badge sample">${S.lang==="bn"?"এই ফোনে":"On this phone"}</span>`:""}${g.country?`<div class="muted small">🌍 ${esc(g.country)}</div>`:""}</span></div>
+    <span><button data-act="personDetail" data-id="${esc(g.mine?"me":(g.sellerId||g.seller))}" title="${S.lang==="bn"?"Freelancer-এর Profile ও Service দেখুন":"View freelancer profile and services"}" style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left"><b>${esc(g.seller)} ›</b></button>${sampleBadge(g)}${g.localOnly?` <span class="badge sample">${S.lang==="bn"?"এই ফোনে":"On this phone"}</span>`:""}${g.dupSuspect&&isAdmin()?` <span class="badge red">⚠ Duplicate?</span>`:""}${g.country?`<div class="muted small">🌍 ${esc(g.country)}</div>`:""}</span></div>
    <h3>${esc(g.title)}</h3>
    <div class="meta"><span>⏱ ${g.deliveryDays} ${bn?"দিনে delivery":"days delivery"}</span><span>✅ ${personStats(g.sellerId).completedJobs} ${bn?"কাজ শেষ":"completed"}</span><span>${reviewSummary(g.sellerId)}</span></div>
    <div class="gigfoot"><span class="price"><small class="muted">${bn?"শুরু":"From"}</small><br><b>${gigPrice(g)}</b></span>
@@ -2546,6 +2902,9 @@ function vGigDetail(){ const bn=S.lang==="bn";
  </section></div>`;
 }
 function vCreateGig(){ const bn=S.lang==="bn"; const eg=view.editId?(S.gigs||[]).find(x=>x.id===view.editId):null;
+ if(view.editId&&!eg){
+   if(SB.on&&SB.dataState!=="ready")return `<div class="wrap"><div class="card empty" style="margin-top:16px"><span class="big">⏳</span><b>${bn?"Service লোড হচ্ছে…":"Loading service…"}</b><br>${bn?"একটু অপেক্ষা করুন, নতুন Service তৈরি হচ্ছে না।":"Please wait — no new service is being created."}</div></div>`;
+   return notFoundHtml("services",bn?"এই Service পাওয়া যায়নি":"Service not found"); }
  return `<div class="wrap"><section class="blk"><h2>${eg?"✏️ "+(bn?"Service edit করুন":"Edit Service"):"＋ "+(bn?"Service বিক্রি করুন":"Sell a Service")}</h2>
  <p class="sub">${bn?"আপনি যা পারেন, সেটাই service হিসেবে দিন। Client দেখে order করবে।":"Offer what you can do. Clients will see it and order."}</p>
  <form id="gigForm" class="card">
@@ -2767,7 +3126,9 @@ function resolvePerson(pid){
      portfolio:S.portfolio||[],completion:completion(),lastSeen:new Date().toISOString()};
  }
  const f=S.freelancers.find(x=>x.id===pid);
- if(f) return Object.assign({},f,{isSelf:false,role:"freelancer"});
+ if(f) return Object.assign({},f,{isSelf:false,
+   role:f.rolePublic==="client"?"client":f.rolePublic==="admin"?"admin":"freelancer",
+   title:f.rolePublic==="client"&&!f.title?(bn?"Client — কাজ দেন":"Client — posts jobs"):f.title});
  const j=S.jobs.find(x=>x.clientId===pid||(!x.clientId&&x.by===pid));
  if(j) return {id:j.clientId||j.by,isSelf:false,role:"client",name:j.by,photo:j.byPhoto||"",banner:j.byBanner||"",
    title:bn?"Client — কাজ দেন":"Client — posts jobs",country:j.country||"",bio:"",skills:[],portfolio:[],company:"",companyInfo:"",social:"",sample:j.sample};
@@ -2912,6 +3273,9 @@ function vCategories(){
 function vPostJob(){
  const bn=S.lang==="bn";
  const j=view.editId?S.jobs.find(x=>x.id===view.editId):null;
+ if(view.editId&&!j){
+   if(SB.on&&SB.dataState!=="ready")return `<div class="wrap"><div class="card empty" style="margin-top:16px"><span class="big">⏳</span><b>${bn?"কাজ লোড হচ্ছে…":"Loading job…"}</b><br>${bn?"একটু অপেক্ষা করুন, নতুন কাজ তৈরি হচ্ছে না।":"Please wait — no new job is being created."}</div></div>`;
+   return notFoundHtml("jobs",bn?"এই কাজ পাওয়া যায়নি":"Job not found"); }
  const v=(k,d)=>esc(j?j[k]:(d||""));
  return `<div class="wrap"><section class="blk"><h2>＋ ${j?t("editJob"):t("postJob")}</h2>
  <p class="sub">${S.lang==="bn"?"কাজের বিবরণ পরিষ্কার করে লিখুন। আগাম টাকা বা joining fee চাওয়া যাবে না।":"Describe the job clearly. Never ask for advance money or joining fees."}</p>
@@ -3017,6 +3381,8 @@ function regValidate(d,role){
  return "";
 }
 function regApplyLocal(d,role){
+ S.me.title=""; S.me.company=""; S.me.skills=[]; S.settings.social="";
+ S.settings.experience=""; S.settings.education=""; S.settings.companyInfo="";
  S.me.country=d.country; S.me.bio=d.bio; S.settings.phone=d.phone; S.settings.country=d.country;
  S.settings.city=d.city;
  if(role==="freelancer"){ S.me.title=d.title; S.me.skills=d.skills; S.settings.experience=d.experience;
@@ -3303,18 +3669,39 @@ async function sbSaveSettings(extra){
 /* ============ Report + Block (server-backed) ============ */
 let reportTarget=null;
 function isBlockedId(uid){ return !!uid && (SB.blockedUsers||[]).some(b=>b.id===uid); }
+function blockWarnHtml(){
+  if(!SB.blockLoadFailed)return "";
+  const bn=S.lang==="bn";
+  return `<div class="note warn statebox" role="alert">⚠ ${bn?"Block তালিকা load হয়নি — Block করা মানুষ ভুল করে দেখা যেতে পারে। আবার চেষ্টা করুন।":"Block list did not load — blocked people may be visible. Please retry."} <button class="btn ghost sm" data-act="retryBlocked">↻ ${bn?"আবার চেষ্টা করুন":"Retry"}</button></div>`;
+}
 async function sbLoadBlocked(){
-  SB.blockedUsers=[];
   if(!SB.on||!SB.user) return;
+  const _gen=++SB.blockedGen, _uid=SB.user.id;
   try{
-    const r=await SB.client.from("blocked_users").select("blocked_id,created_at").eq("blocker_id",SB.user.id);
+    const r=await SB.client.from("blocked_users").select("blocked_id,created_at").eq("blocker_id",_uid);
+    if(r.error)throw r.error;
+    if(_gen!==SB.blockedGen||!SB.user||SB.user.id!==_uid)return;
     const rows=r.data||[];
+    let list=[];
     if(rows.length){
       const pr={data:await sbNames(rows.map(x=>x.blocked_id))};
       const names={}; (pr.data||[]).forEach(x=>names[x.id]=x);
-      SB.blockedUsers=rows.map(x=>({id:x.blocked_id,name:(names[x.blocked_id]||{}).full_name||"SkillSphere User",photo:(names[x.blocked_id]||{}).avatar_url||"",at:new Date(x.created_at).getTime()}));
+      list=rows.map(x=>({id:x.blocked_id,name:(names[x.blocked_id]||{}).full_name||"SkillSphere User",photo:(names[x.blocked_id]||{}).avatar_url||"",at:new Date(x.created_at).getTime()}));
     }
-  }catch(e){ /* table comes with SQL 011; empty until then */ }
+    if(_gen!==SB.blockedGen||!SB.user||SB.user.id!==_uid)return;
+    SB.blockedUsers=list; SB.blockLoadFailed=false; SB.blockWarned=false;
+    SB.convs=(SB.convs||[]).filter(c=>!isBlockedId(c.otherId));
+    SB.unread=SB.convs.reduce((n,c)=>n+(c.unread||0),0);
+    if(view.name==="chat"&&view.id){
+      const cur=(SB.convs||[]).find(c=>c.id===view.id);
+      if(!cur&&SB.chatBlocked===view.id){ /* already hidden */ }
+    }
+  }catch(e){
+    if(_gen!==SB.blockedGen||!SB.user||SB.user.id!==_uid)return;
+    SB.blockLoadFailed=true; /* keep previous list, never silently unblock everyone */
+    if(!SB.blockWarned){ SB.blockWarned=true;
+      setTimeout(()=>toast(S.lang==="bn"?"⚠ Block তালিকা load হয়নি — আবার চেষ্টা করুন":"⚠ Block list did not load — please retry","bad"),600); }
+  }
   render();
 }
 async function sbLoadReports(){
@@ -3390,6 +3777,8 @@ async function sbBlockUser(userId,name,convId){
     if(convId&&sbUuid(convId)) await SB.client.from("conversation_members").update({is_blocked:true}).eq("conversation_id",convId).eq("user_id",SB.user.id);
     if(!isBlockedId(userId)) SB.blockedUsers.push({id:userId,name:name||"SkillSphere User",photo:"",at:Date.now()});
     SB.convs=(SB.convs||[]).filter(c=>c.otherId!==userId);
+    if(SB.chatId&&(convId===SB.chatId)) { SB.chatMsgs=[]; SB.chatBlocked=SB.chatId; }
+    SB.unread=(SB.convs||[]).reduce((n,c)=>n+(c.unread||0),0);
   } else if(name&&!(S.blocked||[]).includes(name)){ S.blocked.push(name); }
   save(); closeSheet(); toast(t("blocked")+" ✓","good"); go("messages");
 }
@@ -3760,7 +4149,7 @@ function vMessages(){
  const list=SB.on?SB.convs:realOnly(S.conversations).map(c=>({id:c.id,with:c.with,sample:c.sample,
    lastText:c.msgs.length?c.msgs[c.msgs.length-1].text:"",lastAt:c.msgs.length?c.msgs[c.msgs.length-1].at:0,unread:0}));
  return `<div class="wrap"><section class="blk"><h2>💬 ${t("messages")}${SB.unread?` <span class="badge red">${SB.unread} ${bn?"নতুন":"new"}</span>`:""}</h2>
- <div class="note">🛡️ ${t("msgNote")}</div>${truncationHtml()}
+ <div class="note">🛡️ ${t("msgNote")}</div>${blockWarnHtml()}${truncationHtml()}
  <div class="card">${SB.on&&SB.user&&!SB.convsLoaded&&!list.length?`<div class="empty"><span class="big">⏳</span><b>${bn?"Message লোড হচ্ছে…":"Loading messages…"}</b></div>`:list.length?list.map(c=>{
    return `<button class="listrow" data-act="chat" data-id="${c.id}">
     ${avatarHtml(c.with,c.photo,"width:46px;height:46px;font-size:16px")}
@@ -3777,7 +4166,10 @@ function vChat(){
  const bn=S.lang==="bn";
  if(SB.on&&!SB.user) return `<div class="wrap"><div class="card empty"><span class="big">💬</span><b>${bn?"আগে Login করুন":"Login first"}</b><br>
   <button class="btn" data-act="go" data-v="auth" data-mode="login">${t("login")}</button></div></div>`;
- const rc=SB.on?SB.convs.find(x=>x.id===view.id):null;
+ const rc=SB.on?(SB.convs.find(x=>x.id===view.id)||null):null;
+ if(SB.on&&SB.user&&SB.chatBlocked===view.id&&!rc) return `<div class="wrap"><section class="blk">
+    <button class="btn ghost sm" data-act="go" data-v="messages">${t("back")}</button>
+    <div class="card empty" style="margin-top:12px"><span class="big">🚫</span><b>${bn?"আপনি এই user-কে Block করেছেন":"You blocked this user"}</b><br>${bn?"পুরনো Message দেখানো হচ্ছে না। Settings → Privacy থেকে Unblock করতে পারবেন।":"Old messages are hidden. Unblock in Settings → Privacy."}</div></section></div>`;
  const lc=!SB.on?S.conversations.find(x=>x.id===view.id):null;
  const c=rc||lc;
  if(!c){
@@ -3802,7 +4194,7 @@ function vChat(){
   <div class="chatbox" id="chatbox">${rc&&SB.chatHasOlder?`<button class="btn ghost sm" data-act="chatOlder" style="align-self:center">${bn?"↑ আগের message দেখুন":"↑ Load older messages"}</button>`:""}${msgs.length?msgs.map(m=>`<div class="msg ${m.from==="me"?"me":""}">${esc(m.text)}
     <time>${fmtTime(m.at)}${m.from==="me"?(m.at&&SB.chatOtherReadAt>=m.at?' <span style="color:#BFE3FF;font-weight:800">✓✓</span>':" ✓"):""}</time></div>`).join("")
    :`<div class="empty"><span class="big">👋</span>${bn?"নমস্কার বলে কথা শুরু করুন।":"Say hello to start."}</div>`}</div>
-  <form id="chatForm" class="chatbar"><input id="chatInput" type="text" maxlength="4000" placeholder="${t("typeMsg")}" autocomplete="off" aria-label="${bn?'Message লিখুন':'Type a message'}">
+  <form id="chatForm" class="chatbar" data-conv="${esc(c.id)}"><input id="chatInput" name="chatText" type="text" maxlength="4000" placeholder="${t("typeMsg")}" autocomplete="off" aria-label="${bn?'Message লিখুন':'Type a message'}">
    <button class="btn" type="submit">${t("send")} ➤</button></form>
  </div></section></div>`;
 }
@@ -3993,6 +4385,7 @@ function processImage(file,kind,cb){
 document.addEventListener("click",async e=>{
  const el=e.target.closest("[data-act]"); if(!el) return;
  const act=el.dataset.act, id=el.dataset.id;
+ if(SB.hardFail&&act!=="reloadApp"&&act!=="toggleLang"){ toast(S.lang==="bn"?"Server script load হয়নি — আবার load করুন":"Server script did not load — reload","bad"); return; }
  if(SB.mfaPending&&act!=="mfaGateAgain"&&act!=="logout"){ toast(S.lang==="bn"?"আগে 2FA code দিয়ে যাচাই করুন":"Verify your 2FA code first","bad"); sbMfaGate(); return; }
  if(act==="go"){ const v=el.dataset.v;
    if(v==="dashboard") dashTab="overview";
@@ -4019,6 +4412,12 @@ document.addEventListener("click",async e=>{
  else if(act==="loadMore"){ const k=el.dataset.kind; if(LIST_LIMITS[k])LIST_LIMITS[k]+=50; render(); }
  else if(act==="shareItem"){ await shareItem(el.dataset.kind,id,el.dataset.title); }
  else if(act==="retryData"){ sbLoadData(); }
+ else if(act==="reloadApp"){ location.reload(); }
+ else if(act==="retryBlocked"){ sbLoadBlocked(); sbLoadConversations(); }
+ else if(act==="dismissCorrupt"){ corruptState=false; render(); }
+ else if(act==="resetCorrupt"){ corruptState=false;
+   try{ localStorage.removeItem("skillsphere_corrupt_backup_v27"); }catch(e){}
+   clearLocalAccount(); toast(S.lang==="bn"?"Local তথ্য reset হয়েছে ✓ আবার Login করুন":"Local data reset ✓ Please login again","good"); go("auth",{mode:"login"}); }
  else if(act==="chatOlder"){ await sbLoadOlderChat(); }
  else if(act==="mfaGateAgain"){ sbMfaGate(); }
  else if(act==="orderHireStatus"){ const st=el.dataset.st;
@@ -4233,9 +4632,9 @@ document.addEventListener("click",async e=>{
    save(); render();
    try{ const msg=await sbSaveSettings(); toast(msg,"good"); }catch(err){ toast(sbErr(err),"bad"); } }
  else if(act==="notifRefresh"){ sbLoadNotifications(); sbLoadConversations(); toast(S.lang==="bn"?"দেখা হচ্ছে…":"Refreshing…","good"); }
- else if(act==="backup"){ const safe=JSON.parse(JSON.stringify(S));
-   delete safe.loggedIn;
-   const blob=new Blob([JSON.stringify({app:"SkillSphere",version:26,exportedAt:new Date().toISOString(),data:safe},null,2)],{type:"application/json"});
+ else if(act==="backup"){ const safe=sanitizeBackupData(JSON.parse(JSON.stringify(S)));
+   /* email, phone, login history and chats are stripped from the file */
+   const blob=new Blob([JSON.stringify({app:"SkillSphere",version:27,exportedAt:new Date().toISOString(),data:safe},null,2)],{type:"application/json"});
    const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
    a.download="skillsphere-backup.json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
    toast(t("savedOk"),"good"); }
@@ -4291,6 +4690,12 @@ document.addEventListener("submit",async e=>{
  try{ await handleSubmitForm(f,e); } finally{ unlockForm(); }
 });
 async function handleSubmitForm(f,e){
+ if(SB.hardFail||!SB.on){
+   if(["authForm","postJobForm","gigForm","proposalForm","chatForm","profileForm","reviewForm"].includes(f.id)){
+     toast(S.lang==="bn"?"⚠ Server-এ যোগাযোগ হয়নি — কিছুই save/post হয়নি। Internet দেখে আবার load করুন।":"⚠ Could not reach the server — nothing was saved or posted. Reload and try again.","bad");
+     return;
+   }
+ }
  if(SB.mfaPending&&f.id!=="mfaLoginForm"){ toast(S.lang==="bn"?"আগে 2FA code দিয়ে যাচাই করুন":"Verify your 2FA code first","bad"); sbMfaGate(); return; }
  const fd=new FormData(f), g=(k,raw)=>raw?String(fd.get(k)||""):String(fd.get(k)||"").trim();
  if(SB.on && await sbHandleForm(f,g)) return;
@@ -4326,7 +4731,9 @@ async function handleSubmitForm(f,e){
      skills:g("skills").split(",").map(s=>s.trim()).filter(Boolean),exp:g("exp"),
      budget:Number(g("budget"))||0,currency:g("currency"),type:g("type"),duration:g("duration"),
      deadline:g("deadline"),need:Number(g("need"))||1};
-   if(view.editId){ const j=S.jobs.find(x=>x.id===view.editId); Object.assign(j,data); save();
+   if(view.editId){ const j=S.jobs.find(x=>x.id===view.editId);
+     if(!j){ toast(S.lang==="bn"?"এই কাজ পাওয়া যায়নি — নতুন করে post হয়নি":"Job not found — nothing was posted","bad"); return; }
+     Object.assign(j,data); save();
      toast(t("savedOk"),"good"); go("job",{id:j.id}); }
    else{ const j=Object.assign({id:"j"+Date.now(),mine:1,status:"Open",by:S.me.name,
        country:S.me.country,at:Date.now()},data);
@@ -4459,58 +4866,78 @@ document.addEventListener("change",e=>{
  else if(id==="gSort"){gigFilter.sort=e.target.value;render();}
  else if(id==="gDays"){gigFilter.maxDays=e.target.value;render();}
  else if(id==="restorePick"){ const file=e.target.files[0]; if(!file)return;
-   if(file.size>5*1024*1024){ toast(S.lang==="bn"?"File অনেক বড় (৫ MB-এর বেশি)":"File too large (over 5 MB)","bad"); return; }
-   const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result);
-     const data=d&&d.app==="SkillSphere"&&d.data?d.data:d;
-     if(!data||typeof data!=="object"||!Array.isArray(data.jobs)||!data.me||typeof data.me!=="object")
-       throw new Error("bad backup");
+   if(file.size>5*1024*1024){ toast(S.lang==="bn"?"File অনেক বড় (৫ MB-এর বেশি)":"File too large (over 5 MB)","bad"); e.target.value=""; return; }
+   const r=new FileReader(); r.onload=()=>{ try{
+     const parsed=JSON.parse(r.result);
+     const checked=validateBackupEnvelope(parsed); /* strict schema; strips email/phone/history/chat */
+     const data=checked.data;
      pendingRestore=data;
      const bn=S.lang==="bn";
+     const backupName=(data.me&&data.me.name)||"";
+     const nameMismatch=backupName&&S.me.name&&backupName.trim().toLowerCase()!==S.me.name.trim().toLowerCase();
      openSheet(`${sheetHead(bn?"Backup ফিরিয়ে আনবেন?":"Restore this backup?")}
-       <p>${bn?"এই backup-এ আছে":"This backup contains"}: <b>${data.jobs.length}</b> ${bn?"কাজ":"jobs"}, <b>${(data.gigs||[]).length}</b> Service, <b>${(data.proposals||[]).length}</b> Proposal${d.exportedAt?` · ${fmtDate(new Date(d.exportedAt).getTime())}`:""}</p>
-       <div class="note warn">⚠ ${bn?"এই ফোনের এখনকার local তথ্য বদলে যাবে। Server-এর account, কাজ, message মুছবে না। Login অবস্থা আগেরটাই থাকবে।":"This phone's local data will be replaced. Server account, jobs and messages are not deleted. Your login stays as it is."}</div>
+       <p>${bn?"এই backup-এ আছে":"This backup contains"}: <b>${data.jobs.length}</b> ${bn?"কাজ":"jobs"}, <b>${(data.gigs||[]).length}</b> Service, <b>${(data.proposals||[]).length}</b> Proposal, <b>${(data.portfolio||[]).length}</b> Portfolio${checked.exportedAt?` · ${fmtDate(new Date(checked.exportedAt).getTime())}`:""}</p>
+       ${backupName?`<p class="small">${bn?"Backup-এর নাম":"Backup name"}: <b>${esc(backupName)}</b></p>`:""}
+       ${nameMismatch?`<div class="note warn">⚠ ${bn?"এই backup অন্য নামের — অন্যের backup হতে পারে। আপনার Login/profile বদলাবে না, শুধু এই ফোনের local তালিকা বদলাবে। নিশ্চিত না হলে বাদ দিন।":"This backup has a different name — it may belong to someone else. Your login/profile will not change; only local lists on this phone. Cancel if unsure."}</div>`:""}
+       <div class="note warn">⚠ ${bn?"Email, phone, login history আর chat backup থেকে বাদ দেওয়া হয়েছে। Server-এর account, কাজ, message মুছবে না বা বদলাবে না। Login অবস্থা আগেরটাই থাকবে।":"Email, phone, login history and chats are stripped from backups. Server account, jobs and messages are not deleted or changed. Your login stays as it is."}</div>
        <button class="btn block" data-act="restoreYes">${bn?"হ্যাঁ, ফিরিয়ে আনুন":"Yes, restore"}</button>
        <button class="btn ghost block" data-act="closeSheet" style="margin-top:8px">${t("close")}</button>`);
-     }catch(err){ toast(S.lang==="bn"?"এটা সঠিক SkillSphere backup file নয়":"This is not a valid SkillSphere backup file","bad"); } };
+     }catch(err){ pendingRestore=null;
+       toast(S.lang==="bn"?"এটা সঠিক SkillSphere backup file নয়":"This is not a valid SkillSphere backup file","bad"); } };
+   r.onerror=()=>toast(S.lang==="bn"?"File পড়া যায়নি":"Could not read the file","bad");
    r.readAsText(file); e.target.value=""; }
 });
 function applyRestore(){
   if(!pendingRestore)return;
-  const keep={loggedIn:S.loggedIn,role:S.role,lang:S.lang};
-  const base=seed(); const d=pendingRestore; pendingRestore=null;
-  S=Object.assign(base,(d&&typeof d==="object")?d:{});
-  S.loggedIn=keep.loggedIn; S.role=keep.role;
-  ["jobs","gigs","proposals","projects","orders","hireRequests","freelancers","conversations","notifications","reports","portfolio","savedJobs","savedFree","blocked","audit"].forEach(k=>{
-    if(!Array.isArray(S[k]))S[k]=Array.isArray(base[k])?base[k]:[];
+  let d;
+  try{ d=sanitizeBackupData(pendingRestore); }catch(e){ pendingRestore=null;
+    toast(S.lang==="bn"?"Backup ঠিক নয় — কিছু বদলানো হয়নি":"Invalid backup — nothing was changed","bad"); return; }
+  pendingRestore=null;
+  const keep={loggedIn:S.loggedIn,role:S.role,lang:S.lang,theme:S.theme,
+    me:JSON.parse(JSON.stringify(S.me||{})),
+    phone:(S.settings&&S.settings.phone)||"",
+    loginHistory:(S.settings&&S.settings.loginHistory)||[]};
+  const base=seed();
+  S=Object.assign(base,d);
+  S.loggedIn=keep.loggedIn; S.role=keep.role; S.lang=keep.lang; S.theme=keep.theme;
+  ["jobs","gigs","proposals","projects","orders","hireRequests","freelancers","portfolio","savedJobs","savedFree","blocked"].forEach(k=>{
+    if(!Array.isArray(S[k]))S[k]=[];
   });
-  if(!S.me||typeof S.me!=="object"||Array.isArray(S.me))S.me=base.me;
-  S.me=Object.assign({},base.me,S.me);
+  S.conversations=[]; S.notifications=[]; S.reports=[]; S.audit=[];
+  S.suspended={}; S.jobStatus={}; S.profileStats={};
+  S.me=Object.assign({},base.me,isPlainObj(S.me)?S.me:{});
   if(!Array.isArray(S.me.skills))S.me.skills=[];
-  if(!S.settings||typeof S.settings!=="object"||Array.isArray(S.settings))S.settings={};
-  S.settings=Object.assign({},SETDEF,S.settings);
-  S.settings.notif=Object.assign({},SETDEF.notif,(S.settings.notif&&typeof S.settings.notif==="object")?S.settings.notif:{});
-  S.settings.privacy=Object.assign({},SETDEF.privacy,(S.settings.privacy&&typeof S.settings.privacy==="object")?S.settings.privacy:{});
-  if(!Array.isArray(S.settings.blocked))S.settings.blocked=[];
-  if(!Array.isArray(S.settings.loginHistory))S.settings.loginHistory=[];
-  if(!S.profileStats||typeof S.profileStats!=="object"||Array.isArray(S.profileStats))S.profileStats={};
-  if(!S.suspended||typeof S.suspended!=="object"||Array.isArray(S.suspended))S.suspended={};
-  if(!S.jobStatus||typeof S.jobStatus!=="object"||Array.isArray(S.jobStatus))S.jobStatus={};
-  if(S.lang!=="bn"&&S.lang!=="en")S.lang=keep.lang;
-  if(S.theme!=="light"&&S.theme!=="dark")S.theme="light";
+  S.me.email="";
+  S.settings=Object.assign({},JSON.parse(JSON.stringify(SETDEF)),isPlainObj(S.settings)?S.settings:{});
+  S.settings.notif=Object.assign({},SETDEF.notif,isPlainObj(S.settings.notif)?S.settings.notif:{});
+  S.settings.privacy=Object.assign({},SETDEF.privacy,isPlainObj(S.settings.privacy)?S.settings.privacy:{});
+  S.settings.blocked=[]; S.settings.phone=""; S.settings.loginHistory=[];
+  if(SB.user||keep.loggedIn){
+    /* Logged in: another person's backup can never replace my profile or
+       be uploaded to the server. Identity + phone stay mine; server data reloads. */
+    S.me=keep.me; S.settings.phone=keep.phone; S.settings.loginHistory=keep.loginHistory;
+  }
   save(); render();
-  toast(S.lang==="bn"?"Backup ফিরিয়ে আনা হয়েছে ✓":"Backup restored ✓","good");
-  if(SB.on&&SB.user)sbLoadData();
+  toast(S.lang==="bn"?"Backup ফিরিয়ে আনা হয়েছে ✓ Server-এর তথ্য আবার আনা হচ্ছে":"Backup restored ✓ Reloading server data","good");
+  if(SB.on&&SB.user){ sbLoadData(); sbLoadMe(); }
 }
 /* ============ Render ============ */
 function draftRouteKey(){return [view.name,view.id||"",view.editId||"",view.mode||"",typeof dashTab!=="undefined"?dashTab:"",typeof adminTab!=="undefined"?adminTab:""].join("|");}
-function fieldKey(el,i){return el.id||((el.form&&el.form.id?el.form.id+":":"")+(el.name||"")+":"+i);}
+function fieldKey(el,i,fields){
+  if(el.id&&["chatInput","heroQ","jobQ","gigQ","freeQ","adminUserQ"].includes(el.id))return "#"+el.id;
+  const formId=(el.form&&el.form.id)||"noform";
+  let occ=0;
+  if(fields)for(let k=0;k<i;k++){ const x=fields[k];
+    if(x.form===el.form&&x.name===el.name)occ++; }
+  return formId+":"+(el.name||"")+":"+occ;
+}
 function captureDraft(){
   const app=document.getElementById("app"); if(!app)return null;
-  const fields=[...app.querySelectorAll("input,textarea,select")];
+  const fields=[...document.querySelectorAll("#app input,#app textarea,#app select,#sheetIn input,#sheetIn textarea,#sheetIn select")];
   const values={}; let focusKey="",start=null,end=null;
   fields.forEach((el,i)=>{
     if(el.type==="password"||el.type==="file"||el.type==="hidden"||el.type==="submit")return;
-    const key=fieldKey(el,i);
+    const key=fieldKey(el,i,fields);
     const dirty=(el.type==="checkbox"||el.type==="radio")?el.checked!==el.defaultChecked:String(el.value)!==String(el.defaultValue);
     if(dirty)values[key]=(el.type==="checkbox"||el.type==="radio")?el.checked:el.value;
     if(document.activeElement===el){focusKey=key;try{start=el.selectionStart;end=el.selectionEnd;}catch(e){}}
@@ -4522,9 +4949,9 @@ function captureDraft(){
 }
 function restoreActiveDraft(d){
   if(!d||d.route!==draftRouteKey())return;
-  const fields=[...document.querySelectorAll("#app input,#app textarea,#app select")];
+  const fields=[...document.querySelectorAll("#app input,#app textarea,#app select,#sheetIn input,#sheetIn textarea,#sheetIn select")];
   let focusEl=null;
-  fields.forEach((el,i)=>{const key=fieldKey(el,i);
+  fields.forEach((el,i)=>{const key=fieldKey(el,i,fields);
     if(Object.prototype.hasOwnProperty.call(d.values,key)){
       if(el.type==="checkbox"||el.type==="radio")el.checked=!!d.values[key]; else el.value=d.values[key];
     }
@@ -4536,11 +4963,40 @@ function restoreActiveDraft(d){
   if(cb&&d.chatScroll!=null)cb.scrollTop=d.chatNearBottom?cb.scrollHeight:d.chatScroll;
   if(d.focusKey)window.scrollTo(0,d.scrollY||0);
 }
-function associateLabels(root){ (root||document).querySelectorAll("label.fl:not([for])").forEach(function(lab,i){ let el=lab.nextElementSibling; while(el&&!/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)){ el=el.querySelector?el.querySelector("input,select,textarea"):null; break; } if(!el)return; if(!el.id)el.id="fld-"+(el.name||"x")+"-"+i+"-"+Math.random().toString(36).slice(2,7); lab.setAttribute("for",el.id); }); }
+function associateLabels(root){ (root||document).querySelectorAll("label.fl:not([for])").forEach(function(lab,i){ let el=lab.nextElementSibling; while(el&&!/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)){ el=el.querySelector?el.querySelector("input,select,textarea"):null; break; } if(!el)return;
+  if(!el.id){ const fid=(el.form&&el.form.id)||"form";
+    el.id="fld-"+fid+"-"+String(el.name||"x").replace(/[^a-zA-Z0-9_-]/g,"")+"-"+i; }
+  lab.setAttribute("for",el.id); }); }
+/* Persist form drafts (incl. sheets) so render/refresh never loses typed text. */
+document.addEventListener("input",function(e){ if(e.target&&e.target.form)saveFormDraft(e.target.form); });
+document.addEventListener("change",function(e){ if(e.target&&e.target.form)saveFormDraft(e.target.form); });
 function render(){
  const draft=captureDraft();
  renderChrome();
  const v=view.name; let html="";
+ if(SB.hardFail){
+   const bn=S.lang==="bn";
+   html=`<div class="wrap"><section class="blk"><div class="card empty" style="margin-top:16px">
+     <span class="big">⚠</span><b>${bn?"Server-এর script load হয়নি":"Server script did not load"}</b>
+     <p class="muted">${bn?"Internet দেখে আবার load করুন। Login, কাজ post বা Message এখন পাঠানো যাবে না — ভুয়া “সফল” দেখানো হবে না।":"Check your internet and reload. Login, posting and messages are unavailable — no fake success will be shown."}</p>
+     <button class="btn" data-act="reloadApp">↻ ${bn?"আবার load করুন":"Reload"}</button></div></section></div>`;
+   document.getElementById("app").innerHTML=html; return;
+ }
+ if((v==="postjob"||v==="creategig")&&SB.on&&SB.user&&!SB.profile){
+   html=`<div class="wrap"><div class="card empty" style="margin-top:16px"><span class="big">⏳</span><b>${S.lang==="bn"?"Account যাচাই হচ্ছে…":"Checking your account…"}</b></div></div>`;
+   document.getElementById("app").innerHTML=html; return;
+ }
+ if((v==="postjob"||v==="creategig")&&SB.on){
+   const allow=routeAllowed(v);
+   if(!allow.ok){
+     const bn=S.lang==="bn";
+     html=`<div class="wrap"><section class="blk"><div class="card empty"><span class="big">🔒</span><b>${esc(allow.msg||"")}</b><br>
+       ${SB.user?`<button class="btn" data-act="go" data-v="home">${t("back")}</button>`
+                :`<button class="btn" data-act="go" data-v="auth" data-mode="login">${t("login")}</button>`}
+       </div></section></div>`;
+     document.getElementById("app").innerHTML=html; return;
+   }
+ }
  if(SB.mfaPending&&v!=="auth"){
    html=`<div class="wrap"><section class="blk"><div class="card empty"><span class="big">🔐</span><b>${S.lang==="bn"?"আগে 2FA code দিয়ে যাচাই করুন":"Verify your 2FA code first"}</b><br><button class="btn" data-act="mfaGateAgain">${S.lang==="bn"?"Code দিন":"Enter code"}</button></div></section></div>`;
    document.getElementById("app").innerHTML=html; sbMfaGate(); return;
@@ -4566,21 +5022,32 @@ function render(){
  else html=vPage();
  if(isSuspended()&&v!=="auth")
    html=`<div class="suspendedbar">⛔ ${S.lang==="bn"?"আপনার account বন্ধ করা হয়েছে — নতুন কাজ, Proposal, Order/Hire বা Message করা যাবে না।":"Your account is suspended — new jobs, proposals, orders/hires and messages are disabled."}</div>`+html;
+ if(corruptState&&v!=="auth"){
+   const bn=S.lang==="bn";
+   html=`<div class="wrap" style="padding-top:12px"><div class="note warn statebox" role="alert">⚠ ${bn?"এই ফোনের কিছু পুরনো তথ্য নষ্ট ছিল, তাই নিরাপদভাবে ঠিক করা হয়েছে। সমস্যা থাকলে তথ্য reset করুন — server-এর account মুছবে না।":"Some old data on this phone was corrupt and was safely repaired. Reset local data if problems remain — your server account is not deleted."}
+     <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+     <button class="btn ghost sm" data-act="resetCorrupt">${bn?"Local তথ্য reset করুন":"Reset local data"}</button>
+     <button class="btn ghost sm" data-act="dismissCorrupt">${bn?"ঠিক আছে":"OK"}</button></div></div></div>`+html;
+ }
  document.getElementById("app").innerHTML=html;
  associateLabels(document.getElementById("app")); document.title="SkillSphere — "+(S.lang==="bn"?"কাজ খুঁজুন, মানুষ ভাড়া করুন":"Find work, hire talent");
+ restoreFormDrafts(document.getElementById("app"));
  restoreActiveDraft(draft);
 }
 (function(){
   const rawHash=location.hash||"";
-  const isAuthCallback=/access_token=|refresh_token=|type=recovery|error=/.test(rawHash)||/[?&]type=recovery/.test(location.search||"");
+  const cbType=sbAuthCallbackType();
+  const isAuthCallback=/access_token=|refresh_token=|error=/.test(rawHash)||!!cbType;
   if(isAuthCallback){
-    view=/error=/.test(rawHash)?{name:"auth",mode:"forgot"}:{name:"auth",mode:"recovery"};
+    if(/error=/.test(rawHash))view={name:"auth",mode:cbType==="recovery"?"forgot":"login"};
+    else if(cbType==="recovery")view={name:"auth",mode:"recovery"};
+    else view={name:"dashboard"}; /* email confirm / magic link: NOT password reset */
     return; /* do not wipe Supabase tokens before it consumes them */
   }
   const v=parseRouteHash(); if(v)view=v;
   const needLogin=["dashboard","account","messages","chat","notifications","postjob","creategig"];
   if(needLogin.includes(view.name)&&!S.loggedIn){
-    pendingRoute={name:view.name,params:view.id?{id:view.id}:{}};
+    pendingRoute={name:view.name,params:Object.assign(view.id?{id:view.id}:{},view.editId?{editId:view.editId}:{})};
     view={name:"auth",mode:"login"};
   }
   try{history.replaceState({view},'',routeHash(view));}catch(e){}
@@ -4590,10 +5057,10 @@ render();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(swReloaded||sessionStorage.getItem("ss-sw-v26"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v26","1");location.reload();
+   if(swReloaded||sessionStorage.getItem("ss-sw-v27"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v27","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=26",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.register("sw.js?v=27",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 </body>
