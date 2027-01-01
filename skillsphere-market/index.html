@@ -14,22 +14,22 @@
 <meta property="og:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta property="og:description" content="Freelancing marketplace: client কাজ post করবেন, freelancer proposal পাঠাবেন, Service-এ অনুরোধ পাঠাতে পারবেন।">
 <meta property="og:url" content="https://srshovon.bond/skillsphere-market/">
-<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=32">
+<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=33">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:description" content="Find work. Hire talent. Build your future. Freelancing marketplace by Shovon Roy.">
-<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=32">
+<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=33">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=32","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=32","slogan":"Your Skills. Your Global Future."}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=33","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=33","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v32">
+<meta name="app-version" content="skillsphere-market-v33">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="manifest" href="manifest.webmanifest?v=32">
+<link rel="manifest" href="manifest.webmanifest?v=33">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="icon.svg?v=32" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=32">
+<link rel="icon" href="icon.svg?v=33" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg?v=33">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SkillSphere"><meta name="color-scheme" content="light dark">
 <script>try{var _s=JSON.parse(localStorage.getItem("skillsphere-mp-v1")||"{}");var _m=(_s.settings&&_s.settings.themeMode)||"system";var _t=_m==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):_m;document.documentElement.dataset.theme=_t;if(_s.lang)document.documentElement.lang=_s.lang;}catch(e){}</script>
 <style>
@@ -272,6 +272,8 @@ footer.foot svg{width:34px;height:34px;flex:none}
 .gigcover{height:132px;background:var(--grad);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:14px}
 .gigcover .gi{font-size:44px;line-height:1}.gigcover b{font-size:15px}
 .gigbody{padding:16px}
+.skel{border-radius:12px;background:linear-gradient(90deg,var(--chip) 25%,var(--line) 50%,var(--chip) 75%);background-size:200% 100%;animation:skel 1.2s infinite;margin:10px 0}
+@keyframes skel{to{background-position:-200% 0}}
 .scopebox{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:8px 0;font-size:13.5px;line-height:1.55}
 .scopebox.warn{background:#FFF7E6;border-color:#F2D492;color:#7A4A00}
 html[data-theme="dark"] .scopebox.warn{background:#3A2E12;border-color:#6B5518;color:#F5D48A}
@@ -541,7 +543,7 @@ img{max-width:100%}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=32"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=33"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -558,12 +560,43 @@ img{max-width:100%}
    ============================================================ */
 const SUPABASE_URL = "https://zsxmygkgrdzbzriznkkn.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable__t-qe8sADf9LnJAhiddCDQ_oHx_gxEy";
-const SB = { on:false, hardFail:false, confirmPending:false, authCallbackType:"", blockLoadFailed:false, blockWarned:false, loadGen:0, meGen:0, convGen:0, notifGen:0, blockedGen:0, startingConvs:{}, recoveryPending:false, client:null, user:null, profile:null, convs:[], unread:0, chatId:"", chatMsgs:[], chatHasOlder:false, chatMissing:"", chatLoading:false, mfaAutoChecked:false, chatOtherReadAt:0, msgChannel:null, msgBusy:false, adminStats:null, adminStatsBusy:false, notifs:[], convsLoaded:false, notifsLoaded:false, truncated:{}, explicitLogout:false, dataState:"idle", dataError:"", dataLoadedAt:0, settingsUpdatedAt:"", auditRows:null };
+const SB = { on:false, hardFail:false, confirmPending:false, authCallbackType:"", blockLoadFailed:false, blockWarned:false, loadGen:0, meGen:0, convGen:0, notifGen:0, blockedGen:0, startingConvs:{}, recoveryPending:false, client:null, user:null, profile:null, convs:[], unread:0, chatId:"", chatMsgs:[], chatHasOlder:false, chatMissing:"", chatLoading:false, mfaAutoChecked:false, chatOtherReadAt:0, msgChannel:null, msgBusy:false, adminStats:null, adminStatsBusy:false, notifs:[], convsLoaded:false, notifsLoaded:false, truncated:{}, explicitLogout:false, authState:"idle", authTimer:null, profileState:"idle", dataState:"idle", dataError:"", dataLoadedAt:0, settingsUpdatedAt:"", auditRows:null };
 const LIST_LIMITS={jobs:50,services:50,freelancers:50};
 let pendingRoute=null, pendingRestore=null;
 /* ===== Batch1 v27 helpers: account purge, backup sanitize, form drafts ===== */
 function isPlainObj(x){ return !!x && typeof x==="object" && !Array.isArray(x); }
 function storedOwnerId(){ try{ return localStorage.getItem("skillsphere_owner_id")||""; }catch(e){ return ""; } }
+
+/* Session restore: refresh-এ একই page-এ skeleton, login gate নয়।
+   SB.user আসতে দেরি হলেও S.loggedIn/token থাকলে user logged-in ধরা হবে। */
+function hasStoredSession(){
+  if(S.loggedIn||storedOwnerId())return true;
+  try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i);
+    if(k&&/^sb-.*-auth-token$/.test(k))return true; } }catch(e){}
+  return false;
+}
+function sessionPending(){
+  if(!SB.on)return false;
+  if(!SB.user)return (SB.authState==="restoring"||SB.authState==="error")&&hasStoredSession();
+  return SB.profileState==="loading"||SB.profileState==="error";
+}
+function authSkeletonHtml(v){
+  const bn=S.lang==="bn";
+  const titles={dashboard:"Dashboard",account:bn?"আমার Account":"My account",
+    messages:bn?"মেসেজ":"Messages",chat:bn?"মেসেজ":"Chat",notifications:"Notification",
+    postjob:bn?"কাজ post করুন":"Post a job",creategig:bn?"Service বিক্রি করুন":"Sell a Service"};
+  const failed=SB.authState==="error"||SB.profileState==="error";
+  return `<div class="wrap"><section class="blk"><h2>${esc(titles[v]||"SkillSphere")}</h2>
+   <div class="card" role="status" aria-live="polite">
+    <b>${failed?(bn?"Login যাচাই করা যায়নি":"Could not verify your login"):(bn?"⏳ Login যাচাই হচ্ছে…":"⏳ Checking your login…")}</b>
+    <p class="muted">${failed?(bn?"আপনি এই page-এই আছেন। আবার চেষ্টা করুন — নতুন করে Login করতে হবে না।":"You are still on this page. Please retry — no need to login again.")
+      :(bn?"একটু অপেক্ষা করুন, আপনি এই page-এই থাকবেন।":"Please wait — you will stay on this page.")}</p>
+    <div class="skel" style="height:22px;width:55%"></div>
+    <div class="skel" style="height:64px"></div>
+    <div class="skel" style="height:64px;width:82%"></div>
+    ${failed?`<button class="btn" data-act="reloadApp">↻ ${bn?"আবার চেষ্টা করুন":"Retry"}</button>`:""}
+   </div></section></div>`;
+}
 function setStoredOwnerId(id){ try{ if(id)localStorage.setItem("skillsphere_owner_id",id); else localStorage.removeItem("skillsphere_owner_id"); }catch(e){} }
 function purgeAccountStorage(removeAuthToken){
   try{
@@ -1184,6 +1217,13 @@ function sbInit(){
   try { SB.client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }
   catch(e){ SB.hardFail=true; SB.on=false; return; }
   SB.on = true;
+  SB.authState = hasStoredSession() ? "restoring" : "ready";
+  if (SB.authState==="restoring") {
+    clearTimeout(SB.authTimer);
+    SB.authTimer=setTimeout(function(){
+      if (SB.authState==="restoring") { SB.authState="error"; render(); }
+    }, 10000);
+  }
   I18N.bn.previewBar = "Server mode — আসল login, job আর proposal Supabase-এ যাচ্ছে।";
   I18N.en.previewBar = "Server mode — real login, jobs and proposals go to Supabase.";
   I18N.bn.authNote = "আসল account — password Supabase-এ নিরাপদে থাকে, আমরা দেখতে পাই না।";
@@ -1192,6 +1232,7 @@ function sbInit(){
   I18N.en.msgNote = "Real messages go through the server. Never send passwords, OTPs or payment details.";
   SB.client.auth.onAuthStateChange(function(_ev, session){
     SB.user = session ? session.user : null;
+    SB.authState = "ready"; clearTimeout(SB.authTimer);
     if (_ev === "PASSWORD_RECOVERY") sbSetRecoveryPending(true,true);
     if (SB.confirmPending && _ev!=="PASSWORD_RECOVERY") {
       SB.confirmPending=false; sbSetRecoveryPending(false);
@@ -1327,6 +1368,7 @@ async function sbLoadPortfolio(){
 }
 async function sbLoadMe(){
   if (!SB.on || !SB.user) return;
+  SB.profileState = "loading";
   purgeIfAccountChanged(SB.user);
   const _meGen=++SB.meGen, _meUid=SB.user.id;
   const _meStale=()=>_meGen!==SB.meGen||!SB.user||SB.user.id!==_meUid;
@@ -1336,8 +1378,8 @@ async function sbLoadMe(){
     else { const r = await SB.client.from("profiles").select("*").eq("id", _meUid).single();
            data = r.data; error = r.error; } }
   if (_meStale()) return;
-  if (error || !data) { SB.profile = null; if (S.role==="admin") S.role="freelancer"; render(); return; }
-  SB.profile = data;
+  if (error || !data) { SB.profile = null; SB.profileState = "error"; if (S.role==="admin") S.role="freelancer"; render(); return; }
+  SB.profile = data; SB.profileState = "ready";
   S.loggedIn = true;
   S.role = data.role;
   S.me.name = data.full_name || S.me.name; S.me.username = data.username || S.me.username || "";
@@ -2181,7 +2223,7 @@ async function sbHandleForm(f, g){
       if (!SB.user) { toast(S.lang==="bn" ? "আগে Login করুন" : "Login first", "bad"); go("auth",{mode:"login"}); return true; }
       const vErr = validGig(g("title"), g("desc"), g("price"), g("days"), g("currency"));
       if (vErr) { toast(vErr, "bad"); return true; }
-      const sErr=validGigScope(g("scope"),g("revisions"),g("cover")); if(sErr){ toast(sErr,"bad"); return true; }
+      const sErr=validGigScope(g("scope"),g("revisions"),g("cover"),g("cat")); if(sErr){ toast(sErr,"bad"); return true; }
       const coverUrl=g("cover").trim();
       let descOut=g("desc").trim();
       const scopeLine="এই দামে পাবেন: "+g("scope").trim(), revLine="বদল (revision): "+g("revisions").trim();
@@ -2808,6 +2850,7 @@ function parseRouteHash(){ const h=(location.hash||"").replace(/^#/,"");
 function routeAllowed(name){
   const role=viewerRole(), bn=S.lang==="bn";
   const needLogin=["dashboard","account","messages","chat","notifications","postjob","creategig"];
+  if(SB.on&&needLogin.includes(name)&&sessionPending())return {ok:true};
   if(SB.on&&needLogin.includes(name)&&!SB.user)
     return {ok:false,msg:bn?"আগে Login করুন":"Login first",auth:"login"};
   if(isSuspended()&&(name==="postjob"||name==="creategig"))
@@ -3103,9 +3146,67 @@ function gigShareText(g){ const bn=S.lang==="bn"; const s=gigScope(g);
   +(s.revisions?(bn?". বদল: ":". Revisions: ")+s.revisions:"")
   +(!s.scope||!s.revisions?(bn?". এই দামে কী/কয়টা seller-এর কাছে জেনে নিন":""):"")
   +(bn?". Payment এখনো চালু হয়নি (Not Paid).":". Payments not live yet (Not Paid)."); }
-function validGigScope(scope,revisions,cover){ const bn=S.lang==="bn";
- if(String(scope||"").trim().length<3) return bn?"‘এই দামে ঠিক কী/কয়টা পাবেন’ লিখুন — যেমন কয়টা design, কোন format-এ":"Write exactly what/how many at this price";
- if(!String(revisions||"").trim()) return bn?"কয়বার বদল (revision) পাবেন লিখুন — বদল না থাকলে ‘বদল নেই’ লিখুন":"Write revisions included — or ‘no revisions’";
+/* ScopeHelp: category অনুযায়ী সহজ উদাহরণ — freelancer দেখলেই বুঝবে ঘরে কী লিখতে হবে। */
+const SCOPE_HELP={
+ graphic:{title:["যেমন: আমি Facebook page-এর জন্য ১০টি Canva post design করব","e.g. I will design 10 Canva posts for your Facebook page"],
+  scope:["যেমন: 2টি post design, PNG + JPG file","e.g. 2 post designs, PNG + JPG files"],
+  hint:["কয়টা design আর কোন file (PNG/JPG) পাবেন, সেটা লিখুন।","Write how many designs and which files (PNG/JPG) the client gets."],
+  rev:["যেমন: 2বার ছোট বদল (লেখা/রং)","e.g. 2 small revisions (text/colour)"]},
+ digital:{title:["যেমন: আমি ৭ দিন আপনার Facebook page-এ post publish আর caption লিখব","e.g. I will publish posts and write captions on your Facebook page for 7 days"],
+  scope:["যেমন: 7 দিনে 7টি post publish + caption লেখা","e.g. 7 posts published + captions in 7 days"],
+  hint:["কয় দিন, কয়টা post আর আর কী কাজ — সেটা লিখুন। Design-এর সংখ্যা নয়।","Write how many days, how many posts, and what else — not a design count."],
+  rev:["যেমন: 2বার caption বা post-এর সময় বদল","e.g. 2 caption or posting-time changes"]},
+ social:{title:["যেমন: আমি ৭ দিন আপনার page-এর post আর message দেখব","e.g. I will handle your page posts and messages for 7 days"],
+  scope:["যেমন: 7 দিন post দেওয়া + message-এর উত্তর (প্রতিদিন 2 ঘণ্টা)","e.g. 7 days of posting + message replies (2 hours/day)"],
+  hint:["কয় দিন, প্রতিদিন কত ঘণ্টা, কী কী দেখবেন — সেটা লিখুন।","Write how many days, hours per day, and what you will handle."],
+  rev:["যেমন: 2বার post-এর লেখা বদল","e.g. 2 post-text changes"]},
+ video:{title:["যেমন: আমি ১টি ৬০ সেকেন্ডের reel edit করব, subtitleসহ","e.g. I will edit one 60-second reel with subtitles"],
+  scope:["যেমন: 1টি 60 সেকেন্ডের video, subtitle + musicসহ","e.g. One 60-second video with subtitles + music"],
+  hint:["কয়টা video, কত সেকেন্ড, subtitle/music আছে কিনা — সেটা লিখুন।","Write how many videos, how long, and whether subtitles/music are included."],
+  rev:["যেমন: 2বার ছোট বদল (লেখা/music)","e.g. 2 small revisions (text/music)"]},
+ seo:{title:["যেমন: আমি ১টি YouTube video-র title, tag আর description সাজাব","e.g. I will write title, tags and description for one YouTube video"],
+  scope:["যেমন: 1টি video-র title + tag + description","e.g. Title + tags + description for 1 video"],
+  hint:["কয়টা video/page আর ঠিক কী কী সাজাবেন — সেটা লিখুন।","Write how many videos/pages and exactly what you will optimise."],
+  rev:["যেমন: 1বার title/tag বদল","e.g. 1 title/tag change"]},
+ writing:{title:["যেমন: আমি ১০টি Facebook post-এর caption লিখব","e.g. I will write captions for 10 Facebook posts"],
+  scope:["যেমন: 10টি caption, প্রতিটা 2-3 লাইন","e.g. 10 captions, 2-3 lines each"],
+  hint:["কয়টা লেখা আর কত শব্দ/লাইন — সেটা লিখুন।","Write how many pieces and how many words/lines each."],
+  rev:["যেমন: 2বার লেখা বদল","e.g. 2 text revisions"]},
+ web:{title:["যেমন: আমি ১টি page-এর website বানাব, mobile-এও চলবে","e.g. I will build a one-page website that works on mobile"],
+  scope:["যেমন: 1টি page-এর website, mobile-এ চলবে","e.g. One-page website, mobile-friendly"],
+  hint:["কয়টা page আর কী কী থাকবে (form, ছবি, link) — সেটা লিখুন।","Write how many pages and what is included (form, images, links)."],
+  rev:["যেমন: 2বার ছোট বদল (লেখা/রং)","e.g. 2 small revisions (text/colour)"]},
+ app:{title:["যেমন: আমি হিসাব রাখার ১টি সহজ app বানাব","e.g. I will build one simple expense-tracking app"],
+  scope:["যেমন: 1টি app, হিসাব যোগ/দেখা যাবে, phone-এ চলবে","e.g. One app to add/view expenses, runs on phone"],
+  hint:["App-এ কী কী করা যাবে আর কোথায় চলবে — সেটা লিখুন।","Write what the app can do and where it runs."],
+  rev:["যেমন: 2বার ছোট বদল (লেখা/রং)","e.g. 2 small revisions (text/colour)"]},
+ data:{title:["যেমন: আমি ৫০০ লাইন তথ্য Excel-এ entry করব","e.g. I will enter 500 rows of data into Excel"],
+  scope:["যেমন: 500 লাইন Excel-এ entry, ভুল যাচাইসহ","e.g. 500 rows entered in Excel, checked for errors"],
+  hint:["কত লাইন/কতটা তথ্য আর কোন file-এ (Excel/Sheets) — সেটা লিখুন।","Write how many rows and in which file (Excel/Sheets)."],
+  rev:["যেমন: ভুল থাকলে 1বার ঠিক করে দেব","e.g. 1 free correction if there are errors"]},
+ ai:{title:["যেমন: আমি আপনার page-এর জন্য ১টি chatbot বসাব","e.g. I will set up one chatbot for your page"],
+  scope:["যেমন: 1টি chatbot setup, 10টি সাধারণ প্রশ্নের উত্তরসহ","e.g. One chatbot setup answering 10 common questions"],
+  hint:["কী বসাবেন আর কতটা কাজ করবে — সেটা লিখুন।","Write what you will set up and how much it will do."],
+  rev:["যেমন: 2বার উত্তর বদল","e.g. 2 answer changes"]},
+ va:{title:["যেমন: আমি ৭ দিন আপনার inbox আর তালিকা গুছিয়ে দেব","e.g. I will organise your inbox and lists for 7 days"],
+  scope:["যেমন: 7 দিন inbox দেখা + তালিকা তৈরি (প্রতিদিন 2 ঘণ্টা)","e.g. 7 days of inbox + list work (2 hours/day)"],
+  hint:["কয় দিন, প্রতিদিন কত ঘণ্টা, কী কী কাজ — সেটা লিখুন।","Write how many days, hours per day, and which tasks."],
+  rev:["যেমন: 1বার তালিকা বদল","e.g. 1 list change"]},
+ translation:{title:["যেমন: আমি ১০০০ শব্দ বাংলা থেকে English অনুবাদ করব","e.g. I will translate 1000 words from Bangla to English"],
+  scope:["যেমন: 1000 শব্দ বাংলা → English অনুবাদ","e.g. 1000 words translated Bangla to English"],
+  hint:["কত শব্দ আর কোন ভাষা থেকে কোন ভাষায় — সেটা লিখুন।","Write how many words and from which language to which."],
+  rev:["যেমন: 1বার বাক্য বদল","e.g. 1 sentence revision"]}
+};
+function scopeHelp(cat){ const h=SCOPE_HELP[cat]||SCOPE_HELP.graphic, i=S.lang==="bn"?0:1;
+ return {title:h.title[i],scope:h.scope[i],hint:h.hint[i],rev:h.rev[i]}; }
+function updateScopeHelp(cat){ const h=scopeHelp(cat);
+ const set=(id,prop,val)=>{const el=document.getElementById(id); if(el)el[prop]=val;};
+ set("gigTitle","placeholder",h.title); set("gigScope","placeholder",h.scope);
+ set("gigScopeHint","textContent",h.hint+" "+(S.lang==="bn"?"এই লেখাটাই দামের পাশে client দেখবেন।":"Clients see this next to the price."));
+ set("gigRev","placeholder",h.rev); }
+function validGigScope(scope,revisions,cover,cat){ const bn=S.lang==="bn";
+ if(String(scope||"").trim().length<3) return bn?("‘এই দামে ঠিক কী/কয়টা পাবেন’ লিখুন — "+scopeHelp(cat).scope):("Write exactly what/how many at this price — "+scopeHelp(cat).scope);
+ if(!String(revisions||"").trim()) return bn?("কয়বার বদল (revision) পাবেন লিখুন — "+scopeHelp(cat).rev+"। বদল না থাকলে ‘বদল নেই’ লিখুন"):("Write revisions included — "+scopeHelp(cat).rev+". Or write ‘no revisions’");
  const c=String(cover||"").trim();
  if(c&&!/^https:\/\/[^\s"'()<>]+$/i.test(c)) return bn?"নমুনা ছবির link https দিয়ে শুরু হতে হবে (নিজের আসল কাজের ছবি)":"Sample image link must start with https (your own real work)";
  return ""; }
@@ -3220,7 +3321,7 @@ function vGigDetail(){ const bn=S.lang==="bn";
  </div>
  </section></div>`;
 }
-function vCreateGig(){ const bn=S.lang==="bn"; const eg=view.editId?(S.gigs||[]).find(x=>x.id===view.editId):null;
+function vCreateGig(){ const bn=S.lang==="bn"; const eg=view.editId?(S.gigs||[]).find(x=>x.id===view.editId):null; const sh=scopeHelp(eg?eg.cat:"graphic");
  if(eg&&!eg.scope){ const m=String(eg.desc||"").match(/এই দামে পাবেন:\s*(.+)/); if(m)eg.scope=m[1].trim(); const r=String(eg.desc||"").match(/বদল \(revision\):\s*(.+)/); if(r)eg.revisions=r[1].trim(); }
  if(view.editId&&!eg){
    if(SB.on&&SB.dataState!=="ready")return `<div class="wrap"><div class="card empty" style="margin-top:16px"><span class="big">⏳</span><b>${bn?"Service লোড হচ্ছে…":"Loading service…"}</b><br>${bn?"একটু অপেক্ষা করুন, নতুন Service তৈরি হচ্ছে না।":"Please wait — no new service is being created."}</div></div>`;
@@ -3228,20 +3329,21 @@ function vCreateGig(){ const bn=S.lang==="bn"; const eg=view.editId?(S.gigs||[])
  return `<div class="wrap"><section class="blk"><h2>${eg?"✏️ "+(bn?"Service edit করুন":"Edit Service"):"＋ "+(bn?"Service বিক্রি করুন":"Sell a Service")}</h2>
  <p class="sub">${bn?"আপনি যা পারেন, সেটাই service হিসেবে দিন। Client দেখে order করবে।":"Offer what you can do. Clients will see it and order."}</p>
  <form id="gigForm" class="card">
-  ${eg&&(!gigScope(eg).scope||!gigScope(eg).revisions)?`<div class="note warn">⚠️ ${bn?("এই Service-এ আগে ‘"+gigPrice(eg)+" দামে কী/কয়টা’ আর ‘কয়বার বদল’ লেখা ছিল না। নিচের দুটো ঘর আপনাকেই ঠিক করে বসাতে হবে — না বসালে Save হবে না। কয়টা design/কয়বার বদল দেবেন, সেটা আমরা ধরে নিচ্ছি না।"):("This Service never stated what/how many at "+gigPrice(eg)+" or revisions. You must fill both boxes below — it will not save without them. We are not assuming your numbers.")}</div>`:""}
+  ${eg&&(!gigScope(eg).scope||!gigScope(eg).revisions)?`<div class="note warn">⚠️ ${bn?("এই Service-এ আগে ‘"+gigPrice(eg)+" দামে কী/কয়টা’ আর ‘কয়বার বদল’ লেখা ছিল না। নিচের দুটো ঘর আপনাকেই ঠিক করে বসাতে হবে — না বসালে Save হবে না। কী/কয়টা আর কয়বার বদল দেবেন, সেটা আমরা ধরে নিচ্ছি না।"):("This Service never stated what/how many at "+gigPrice(eg)+" or revisions. You must fill both boxes below — it will not save without them. We are not assuming your numbers.")}</div>`:""}
   <label class="fl">${bn?"Service-এর নাম":"Service title"} *</label>
-  <input name="title" type="text" minlength="5" maxlength="140" value="${esc(eg?eg.title:"")}" placeholder="${bn?"যেমন: আমি Facebook page-এর জন্য ১০টি Canva post design করব":"e.g. I will design 10 Canva posts for your Facebook page"}" required>
+  <input id="gigTitle" name="title" type="text" minlength="5" maxlength="140" value="${esc(eg?eg.title:"")}" placeholder="${esc(sh.title)}" required>
   <p class="hint">${bn?"কমপক্ষে ৫ অক্ষর। “আমি … করব” দিয়ে শুরু করলে client সহজে বোঝে।":"At least 5 characters. Start with “I will …” so clients understand fast."}</p>
   <label class="fl">${t("category")} *</label>
-  <select name="cat">${CATS.map(c=>`<option value="${c.id}" ${eg&&eg.cat===c.id?"selected":""}>${c.icon} ${bn?c.bn:c.en}</option>`).join("")}</select>
+  <select id="gigCat" name="cat">${CATS.map(c=>`<option value="${c.id}" ${eg&&eg.cat===c.id?"selected":""}>${c.icon} ${bn?c.bn:c.en}</option>`).join("")}</select>
   <label class="fl">${bn?"Client কী কী পাবেন":"What the client gets"} *</label>
   <textarea name="desc" rows="4" minlength="10" placeholder="${bn?"কাজটা কী, কীভাবে করবেন — পরিষ্কার করে লিখুন (কয়টা/বদল নিচের ঘরে)":"What the work is and how you do it (how many/revisions go below)"}" required>${esc(eg?gigDescClean(eg):"")}</textarea>
   <p class="hint">${bn?"বিবরণ কমপক্ষে ১০ অক্ষর লিখুন।":"Write at least 10 characters."}</p>
   <label class="fl">${bn?"এই দামে ঠিক কী/কয়টা পাবেন":"Exactly what/how many at this price"} *</label>
-  <input name="scope" type="text" minlength="3" maxlength="160" value="${esc(eg?gigScope(eg).scope:"")}" placeholder="${bn?"কয়টা design? কোন format-এ পাবেন (PNG/JPG)?":"How many designs? Which format (PNG/JPG)?"}" required>
-  <p class="hint">${bn?"Buyer card আর detail-এ এই লেখাটাই দামের পাশে দেখবেন। সংখ্যাটা আপনাকেই ঠিক করতে হবে।":"Buyers see this next to the price on the card and detail. The number is yours to decide."}</p>
+  <input id="gigScope" name="scope" type="text" minlength="3" maxlength="160" value="${esc(eg?gigScope(eg).scope:"")}" placeholder="${esc(sh.scope)}" required>
+  <p class="hint" id="gigScopeHint">${esc(sh.hint)} ${bn?"এই লেখাটাই দামের পাশে client দেখবেন।":"Clients see this next to the price."}</p>
   <label class="fl">${bn?"কয়বার বদল (revision) পাবেন":"Revisions included"} *</label>
-  <input name="revisions" type="text" maxlength="80" value="${esc(eg?gigScope(eg).revisions:"")}" placeholder="${bn?"কয়বার ছোট বদল? বদল না থাকলে লিখুন: বদল নেই":"How many small revisions? If none, write: no revisions"}" required>
+  <input id="gigRev" name="revisions" type="text" maxlength="80" value="${esc(eg?gigScope(eg).revisions:"")}" placeholder="${esc(sh.rev)}" required>
+  <p class="hint">${bn?"কাজ শেষে client কয়বার ছোট বদল চাইতে পারবেন, সেটা লিখুন। বদল না দিলে লিখুন: বদল নেই।":"Write how many small changes the client can ask for after delivery. If none, write: no revisions."}</p>
   <label class="fl">${bn?"নমুনা/cover ছবির link (https, ঐচ্ছিক)":"Sample/cover image link (https, optional)"}</label>
   <input name="cover" type="url" maxlength="1000" value="${esc(eg&&eg.cover?eg.cover:"")}" placeholder="https://…">
   <p class="hint">${bn?"শুধু নিজের আসল কাজের ছবির সরাসরি https link দিন, অন্যের কাজ নয়। বাইরের ছবির website visitor-এর IP দেখতে পারে। ছবি না দিলে category icon আর ‘নমুনা ছবি নেই’ লেখা দেখাবে; link ভাঙা হলে ‘ছবি লোড হয়নি’ note দেখাবে।":"Direct https link to your own real work only. An external image host can see visitor IPs. No image = category icon + ‘no sample image’ note; a broken link shows a ‘did not load’ note."}</p>
@@ -5096,7 +5198,7 @@ async function handleSubmitForm(f,e){
  else if(f.id==="gigSearchForm"){ gigFilter.q=document.getElementById("gigQ").value; render(); }
  else if(f.id==="gigForm"){
    const vErr=validGig(g("title"),g("desc"),g("price"),g("days"),g("currency")); if(vErr){ toast(vErr,"bad"); return; }
-   const sErr=validGigScope(g("scope"),g("revisions"),g("cover")); if(sErr){ toast(sErr,"bad"); return; }
+   const sErr=validGigScope(g("scope"),g("revisions"),g("cover"),g("cat")); if(sErr){ toast(sErr,"bad"); return; }
    const descOut=g("desc").trim().replace(/\n?এই দামে পাবেন:.*$/m,"").replace(/\n?বদল \(revision\):.*$/m,"").trim()+"\nএই দামে পাবেন: "+g("scope").trim()+"\nবদল (revision): "+g("revisions").trim();
    if(view.editId){ const old=(S.gigs||[]).find(x=>x.id===view.editId);
      if(old&&canDelGig(old)){ Object.assign(old,{title:g("title"),cat:g("cat"),desc:descOut,scope:g("scope").trim(),revisions:g("revisions").trim(),cover:g("cover").trim(),
@@ -5245,6 +5347,7 @@ async function handleSubmitForm(f,e){
  }
 }
 document.addEventListener("change",e=>{
+ if(e.target.id==="gigCat"){ updateScopeHelp(e.target.value); return; }
  if(e.target.dataset&&e.target.dataset.setkey){ const gr=e.target.dataset.setgroup,k=e.target.dataset.setkey;
    if(gr)S.settings[gr][k]=e.target.checked; else S.settings[k]=e.target.checked; save();
    sbSaveSettings().then(msg=>toast(msg,"good")).catch(err=>toast(sbErr(err),"bad")); return; }
@@ -5379,6 +5482,9 @@ function render(){ if(typeof updateNetBanner==="function")updateNetBanner();
      <button class="btn" data-act="reloadApp">↻ ${bn?"আবার load করুন":"Reload"}</button></div></section></div>`;
    document.getElementById("app").innerHTML=html; return;
  }
+ if(["dashboard","account","messages","chat","notifications","postjob","creategig"].includes(v)&&sessionPending()){
+   document.getElementById("app").innerHTML=authSkeletonHtml(v); return;
+ }
  if((v==="postjob"||v==="creategig")&&SB.on&&SB.user&&!SB.profile){
    html=`<div class="wrap"><div class="card empty" style="margin-top:16px"><span class="big">⏳</span><b>${S.lang==="bn"?"Account যাচাই হচ্ছে…":"Checking your account…"}</b></div></div>`;
    document.getElementById("app").innerHTML=html; return;
@@ -5458,24 +5564,27 @@ function render(){ if(typeof updateNetBanner==="function")updateNetBanner();
   }
   const v=parseRouteHash(); if(v)view=v;
   const needLogin=["dashboard","account","messages","chat","notifications","postjob","creategig"];
-  if(needLogin.includes(view.name)&&!S.loggedIn){
+  if(needLogin.includes(view.name)&&!S.loggedIn&&!hasStoredSession()){
     pendingRoute={name:view.name,params:Object.assign(view.id?{id:view.id}:{},view.editId?{editId:view.editId}:{})};
     view={name:"auth",mode:"login"};
+  } else if(needLogin.includes(view.name)&&!S.loggedIn){
+    /* Stored session: stay on this page/hash; skeleton shows until profile ready. */
+    pendingRoute={name:view.name,params:Object.assign(view.id?{id:view.id}:{},view.editId?{editId:view.editId}:{})};
   }
   try{history.replaceState({view},'',routeHash(view));}catch(e){}
 })();
 sbInit();
 render();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
- /* Fix8-A: page/SW/manifest সব v32। প্রথম install-এ reload নয়;
+ /* Fix8-A: page/SW/manifest সব v33। প্রথম install-এ reload নয়;
     পুরনো SW বদলে নতুন এলে একবার reload, যাতে পুরনো page আটকে না থাকে। */
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v32"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v32","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v33"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v33","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=32",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.register("sw.js?v=33",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 
