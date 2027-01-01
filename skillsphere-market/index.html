@@ -14,22 +14,22 @@
 <meta property="og:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta property="og:description" content="Freelancing marketplace: client কাজ post করবেন, freelancer proposal পাঠাবেন, Service কিনতে পারবেন।">
 <meta property="og:url" content="https://srshovon.bond/skillsphere-market/">
-<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=5">
+<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=6">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:description" content="Find work. Hire talent. Build your future. Freelancing marketplace by Shovon Roy.">
-<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=5">
+<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=6">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=5","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=5","slogan":"Your Skills. Your Global Future."}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=6","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=6","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
 <meta name="app-version" content="skillsphere-market-v5">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="manifest" href="manifest.webmanifest?v=5">
+<link rel="manifest" href="manifest.webmanifest?v=6">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="icon.svg?v=5" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=5">
+<link rel="icon" href="icon.svg?v=6" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg?v=6">
 <style>
 :root{
   --navy:#142B55; --purple:#7657E8; --blue:#3987FF; --bg:#F5F7FC; --card:#FFFFFF;
@@ -395,6 +395,49 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(118,87,232,.18
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .setwrap{display:grid;grid-template-columns:250px 1fr;gap:16px;align-items:start}.setnav{position:sticky;top:86px;display:flex;flex-direction:column;gap:4px}.setnav button{text-align:left;border:0;background:transparent;color:inherit;padding:11px 12px;border-radius:12px;font:inherit;cursor:pointer}.setnav button.on{background:linear-gradient(135deg,#7657E8,#3987FF);color:#fff;font-weight:700}.setsec{scroll-margin-top:90px;margin-bottom:16px}.setsec h3{margin:0 0 6px}.switchrow{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line,#e6e9f2)}.switchrow:last-child{border:0}.switch{width:50px;height:28px;accent-color:#7657E8}.setgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.disabledbox{opacity:.72}.setpill{display:inline-block;padding:3px 9px;border-radius:999px;background:#fff3cd;color:#7a5a00;font-size:12px;font-weight:700}@media(max-width:760px){.setwrap{grid-template-columns:1fr}.setnav{position:static;flex-direction:row;overflow:auto}.setnav button{white-space:nowrap}.setgrid{grid-template-columns:1fr}}
+
+/* ===== Overflow fix 2027-01-01: zoom / right-side cards cut ===== */
+html,body{overflow-x:clip;max-width:100%}
+body{position:relative}
+.wrap,.topin{width:100%;box-sizing:border-box}
+.heroGrid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,3.5vw,44px)}
+.heroGrid>*,.glassWrap{min-width:0;max-width:100%}
+.glassCard{max-width:100%;overflow-wrap:break-word}
+.glassCard+.glassCard{margin-left:0}
+.glassCard h3,.glassCard small{overflow-wrap:break-word}
+.grid>*,.howGrid>*,.trustband>*,.agrid>*,.splitGrid>*,.statgrid>*,.pfgrid>*,.footgrid>*,.setwrap>*{min-width:0}
+.card,.jobcard,.gigcard,.catcard,.stepCard,.acard,.stat{max-width:100%;overflow-wrap:break-word}
+.frow,.gigfoot,.sechead,.seller{flex-wrap:wrap;min-width:0}
+.topin{flex-wrap:wrap}
+nav.main{flex-wrap:wrap;min-width:0}
+.topright{min-width:0;flex-wrap:wrap;justify-content:flex-end}
+.logo{min-width:0}
+.searchbar{max-width:100%}
+.choice2 button,.bigbtns button{min-width:0}
+.choice2 button span,.bigbtns button span{min-width:0;overflow-wrap:break-word}
+table.tbl{display:block;overflow-x:auto}
+@media(max-width:1280px){.heroGrid{gap:28px}.glassCard{padding:18px}}
+@media(max-width:1100px){nav.main button{padding:8px 5px;font-size:14px}.logo small{display:none}}
+@media(max-width:1020px){.heroGrid{grid-template-columns:minmax(0,1fr);padding:46px 0 44px}.glassWrap{display:none}}
+.previewbar{display:none!important}
+
+/* Centered hero like Shovon screenshot */
+.heroGrid{grid-template-columns:minmax(0,1fr);max-width:920px;margin:0 auto;padding:48px 0 44px;text-align:center}
+.heroMain{display:flex;flex-direction:column;align-items:center;min-width:0}
+.hero .logoBig svg{width:84px;height:84px;filter:drop-shadow(0 14px 28px rgba(0,0,0,.35))}
+.heroBrand{font:900 42px Inter,"Hind Siliguri",sans-serif;letter-spacing:-.5px;margin:8px 0 14px;color:#fff}
+.hero h1{font-size:clamp(26px,3.4vw,38px);max-width:760px}
+.hero p.lead{margin:0 auto}
+.hero .searchbar{width:100%;max-width:680px;margin-left:auto;margin-right:auto}
+.popular{justify-content:center}
+.choice2{width:100%;max-width:760px;margin-left:auto;margin-right:auto;text-align:left}
+.heroMain>div[style]{justify-content:center}
+.hstats{width:100%;justify-content:center;text-align:center}
+.glassWrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:860px;margin:0 auto}
+.glassCard+.glassCard{margin-top:0}
+@media(min-width:1000px){.grid.cats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1020px){.glassWrap{display:none}.heroGrid{padding:40px 0 38px}}
+@media(max-width:640px){.heroBrand{font-size:34px}.hero .logoBig svg{width:68px;height:68px}}
 </style>
 </head>
 <body>
@@ -406,7 +449,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(118,87,232,.18
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=5"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=6"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -1158,7 +1201,7 @@ function sheetHead(title){ return `<button class="xbtn" data-act="closeSheet" ar
 /* ============ Chrome ============ */
 function renderChrome(){
  document.documentElement.lang=S.lang; const _tm=(S.settings&&S.settings.themeMode)||"system"; document.documentElement.dataset.theme=_tm==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):_tm; S.theme=document.documentElement.dataset.theme;
- const pb=document.getElementById("previewbar"); if(SB.on){pb.style.display="none";}else{pb.style.display="";pb.textContent="⚠ "+t("previewBar");}
+ const pb=document.getElementById("previewbar"); if(pb){pb.style.display="none";pb.textContent="";}
  const navBtn=(v,label)=>`<button data-act="go" data-v="${v}" class="${view.name===v?"on":""}">${label}</button>`;
  document.getElementById("topbar").innerHTML=`
   <button class="logo" data-act="go" data-v="home">${logoSVG()}<span>SkillSphere<small>Your Skills. Your Global Future.</small></span></button>
@@ -1219,7 +1262,8 @@ function vHome(){
  const pop=[["Canva Design","canva"],["Facebook Marketing","facebook"],["Data Entry","data entry"],["YouTube SEO","youtube seo"]];
  return `
  <div class="hero"><div class="wrap"><div class="heroGrid">
-  <div>
+  <div class="heroMain">
+   <div class="logoBig">${logoSVG()}</div><div class="heroBrand">SkillSphere</div>
    <span class="pill"><i></i> ${bn?"বাংলাদেশ থেকে সারা বিশ্বে কাজ":"From Bangladesh to the world"}</span>
    <h1>${bn?`কাজ খুঁজুন, দক্ষ মানুষ <em>ভাড়া করুন</em> — এক জায়গায়`:`Find work, <em>hire talent</em> — in one place`}</h1>
    <p class="lead">${bn?"Client কাজ post করবেন, freelancer proposal পাঠাবেন। আবার freelancer-এর তৈরি Service সরাসরি কিনতেও পারবেন।":"Clients post jobs, freelancers send proposals — or buy ready-made services directly."}</p>
@@ -2367,7 +2411,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
    if(swReloaded||sessionStorage.getItem("ss-sw-v5"))return;
    swReloaded=true;sessionStorage.setItem("ss-sw-v5","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=5",{updateViaCache:"none"})
+ navigator.serviceWorker.register("sw.js?v=6",{updateViaCache:"none"})
    .then(r=>r.update()).catch(()=>{});
 }
 </script>
