@@ -3,7 +3,7 @@
   "short_name": "SkillSphere",
   "description": "Your Skills. Your Global Future. International freelancing marketplace — client কাজ post করবেন, freelancer proposal পাঠাবেন।",
   "id": "/skillsphere-market/",
-  "start_url": "./?v=45",
+  "start_url": "./?v=46",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -17,7 +17,7 @@
   ],
   "icons": [
     {
-      "src": "icon.svg?v=45",
+      "src": "icon.svg?v=46",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
