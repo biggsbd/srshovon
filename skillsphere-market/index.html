@@ -642,8 +642,7 @@ async function sbLoadAdminUsers(force){
     if(!rpc.error && Array.isArray(rpc.data)){
       SB.adminUsers = rpc.data; SB.adminUsersNeedsSql = false;
     } else {
-      const pr = await SB.client.from("profiles").select("*")
-        .order("created_at",{ascending:false}).limit(500);
+      const pr = { data: await sbNames([], "id,full_name,avatar_url,country,bio,created_at") };
       const rows = (pr && !pr.error && pr.data) ? pr.data : [];
       const ids = rows.map(x=>x.id);
       let fps={}, cps={};
@@ -908,9 +907,7 @@ function presenceHtml(lastSeen,isSelf){
   if(!t) return `<span class="presence off"><i></i>${bn?"Offline":"Offline"}</span>`;
   const mins=Math.floor((Date.now()-t)/60000);
   if(mins<3) return `<span class="presence on"><i></i>Online</span>`;
-  if(mins<60) return `<span class="presence off"><i></i>${bn?mins+" মিনিট আগে Online ছিলেন":"Online "+mins+"m ago"}</span>`;
-  const hrs=Math.floor(mins/60);
-  if(hrs<24) return `<span class="presence off"><i></i>${bn?hrs+" ঘণ্টা আগে Online ছিলেন":"Online "+hrs+"h ago"}</span>`;
+  /* exact last-online is private now (SQL 018): Online/Offline only */
   return `<span class="presence off"><i></i>Offline</span>`;
 }
 let sbPresenceTimer=null;
@@ -974,7 +971,11 @@ async function sbLoadPortfolio(){
 }
 async function sbLoadMe(){
   if (!SB.on || !SB.user) return;
-  const { data, error } = await SB.client.from("profiles").select("*").eq("id", SB.user.id).single();
+  let data=null, error=null;
+  { const rpc = await SB.client.rpc("my_profile");
+    if (!rpc.error && rpc.data) data = rpc.data;
+    else { const r = await SB.client.from("profiles").select("*").eq("id", SB.user.id).single();
+           data = r.data; error = r.error; } }
   if (error || !data) { SB.profile = null; if (S.role==="admin") S.role="freelancer"; render(); return; }
   SB.profile = data;
   S.loggedIn = true;
@@ -1023,6 +1024,14 @@ function sbMapJob(j, names){
     by:(names && names[j.client_id] && names[j.client_id].full_name) || "SkillSphere Client", byPhoto:(names && names[j.client_id] && names[j.client_id].avatar_url) || "", clientId:j.client_id,
     country:j.country || "", at:new Date(j.created_at).getTime() };
 }
+/* Security (SQL 018): public identity via public_profiles view only.
+   Exact last-online / real role / suspension are never sent to others. */
+async function sbNames(ids, cols){
+  cols = cols || "id,full_name,avatar_url";
+  let r = await SB.client.from("public_profiles").select(cols).in("id", ids);
+  if (r.error) r = await SB.client.from("profiles").select(cols).in("id", ids);
+  return (r && !r.error && r.data) ? r.data : [];
+}
 async function sbLoadData(){
   if (!SB.on) return;
   try {
@@ -1052,18 +1061,22 @@ async function sbLoadData(){
     const ids = [...new Set(rows.map(function(j){ return j.client_id; }))];
     let names = {};
     if (ids.length) {
-      const pr = await SB.client.from("profiles").select("id,full_name,avatar_url").in("id", ids);
-      (pr.data || []).forEach(function(p){ names[p.id] = p; });
+      (await sbNames(ids)).forEach(function(p){ names[p.id] = p; });
     }
     S.jobs = rows.map(function(j){ return sbMapJob(j, names); });
     S.jobStatus = {};
-    const fr = await SB.client.from("profiles").select("*")
-      .eq("role", "freelancer").eq("is_suspended", false).limit(50);
-    const fids = (fr.data || []).map(function(p){ return p.id; });
+    let fr = await SB.client.from("freelancer_directory").select("*").limit(50);
     let fps = {};
-    if (fids.length) {
-      const r2 = await SB.client.from("freelancer_profiles").select("*").in("user_id", fids);
-      (r2.data || []).forEach(function(x){ fps[x.user_id] = x; });
+    if (fr.error) { /* before SQL 018 */
+      fr = await SB.client.from("profiles").select("id,full_name,avatar_url,country,bio,created_at")
+        .eq("role", "freelancer").eq("is_suspended", false).limit(50);
+      const fids = (fr.data || []).map(function(p){ return p.id; });
+      if (fids.length) {
+        const r2 = await SB.client.from("freelancer_profiles").select("*").in("user_id", fids);
+        (r2.data || []).forEach(function(x){ fps[x.user_id] = x; });
+      }
+    } else {
+      (fr.data || []).forEach(function(x){ fps[x.id] = x; });
     }
     S.freelancers = (fr.data || [])
       .filter(function(p){ return !SB.user || p.id !== SB.user.id; })
@@ -1076,8 +1089,8 @@ async function sbLoadData(){
         const fp = fps[p.id] || {};
         const skills = Array.isArray(fp.skills) ? fp.skills : [];
         const fields=[p.full_name,fp.title,p.country,p.bio,skills.length?p.id:"",p.avatar_url,fp.experience];
-        return { id:p.id, remote:1, name:p.full_name || "Freelancer", photo:p.avatar_url || "", lastSeen:p.last_seen_at || "",
-          title:fp.title || "", country:p.country || "", bio:p.bio || "",
+        return { id:p.id, remote:1, name:p.full_name || "Freelancer", photo:p.avatar_url || "", lastSeen:p.is_online?new Date().toISOString():"",
+          title:fp.title || "", country:p.country || "", bio:(fp.bio!=null?fp.bio:p.bio) || "",
           completedProjects:Number(fp.completed_projects)||0,
           skills:skills, cat:fp.category_id || "", availability:fp.availability||"", experience:fp.experience||"", education:fp.education||"",
           completion:Math.round(fields.filter(Boolean).length/7*100), portfolio:[] };
@@ -1098,7 +1111,7 @@ async function sbLoadData(){
       const pids = [...new Set(propRows.map(function(p){ return p.freelancer_id; }))];
       let pnames = {};
       if (pids.length) {
-        const pp = await SB.client.from("profiles").select("id,full_name,avatar_url").in("id", pids);
+        const pp = { data: await sbNames(pids) };
         (pp.data || []).forEach(function(x){ pnames[x.id] = x; });
       }
       S.proposals = propRows.map(function(p){
@@ -1131,7 +1144,7 @@ async function sbLoadData(){
           const gmap={}; (S.gigs||[]).forEach(g=>{gmap[g.id]=g;});
           const uids=[...new Set(go2.data.flatMap(o=>[o.buyer_id,o.seller_id]))];
           let un={};
-          if(uids.length){ const up=await SB.client.from("profiles").select("id,full_name").in("id",uids);
+          if(uids.length){ const up={data:await sbNames(uids,"id,full_name")};
             (up.data||[]).forEach(x=>{un[x.id]=x.full_name;}); }
           S.orders = go2.data.map(o=>({ id:o.id, remote:1, gigId:o.gig_id,
             title:(gmap[o.gig_id]||{}).title||"Service",
@@ -1147,7 +1160,7 @@ async function sbLoadData(){
         if (!hr.error && hr.data) {
           const uids=[...new Set(hr.data.flatMap(o=>[o.client_id,o.freelancer_id]))];
           let un={};
-          if(uids.length){ const up=await SB.client.from("profiles").select("id,full_name").in("id",uids);
+          if(uids.length){ const up={data:await sbNames(uids,"id,full_name")};
             (up.data||[]).forEach(x=>{un[x.id]=x.full_name;}); }
           S.hireRequests = hr.data.map(o=>({ id:o.id, remote:1, gigId:o.gig_id||"",
             title:o.title||"Hire request", clientId:o.client_id, freelancerId:o.freelancer_id,
@@ -1171,7 +1184,7 @@ async function sbLoadData(){
         const rids = [...new Set(revRows.map(function(r){ return r.reviewer_id; }))];
         let rnames = {};
         if (rids.length) {
-          const rp = await SB.client.from("profiles").select("id,full_name,avatar_url").in("id", rids);
+          const rp = { data: await sbNames(rids) };
           (rp.data || []).forEach(function(x){ rnames[x.id] = x; });
         }
         S.reviews = revRows.map(function(r){
@@ -1200,7 +1213,7 @@ async function sbLoadData(){
       if(!gr.error && gr.data){
         const sids=[...new Set(gr.data.map(function(x){return x.seller_id;}))];
         let snames={};
-        if(sids.length){ const sp=await SB.client.from("profiles").select("id,full_name,country,avatar_url").in("id",sids);
+        if(sids.length){ const sp={data:await sbNames(sids,"id,full_name,country,avatar_url")};
           (sp.data||[]).forEach(function(x){snames[x.id]=x;}); }
         const remote=gr.data.map(function(x){return {id:x.id,remote:1,
           mine:SB.user&&x.seller_id===SB.user.id?1:0,title:x.title,cat:x.category_id,
@@ -1242,7 +1255,7 @@ async function sbLoadConversations(){
     const otherIds = [...new Set(Object.values(otherByConv))];
     let names = {};
     if (otherIds.length) {
-      const pr = await SB.client.from("profiles").select("id,full_name,avatar_url").in("id", otherIds);
+      const pr = { data: await sbNames(otherIds) };
       (pr.data || []).forEach(function(x){ names[x.id] = x; });
     }
     const msgs = await SB.client.from("messages")
@@ -1574,9 +1587,8 @@ async function sbHandleForm(f, g){
       S.me.name = g("name") || S.me.name; S.me.title = g("title");
       S.me.country = g("country"); S.me.company = g("company"); S.me.bio = g("bio");
       S.me.skills = g("skills").split(",").map(function(s){return s.trim();}).filter(Boolean);
-      const r1 = await SB.client.from("profiles").upsert({
-        id: SB.user.id, role: (SB.profile && SB.profile.role) || (S.role==="client" ? "client" : "freelancer"),
-        full_name: S.me.name, country: S.me.country, bio: S.me.bio });
+      const r1 = await SB.client.from("profiles").update({
+        full_name: S.me.name, country: S.me.country, bio: S.me.bio }).eq("id", SB.user.id);
       if (r1.error) { toast(sbErr(r1.error), "bad"); return true; }
       if (S.role === "client") {
         await SB.client.from("client_profiles").upsert(
@@ -2571,6 +2583,8 @@ function vAuth(){
    <div class="err" id="pwErr">${S.lang==="bn"?"কমপক্ষে ৬ অক্ষর দিন":"At least 6 characters"}</div>`:`<div class="note warn">${t("forgotNote")}</div>`}
   ${mode==="register"?regDetailsHtml():""}
   <button class="btn block" type="submit" style="margin-top:18px">${mode==="login"?t("login"):mode==="register"?(S.lang==="bn"?"✅ Account খুলুন — details সহ":"✅ Create account with details"):t("sendReset")}</button>
+  ${mode==="login"?`<button class="btn ghost block" type="button" data-act="resendConfirm" style="margin-top:10px">📧 ${S.lang==="bn"?"Email confirm link আবার পাঠান":"Resend email confirmation link"}</button>
+  <p class="hint" style="text-align:center">${S.lang==="bn"?"নতুন account হলে আগে Email-এর confirm link-এ চাপ দিয়ে তারপর Login করুন। Link না এলে spam folder দেখুন, তারপর উপরের button-এ আবার পাঠান।":"New accounts must click the email confirmation link before login. Check spam, then resend above if needed."}</p>`:""}
   ${mode==="register"?`<p class="hint" style="text-align:center">${S.lang==="bn"?"Account খুললেই আপনার profile তৈরি হয়ে যাবে। Phone নম্বর profile-এ দেখাবে না।":"Your profile is created with your account. Your phone number is never shown on your profile."}</p>`:""}
   <div class="note">${t("authNote")}</div>
  </form></section></div>`;
@@ -2747,9 +2761,9 @@ function setSection(id,icon,title,body){return `<section class="card setsec" id=
 async function sbSaveSettings(extra){
   save();
   if(!(SB.on&&SB.user&&SB.client)) return L("এই device-এ save হয়েছে ✓","Saved on this device ✓");
-  const prof={id:SB.user.id,role:(SB.profile&&SB.profile.role)||(S.role==="client"?"client":"freelancer"),full_name:S.me.name,country:S.me.country||S.settings.country,bio:S.me.bio};
+  const prof={full_name:S.me.name,country:S.me.country||S.settings.country,bio:S.me.bio};
   if(S.me.photo&&S.me.photo.length<500000)prof.avatar_url=S.me.photo;
-  let r=await SB.client.from("profiles").upsert(prof); if(r.error) throw r.error;
+  let r=await SB.client.from("profiles").update(prof).eq("id",SB.user.id); if(r.error) throw r.error;
   let partial=false;
   const role=effRole();
   if(role==="freelancer"||role==="admin"){
@@ -2783,7 +2797,7 @@ async function sbLoadBlocked(){
     const r=await SB.client.from("blocked_users").select("blocked_id,created_at").eq("blocker_id",SB.user.id);
     const rows=r.data||[];
     if(rows.length){
-      const pr=await SB.client.from("profiles").select("id,full_name,avatar_url").in("id",rows.map(x=>x.blocked_id));
+      const pr={data:await sbNames(rows.map(x=>x.blocked_id))};
       const names={}; (pr.data||[]).forEach(x=>names[x.id]=x);
       SB.blockedUsers=rows.map(x=>({id:x.blocked_id,name:(names[x.blocked_id]||{}).full_name||"SkillSphere User",photo:(names[x.blocked_id]||{}).avatar_url||"",at:new Date(x.created_at).getTime()}));
     }
@@ -3453,6 +3467,13 @@ document.addEventListener("click",async e=>{
    toast(S.lang==="bn"?"আসল user হলে Message যাবে":"Messages go to real users","bad"); }
  else if(act==="recoveryCancel"){ sbSetRecoveryPending(false); SB.user=null; S.loggedIn=false; save(); go("auth",{mode:"login"}); sbLogout(); }
  else if(act==="authMode"){ go("auth",{mode:el.dataset.mode}); }
+ else if(act==="resendConfirm"){ const f=document.getElementById("authForm");
+   const em=f?String(new FormData(f).get("email")||"").trim().toLowerCase():"";
+   if(!em||!em.includes("@")){ toast(S.lang==="bn"?"আগে Email লিখুন":"Write your email first","bad"); return; }
+   if(!(SB.on&&SB.client)){ toast(S.lang==="bn"?"Server-এ যুক্ত নেই":"Not connected to server","bad"); return; }
+   const r=await SB.client.auth.resend({type:"signup",email:em});
+   if(r.error) toast(sbErr(r.error),"bad");
+   else toast(S.lang==="bn"?"Confirm link আবার পাঠানো হয়েছে — Email দেখুন (spam folder-ও)":"Confirmation link resent — check your email (and spam)","good"); }
  else if(act==="togglePw"){ const i=document.getElementById("pwInput"); if(i){ i.type=i.type==="password"?"text":"password"; el.textContent=i.type==="password"?(S.lang==="bn"?"দেখুন":"Show"):(S.lang==="bn"?"লুকান":"Hide"); } }
  else if(act==="regRole"){ const f=document.getElementById("authForm"); if(f){ new FormData(f).forEach((v,k)=>{ if(k!=="password") regDraft[k]=String(v); }); } S.role=el.dataset.r==="client"?"client":"freelancer"; save(); render(); }
  else if(act==="logout"){ await sbLogout(); clearLocalAccount(); toast(t("logout"),"good"); go("home"); }
@@ -3465,7 +3486,8 @@ document.addEventListener("click",async e=>{
  else if(act==="suspend"){ if(!isAdmin()){toast(S.lang==="bn"?"অনুমতি নেই — শুধু Admin":"Admin only","bad");return;} const on=el.dataset.on==="1";
    const u=adminUserById(id);
    if(u&&(u.role==="admin"||(SB.user&&u.id===SB.user.id))){ toast(S.lang==="bn"?"Admin-কে suspend করা যাবে না":"Admin cannot be suspended","bad"); return; }
-   if(SB.on&&sbUuid(id)){ const r=await SB.client.from("profiles").update({is_suspended:on}).eq("id",id);
+   if(SB.on&&sbUuid(id)){ let r=await SB.client.rpc("admin_set_suspended",{p_uid:id,p_on:on});
+     if(r.error) r=await SB.client.from("profiles").update({is_suspended:on}).eq("id",id);
      if(r.error){ toast(sbErr(r.error),"bad"); return; } }
    if(on)S.suspended[id]=1; else delete S.suspended[id];
    if(u)u.is_suspended=on;
@@ -3804,7 +3826,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
    if(swReloaded||sessionStorage.getItem("ss-sw-v23"))return;
    swReloaded=true;sessionStorage.setItem("ss-sw-v23","1");location.reload();
  });
- navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.filter(r=>!r.active||!r.active.scriptURL.includes("v=23")).map(r=>r.unregister()))).then(()=>navigator.serviceWorker.register("sw.js?v=23",{updateViaCache:"none"})).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.filter(r=>!r.active||!r.active.scriptURL.includes("v=24")).map(r=>r.unregister()))).then(()=>navigator.serviceWorker.register("sw.js?v=24",{updateViaCache:"none"})).then(r=>r.update()).catch(()=>{});
 }
 </script>
 <div id="sbsetup" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,15,35,.92);padding:20px;overflow:auto">
