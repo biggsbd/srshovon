@@ -488,7 +488,7 @@ nav.bottom button .bi{font-size:22px}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=18"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=15"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -628,6 +628,59 @@ async function sbLoadAdminStats(force){
       needs_sql:true };
   }catch(e){ /* keep previous */ }
   SB.adminStatsBusy = false; render();
+}
+/* ===== Admin Users: ONLY server role=admin (Shovon). Photo, last login, profile.
+   True last login (auth.users.last_sign_in_at) comes only from admin_users() RPC
+   (SQL 014, admin-only in the database). No email/phone/password is ever returned.
+   Before 014 is run, fallback lists profiles (photo/role/last-seen) and says so. ===== */
+async function sbLoadAdminUsers(force){
+  if(!isAdmin() || SB.adminUsersBusy) return;
+  if(SB.adminUsers && !force) return;
+  SB.adminUsersBusy = true;
+  try{
+    const rpc = await SB.client.rpc("admin_users");
+    if(!rpc.error && Array.isArray(rpc.data)){
+      SB.adminUsers = rpc.data; SB.adminUsersNeedsSql = false;
+    } else {
+      const pr = await SB.client.from("profiles").select("*")
+        .order("created_at",{ascending:false}).limit(500);
+      const rows = (pr && !pr.error && pr.data) ? pr.data : [];
+      const ids = rows.map(x=>x.id);
+      let fps={}, cps={};
+      if(ids.length){
+        try{ const r=await SB.client.from("freelancer_profiles").select("user_id,title").in("user_id",ids);
+          (r.data||[]).forEach(x=>fps[x.user_id]=x); }catch(e){}
+        try{ const r=await SB.client.from("client_profiles").select("user_id,company_name").in("user_id",ids);
+          (r.data||[]).forEach(x=>cps[x.user_id]=x); }catch(e){}
+      }
+      SB.adminUsers = rows.map(x=>Object.assign({},x,{
+        title:(fps[x.id]||{}).title||"", company_name:(cps[x.id]||{}).company_name||"",
+        last_sign_in_at:null, jobs_count:null, services_count:null,
+        proposals_count:null, reviews_count:null, avg_rating:null }));
+      SB.adminUsersNeedsSql = true;
+    }
+  }catch(e){ if(!SB.adminUsers) SB.adminUsers = []; SB.adminUsersNeedsSql = true; }
+  SB.adminUsersBusy = false; render();
+}
+function adminUserById(id){ return (SB.adminUsers||[]).find(u=>u.id===id)||null; }
+function adminRoleBadge(role){
+  const bn=S.lang==="bn";
+  if(role==="admin") return `<span class="badge" style="background:#142B55;color:#fff">👑 Admin</span>`;
+  if(role==="client") return `<span class="badge green">💼 Client</span>`;
+  return `<span class="badge blue">👤 Freelancer</span>`;
+}
+function adminWhen(ts){
+  if(!ts) return "—";
+  const d=new Date(ts); if(isNaN(d)) return "—";
+  return d.toLocaleString(S.lang==="bn"?"bn-BD":"en-GB",
+    {day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"});
+}
+function adminPresence(u){
+  const bn=S.lang==="bn";
+  const t=u.last_seen_at?new Date(u.last_seen_at).getTime():0;
+  if(t && Date.now()-t<3*60000) return `<span class="presence on"><i></i>🟢 Online</span>`;
+  if(t) return `<span class="presence off"><i></i>${bn?"শেষ Online":"Last online"}: ${adminWhen(u.last_seen_at)}</span>`;
+  return `<span class="presence off"><i></i>⚪ Offline</span>`;
 }
 async function sbLoadNotifications(){
   if(!SB.on || !SB.user) return;
@@ -1570,6 +1623,7 @@ if(!S.jobs) S=seed();
 let view={name:"home"}, jobFilter={q:"",cat:"",exp:"",type:"",budget:"",sort:"new"}, freeFilter={q:"",cat:""}, gigFilter={q:"",cat:""};
 if(!S.gigs)S.gigs=seed().gigs; if(!S.orders)S.orders=[]; if(!S.hireRequests)S.hireRequests=[]; if(!S.projects)S.projects=[]; if(!S.reviews)S.reviews=[]; if(!S.profileStats)S.profileStats={};
 let dashTab="overview", adminTab="overview", faqOpen=-1, setSec="account";
+let adminUserQ="", adminUserRole="all";
 const SETDEF={phone:"",experience:"",education:"",social:"",visibility:"public",country:"Bangladesh",timezone:"Asia/Dhaka",dateFormat:"dmy",themeMode:"system",notif:{messages:true,jobs:true,proposals:true,projects:true,reviews:true,email:false,push:false},privacy:{showEmail:false,showPhone:false,searchable:true},availability:"available",prefCats:"",workPrefs:"",companyInfo:"",hiringPrefs:"",clientCats:"",jobPostPrefs:"",blocked:[],deactivated:false,loginHistory:[]};
 S.settings=Object.assign({},SETDEF,S.settings||{}); S.settings.notif=Object.assign({},SETDEF.notif,(S.settings||{}).notif||{}); S.settings.privacy=Object.assign({},SETDEF.privacy,(S.settings||{}).privacy||{});
 if(!S.blocked)S.blocked=[];
@@ -2128,6 +2182,51 @@ function vPersonProfile(){
   ${reviewsSection(person)}
   </section></div>`;
 }
+/* ===== Admin-only: open any user's profile from the Admin user list ===== */
+function vAdminUserProfile(){
+ const bn=S.lang==="bn";
+ if(!isAdmin()) return vFreeDash();
+ if(!SB.adminUsers && !SB.adminUsersBusy) setTimeout(()=>sbLoadAdminUsers(),0);
+ const u=adminUserById(view.id);
+ if(!u) return `<div class="wrap"><section class="blk">
+  <button class="btn ghost sm" data-act="adminBackUsers">← ${bn?"User তালিকায় ফিরুন":"Back to user list"}</button>
+  <div class="card empty" style="margin-top:12px"><span class="big">👤</span><b>${bn?"Profile লোড হচ্ছে…":"Loading profile…"}</b></div></section></div>`;
+ const self=SB.user&&u.id===SB.user.id;
+ const jobs=S.jobs.filter(j=>j.clientId===u.id);
+ const gigs=(S.gigs||[]).filter(g=>g.sellerId===u.id);
+ const person={id:u.id,isSelf:!!self,role:u.role,name:u.full_name||"SkillSphere User"};
+ return `<div class="wrap"><section class="blk">
+  <button class="btn ghost sm" data-act="adminBackUsers">← ${bn?"User তালিকায় ফিরুন":"Back to user list"}</button>
+  <div class="card" style="margin-top:12px"><div class="banner" ${u.banner_url?`style="background-image:url('${esc(u.banner_url)}');background-size:cover;background-position:center"`:""}></div>
+   <div class="pfhead">${avatarHtml(u.full_name,u.avatar_url,"width:96px;height:96px;font-size:32px")}</div>
+   <h2 style="margin:8px 0 2px">${esc(u.full_name||"SkillSphere User")} ${adminRoleBadge(u.role)}${self?` <span class="badge">${bn?"আপনি নিজে":"You"}</span>`:""}${u.is_suspended?` ${statusBadge("Rejected")}`:""}</h2>
+   <div class="muted">${esc(u.title||u.company_name||"")}${u.country?" · 🌍 "+esc(u.country):""}</div>
+   <div style="margin-top:6px">${adminPresence(u)}</div>
+   <div class="meta" style="margin-top:10px">
+    <span>🔑 ${bn?"শেষ Login":"Last login"}: <b>${u.last_sign_in_at?adminWhen(u.last_sign_in_at):(SB.adminUsersNeedsSql?(bn?"014 SQL Run করলে আসবে":"Run SQL 014"):"—")}</b></span>
+    <span>📅 ${bn?"যোগ দিয়েছেন":"Joined"}: <b>${adminWhen(u.created_at)}</b></span>
+    ${u.jobs_count!=null?`<span>💼 <b>${u.jobs_count||0}</b> ${bn?"কাজ post":"jobs posted"}</span>
+    <span>🛍️ <b>${u.services_count||0}</b> Service</span>
+    <span>📝 <b>${u.proposals_count||0}</b> Proposal</span>
+    <span>⭐ <b>${u.reviews_count||0}</b> review${u.avg_rating?" ("+u.avg_rating+")":""}</span>`:""}
+   </div>
+   ${u.bio?`<p style="margin:12px 0 0">${esc(u.bio)}</p>`:`<p class="muted small" style="margin:12px 0 0">${bn?"এখনো bio লেখেনি।":"No bio written yet."}</p>`}
+   <div class="note" style="margin-top:14px">🔒 ${bn?"এই তথ্য শুধু আপনি (Admin) দেখছেন। Email, phone বা password এখানে দেখানো হয় না।":"Only you (Admin) see this. Email, phone and passwords are never shown here."}</div>
+   <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+    ${self?`<span class="badge" style="padding:10px 14px">👑 ${bn?"এটা আপনার নিজের Profile":"This is your own profile"}</span>`
+      :`<button class="btn ghost" data-act="adminMsgUser" data-id="${u.id}">💬 ${bn?"Message করুন":"Message"}</button>
+        ${u.role!=="admin"?(u.is_suspended
+          ?`<button class="btn green" data-act="suspend" data-id="${u.id}" data-on="0">${t("restore")}</button>`
+          :`<button class="btn red" data-act="suspend" data-id="${u.id}" data-on="1">${t("suspend")}</button>`):""}`}
+   </div></div>
+  ${gigs.length?`<section class="blk"><h2>🛍️ ${bn?"তার Service":"Their Services"} <span class="badge">${gigs.length}</span></h2>
+   <div class="grid c2" style="margin-top:12px">${gigs.map(gigCard).join("")}</div></section>`:""}
+  ${jobs.length?`<section class="blk"><h2>💼 ${bn?"তার post করা কাজ":"Jobs they posted"} <span class="badge">${jobs.length}</span></h2>
+   <div class="grid c2" style="margin-top:12px">${jobs.map(jobCard).join("")}</div></section>`:""}
+  ${!gigs.length&&!jobs.length?`<div class="card empty" style="margin-top:14px"><span class="big">💼</span>${bn?"এখনো কোনো কাজ বা Service post করেনি।":"No jobs or Services posted yet."}</div>`:""}
+  ${reviewsSection(person)}
+ </section></div>`;
+}
 function vCategories(){
  const role=viewerRole(), bn=S.lang==="bn";
  const open=realOnly(S.jobs).filter(j=>jobStatus(j)==="Open");
@@ -2677,13 +2776,13 @@ function vAdmin(){
    ${adminStatCard("👥",bn?"মোট Registered User":"Registered users",st.total_users,st.new_users_today!=null?`+${st.new_users_today} ${bn?"আজ নতুন":"new today"}`:"","#7657E8","#F0EBFF")}
    ${adminStatCard("🧑‍💻","Freelancer",st.freelancers,"","#3987FF","#E8F1FF")}
    ${adminStatCard("💼","Client",st.clients,"","#16A34A","#E8F7EE")}
+   ${adminStatCard("💬",bn?"মোট Message":"Total messages",st.total_messages,st.total_messages==null?(bn?"007 SQL Run করলে আসবে":"Run SQL 007 to enable"):(st.messages_today!=null?`+${st.messages_today} ${bn?"আজ":"today"}`:(bn?"সব user-এর মোট":"all users")),"#06B6D4","#E0F7FA")}
    ${adminStatCard("🆕",bn?"আজ নতুন User":"New users today",st.new_users_today,"","#F59E0B","#FEF3C7")}
    ${adminStatCard("💼",bn?"মোট কাজ Post":"Total jobs",st.total_jobs,st.new_jobs_today!=null?`+${st.new_jobs_today} ${bn?"আজ":"today"}`:"","#3987FF","#E8F1FF")}
    ${adminStatCard("🟢",bn?"খোলা কাজ":"Open jobs",st.open_jobs,"","#16A34A","#E8F7EE")}
    ${adminStatCard("🛍️",bn?"মোট Service":"Total services",st.total_services,st.new_services_today!=null?`+${st.new_services_today} ${bn?"আজ":"today"}`:"","#9333EA","#F5E8FF")}
    ${adminStatCard("📝",bn?"মোট Proposal":"Total proposals",st.total_proposals,"","#7657E8","#F0EBFF")}
    ${adminStatCard("🛒",bn?"মোট Order":"Total orders",st.total_orders,bn?"Payment: Not Paid":"Payment: Not Paid","#F97316","#FFF1E6")}
-   ${adminStatCard("💬",bn?"মোট Message":"Total messages",st.total_messages,st.total_messages==null?(bn?"007 SQL Run করলে আসবে":"Run SQL 007 to enable"):"","#06B6D4","#E0F7FA")}
    ${adminStatCard("⭐",bn?"মোট Review":"Total reviews",st.total_reviews,"","#F59E0B","#FEF3C7")}
    ${adminStatCard("🚩",bn?"Report":"Reports",st.total_reports,st.open_reports!=null?`${st.open_reports} ${bn?"খোলা":"open"}`:"","#DC2626","#FDECEC")}
   </div>
@@ -2694,16 +2793,51 @@ function vAdmin(){
    <div class="card"><h3 style="margin:0">${bn?"আজকের নতুন হিসাব":"Today"}</h3>
     <div class="kv"><span>${bn?"নতুন User":"New users"}</span><b>${st.new_users_today==null?"—":st.new_users_today}</b></div>
     <div class="kv"><span>${bn?"নতুন কাজ":"New jobs"}</span><b>${st.new_jobs_today==null?"—":st.new_jobs_today}</b></div>
-    <div class="kv"><span>${bn?"নতুন Service":"New services"}</span><b>${st.new_services_today==null?"—":st.new_services_today}</b></div></div>
+    <div class="kv"><span>${bn?"নতুন Service":"New services"}</span><b>${st.new_services_today==null?"—":st.new_services_today}</b></div>
+    <div class="kv"><span>${bn?"আজ Message":"Messages today"}</span><b>${st.messages_today==null?"—":st.messages_today}</b></div></div>
   </div>
   ${st.needs_sql?`<div class="note warn">⚠ ${bn?"মোট Message-এর হিসাব পেতে Supabase SQL Editor-এ 007-admin-stats file-টা একবার Run করুন। বাকি সব হিসাব আসল।":"Run SQL file 007 once for the total message count. All other counts are real."}</div>`:""}`}`;
  } else if(adminTab==="users"){
-  body=`<div class="card">${realOnly(S.freelancers).length?realOnly(S.freelancers).map(f=>`<div class="listrow">${avatarHtml(f.name,f.photo,"width:42px;height:42px;font-size:15px")}
-   <div style="flex:1;min-width:0"><b>${esc(f.name)}</b>${sampleBadge(f)} ${S.suspended[f.id]?statusBadge("Rejected"):""}
-   <div class="small muted">${esc(f.title)} · 🌍 ${esc(f.country)}</div></div>
-   ${S.suspended[f.id]?`<button class="btn green sm" data-act="suspend" data-id="${f.id}" data-on="0">${t("restore")}</button>`
-     :`<button class="btn red sm" data-act="suspend" data-id="${f.id}" data-on="1">${t("suspend")}</button>`}</div>`).join("")
-   :`<div class="empty"><span class="big">👥</span>${bn?"এখনো অন্য freelancer নেই":"No other freelancers yet"}</div>`}</div>`;
+  if(!SB.adminUsers && !SB.adminUsersBusy) setTimeout(()=>sbLoadAdminUsers(),0);
+  const all=SB.adminUsers||[];
+  const onlineN=all.filter(u=>u.last_seen_at&&Date.now()-new Date(u.last_seen_at).getTime()<3*60000).length;
+  const q=adminUserQ.trim().toLowerCase();
+  const list=all.filter(u=>(adminUserRole==="all"||u.role===adminUserRole)
+    &&(!q||String(u.full_name||"").toLowerCase().includes(q)||String(u.title||"").toLowerCase().includes(q)||String(u.company_name||"").toLowerCase().includes(q)));
+  const chip=(v,label)=>`<button class="chip ${adminUserRole===v?"on":""}" data-act="adminUserRole" data-r="${v}" style="${adminUserRole===v?"background:#7657E8;color:#fff;border-color:#7657E8":""}">${label}</button>`;
+  body=`<div class="adminhero"><h2>👥 ${bn?"সব User":"All Users"}</h2>
+   <p>${bn?"কে কে আছে, কার ছবি কী, কে কখন Login করেছে — ছবি বা নামে চাপ দিলে তার Profile-এর ভিতরে ঢুকতে পারবেন।":"Everyone here, their photo and last login — tap a photo or name to open their profile."}</p>
+   <span class="locknote">🔒 ${bn?"এই তালিকা শুধু আপনি (Admin) দেখতে পাবেন":"Only you (Admin) can see this list"}</span>
+   <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+    <span class="badge">👥 ${all.length} ${bn?"জন":"users"}</span>
+    <span class="badge blue">👤 ${all.filter(u=>u.role==="freelancer").length} Freelancer</span>
+    <span class="badge green">💼 ${all.filter(u=>u.role==="client").length} Client</span>
+    <span class="badge">🟢 ${onlineN} Online</span>
+    <button class="btn sm" data-act="adminUsersRefresh">↻ ${bn?"নতুন তালিকা দেখুন":"Refresh list"}</button></div></div>
+  ${SB.adminUsersNeedsSql?`<div class="note warn">⚠ ${bn?"আসল শেষ Login সময় দেখতে Supabase SQL Editor-এ 014-admin-users file-টা একবার Run করুন। এখন ছবি, নাম আর শেষ Online সময় দেখাচ্ছে।":"Run SQL file 014 once for true last-login times. Photo, name and last-online show now."}</div>`:""}
+  <div class="filters" style="margin-top:12px"><form id="adminUserSearchForm" class="searchbar" style="border:1.5px solid var(--line)">
+    <input id="adminUserQ" type="text" placeholder="${bn?"নাম দিয়ে খুঁজুন…":"Search by name…"}" value="${esc(adminUserQ)}">
+    <button class="btn sm" type="submit">🔎 ${t("search")}</button></form>
+   <div class="chips">${chip("all",bn?"সবাই":"All")}${chip("freelancer","👤 Freelancer")}${chip("client","💼 Client")}${chip("admin","👑 Admin")}</div></div>
+  <div class="card" style="margin-top:12px">${!SB.adminUsers?`<div class="empty"><span class="big">👥</span><b>${bn?"User তালিকা লোড হচ্ছে…":"Loading users…"}</b></div>`
+   :list.length?list.map(u=>{const self=SB.user&&u.id===SB.user.id;return `<div class="listrow" style="align-items:flex-start;flex-wrap:wrap">
+    <button data-act="adminUserProfile" data-id="${u.id}" title="${bn?"Profile দেখুন":"View profile"}" style="background:none;border:0;padding:0;cursor:pointer">${avatarHtml(u.full_name,u.avatar_url,"width:56px;height:56px;font-size:19px")}</button>
+    <div style="flex:1;min-width:190px">
+     <button data-act="adminUserProfile" data-id="${u.id}" style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left"><b>${esc(u.full_name||"SkillSphere User")} ›</b></button>
+     ${adminRoleBadge(u.role)}${self?` <span class="badge">${bn?"আপনি নিজে":"You"}</span>`:""}${u.is_suspended?` ${statusBadge("Rejected")}`:""}
+     <div class="small muted">${esc(u.title||u.company_name||"")}${u.country?" · 🌍 "+esc(u.country):""}</div>
+     <div class="small" style="margin-top:3px">${adminPresence(u)}</div>
+     <div class="small muted">🔑 ${bn?"শেষ Login":"Last login"}: <b>${u.last_sign_in_at?adminWhen(u.last_sign_in_at):(SB.adminUsersNeedsSql?(bn?"014 SQL Run করলে আসবে":"Run SQL 014"):"—")}</b>
+      · 📅 ${bn?"যোগ দিয়েছেন":"Joined"}: ${adminWhen(u.created_at)}</div>
+     ${(u.jobs_count!=null||u.services_count!=null)?`<div class="small muted">💼 ${u.jobs_count||0} ${bn?"কাজ post":"jobs"} · 🛍️ ${u.services_count||0} Service · 📝 ${u.proposals_count||0} Proposal · ⭐ ${u.reviews_count||0} review${u.avg_rating?" ("+u.avg_rating+")":""}</div>`:""}
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-left:auto">
+     <button class="btn sm" data-act="adminUserProfile" data-id="${u.id}">👤 ${bn?"Profile দেখুন":"View profile"}</button>
+     ${!self&&u.role!=="admin"?(u.is_suspended
+       ?`<button class="btn green sm" data-act="suspend" data-id="${u.id}" data-on="0">${t("restore")}</button>`
+       :`<button class="btn red sm" data-act="suspend" data-id="${u.id}" data-on="1">${t("suspend")}</button>`):""}
+    </div></div>`;}).join("")
+   :`<div class="empty"><span class="big">👥</span>${bn?"এই খোঁজে কোনো user নেই":"No users match"}</div>`}</div>`;
  } else if(adminTab==="jobs"){
   body=`<div class="card">${realOnly(S.jobs).length?realOnly(S.jobs).map(j=>`<div class="listrow"><div style="flex:1;min-width:0">
    <b>${esc(j.title)}</b>${sampleBadge(j)} ${statusBadge(jobStatus(j))}
@@ -3015,19 +3149,32 @@ document.addEventListener("click",async e=>{
  else if(act==="dashTab"){ dashTab=el.dataset.tab; render(); }
  else if(act==="adminRefresh"){ if(!isAdmin())return; sbLoadAdminStats(true); toast(S.lang==="bn"?"হিসাব আনা হচ্ছে…":"Loading stats…","good"); }
  else if(act==="adminTab"){ if(!isAdmin()){toast(S.lang==="bn"?"অনুমতি নেই — শুধু Admin":"Admin only","bad");return;} adminTab=el.dataset.tab; render(); }
+ else if(act==="adminUserProfile"){ if(!isAdmin()){toast(S.lang==="bn"?"অনুমতি নেই — শুধু Admin":"Admin only","bad");return;} go("adminUser",{id}); }
+ else if(act==="adminBackUsers"){ if(!isAdmin())return; adminTab="users"; go("dashboard"); }
+ else if(act==="adminUsersRefresh"){ if(!isAdmin())return; sbLoadAdminUsers(true); toast(S.lang==="bn"?"User তালিকা আনা হচ্ছে…":"Loading users…","good"); }
+ else if(act==="adminUserRole"){ if(!isAdmin())return; adminUserRole=el.dataset.r||"all"; render(); }
+ else if(act==="adminMsgUser"){ if(!isAdmin())return; const u=adminUserById(id); if(!u)return;
+   if(SB.user&&u.id===SB.user.id){ toast(S.lang==="bn"?"এটা আপনার নিজের Profile":"This is your own profile","bad"); return; }
+   if(SB.on&&sbUuid(u.id)){ sbStartConversation(u.id,u.full_name||"SkillSphere User",""); return; }
+   toast(S.lang==="bn"?"আসল user হলে Message যাবে":"Messages go to real users","bad"); }
  else if(act==="authMode"){ go("auth",{mode:el.dataset.mode}); }
  else if(act==="togglePw"){ const i=document.getElementById("pwInput"); if(i){ i.type=i.type==="password"?"text":"password"; el.textContent=i.type==="password"?(S.lang==="bn"?"দেখুন":"Show"):(S.lang==="bn"?"লুকান":"Hide"); } }
  else if(act==="regRole"){ S.role=el.dataset.r==="client"?"client":"freelancer"; save(); render(); }
- else if(act==="logout"){ sbLogout(); SB.user=null; SB.profile=null; SB.adminStats=null; SB.notifs=[]; SB.convs=[]; SB.unread=0; SB.chatId=""; SB.chatMsgs=[]; S.loggedIn=false; if(S.role==="admin")S.role="freelancer"; save(); toast(t("logout"),"good"); go("home"); }
+ else if(act==="logout"){ sbLogout(); SB.user=null; SB.profile=null; SB.adminStats=null; SB.adminUsers=null; SB.notifs=[]; SB.convs=[]; SB.unread=0; SB.chatId=""; SB.chatMsgs=[]; S.loggedIn=false; if(S.role==="admin")S.role="freelancer"; save(); toast(t("logout"),"good"); go("home"); }
  else if(act==="editJob"){ go("postjob",{editId:id}); }
  else if(act==="editGig"){ const g=(S.gigs||[]).find(x=>x.id===id); if(!canDelGig(g)){toast(S.lang==="bn"?"অনুমতি নেই — শুধু নিজের Service":"Own service only","bad");return;} go("creategig",{editId:id}); }
  else if(act==="jobStatus"){ S.jobStatus[id]=el.dataset.st; save(); render(); toast(t("savedOk"),"good"); }
  else if(act==="adminJob"){ if(!isAdmin()){toast(S.lang==="bn"?"অনুমতি নেই — শুধু Admin":"Admin only","bad");return;} S.jobStatus[id]=el.dataset.st;
    const j=S.jobs.find(x=>x.id===id); audit("Job "+el.dataset.st, j?j.title:id); save(); render(); toast(t("savedOk"),"good"); }
  else if(act==="suspend"){ if(!isAdmin()){toast(S.lang==="bn"?"অনুমতি নেই — শুধু Admin":"Admin only","bad");return;} const on=el.dataset.on==="1";
+   const u=adminUserById(id);
+   if(u&&(u.role==="admin"||(SB.user&&u.id===SB.user.id))){ toast(S.lang==="bn"?"Admin-কে suspend করা যাবে না":"Admin cannot be suspended","bad"); return; }
+   if(SB.on&&sbUuid(id)){ const r=await SB.client.from("profiles").update({is_suspended:on}).eq("id",id);
+     if(r.error){ toast(sbErr(r.error),"bad"); return; } }
    if(on)S.suspended[id]=1; else delete S.suspended[id];
-   const f=S.freelancers.find(x=>x.id===id); audit(on?"Suspend user":"Restore user", f?f.name:id);
-   save(); render(); toast(t("savedOk"),"good"); }
+   if(u)u.is_suspended=on;
+   const f=S.freelancers.find(x=>x.id===id); audit(on?"Suspend user":"Restore user", (u&&u.full_name)||(f?f.name:id));
+   save(); render(); toast(on?(S.lang==="bn"?"User suspend হয়েছে ✓":"User suspended ✓"):(S.lang==="bn"?"User আবার চালু হয়েছে ✓":"User restored ✓"),"good"); }
  else if(act==="reportDone"){ if(!isAdmin()){toast(S.lang==="bn"?"অনুমতি নেই — শুধু Admin":"Admin only","bad");return;} const r=S.reports.find(x=>x.id===id);
    if(SB.on&&SB.user&&sbUuid(id)){ const u=await SB.client.from("reports").update({status:"Resolved"}).eq("id",id);
      if(u.error){ toast(sbErr(u.error),"bad"); return; } }
@@ -3184,6 +3331,7 @@ async function handleSubmitForm(f,e){
  else if(f.id==="reviewForm"){ closeSheet(); toast(S.lang==="bn"?"নমুনা project-এ review হয় না — আসল শেষ হওয়া কাজে review যাবে":"Sample projects cannot be reviewed — reviews go to real completed work","bad"); }
  else if(f.id==="jobSearchForm"){ jobFilter.q=document.getElementById("jobQ").value; render(); }
  else if(f.id==="freeSearchForm"){ freeFilter.q=document.getElementById("freeQ").value; render(); }
+ else if(f.id==="adminUserSearchForm"){ if(!isAdmin())return; adminUserQ=document.getElementById("adminUserQ").value; render(); }
  else if(f.id==="proposalForm"){
    const jobId=f.dataset.job;
    if(myProposals().some(p=>p.jobId===jobId&&p.status!=="Withdrawn")){ closeSheet(); toast(t("dupProposal"),"bad"); return; }
@@ -3327,6 +3475,7 @@ function render(){
  else if(v==="freelancers")html=vFreelancers();
  else if(v==="freelancer")html=vPersonProfile();
  else if(v==="person")html=vPersonProfile();
+ else if(v==="adminUser")html=vAdminUserProfile();
  else if(v==="categories")html=vCategories();
  else if(v==="postjob")html=vPostJob();
  else if(v==="auth")html=vAuth();
@@ -3338,16 +3487,16 @@ function render(){
  else html=vPage();
  document.getElementById("app").innerHTML=html;
 }
-(function(){const h=(location.hash||"").replace("#","");const m={"services":"services","creategig":"creategig","jobs":"jobs","freelancers":"freelancers","categories":"categories","postjob":"postjob","dashboard":"dashboard","account":"account","messages":"messages","notifications":"notifications","auth-login":"auth","auth-register":"auth","auth-forgot":"auth","auth-recovery":"auth","about":"about","help":"help","faq":"faq"};if(m[h]){view={name:m[h]};if(h==="auth-register")view.mode="register";if(h==="auth-login")view.mode="login";if(h==="auth-forgot")view.mode="forgot";if(h==="auth-recovery")view.mode="recovery";}})();
+(function(){const h=(location.hash||"").replace("#","");const m={"services":"services","creategig":"creategig","jobs":"jobs","freelancers":"freelancers","categories":"categories","postjob":"postjob","dashboard":"dashboard","account":"account","messages":"messages","notifications":"notifications","auth-login":"auth","auth-register":"auth","about":"about","help":"help","faq":"faq"};if(m[h]){view={name:m[h]};if(h==="auth-register")view.mode="register";if(h==="auth-login")view.mode="login";}})();
 sbInit();
 render();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(swReloaded||sessionStorage.getItem("ss-sw-v18"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v18","1");location.reload();
+   if(swReloaded||sessionStorage.getItem("ss-sw-v5"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v5","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=18",{updateViaCache:"none"})
+ navigator.serviceWorker.register("sw.js?v=15",{updateViaCache:"none"})
    .then(r=>r.update()).catch(()=>{});
 }
 </script>

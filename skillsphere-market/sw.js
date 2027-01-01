@@ -1,5 +1,5 @@
-/* SkillSphere Marketplace — service worker v18 (strong cache bust, network-first) */
-const CACHE = "skillsphere-market-v18";
+/* SkillSphere Marketplace — service worker v19 (strong cache bust, network-first) */
+const CACHE = "skillsphere-market-v19";
 const FILES = ["./?v=18", "./index.html?v=18", "./manifest.webmanifest?v=18", "./icon.svg?v=18"];
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
