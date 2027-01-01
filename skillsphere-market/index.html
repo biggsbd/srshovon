@@ -477,7 +477,7 @@ nav.bottom button .bi{font-size:22px}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=10"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=11"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -1625,9 +1625,10 @@ function vAuth(){
  <div class="seg">${segBtn("login",t("login"))}${segBtn("register",t("register"))}${segBtn("forgot",t("forgot"))}</div>
  <form id="authForm" class="card" style="margin-top:14px">
   ${mode==="register"?`<label class="fl">${t("name")} *</label><input name="name" type="text" value="${esc(S.me.name)}" required>
-   <label class="fl">${t("iAm")}</label><div class="seg" id="regRole">
-    <button type="button" class="${S.role!=="client"?"on":""}" data-act="regRole" data-r="freelancer">👤 ${t("freelancer")}</button>
-    <button type="button" class="${S.role==="client"?"on":""}" data-act="regRole" data-r="client">💼 ${t("client")}</button></div>`:""}
+   <label class="fl">${t("iAm")} *</label><div class="seg" id="regRole" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <button type="button" class="${S.role!=="client"?"on":""}" data-act="regRole" data-r="freelancer" style="padding:14px 10px;text-align:left;line-height:1.35">👤 <b>${t("freelancer")}</b><br><small>${S.lang==="bn"?"আমি কাজ খুঁজবো / Service বিক্রি করবো":"I will find work / sell services"}</small></button>
+    <button type="button" class="${S.role==="client"?"on":""}" data-act="regRole" data-r="client" style="padding:14px 10px;text-align:left;line-height:1.35">💼 <b>${t("client")}</b><br><small>${S.lang==="bn"?"আমি কাজ দেবো / freelancer ভাড়া করবো":"I will post jobs / hire freelancers"}</small></button></div>
+   <p class="hint">${S.lang==="bn"?"একটা বেছে নিন — Freelancer account-এ শুধু freelancer option, Client account-এ শুধু client option থাকবে।":"Choose one — Freelancer accounts get freelancer options only, Client accounts get client options only."}</p>`:""}
   <label class="fl">${t("email")} *</label><input name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(S.me.email)}" required>
   <div class="err" id="emailErr">${t("validEmail")}</div>
   ${mode!=="forgot"?`<label class="fl">${t("password")} *</label><div style="display:flex;gap:8px"><input id="pwInput" name="password" type="password" minlength="6" autocomplete="${mode==="register"?"new-password":"current-password"}" style="flex:1" required><button type="button" class="btn ghost sm" data-act="togglePw">${S.lang==="bn"?"দেখুন":"Show"}</button></div>
@@ -1655,10 +1656,13 @@ function vAccount(){
   <h2 style="margin:0 0 4px">Account</h2>
   <div class="accthead"><div class="avatar">${S.me.photo?`<img src="${S.me.photo}" alt="">`:initials(S.me.name||"S")}</div>
    <div><h2>${esc(S.me.name||"")}</h2><div class="acctuser">@${esc(acctUsername())}</div>
-   <div style="margin-top:6px"><span class="badge">${roleLabel}</span> <span class="badge green">${bn?"Free Membership":"Free Membership"}</span></div></div></div>
+   <div style="margin-top:6px"><span class="badge">${roleLabel}</span> ${role==="client"?`<span class="badge green">${bn?"Free Client Account":"Free Client Account"}</span>`:`<span class="badge green">Free Membership</span>`}</div></div></div>
   <div class="acctlist">
    ${row("👤",bn?"View profile":"View profile","acctProfile")}
-   ${row("🛡️","Membership","acctMembership")}
+   ${role==="freelancer"||role==="admin"?row("🛡️","Membership","acctMembership"):""}
+   ${role==="freelancer"?`<button class="acctrow" data-act="go" data-v="creategig"><span class="ai">🛍️</span><span class="grow">${bn?"আমার Service বিক্রি করুন":"Sell my Service"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="jobs"><span class="ai">💼</span><span class="grow">${bn?"কাজ খুঁজুন":"Find work"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="dashboard"><span class="ai">📝</span><span class="grow">${bn?"আমার Proposal ও Dashboard":"My proposals & dashboard"}</span><span class="chev">›</span></button>`:""}
+   ${role==="client"?`<button class="acctrow" data-act="go" data-v="postjob"><span class="ai">📣</span><span class="grow">${bn?"কাজ post করুন":"Post a job"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="dashboard"><span class="ai">📋</span><span class="grow">${bn?"আমার কাজ ও Proposal":"My jobs & proposals"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="freelancers"><span class="ai">👥</span><span class="grow">${bn?"Freelancer খুঁজুন":"Find freelancers"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="services"><span class="ai">🛍️</span><span class="grow">${bn?"Service কিনুন":"Buy a Service"}</span><span class="chev">›</span></button>`:""}
+   ${role==="admin"?`<button class="acctrow" data-act="go" data-v="dashboard"><span class="ai">👑</span><span class="grow">Admin Dashboard</span><span class="chev">›</span></button>`:""}
    ${row("⚙️",bn?"Settings":"Settings","settings")}
    <div class="acctrow"><span class="ai">🎨</span><span class="grow">Theme: ${themeMode==="dark"?"Dark":themeMode==="light"?"Light":"System"}</span>
     <select id="acctTheme" aria-label="Theme"><option value="light" ${themeMode==="light"?"selected":""}>Light</option><option value="dark" ${themeMode==="dark"?"selected":""}>Dark</option><option value="system" ${themeMode==="system"?"selected":""}>System</option></select></div>
@@ -1666,10 +1670,10 @@ function vAccount(){
   <div class="acctsec"></div>
   <div class="acctlist">
    <div class="acctrow"><span class="ai">💲</span><span class="grow">Balance<div class="acctnote">${bn?"Payment এখনো চালু হয়নি":"Payments not live yet"}</div></span><span class="acctbal">$0.00 USD</span></div>
-   ${drow("💳",bn?"Add funds":"Add funds")}
-   ${drow("🏧",bn?"Withdraw funds":"Withdraw funds")}
+   ${role==="client"||role==="admin"?drow("💳",bn?"Add funds":"Add funds"):""}
+   ${role==="freelancer"||role==="admin"?drow("🏧",bn?"Withdraw funds":"Withdraw funds"):""}
    ${drow("🏛️",bn?"Transaction history":"Transaction history")}
-   ${drow("🔁",bn?"Payment sharing":"Payment sharing")}
+   ${role==="client"||role==="admin"?drow("🔁",bn?"Payment sharing":"Payment sharing"):""}
   </div>
   <div class="acctsec"></div>
   <div class="acctlist">
@@ -2496,7 +2500,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
    if(swReloaded||sessionStorage.getItem("ss-sw-v5"))return;
    swReloaded=true;sessionStorage.setItem("ss-sw-v5","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=10",{updateViaCache:"none"})
+ navigator.serviceWorker.register("sw.js?v=11",{updateViaCache:"none"})
    .then(r=>r.update()).catch(()=>{});
 }
 </script>
