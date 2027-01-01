@@ -1,5 +1,5 @@
-/* SkillSphere Marketplace — service worker v27 (network-first, own cache only) */
-const CACHE = "skillsphere-market-v27";
+/* SkillSphere Marketplace — service worker v28 (network-first, own cache only) */
+const CACHE = "skillsphere-market-v28";
 const PREFIX = "skillsphere-market-";
 const FILES = ["./?v=27", "./index.html?v=27", "./manifest.webmanifest?v=27", "./icon.svg?v=27", "./supabase.js?v=27"];
 self.addEventListener("install", e => {
