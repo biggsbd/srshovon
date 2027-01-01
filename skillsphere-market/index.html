@@ -101,7 +101,7 @@ html[data-theme="dark"] .badge.sample{background:#4A380F;color:#F5D48A}
 .chip{background:var(--chip);border:0;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--text)}
 .chip.on{background:var(--purple);color:#fff}
 .avatar{width:52px;height:52px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:contain;background:var(--navy)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .frow{display:flex;gap:12px;align-items:flex-start}
 .frow .grow{flex:1;min-width:0}
 .muted{color:var(--muted)} .small{font-size:12.5px}
@@ -477,7 +477,7 @@ nav.bottom button .bi{font-size:22px}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=11"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=12"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -501,6 +501,12 @@ function isAdmin(){ return !!(SB.on && SB.user && SB.profile && SB.profile.role=
 function effRole(){ if(isAdmin()) return "admin";
   if(SB.profile && (SB.profile.role==="client"||SB.profile.role==="freelancer")) return SB.profile.role;
   return S.role==="client" ? "client" : "freelancer"; }
+function isLogged(){ return !!(S.loggedIn||SB.user); }
+/* Client (or guest, prompted to login as client) may Order/Hire a freelancer.
+   A logged-in freelancer may not order/hire another freelancer's service. */
+function canHire(){ return !isLogged() || effRole()==="client" || effRole()==="admin"; }
+/* Freelancer (or guest) may send a proposal; a logged-in client may not. */
+function canPropose(){ return !isLogged() || effRole()==="freelancer" || effRole()==="admin"; }
 
 /* ===== Admin Stats: ONLY server role=admin (Shovon). Counts only, no message content. ===== */
 async function sbLoadAdminStats(force){
@@ -577,6 +583,7 @@ function validGig(title,desc,price,days){ const bn=S.lang==="bn";
   if(!(Number(days)>=1&&Number(days)<=90)) return bn?"Delivery ১ থেকে ৯০ দিনের মধ্যে দিন":"Delivery must be 1 to 90 days";
   return ""; }
 function sbInit(){
+  if ((location.hash||"").includes("preview-")) return; /* PREVIEW ONLY */
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !window.supabase) return; // local preview mode
   try { SB.client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }
   catch(e){ return; }
@@ -607,7 +614,7 @@ async function sbLoadMe(){
   S.me.country = data.country || S.me.country;
   S.me.bio = data.bio || S.me.bio;
   S.me.email = SB.user.email || S.me.email;
-  if (data.avatar_url) S.me.photo = data.avatar_url;
+  S.me.photo = data.avatar_url || "";
   if (data.banner_url) S.me.banner = data.banner_url;
   if (data.role === "freelancer") {
     const r = await SB.client.from("freelancer_profiles").select("*").eq("user_id", SB.user.id).single();
@@ -625,7 +632,7 @@ function sbMapJob(j, names){
     skills:j.required_skills || [], exp:j.experience_level, budget:Number(j.budget),
     currency:j.currency, type:j.payment_type, duration:j.duration || "",
     deadline:j.deadline || "", need:j.freelancers_needed, status:j.status,
-    by:(names && names[j.client_id]) || "SkillSphere Client", clientId:j.client_id,
+    by:(names && names[j.client_id] && names[j.client_id].full_name) || "SkillSphere Client", byPhoto:(names && names[j.client_id] && names[j.client_id].avatar_url) || "", clientId:j.client_id,
     country:j.country || "", at:new Date(j.created_at).getTime() };
 }
 async function sbLoadData(){
@@ -645,8 +652,8 @@ async function sbLoadData(){
     const ids = [...new Set(rows.map(function(j){ return j.client_id; }))];
     let names = {};
     if (ids.length) {
-      const pr = await SB.client.from("profiles").select("id,full_name").in("id", ids);
-      (pr.data || []).forEach(function(p){ names[p.id] = p.full_name; });
+      const pr = await SB.client.from("profiles").select("id,full_name,avatar_url").in("id", ids);
+      (pr.data || []).forEach(function(p){ names[p.id] = p; });
     }
     S.jobs = rows.map(function(j){ return sbMapJob(j, names); });
     S.jobStatus = {};
@@ -662,7 +669,7 @@ async function sbLoadData(){
       .filter(function(p){ return !SB.user || p.id !== SB.user.id; })
       .map(function(p){
         const fp = fps[p.id] || {};
-        return { id:p.id, remote:1, name:p.full_name || "Freelancer",
+        return { id:p.id, remote:1, name:p.full_name || "Freelancer", photo:p.avatar_url || "",
           title:fp.title || "", country:p.country || "", bio:p.bio || "",
           skills:[], cat:"digital", completion:50, portfolio:[] };
       });
@@ -683,13 +690,13 @@ async function sbLoadData(){
       if(!gr.error && gr.data){
         const sids=[...new Set(gr.data.map(function(x){return x.seller_id;}))];
         let snames={};
-        if(sids.length){ const sp=await SB.client.from("profiles").select("id,full_name,country").in("id",sids);
+        if(sids.length){ const sp=await SB.client.from("profiles").select("id,full_name,country,avatar_url").in("id",sids);
           (sp.data||[]).forEach(function(x){snames[x.id]=x;}); }
         const remote=gr.data.map(function(x){return {id:x.id,remote:1,
           mine:SB.user&&x.seller_id===SB.user.id?1:0,title:x.title,cat:x.category_id,
           desc:x.description,price:Number(x.price),currency:x.currency||"BDT",
           deliveryDays:x.delivery_days,seller:(snames[x.seller_id]||{}).full_name||"SkillSphere Seller",
-          sellerId:x.seller_id,country:(snames[x.seller_id]||{}).country||"",
+          sellerId:x.seller_id,sellerPhoto:(snames[x.seller_id]||{}).avatar_url||"",country:(snames[x.seller_id]||{}).country||"",
           at:new Date(x.created_at).getTime()};});
         const mineLocal=(S.gigs||[]).filter(function(x){return x.mine&&!x.remote;});
         S.gigs=remote.concat(mineLocal);
@@ -725,8 +732,8 @@ async function sbLoadConversations(){
     const otherIds = [...new Set(Object.values(otherByConv))];
     let names = {};
     if (otherIds.length) {
-      const pr = await SB.client.from("profiles").select("id,full_name").in("id", otherIds);
-      (pr.data || []).forEach(function(x){ names[x.id] = x.full_name; });
+      const pr = await SB.client.from("profiles").select("id,full_name,avatar_url").in("id", otherIds);
+      (pr.data || []).forEach(function(x){ names[x.id] = x; });
     }
     const msgs = await SB.client.from("messages")
       .select("id,conversation_id,sender_id,body,created_at")
@@ -743,7 +750,7 @@ async function sbLoadConversations(){
     SB.convs = ids.map(function(id){
       const last = lastByConv[id];
       return { id:id, remote:1, otherId:otherByConv[id] || "",
-        with:names[otherByConv[id]] || "SkillSphere User",
+        with:(names[otherByConv[id]]||{}).full_name || "SkillSphere User", photo:(names[otherByConv[id]]||{}).avatar_url || "",
         lastText:last ? last.body : "", lastAt:last ? new Date(last.created_at).getTime() : 0,
         unread:unreadByConv[id] || 0 };
     }).sort(function(a,b){ return b.lastAt - a.lastAt; });
@@ -1207,7 +1214,13 @@ function catIcon(id){ const c=CATS.find(x=>x.id===id); return c?c.icon:"💼"; }
 function money(j){ return (j.currency==="BDT"?"৳":j.currency+" ")+Number(j.budget).toLocaleString("en-IN")+(j.type==="hourly"?"/hr":""); }
 function fmtDate(ts){ const d=new Date(ts); const f=(S.settings&&S.settings.dateFormat)||"dmy"; if(f==="iso")return d.toISOString().slice(0,10); return d.toLocaleDateString(S.lang==="bn"?"bn-BD":(f==="mdy"?"en-US":"en-GB"),{day:"numeric",month:"short",year:"numeric",timeZone:(S.settings&&S.settings.timezone)||undefined}); }
 function fmtTime(ts){ return new Date(ts).toLocaleString(S.lang==="bn"?"bn-BD":"en-GB",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}); }
-function initials(n){ return n.replace(/^Sample — /,"").split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase(); }
+function initials(n){ return String(n||"S").replace(/^Sample — /,"").split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"S"; }
+function avatarHtml(name,photo,style){ return `<span class="avatar"${style?` style="${style}"`:""}>${photo?`<img src="${esc(photo)}" alt="">`:esc(initials(name||"S"))}</span>`; }
+function myAvatar(style){ return avatarHtml(S.me.name||"S",S.me.photo,style); }
+async function syncPhoto(){ if(!SB.on||!SB.user) return;
+  try{ const v=(S.me.photo&&S.me.photo.length<500000)?S.me.photo:null;
+    await SB.client.from("profiles").update({avatar_url:v}).eq("id",SB.user.id);
+    if(SB.profile) SB.profile.avatar_url=v; sbLoadData(); }catch(e){} }
 function toast(msg,kind){ const el=document.getElementById("toast"); el.textContent=msg; el.className="show "+(kind||"");
   clearTimeout(el._t); el._t=setTimeout(()=>{el.className="";},2600); }
 function logoSVG(){ return `<svg viewBox="20 20 160 160" aria-hidden="true"><defs><linearGradient id="lg5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3987FF"/><stop offset="1" stop-color="#7657E8"/></linearGradient></defs><polygon points="100,28 162,64 162,136 100,172 38,136 38,64" fill="#142B55"/><polygon points="100,40 152,70 152,130 100,160 48,130 48,70" fill="none" stroke="url(#lg5)" stroke-width="5"/><text x="100" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="78" font-weight="700" fill="#fff">S</text></svg>`; }
@@ -1237,7 +1250,7 @@ function renderChrome(){
   <button class="logo" data-act="go" data-v="home">${logoSVG()}<span>SkillSphere<small>Your Skills. Your Global Future.</small></span></button>
   <nav class="main">${navBtn("services",S.lang==="bn"?"Service":"Services")}${navBtn("jobs",t("findJobs"))}${navBtn("freelancers",t("findTalent"))}${navBtn("messages","💬 "+t("messages")+(SB.unread?" ("+SB.unread+")":""))}${isAdmin()?navBtn("dashboard","👑 Admin"):""}<button data-act="go" data-v="account" class="${view.name==="account"?"on":""}">👤 ${S.lang==="bn"?"Account":"Account"}</button></nav>
   <div class="topright">${S.loggedIn?`<button class="iconbtn" data-act="go" data-v="notifications" aria-label="Notification">🔔${unreadCount()?`<span class="dot">${unreadCount()}</span>`:""}</button>`:""}
-   ${S.loggedIn?`<button class="userchip" data-act="go" data-v="account"><span class="avatar">${initials(S.me.name||"S")}</span><span>${esc(S.me.name||"")}</span></button><button class="btn ghost sm" data-act="logout">${t("logout")}</button>`
+   ${S.loggedIn?`<button class="userchip" data-act="go" data-v="account">${myAvatar()}<span>${esc(S.me.name||"")}</span></button><button class="btn ghost sm" data-act="logout">${t("logout")}</button>`
               :`<button class="btn ghost sm" data-act="go" data-v="auth" data-mode="login">${t("login")}</button><button class="btn sm" data-act="go" data-v="auth" data-mode="register">${t("register")}</button>`}
   </div>`;
  const bn=(v,icon,label)=>`<button data-act="go" data-v="${v}" class="${(view.name===v&&!(v==="dashboard"&&setActive))||(v==="messages"&&view.name==="chat")?"on":""}"><span class="bi">${icon}</span>${label}${v==="messages"&&SB.unread?`<span class="dot">${SB.unread}</span>`:""}${v==="notifications"&&unreadCount()?`<span class="dot">${unreadCount()}</span>`:""}</button>`;
@@ -1261,7 +1274,7 @@ function jobCard(j){ const st=jobStatus(j);
   <h3>${esc(j.title)}</h3><p>${esc(j.desc)}</p>
   <div class="chips">${(j.skills||[]).map(s=>`<button class="chip" data-act="skillJobs" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
   <div class="meta"><span>💰 <b>${money(j)}</b></span><span>📈 ${t(j.exp)||esc(j.exp)}</span><span>📅 ${esc(j.deadline||"")}</span>
-   <span>👤 ${esc(j.by)}</span><span>📝 ${proposalsFor(j.id).length} ${t("proposals")}</span></div>
+   <span style="display:inline-flex;align-items:center;gap:6px">${avatarHtml(j.by,j.byPhoto||(j.mine?S.me.photo:""),"width:24px;height:24px;font-size:10px")} ${esc(j.by)}</span><span>📝 ${proposalsFor(j.id).length} ${t("proposals")}</span></div>
   <div style="display:flex;gap:8px;margin-top:13px">
    <button class="btn sm" data-act="jobDetail" data-id="${j.id}">${t("jobDetail")}</button>
    <button class="btn ghost sm" data-act="saveJob" data-id="${j.id}">${S.savedJobs.includes(j.id)?"🔖 "+t("saved"):"🔖 "+t("save")}</button>
@@ -1269,7 +1282,7 @@ function jobCard(j){ const st=jobStatus(j);
 }
 function freeCard(f){
  return `<div class="card"><div class="frow">
-  <div class="avatar">${initials(f.name)}</div>
+  ${avatarHtml(f.name,f.photo)}
   <div class="grow"><b>${esc(f.name)}</b>${sampleBadge(f)}<div class="muted small">${esc(f.title)} · 🌍 ${esc(f.country)}</div>
    <div class="small" style="margin-top:4px">${esc(f.bio)}</div>
    <div class="chips">${(f.skills||[]).map(s=>`<button class="chip" data-act="skillFree" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
@@ -1317,7 +1330,7 @@ function vHome(){
   </div>
   <div class="glassWrap">
    ${fg?`<button class="glassCard" data-act="gigDetail" data-id="${fg.id}"><div style="display:flex;gap:13px;align-items:center">
-     <span class="avatar">${initials(fg.seller||"S")}</span>
+     ${avatarHtml(fg.seller,fg.sellerPhoto||(fg.mine?S.me.photo:""))}
      <span style="flex:1;min-width:0"><h3>${esc(fg.title)}</h3><small>${esc(fg.seller)} · ${esc(catName(fg.cat))}</small></span>
      <span style="text-align:right"><small>${bn?"দাম শুরু":"From"}</small><br><b style="font-size:20px">${gigPrice(fg)}</b></span></div>
      <div class="gtags"><span class="gtag">⏱ ${fg.deliveryDays} ${bn?"দিনে delivery":"days delivery"}</span><span class="gtag">⭐ ${t("noReviews")}</span></div></button>`
@@ -1325,7 +1338,7 @@ function vHome(){
      <small>${bn?"আপনি যা পারেন, সেটাই service হিসেবে সাজিয়ে রাখুন।":"Offer what you can do as a service."}</small>
      <div class="gtags"><span class="gtag">＋ ${bn?"Service বিক্রি করুন":"Sell a Service"}</span></div></button>`}
    ${fj?`<button class="glassCard" data-act="jobDetail" data-id="${fj.id}"><div style="display:flex;gap:13px;align-items:center">
-     <span class="avatar">💼</span>
+     ${avatarHtml(fj.by,fj.byPhoto||(fj.mine?S.me.photo:""))}
      <span style="flex:1;min-width:0"><h3>${esc(fj.title)}</h3><small>${esc(fj.by)} · ${esc(catName(fj.cat))}</small></span>
      <span style="text-align:right"><small>Budget</small><br><b style="font-size:20px">${money(fj)}</b></span></div>
      <div class="gtags"><span class="gtag">● Open</span><span class="gtag">📝 ${proposalsFor(fj.id).length} proposal</span></div></button>`
@@ -1372,7 +1385,7 @@ function gigCard(g){ const bn=S.lang==="bn";
  return `<div class="card gigcard">
   <div class="gigcover"><span class="gi">${catIcon(g.cat)}</span><b>${esc(catName(g.cat))}</b></div>
   <div class="gigbody">
-   <div class="seller"><span class="avatar">${initials(g.seller||"S")}</span>
+   <div class="seller">${avatarHtml(g.seller,g.sellerPhoto||(g.mine?S.me.photo:""))}
     <span><b>${esc(g.seller)}</b>${sampleBadge(g)}${g.localOnly?` <span class="badge sample">${S.lang==="bn"?"এই ফোনে":"On this phone"}</span>`:""}<div class="muted small">🌍 ${esc(g.country||"")}</div></span></div>
    <h3>${esc(g.title)}</h3>
    <div class="meta"><span>⏱ ${g.deliveryDays} ${bn?"দিনে delivery":"days delivery"}</span><span>⭐ ${t("noReviews")}</span></div>
@@ -1420,13 +1433,16 @@ function vGigDetail(){ const bn=S.lang==="bn";
     <div class="kv"><span>${t("reviews")}</span><b>☆☆☆☆☆ ${t("noReviews")}</b></div>
    </div>
    <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
-    ${canDelGig(g)?`<span class="badge" style="padding:10px 14px">👑 ${bn?"এটা আপনার নিজের Service":"Your service"}</span><button class="btn ghost sm" data-act="editGig" data-id="${g.id}">✏️ ${bn?"Edit করুন":"Edit"}</button>${delBtn("delGig",g.id)}`:ordered?`<span class="badge green" style="padding:12px 16px">✓ ${bn?"Order-এর জন্য message পাঠানো হয়েছে":"Order message sent"}</span>`
-      :`<button class="btn" data-act="orderGig" data-id="${g.id}">🛒 ${bn?"Order করুন":"Order"}</button>`}
-    ${canDelGig(g)?"":`<button class="btn ghost" data-act="contactSeller" data-id="${g.id}">💬 ${bn?"Seller-কে message":"Message seller"}</button>`}
+    ${canDelGig(g)?`<span class="badge" style="padding:10px 14px">👑 ${bn?"এটা আপনার নিজের Service":"Your service"}</span><button class="btn ghost sm" data-act="editGig" data-id="${g.id}">✏️ ${bn?"Edit করুন":"Edit"}</button>${delBtn("delGig",g.id)}`
+      :canHire()?(ordered?`<span class="badge green" style="padding:12px 16px">✓ ${bn?"Order-এর জন্য message পাঠানো হয়েছে":"Order message sent"}</span>`
+        :`<button class="btn" data-act="orderGig" data-id="${g.id}">🛒 ${bn?"Order করুন":"Order"}</button>`)
+        +`<button class="btn" style="background:linear-gradient(135deg,#16A34A,#3987FF)" data-act="hireGig" data-id="${g.id}">🤝 ${bn?"Hire করুন — কাজে নিন":"Hire freelancer"}</button>`
+        +`<button class="btn ghost" data-act="contactSeller" data-id="${g.id}">💬 ${bn?"Freelancer-কে Message":"Message freelancer"}</button>`
+      :`<span class="badge" style="padding:10px 14px">ℹ️ ${bn?"Order / Hire শুধু Client account থেকে":"Order / Hire is for Client accounts"}</span><button class="btn ghost" data-act="contactSeller" data-id="${g.id}">💬 ${bn?"Freelancer-কে Message":"Message freelancer"}</button>`}
    </div>
    <div class="note warn">🛡️ ${bn?"আগে টাকা পাঠাবেন না। Payment system চালু হলে নিরাপদে টাকা যাবে।":"Never pay in advance. Safe payments come later."}</div>
   </div></div>
- <div class="card" style="margin-top:14px"><div class="seller"><span class="avatar" style="width:52px;height:52px;font-size:19px">${initials(g.seller||"S")}</span>
+ <div class="card" style="margin-top:14px"><div class="seller">${avatarHtml(g.seller,g.sellerPhoto||(g.mine?S.me.photo:""),"width:52px;height:52px;font-size:19px")}
   <span><b style="font-size:17px">${esc(g.seller)}</b>${sampleBadge(g)}<div class="muted small">🌍 ${esc(g.country||"")} · ${esc(catName(g.cat))}</div></span></div>
   ${g.sellerId&&S.freelancers.some(f=>f.id===g.sellerId)?`<button class="btn ghost sm" style="margin-top:12px" data-act="freeDetail" data-id="${g.sellerId}">${t("viewProfile")} →</button>`:""}
  </div>
@@ -1507,20 +1523,21 @@ function vJobDetail(){
   </div>
   <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
    ${ownJob?`<span class="badge" style="padding:10px 14px">👑 ${S.lang==="bn"?"এটা আপনার নিজের কাজ":"This is your own job"}</span>`
+     :!canPropose()?`<span class="badge" style="padding:10px 14px">ℹ️ ${S.lang==="bn"?"Proposal শুধু Freelancer account থেকে":"Proposals are for Freelancer accounts"}</span>`
      :st==="Open"?(mine?`<span class="badge green" style="padding:10px 14px">✓ ${t("dupProposal")}</span>`
-     :`<button class="btn" data-act="proposalForm" data-id="${j.id}">📝 ${t("apply")}</button>`):`<span class="badge red" style="padding:10px 14px">${t("closed")}</span>`}
+     :`<button class="btn" data-act="proposalForm" data-id="${j.id}">📝 ${S.lang==="bn"?"Proposal পাঠান — কাজটা নিন":t("apply")}</button>`):`<span class="badge red" style="padding:10px 14px">${t("closed")}</span>`}
+   ${!ownJob?`<button class="btn ghost" data-act="msgClient" data-id="${j.id}">💬 ${S.lang==="bn"?"Client-কে Message":"Message client"}</button>`:""}
    <button class="btn ghost" data-act="saveJob" data-id="${j.id}">${S.savedJobs.includes(j.id)?"🔖 "+t("saved"):"🔖 "+t("save")}</button>
-   ${j.clientId&&!ownJob?`<button class="btn outline" data-act="msgClient" data-id="${j.id}">💬 ${S.lang==="bn"?"Client-কে Message":"Message client"}</button>`:""}
    ${canDelJob(j)?`<button class="btn ghost sm" data-act="editJob" data-id="${j.id}">✏️ ${S.lang==="bn"?"Edit করুন":"Edit"}</button>`+delBtn("delJob",j.id):""}
    <button class="btn outline" data-act="reportJob" data-id="${j.id}">🚩 ${t("report")}</button>
   </div></div>
- ${S.role!=="freelancer"?`<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px">${t("proposalsFor")}</h3>
+ ${(ownJob||isAdmin())?`<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px">${t("proposalsFor")}</h3>
    ${props.length?props.map(p=>proposalRow(p,true)).join(""):`<p class="muted" style="margin:0">${t("noProposals")}</p>`}</div>`:""}
  </section></div>`;
 }
 function proposalRow(p,manage){
  const j=S.jobs.find(x=>x.id===p.jobId);
- return `<div class="listrow" style="align-items:flex-start"><div class="avatar" style="width:42px;height:42px;font-size:15px">${initials(p.from||S.me.name)}</div>
+ return `<div class="listrow" style="align-items:flex-start">${avatarHtml(p.from||S.me.name,p.photo||(p.mine?S.me.photo:""),"width:42px;height:42px;font-size:15px")}
  <div class="grow" style="flex:1;min-width:0"><b>${esc(p.from||S.me.name)}</b>${p.sample?` <span class="badge sample">${t("sample")}</span>`:""} ${statusBadge(p.status)}
   <div class="small muted">${j?esc(j.title)+" · ":""}💰 ${esc(p.budget)} · ⏱ ${esc(p.delivery)} · ${fmtTime(p.at)}</div>
   <div class="small" style="margin-top:3px">${esc(p.cover)}</div>
@@ -1555,7 +1572,7 @@ function vFreeDetail(){
  return `<div class="wrap"><section class="blk">
  <button class="btn ghost sm" data-act="go" data-v="freelancers">${t("back")}</button>
  <div class="card" style="margin-top:12px"><div class="banner"></div>
-  <div class="pfhead"><div class="avatar">${initials(f.name)}</div></div>
+  <div class="pfhead">${avatarHtml(f.name,f.photo)}</div>
   <h2 style="margin:8px 0 2px">${esc(f.name)}${sampleBadge(f)}</h2>
   <div class="muted">${esc(f.title)} · 🌍 ${esc(f.country)}</div>
   <p style="margin:10px 0">${esc(f.bio)}</p>
@@ -1564,7 +1581,12 @@ function vFreeDetail(){
   <div style="margin-top:14px"><div class="small" style="display:flex;justify-content:space-between"><span>${t("completion")}</span><b>${f.completion||0}%</b></div>
    <div class="progress"><i style="width:${f.completion||0}%"></i></div></div>
   <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
-   <button class="btn" data-act="msgFree" data-id="${f.id}">💬 ${t("message")}</button>
+   ${(SB.user&&f.id===SB.user.id)?`<span class="badge" style="padding:10px 14px">👑 ${S.lang==="bn"?"এটা আপনার নিজের Profile":"This is your own profile"}</span>`
+     :canHire()?`<button class="btn" style="background:linear-gradient(135deg,#16A34A,#3987FF)" data-act="hireFree" data-id="${f.id}">🤝 ${S.lang==="bn"?"Hire করুন — কাজে নিন":"Hire freelancer"}</button>
+   <button class="btn" data-act="orderFree" data-id="${f.id}">🛒 ${S.lang==="bn"?"তার Service Order করুন":"Order their Service"}</button>
+   <button class="btn ghost" data-act="msgFree" data-id="${f.id}">💬 ${S.lang==="bn"?"Freelancer-কে Message":"Message freelancer"}</button>`
+     :`<span class="badge" style="padding:10px 14px">ℹ️ ${S.lang==="bn"?"Hire / Order শুধু Client account থেকে":"Hire / Order is for Client accounts"}</span>
+   <button class="btn ghost" data-act="msgFree" data-id="${f.id}">💬 ${S.lang==="bn"?"Freelancer-কে Message":"Message freelancer"}</button>`}
    <button class="btn ghost" data-act="saveFree" data-id="${f.id}">${S.savedFree.includes(f.id)?"⭐ "+t("shortlisted"):"⭐ "+t("shortlist")}</button>
    <button class="btn outline" data-act="reportFree" data-id="${f.id}">🚩 ${t("report")}</button>
   </div></div>
@@ -1654,7 +1676,7 @@ function vAccount(){
  const drow=(icon,label)=>`<button class="acctrow disabled" data-act="payDisabled"><span class="ai">${icon}</span><span class="grow">${label}<div class="acctnote">${bn?"Payment এখনো চালু হয়নি":"Payments not live yet"}</div></span><span class="chev">›</span></button>`;
  return `<div class="wrap"><section class="blk"><div class="acctwrap">
   <h2 style="margin:0 0 4px">Account</h2>
-  <div class="accthead"><div class="avatar">${S.me.photo?`<img src="${S.me.photo}" alt="">`:initials(S.me.name||"S")}</div>
+  <div class="accthead">${myAvatar()}
    <div><h2>${esc(S.me.name||"")}</h2><div class="acctuser">@${esc(acctUsername())}</div>
    <div style="margin-top:6px"><span class="badge">${roleLabel}</span> ${role==="client"?`<span class="badge green">${bn?"Free Client Account":"Free Client Account"}</span>`:`<span class="badge green">Free Membership</span>`}</div></div></div>
   <div class="acctlist">
@@ -1738,7 +1760,7 @@ function vFreeDash(){
  } else if(dashTab==="profile"){ body=profileForm(); }
  else if(dashTab==="settings"){ body=settingsCard(); }
  return `<div class="wrap"><section class="blk"><h2>📊 ${t("dashboard")} — ${t("freelancer")}</h2>
- <p class="sub">${t("welcome")}, ${esc(S.me.name)}</p>
+ <p class="sub" style="display:flex;align-items:center;gap:9px">${myAvatar("width:38px;height:38px;font-size:14px")}<span>${t("welcome")}, ${esc(S.me.name)}</span></p>
  ${dashTabs([["overview",t("overview")],["proposals",t("myProposals")],["projects",t("activeProj")],["portfolio",t("portfolio")],["profile",t("profileSet")],["settings","⚙️ "+(S.lang==="bn"?"সেটিংস":"Settings")]])}
  ${body}</section></div>`;
 }
@@ -1746,7 +1768,7 @@ function profileForm(){
  const m=S.me;
  return `<form id="profileForm" class="card">
   <div class="banner">${m.banner?`<img src="${m.banner}" alt="">`:""}</div>
-  <div class="pfhead"><div class="avatar">${m.photo?`<img src="${m.photo}" alt="">`:initials(m.name)}</div></div>
+  <div class="pfhead">${avatarHtml(m.name,m.photo)}</div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
    <button type="button" class="btn ghost sm" data-act="pickImg" data-kind="photo">📷 ${t("photo")}</button>
    ${m.photo?`<button type="button" class="btn outline sm" data-act="removeImg" data-kind="photo">${t("remove")}</button>`:""}
@@ -1791,7 +1813,7 @@ function settingsCard(){
  ["payment","💳",L("Payment ও Billing","Payment & Billing")],["help","🆘",L("Help ও Support","Help & Support")],["legal","📜",L("Legal","Legal")],["manage","⚙️",L("Account Management","Account Management")]];
  const sec={};
  sec.account=setSection("account","👤",L("Account Settings","Account Settings"),`
-  <div class="pfhead" style="margin:8px 0"><div class="avatar">${S.me.photo?`<img src="${S.me.photo}" alt="">`:initials(S.me.name||"S")}</div></div>
+  <div class="pfhead" style="margin:8px 0">${myAvatar()}</div>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-act="pickImg" data-kind="photo">📷 ${L("Profile ছবি বদলান","Change profile photo")}</button>
   ${S.me.photo?`<button class="btn outline sm" data-act="removeImg" data-kind="photo">${L("ছবি মুছুন","Remove photo")}</button>`:""}</div>
   <form id="setAccountForm"><div class="setgrid">
@@ -1930,7 +1952,7 @@ function vClientDash(){
  } else if(dashTab==="profile"){ body=profileForm(); }
  else if(dashTab==="settings"){ body=settingsCard(); }
  return `<div class="wrap"><section class="blk"><h2>📊 ${t("dashboard")} — ${t("client")}</h2>
- <p class="sub">${t("welcome")}, ${esc(S.me.name)}</p>
+ <p class="sub" style="display:flex;align-items:center;gap:9px">${myAvatar("width:38px;height:38px;font-size:14px")}<span>${t("welcome")}, ${esc(S.me.name)}</span></p>
  ${dashTabs([["overview",t("overview")],["myjobs",t("myJobs")],["applications",t("applications")],["shortlisted",t("shortlistedF")],["profile",t("profileSet")],["settings","⚙️ "+(S.lang==="bn"?"সেটিংস":"Settings")]])}
  ${body}</section></div>`;
 }
@@ -1976,7 +1998,7 @@ function vAdmin(){
   </div>
   ${st.needs_sql?`<div class="note warn">⚠ ${bn?"মোট Message-এর হিসাব পেতে Supabase SQL Editor-এ 007-admin-stats file-টা একবার Run করুন। বাকি সব হিসাব আসল।":"Run SQL file 007 once for the total message count. All other counts are real."}</div>`:""}`}`;
  } else if(adminTab==="users"){
-  body=`<div class="card">${realOnly(S.freelancers).length?realOnly(S.freelancers).map(f=>`<div class="listrow"><div class="avatar" style="width:42px;height:42px;font-size:15px">${initials(f.name)}</div>
+  body=`<div class="card">${realOnly(S.freelancers).length?realOnly(S.freelancers).map(f=>`<div class="listrow">${avatarHtml(f.name,f.photo,"width:42px;height:42px;font-size:15px")}
    <div style="flex:1;min-width:0"><b>${esc(f.name)}</b>${sampleBadge(f)} ${S.suspended[f.id]?statusBadge("Rejected"):""}
    <div class="small muted">${esc(f.title)} · 🌍 ${esc(f.country)}</div></div>
    ${S.suspended[f.id]?`<button class="btn green sm" data-act="suspend" data-id="${f.id}" data-on="0">${t("restore")}</button>`
@@ -2017,7 +2039,7 @@ function vAdmin(){
  }
  const tabs=[["overview","📊 "+(bn?"হিসাব":"Stats")],["users",t("users")],["jobs",t("jobs")],["services",bn?"Service":"Services"],["reports",t("reports")],["reviews",t("reviews")],["settings","⚙️ Settings"],["audit",t("audit")]];
  return `<div class="wrap"><section class="blk"><h2>👑 ${t("admin")} ${t("dashboard")}</h2>
- <p class="sub">${t("welcome")}, ${esc(S.me.name)} · ${t("adminNote")}</p>
+ <p class="sub" style="display:flex;align-items:center;gap:9px">${myAvatar("width:38px;height:38px;font-size:14px")}<span>${t("welcome")}, ${esc(S.me.name)} · ${t("adminNote")}</span></p>
  <div class="tabs">${tabs.map(x=>`<button class="${adminTab===x[0]?"on":""}" data-act="adminTab" data-tab="${x[0]}">${x[1]}</button>`).join("")}</div>
  ${body}</section></div>`;
 }
@@ -2036,7 +2058,7 @@ function vMessages(){
  <div class="note">🛡️ ${t("msgNote")}</div>
  <div class="card">${list.length?list.map(c=>{
    return `<button class="listrow" data-act="chat" data-id="${c.id}">
-    <div class="avatar" style="width:46px;height:46px;font-size:16px">${initials(c.with)}</div>
+    ${avatarHtml(c.with,c.photo,"width:46px;height:46px;font-size:16px")}
     <div style="flex:1;min-width:0"><b>${esc(c.with)}</b>${sampleBadge(c)}${c.unread?` <span class="badge red">${c.unread}</span>`:""}
      <div class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.lastText||(bn?"এখনো message নেই — কথা শুরু করুন":"No messages yet — say hello"))}</div></div>
     <span class="small muted">${c.lastAt?fmtTime(c.lastAt):""}</span></button>`;}).join("")
@@ -2059,7 +2081,7 @@ function vChat(){
  return `<div class="wrap"><section class="blk">
  <button class="btn ghost sm" data-act="go" data-v="messages">${t("back")}</button>
  <div class="card" style="margin-top:12px">
-  <div class="frow"><div class="avatar" style="width:46px;height:46px;font-size:16px">${initials(c.with)}</div>
+  <div class="frow">${avatarHtml(c.with,c.photo,"width:46px;height:46px;font-size:16px")}
    <div class="grow"><b>${esc(c.with)}</b>${sampleBadge(c)}<div class="small muted">${t("convWith")} ${esc(c.with)}</div></div>
    <button class="btn outline sm" data-act="blockConv" data-id="${c.id}">🚫 ${t("block")}</button>
    <button class="btn outline sm" data-act="reportConv" data-id="${c.id}">🚩 ${t("report")}</button></div>
@@ -2200,15 +2222,17 @@ document.addEventListener("click",async e=>{
  else if(act==="clearFilters"){ jobFilter={q:"",cat:"",exp:"",type:"",budget:"",sort:"new"}; render(); }
  else if(act==="catGigs"){ gigFilter.cat=gigFilter.cat===id?"":id; go("services"); }
  else if(act==="gigDetail"){ go("gig",{id}); }
- else if(act==="orderGig"||act==="contactSeller"){ const g=(S.gigs||[]).find(x=>x.id===id); if(!g)return;
+ else if(act==="orderGig"||act==="contactSeller"||act==="hireGig"){ const g=(S.gigs||[]).find(x=>x.id===id); if(!g)return;
+   if(act!=="contactSeller"&&!canHire()){ toast(S.lang==="bn"?"Order / Hire শুধু Client account থেকে করা যায়":"Order / Hire needs a Client account","bad"); return; }
    if(g.mine||(SB.on&&SB.user&&g.sellerId===SB.user.id)){ toast(S.lang==="bn"?"এটা আপনার নিজের service":"This is your own service","bad"); return; }
    if(act==="orderGig"&&!(S.orders||[]).some(o=>o.gigId===id)){
      S.orders.push({id:"o"+Date.now(),gigId:id,paymentState:"Not Paid",at:Date.now()}); save(); }
    if(SB.on){ sbStartConversation(g.sellerId,g.seller,
-     act==="orderGig"?(S.lang==="bn"?"নমস্কার, আপনার এই service-টা নিতে চাই: ":"Hello, I want this service: ")+g.title+" ("+gigPrice(g)+")":""); return; }
+     act==="orderGig"?(S.lang==="bn"?"নমস্কার, আপনার এই service-টা Order করতে চাই: ":"Hello, I want to order this service: ")+g.title+" ("+gigPrice(g)+")"
+     :act==="hireGig"?(S.lang==="bn"?"নমস্কার, আপনাকে Hire করে এই কাজটা করাতে চাই: ":"Hello, I want to hire you for: ")+g.title+" ("+gigPrice(g)+")":""); return; }
    let c=S.conversations.find(x=>x.with===g.seller);
    if(!c){ c={id:"c"+Date.now(),with:g.seller,msgs:[]}; S.conversations.unshift(c); }
-   c.msgs.push({from:"me",text:(S.lang==="bn"?"নমস্কার, আপনার এই service-টা নিতে চাই: ":"Hello, I want this service: ")+g.title+" ("+gigPrice(g)+")",at:Date.now()});
+   if(act!=="contactSeller")c.msgs.push({from:"me",text:(act==="hireGig"?(S.lang==="bn"?"নমস্কার, আপনাকে Hire করে এই কাজটা করাতে চাই: ":"Hello, I want to hire you for: "):(S.lang==="bn"?"নমস্কার, আপনার এই service-টা Order করতে চাই: ":"Hello, I want to order this service: "))+g.title+" ("+gigPrice(g)+")",at:Date.now()});
    save(); toast(S.lang==="bn"?"Seller-কে message পাঠানো হয়েছে ✓ Payment: Not Paid":"Message sent to seller ✓ Payment: Not Paid","good");
    go("chat",{id:c.id}); }
  else if(act==="jobDetail"){ go("job",{id}); }
@@ -2219,7 +2243,7 @@ document.addEventListener("click",async e=>{
  else if(act==="saveFree"){ const i=S.savedFree.indexOf(id);
    if(i>=0)S.savedFree.splice(i,1); else S.savedFree.push(id); save(); render();
    toast(i>=0?t("deletedOk"):t("savedOk"),"good"); }
- else if(act==="proposalForm"){ proposalSheet(id); }
+ else if(act==="proposalForm"){ if(!canPropose()){ toast(S.lang==="bn"?"Proposal শুধু Freelancer account থেকে পাঠানো যায়":"Proposals need a Freelancer account","bad"); return; } proposalSheet(id); }
  else if(act==="closeSheet"){ closeSheet(); }
  else if(act==="dashTab"){ dashTab=el.dataset.tab; render(); }
  else if(act==="adminRefresh"){ if(!isAdmin())return; sbLoadAdminStats(true); toast(S.lang==="bn"?"হিসাব আনা হচ্ছে…":"Loading stats…","good"); }
@@ -2267,7 +2291,18 @@ document.addEventListener("click",async e=>{
  else if(act==="pfDel"){ confirmSheet(t("confirmDel"),"pfDelYes",`data-i="${el.dataset.i}"`); }
  else if(act==="pfDelYes"){ S.portfolio.splice(Number(el.dataset.i),1); save(); closeSheet(); render(); toast(t("deletedOk"),"good"); }
  else if(act==="pickImg"){ pickKind=el.dataset.kind; document.getElementById("filePick").click(); }
- else if(act==="removeImg"){ S.me[el.dataset.kind]=""; save(); render(); toast(t("deletedOk"),"good"); }
+ else if(act==="removeImg"){ S.me[el.dataset.kind]=""; save(); render(); syncPhoto(); toast(t("deletedOk"),"good"); }
+ else if(act==="hireFree"||act==="orderFree"){ const f=S.freelancers.find(x=>x.id===id); if(!f)return;
+   if(SB.user&&f.id===SB.user.id){ toast(S.lang==="bn"?"এটা আপনার নিজের Profile":"This is your own profile","bad"); return; }
+   if(!canHire()){ toast(S.lang==="bn"?"Hire / Order শুধু Client account থেকে করা যায়":"Hire / Order needs a Client account","bad"); return; }
+   const fg=(S.gigs||[]).find(g=>g.sellerId===f.id);
+   if(act==="orderFree"&&fg){ go("gig",{id:fg.id}); return; }
+   if(act==="orderFree"){ go("services"); return; }
+   if(SB.on){ sbStartConversation(f.id,f.name,S.lang==="bn"?"নমস্কার, আপনাকে Hire করে কাজ করাতে চাই। কাজের বিবরণ বলছি:":"Hello, I want to hire you for a job. Here are the details:"); return; }
+   let c=S.conversations.find(x=>x.with===f.name);
+   if(!c){ c={id:"c"+Date.now(),with:f.name,msgs:[]}; S.conversations.unshift(c); }
+   c.msgs.push({from:"me",text:S.lang==="bn"?"নমস্কার, আপনাকে Hire করে কাজ করাতে চাই। কাজের বিবরণ বলছি:":"Hello, I want to hire you for a job. Here are the details:",at:Date.now()});
+   save(); go("chat",{id:c.id}); }
  else if(act==="msgFree"){ const f=S.freelancers.find(x=>x.id===id); if(!f)return;
    if(SB.on){ sbStartConversation(f.id,f.name,""); return; }
    let c=S.conversations.find(x=>x.with===f.name);
@@ -2330,7 +2365,7 @@ document.getElementById("filePick").addEventListener("change",e=>{
  processImage(f,pickKind,data=>{
    if(pickKind==="pf"){ pfImg=data; const pv=document.getElementById("pfPrev");
      if(pv){ const img=document.createElement("img"); img.id="pfPrev"; img.src=data; pv.replaceWith(img); } }
-   else { S.me[pickKind]=data; save(); render(); }
+   else { S.me[pickKind]=data; save(); render(); if(pickKind==="photo") syncPhoto(); }
    toast(t("savedOk"),"good"); });
 });
 /* ============ Form handling (delegated) ============ */
@@ -2489,9 +2524,14 @@ function render(){
  else if(v==="chat")html=vChat();
  else if(v==="notifications")html=vNotifications();
  else html=vPage();
- document.getElementById("app").innerHTML=html;
+ document.getElementById("app").innerHTML=((location.hash||"").includes("preview-")?`<div style="background:linear-gradient(90deg,#7657E8,#3987FF);color:#fff;text-align:center;padding:9px 12px;font-weight:700;font-size:13px">PREVIEW — এখনো live নয় · Shovon-এর approval-এর পর live হবে</div>`:"")+html;
 }
-(function(){const h=(location.hash||"").replace("#","");const m={"services":"services","creategig":"creategig","jobs":"jobs","freelancers":"freelancers","categories":"categories","postjob":"postjob","dashboard":"dashboard","account":"account","messages":"messages","notifications":"notifications","auth-login":"auth","auth-register":"auth","about":"about","help":"help","faq":"faq"};if(m[h]){view={name:m[h]};if(h==="auth-register")view.mode="register";if(h==="auth-login")view.mode="login";}})();
+(function(){const h=(location.hash||"").replace("#",""); /* PREVIEW ONLY routes */
+ if(h==="preview-client-gig"){S.role="client";S.loggedIn=true;view={name:"gig",id:"sg1"};return;}
+ if(h==="preview-client-profile"){S.role="client";S.loggedIn=true;view={name:"freelancer",id:"sf1"};return;}
+ if(h==="preview-freelancer-job"){S.role="freelancer";S.loggedIn=true;view={name:"job",id:"sj1"};return;}
+ if(h==="preview-freelancer-gig"){S.role="freelancer";S.loggedIn=true;view={name:"gig",id:"sg1"};return;}
+ if(h==="preview-client-job"){S.role="client";S.loggedIn=true;view={name:"job",id:"sj1"};return;}const m={"services":"services","creategig":"creategig","jobs":"jobs","freelancers":"freelancers","categories":"categories","postjob":"postjob","dashboard":"dashboard","account":"account","messages":"messages","notifications":"notifications","auth-login":"auth","auth-register":"auth","about":"about","help":"help","faq":"faq"};if(m[h]){view={name:m[h]};if(h==="auth-register")view.mode="register";if(h==="auth-login")view.mode="login";}})();
 sbInit();
 render();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
@@ -2500,7 +2540,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
    if(swReloaded||sessionStorage.getItem("ss-sw-v5"))return;
    swReloaded=true;sessionStorage.setItem("ss-sw-v5","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=11",{updateViaCache:"none"})
+ navigator.serviceWorker.register("sw.js?v=12",{updateViaCache:"none"})
    .then(r=>r.update()).catch(()=>{});
 }
 </script>
