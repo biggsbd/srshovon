@@ -1,7 +1,7 @@
 /* SkillSphere Marketplace — service worker v25 (network-first, own cache only) */
 const CACHE = "skillsphere-market-v25";
 const PREFIX = "skillsphere-market-";
-const FILES = ["./?v=25", "./index.html?v=25", "./manifest.webmanifest?v=25", "./icon-192.png?v=25", "./icon-512.png?v=25", "./apple-touch-icon.png?v=25", "./icon.svg?v=25", "./supabase.js?v=25"];
+const FILES = ["./?v=25", "./index.html?v=25", "./manifest.webmanifest?v=25", "./icon.svg?v=25", "./supabase.js?v=25"];
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
