@@ -14,24 +14,24 @@
 <meta property="og:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta property="og:description" content="Freelancing marketplace: client কাজ post করবেন, freelancer proposal পাঠাবেন, Service-এ অনুরোধ পাঠাতে পারবেন।">
 <meta property="og:url" content="https://srshovon.bond/skillsphere-market/">
-<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=43">
+<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=45">
 <meta property="og:image:type" content="image/svg+xml">
 <meta property="og:image:alt" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:description" content="Find work. Hire talent. Build your future. Freelancing marketplace by Shovon Roy.">
-<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=43">
+<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=45">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=43","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=43","slogan":"Your Skills. Your Global Future."}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=45","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=45","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v44">
+<meta name="app-version" content="skillsphere-market-v45">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="manifest" href="manifest.webmanifest?v=43">
+<link rel="manifest" href="manifest.webmanifest?v=45">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="icon.svg?v=43" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=43">
+<link rel="icon" href="icon.svg?v=45" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg?v=45">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SkillSphere"><meta name="color-scheme" content="light dark">
 <script>try{var _s=JSON.parse(localStorage.getItem("skillsphere-mp-v1")||"{}");var _m=(_s.settings&&_s.settings.themeMode)||"system";var _t=_m==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):_m;document.documentElement.dataset.theme=_t;if(_s.lang)document.documentElement.lang=_s.lang;}catch(e){}</script>
 <style>
@@ -545,7 +545,7 @@ img{max-width:100%}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=43"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=45"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -827,7 +827,7 @@ function scheduleBidExpiryRefresh(){
 async function sbLoadBidStatus(force){
   if(!(SB.on&&SB.client&&SB.user)||isAdmin()||effRole()!=="freelancer") return null;
   if(SB.bidStatusBusy&&!force) return SB.bidStatus||null;
-  SB.bidStatusBusy=true;
+  SB.bidStatusBusy=true; SB.bidStatusError=false;
   const _prevPkg=SB.bidStatus?SB.bidStatus.packageId:null;
   try{ const r=await SB.client.rpc("my_bid_status");
     if(!r.error&&r.data){ const d=Array.isArray(r.data)?r.data[0]:r.data;
@@ -841,7 +841,8 @@ async function sbLoadBidStatus(force){
         isUnlimited:!!d.is_unlimited,
         dailyCap:d.daily_cap==null?null:Number(d.daily_cap),usedToday:Number(d.used_today||0),
         monthKey:bidMonthKey(Date.now()),source:"server"}; } }
-  }catch(e){ /* SQL 025 not run yet: local count fallback stays */ }
+  }catch(e){ SB.bidStatusError=true; }
+  if(!SB.bidStatus) SB.bidStatusError=true;
   SB.bidStatusBusy=false;
   scheduleBidExpiryRefresh();
   /* Membership label sync: Account/Profile/Dashboard must show the
@@ -864,7 +865,7 @@ const BID_PACKAGES=[
 let bidPkgSel="basic", bidPayDemo=null;
 function bidPkgById(id){ return BID_PACKAGES.find(x=>x.id===id)||BID_PACKAGES[0]; }
 function bidPkgRank(id){ return Math.max(0,BID_PACKAGES.findIndex(x=>x.id===id)); }
-/* v44: বড় package চালু থাকলে একই/ছোট package কেনা যাবে না */
+/* v45: বড় package চালু থাকলে একই/ছোট package কেনা যাবে না */
 function bidPkgBlocked(pk){ const cur=bidStatus().packageId||"free";
   return cur!=="free"&&bidPkgRank(pk.id)<=bidPkgRank(cur); }
 /* Membership = the package the user actually holds (server
@@ -887,7 +888,9 @@ function membershipInfo(){
     expiry:null,note:bn?"কোনো টাকা কাটে না, bid unlimited":"No charge, unlimited bids"};
   if(role==="client") return {id:"free",name:"Free",label:bn?"Free Client Account":"Free Client Account",
     expiry:null,note:bn?"কোনো টাকা কাটে না":"No charge"};
-  const b=bidStatus(), pk=bidPkgById(b.packageId||"free");
+  const b=bidStatus();
+  if(SB.on&&SB.user&&!SB.bidStatus) return {id:"unknown",name:"",label:bn?"Membership যাচাই হচ্ছে…":"Checking membership…",expiry:null,note:bn?"Bid হিসাব server থেকে আসেনি — আবার চেষ্টা করুন":"Bid status did not load — please retry"};
+  const pk=bidPkgById(b.packageId||"free");
   const name=bn?pk.nameBn:pk.nameEn;
   const expiredName=b.expiredPackage?(bn?bidPkgById(b.expiredPackage).nameBn:bidPkgById(b.expiredPackage).nameEn):null;
   return {id:pk.id,name:name,label:name+" Membership",expiry:membershipExpiryLabel(b),
@@ -900,6 +903,7 @@ function membershipBadgeHtml(){
   return `<span class="badge green">${esc(m.label)}${m.id!=="free"&&m.expiry?(" · "+esc(S.lang==="bn"?"মেয়াদ শেষ: ":"Ends: ")+esc(m.expiry)):""}</span>`; }
 function bidPackagesHtml(){
   const bn=S.lang==="bn";
+  const _bs=bidStatus(), _unknown=SB.on&&SB.user&&!SB.bidStatus, _unlim=_bs.packageId==="unlimited"||_bs.isUnlimited;
   const cards=BID_PACKAGES.map(pk=>{
     const cur=pk.id===(bidStatus().packageId||"free"), sel=bidPkgSel===pk.id, blocked=bidPkgBlocked(pk)&&!cur;
     const bidsTxt=pk.id==="free"?(bn?"প্রতি মাসে 15টা free bid":"15 free bids per calendar month")
@@ -922,7 +926,9 @@ function bidPackagesHtml(){
    <p class="small" style="margin:6px 0"><b>${bn?"দুটি আলাদা payment:":"Two separate payments:"}</b> ${bn?"① Bid কেনা — এখন চালু, bKash/Nagad-এ শুধু bid/package-এর টাকা। ② কাজের (job/order) payment — এখনো চালু হয়নি, Not Paid, আগাম টাকা পাঠাবেন না।":"① Buying bids — live now, bKash/Nagad for bids/packages only. ② Job/order payment — not live yet, Not Paid, do not pay in advance."}</p>
    <p class="muted small" style="margin:6px 0">${bn?"সবার জন্য Free: প্রতি মাসে 15টা free bid, মাসের ১ তারিখে নতুন 15টা। কেনা package চলবে Admin Approve করার দিন থেকে ঠিক 30 দিন — মাসের শেষে শেষ হবে না। মেয়াদ শেষ হলে আবার Free (মাসে 15টা)।":"Free for everyone: 15 free bids per calendar month, fresh 15 on the 1st. A bought package runs exactly 30 days from Admin approval — it does not end at month-end. After expiry you return to Free (15/month)."}</p>
    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0">${cards}</div>
-   <div class="note" style="margin:10px 0">
+   ${_unknown?`<div class="note warn" style="margin:10px 0">⚠️ ${bn?"Bid হিসাব server থেকে আসেনি, তাই এখন package কেনা বন্ধ রাখা হয়েছে — ভুল করে টাকা পাঠাবেন না।":"Bid status did not load, so buying is paused — do not send money now."} <button class="btn ghost sm" type="button" data-act="bidStatusRetry">${bn?"আবার চেষ্টা করুন":"Retry"}</button></div>`
+   :_unlim?`<div class="note" style="margin:10px 0">✅ ${bn?"আপনার Unlimited package চালু আছে — এখন আর টাকা পাঠানোর দরকার নেই, তাই payment number দেখানো হচ্ছে না। মেয়াদ শেষ হলে আবার কিনতে পারবেন।":"Your Unlimited package is active — no need to send money now, so the payment number is hidden. You can buy again after it ends."}</div>`
+   :`<div class="note" style="margin:10px 0">
     <b>${bn?"কীভাবে কিনবেন":"How to buy"}</b>
     <ol class="small" style="margin:6px 0 6px 18px;padding:0">
      <li>${bn?"উপরে package বেছে নিন।":"Choose a package above."}</li>
@@ -935,9 +941,9 @@ function bidPackagesHtml(){
     <p class="small" style="margin:6px 0"><b>⚠️ ${bn?"এই number শুধু bid/package কেনার জন্য, কাজের payment-এর জন্য নয়।":"This number is only for buying bids/packages, not for job payments."}</b>
     ${bn?"কাজের (job/order) payment এখনো চালু হয়নি — Not Paid।":"Job/order payments are not live yet — Not Paid."}</p>
     <p class="small" style="margin:6px 0">🔒 ${bn?"আপনার bKash/Nagad <b>PIN বা OTP কাউকে দেবেন না</b> — SkillSphere কখনো PIN/OTP চাইবে না।":"Never share your bKash/Nagad <b>PIN or OTP</b> — SkillSphere will never ask for them."}</p>
-    <p class="small" style="margin:6px 0">↩️ <b>${bn?"টাকা ফেরতের নিয়ম:":"Refund rule:"}</b> ${bn?"টাকা না এলে বা Transaction ID না মিললে request Reject হবে, bid যোগ হবে না, ফেরতের প্রশ্ন নেই। আসল টাকা এসেছে কিন্তু package দেওয়া যাচ্ছে না (আগেই Unlimited বা বড় package চালু আছে) — তাহলে পুরো টাকা sender number-এ bKash/Nagad-এ ফেরত দেওয়া হবে। Approve হয়ে package চালু হলে সেই টাকা ফেরত হবে না।":"If money did not arrive or the Transaction ID does not match, the request is rejected, no bids are added and no refund is due. If real money arrived but the package cannot be given (Unlimited or a bigger package is already active), the full amount is refunded to the sender number via bKash/Nagad. Once approved and active, the payment is not refundable."}</p>
-   </div>
-   ${noBuy?`<div class="note" style="margin:10px 0">✅ ${bn?"আপনার সবচেয়ে বড় package-টাই চালু আছে — এখন আর package কেনার দরকার নেই। মেয়াদ শেষ হলে আবার কিনতে পারবেন।":"Your biggest package is already active — no need to buy another now. You can buy again after it ends."}</div>`:`<div>
+    <p class="small" style="margin:6px 0">↩️ <b>${bn?"টাকা ফেরতের নিয়ম:":"Refund rule:"}</b> ${bn?"টাকা না এলে বা Transaction ID না মিললে request Reject হবে, bid যোগ হবে না, ফেরতের প্রশ্ন নেই। আসল টাকা এসেছে কিন্তু package দেওয়া যাচ্ছে না (আগেই Unlimited বা বড় package চালু আছে) — তাহলে পুরো টাকা sender number-এ bKash/Nagad-এ ফেরত দেওয়া হবে। Approve হয়ে package চালু হলে সেই টাকা ফেরত হবে না। ভুল Transaction ID লিখলে ৭ দিনের মধ্যে Admin-কে সঠিক ID জানান — টাকা যাচাই হলে Approve হবে, না হলে ফেরতের নিয়ম প্রযোজ্য হবে। ভুল পরিমাণ পাঠালে (কম বা বেশি) package চালু হবে না; যাচাইয়ের পর পুরো টাকা sender number-এ ৭ কর্মদিবসের মধ্যে ফেরত দেওয়া হবে। ফেরতযোগ্য সব টাকাই যাচাই শেষে ৭ কর্মদিবসের মধ্যে sender number-এ bKash/Nagad-এ ফেরত যাবে।":"If money did not arrive or the Transaction ID does not match, the request is rejected, no bids are added and no refund is due. If real money arrived but the package cannot be given (Unlimited or a bigger package is already active), the full amount is refunded to the sender number via bKash/Nagad. Once approved and active, the payment is not refundable. If you typed a wrong Transaction ID, tell Admin the correct ID within 7 days — if the money verifies it will be approved, otherwise the refund rule applies. If you sent a wrong amount (less or more), the package will not start; after verification the full amount is refunded to the sender number within 7 working days. All refundable money is returned to the sender number via bKash/Nagad within 7 working days after verification."}</p>
+   </div>`}
+   ${_unknown||_unlim?"":noBuy?`<div class="note" style="margin:10px 0">✅ ${bn?"আপনার সবচেয়ে বড় package-টাই চালু আছে — এখন আর package কেনার দরকার নেই। মেয়াদ শেষ হলে আবার কিনতে পারবেন।":"Your biggest package is already active — no need to buy another now. You can buy again after it ends."}</div>`:`<div>
     <b class="small">${bn?"Payment-এর তথ্য দিন":"Submit payment details"}</b>
     <label class="fl">${bn?"কোন মাধ্যমে পাঠিয়েছেন":"Payment method"}</label>
     <select id="bidPayMethod" style="width:100%;padding:11px;border:1px solid var(--line,#e5e7eb);border-radius:12px;background:var(--card,#fff);color:inherit">
@@ -1062,11 +1068,14 @@ function bidSheetLineHtml(){
    Freelancer services -> clients. Guests may browse jobs/services to join,
    but never see the Find Freelancers button. Admin sees everything. */
 function viewerRole(){ return isLogged()?effRole():"guest"; }
-function payWarnHtml(){ const bn=S.lang==="bn"; return `<div class="note warn" role="note" style="margin:12px 0">⚠️ <b>${bn?"Payment এখনো চালু হয়নি — Not Paid":"Payments are not live yet — Not Paid"}</b><br>${bn?"আগাম টাকা পাঠাবেন না। SkillSphere টাকা ধরে রাখে না; বাইরে লেনদেন করলে তা নিজ দায়িত্বে।":"Do not pay in advance. SkillSphere does not hold money; outside payments are at your own risk."}</div>`; }
+function payWarnHtml(){ const bn=S.lang==="bn"; return `<div class="note warn" role="note" style="margin:12px 0">⚠️ <b>${bn?"কাজের payment এখনো চালু হয়নি — Not Paid (bid কেনা আলাদা, সেটা চালু)":"Job payments are not live yet — Not Paid (buying bids is separate and live)"}</b><br>${bn?"কাজের জন্য আগাম টাকা পাঠাবেন না। SkillSphere কাজের টাকা ধরে রাখে না; বাইরে লেনদেন করলে তা নিজ দায়িত্বে। Bid কেনার টাকা শুধু Dashboard-এর bid অংশে দেওয়া number-এ পাঠাবেন।":"Do not pay in advance for jobs. SkillSphere does not hold job money; outside payments are at your own risk. Bid money goes only to the number in the Dashboard bid section."}</div>`; }
 function selfDeclaredHtml(){ return `<div class="muted small" style="margin-top:6px">ℹ️ ${S.lang==="bn"?"নিজের দেওয়া তথ্য — SkillSphere যাচাই করেনি":"Self-declared information — not verified by SkillSphere"}</div>`; }
 function isFbInApp(){ return /FBAN|FBAV|FB_IAB|Messenger/i.test(navigator.userAgent||""); }
-function fbBannerHtml(){ if(!isFbInApp()||sessionStorage.getItem("ss_fb_banner_off"))return ""; const bn=S.lang==="bn";
- return `<div class="note warn" role="note" style="margin:10px 0">📱 <b>${bn?"ভালোভাবে ব্যবহার করতে Chrome-এ খুলুন":"Open in Chrome for best use"}</b><br>${bn?"Facebook-এর ভেতরের browser-এ login/email confirm-এ সমস্যা হতে পারে। উপরের ⋯ menu থেকে “Open in Chrome / Browser-এ খুলুন” বেছে নিন।":"Login/email confirmation may fail in Facebook's in-app browser. Use the ⋯ menu and choose Open in Chrome."}<br><button class="btn ghost sm" data-act="copySiteLink">🔗 ${bn?"Link copy করুন":"Copy link"}</button> <button class="btn ghost sm" data-act="fbBannerOff">${bn?"বন্ধ করুন":"Dismiss"}</button></div>`; }
+function fbBannerHtml(){ /* v45: হলুদ top banner নয় — শুধু Login/Register-এ ছোট Chrome hint */
+ if(!isFbInApp()||sessionStorage.getItem("ss_fb_banner_off"))return "";
+ if(!(typeof view!=="undefined"&&view.name==="auth"&&(view.mode==="login"||view.mode==="register"||!view.mode)))return "";
+ const bn=S.lang==="bn";
+ return `<p class="hint" role="note" style="margin:10px 0 0;text-align:center">📱 ${bn?"Login-এ সমস্যা হলে উপরের ⋯ menu থেকে Chrome-এ খুলুন।":"If login fails, open in Chrome from the ⋯ menu."} <button class="btn ghost sm" type="button" data-act="copySiteLink">🔗 ${bn?"Link copy":"Copy link"}</button></p>`; }
 function linkifyText(text){ return esc(text).replace(/(https?:\/\/[^\s<]+)/g,function(u){ const clean=u.replace(/[.,;:!?)]+$/,""); const tail=u.slice(clean.length); return `<a href="${clean}" target="_blank" rel="noopener noreferrer">${clean}</a>${tail}`; }); }
 function isJobExpired(j){ if(!j||!j.deadline)return false; const d=new Date(j.deadline); if(isNaN(d))return false; const t=new Date(); t.setHours(0,0,0,0); return d<t; }
 function availBadge(a){ const bn=S.lang==="bn"; if(a==="busy")return `<span class="badge amber">🟡 ${bn?"ব্যস্ত — উত্তর দেরি হতে পারে":"Busy"}</span>`; if(a==="away")return `<span class="badge">⚪ ${bn?"এখন কাজ নিচ্ছি না":"Away"}</span>`; return `<span class="badge green">🟢 ${bn?"কাজ নিচ্ছি":"Available"}</span>`; }
@@ -1076,6 +1085,7 @@ function canMessageRole(targetRole){ /* Fix5: একই role-এ Message বো�
   if(!isLogged()||isAdmin())return true;
   return effRole()!==targetRole; }
 function truncationHtml(){
+  if(!(typeof view!=="undefined"&&view.name==="dashboard"))return "";
   const tr=SB.truncated||{}; const bn=S.lang==="bn";
   const labels={jobs:bn?"কাজ":"jobs",services:"Service",freelancers:"Freelancer",projects:"Project",orders:"Order",hires:"Hire",notifications:"Notification",portfolio:"Portfolio",reviews:"Review",stats:bn?"হিসাব":"stats"};
   const hit=Object.keys(labels).filter(k=>tr[k]);
@@ -1794,7 +1804,7 @@ async function applyPendingReg(){
       if(_usr.error)throw _usr.error;
     }
     done();
-  }catch(e){ /* v44: server error হলে draft মুছবে না — পরের login-এ আবার চেষ্টা হবে */
+  }catch(e){ /* v45: server error হলে draft মুছবে না — পরের login-এ আবার চেষ্টা হবে */
     try{ if(typeof toast==="function")setTimeout(()=>toast(S.lang==="bn"?"Profile-এর তথ্য server-এ বসাতে সমস্যা হয়েছে — তথ্য হারায়নি, পরের login-এ আবার চেষ্টা হবে":"Could not save your profile details — nothing is lost, we will retry on next login","bad"),600); }catch(_){} }
 }
 async function sbLoadMe(){
@@ -2170,7 +2180,7 @@ async function sbLoadDataInner(startedAt){
           seenG[k]=g; return true; });
         const mineLocal=(S.gigs||[]).filter(function(x){return x.mine&&!x.remote;});
         S.gigs=remoteDedup.concat(mineLocal).filter(function(x){return !x.sample;});
-        /* v44: Service seller (Admin seller-সহ) directory তালিকাতেও থাকবে,
+        /* v45: Service seller (Admin seller-সহ) directory তালিকাতেও থাকবে,
            যাতে count, card, search, detail — সব জায়গায় একই সংখ্যা। */
         (function(){ const have={}; (S.freelancers||[]).forEach(f=>{have[f.id]=1;});
           S.gigs.forEach(g=>{ if(g.sellerId&&!have[g.sellerId]&&g.sellerVisible!==false&&(!g.status||g.status==="Open"||g.mine)){
@@ -3234,6 +3244,8 @@ function shareBtn(kind,id,title,text){ if(!sbUuid(id))return ""; return `<button
 /* Batch3-B: global loading/offline/stale banner (item 39) */
 function updateNetBanner(){
   const el=document.getElementById("netbar"); if(!el)return;
+  /* v45: উপরে কোনো হলুদ banner নয় — server/offline সতর্কতা Dashboard-এর ভেতরে */
+  el.className="netbar"; el.textContent=""; return;
   const bn=S.lang==="bn"; let cls="",msg="";
   if(typeof navigator!=="undefined"&&navigator.onLine===false){
     const _ver=((document.querySelector('meta[name="app-version"]')||{}).content||"").replace("skillsphere-market-","");
@@ -3265,7 +3277,7 @@ if(typeof window!=="undefined"&&!window.__ssNetBanner){
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){ updateNetBanner(); });
   else updateNetBanner();
 }
-function dataStateHtml(){ const bn=S.lang==="bn";
+function dataStateHtml(){ if(!(typeof view!=="undefined"&&view.name==="dashboard"))return ""; const bn=S.lang==="bn";
   if(dataLoadingBannerDue()) return `<div class="note statebox" role="status">⏳ ${bn?"Server থেকে তথ্য আসছে…":"Loading from server…"}</div>`;
   if(SB.on&&SB.dataState==="error") return `<div class="note warn statebox" role="alert">⚠ ${bn?"Server থেকে নতুন তথ্য আসেনি। আগের তথ্য দেখাচ্ছি, খালি মনে হলে আবার চেষ্টা করুন।":"Could not load fresh data. Showing what we have — please retry."}<br><button class="btn ghost sm" data-act="retryData">↻ ${bn?"আবার চেষ্টা করুন":"Retry"}</button></div>`;
   return ""; }
@@ -3487,7 +3499,7 @@ function renderChrome(){
    <p class="small" style="opacity:.88;margin:0;line-height:1.7">${S.lang==="bn"
      ?`তৈরি করেছেন <b style="color:#fff">শোভন রায়</b> · প্রতিষ্ঠাতা (Founder) · Freelancer Shovon Digital Agency · বাংলাদেশ`
      :`Created by <b style="color:#fff">Shovon Roy</b> · Founder · Freelancer Shovon Digital Agency · Bangladesh`}
-    <br><a href="https://srshovon.bond/" target="_blank" rel="noopener" style="font-size:13px;text-decoration:underline;text-underline-offset:3px">srshovon.bond</a></p>
+    <br><a href="https://wa.me/8801411460900" target="_blank" rel="noopener" style="font-size:13px;text-decoration:underline;text-underline-offset:3px">WhatsApp</a> · <button data-act="shareHome" style="font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:0">${S.lang==="bn"?"SkillSphere share করুন":"Share SkillSphere"}</button> · <a href="https://srshovon.bond/" target="_blank" rel="noopener" style="font-size:13px;text-decoration:underline;text-underline-offset:3px">srshovon.bond</a></p>
    <p class="small" style="opacity:.7;margin:10px 0 0">© 2027 SkillSphere — Your Skills. Your Global Future.</p>
   </div></div></footer>`;
 
@@ -3591,8 +3603,8 @@ function vHome(){
    :role==="client"?serviceGlass+findGlass
    :serviceGlass+jobGlass;
  const catCount=c=>role==="freelancer"?`${open.filter(j=>j.cat===c.id).length} ${t("catJobs")}`
-   :role==="client"?`${realOnly(S.gigs||[]).filter(g=>g.cat===c.id&&(!g.status||g.status==="Open")).length} service`
-   :`${realOnly(S.gigs||[]).filter(g=>g.cat===c.id&&(!g.status||g.status==="Open")).length} service · ${open.filter(j=>j.cat===c.id).length} ${t("catJobs")}`;
+   :role==="client"?`${realOnly(S.gigs||[]).filter(g=>g.cat===c.id&&!isBlockedId(g.sellerId)&&(!g.status||g.status==="Open"||g.mine)).length} service`
+   :`${realOnly(S.gigs||[]).filter(g=>g.cat===c.id&&!isBlockedId(g.sellerId)&&(!g.status||g.status==="Open"||g.mine)).length} service · ${open.filter(j=>j.cat===c.id).length} ${t("catJobs")}`;
  return `
  <div class="hero"><div class="wrap"><div class="heroGrid">
   <div class="heroMain">
@@ -3607,7 +3619,7 @@ function vHome(){
    <div class="choice2">${choice}</div>
    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">${secondary}</div>
    <div class="hstats">
-    <div class="hstat"><b>Not Paid</b><span>${bn?"Payment চালু হয়নি":"Payments not live"}</span></div>
+    <div class="hstat"><b>${bn?"১৫টা":"15"}</b><span>${bn?"মাসে Free Bid":"Free bids / month"}</span></div>
     <div class="hstat"><b>${role==="freelancer"?(bn?"Proposal":"Proposals"):role==="client"?(bn?"Hire":"Hire"):(bn?"২ ভাবে":"2 ways")}</b><span>${role==="freelancer"?(bn?"Client-এর কাজে":"To client jobs"):role==="client"?(bn?"Service + Freelancer":"Services + freelancers"):(bn?"কাজ + Service":"Jobs + Services")}</span></div>
     <div class="hstat"><b>বাংলা + EN</b><span>${bn?"সহজ ভাষা":"Easy language"}</span></div>
     <div class="hstat"><b>${bn?"সরাসরি":"Direct"}</b><span>Message</span></div>
@@ -3675,7 +3687,7 @@ function gigShareText(g){ const bn=S.lang==="bn"; const s=gigScope(g);
   +(s.scope?(bn?". এই দামে: ":". At this price: ")+s.scope:"")
   +(s.revisions?(bn?". বদল: ":". Revisions: ")+s.revisions:"")
   +(!s.scope||!s.revisions?(bn?". এই দামে কী/কয়টা freelancer-এর কাছে জেনে নিন":""):"")
-  +(bn?". Payment এখনো চালু হয়নি (Not Paid).":". Payments not live yet (Not Paid)."); }
+  +(bn?". কাজের payment এখনো চালু হয়নি (Not Paid); bid কেনা আলাদা ও চালু.":". Job payments not live yet (Not Paid); buying bids is separate and live."); }
 /* ScopeHelp: category অনুযায়ী সহজ উদাহরণ — freelancer দেখলেই বুঝবে ঘরে কী লিখতে হবে। */
 const SCOPE_HELP={
  graphic:{title:["যেমন: আমি Facebook page-এর জন্য ১০টি Canva post design করব","e.g. I will design 10 Canva posts for your Facebook page"],
@@ -3889,7 +3901,7 @@ function vCreateGig(){ const bn=S.lang==="bn"; const eg=view.editId?(S.gigs||[])
   <select name="currency">${["BDT","USD","EUR","GBP","INR"].map(c=>`<option ${eg&&eg.currency===c?"selected":""}>${c}</option>`).join("")}</select>
   <label class="fl">${bn?"কত দিনে delivery দেবেন":"Delivery days"} *</label>
   <input name="days" type="text" inputmode="numeric" placeholder="3 / ৩" value="${eg?eg.deliveryDays:3}" required>
-  <div class="note warn">🛡️ ${bn?"ভুয়া review বা ভুয়া প্রতিশ্রুতি দেবেন না। টাকা লেনদেন এখনো চালু হয়নি — অবস্থা Not Paid থাকবে।":"No fake reviews or promises. Payments are not active yet — state stays Not Paid."}</div>
+  <div class="note warn">🛡️ ${bn?"ভুয়া review বা ভুয়া প্রতিশ্রুতি দেবেন না। কাজের টাকা লেনদেন এখনো চালু হয়নি — অবস্থা Not Paid থাকবে। Bid কেনা আলাদা।":"No fake reviews or promises. Job payments are not active yet — state stays Not Paid. Buying bids is separate."}</div>
   <button class="btn block" type="submit">${eg?(bn?"Save করুন":"Save changes"):(bn?"Service publish করুন":"Publish service")}</button>
  </form></section></div>`;
 }
@@ -3909,7 +3921,7 @@ function filteredJobs(){
 }
 function vJobs(){
  const mineOnly=viewerRole()==="client"; const bn=S.lang==="bn";
- /* v44: Client-এর "আমার post করা কাজ" তালিকায় শুধু নিজের কাজ */
+ /* v45: Client-এর "আমার post করা কাজ" তালিকায় শুধু নিজের কাজ */
  const list=filteredJobs().filter(j=>!mineOnly||j.mine||(SB.user&&j.clientId===SB.user.id));
  const shown=list.slice(0,LIST_LIMITS.jobs);
  const searching=!!(jobFilter.q||jobFilter.cat||jobFilter.exp||jobFilter.type||jobFilter.budget);
@@ -4237,10 +4249,10 @@ function vAdminUserProfile(){
 }
 function vCategories(){
  const role=viewerRole(), bn=S.lang==="bn";
- const open=realOnly(S.jobs).filter(j=>jobStatus(j)==="Open");
+ const open=realOnly(S.jobs).filter(j=>jobStatus(j)==="Open"&&!isBlockedId(j.clientId));
  return `<div class="wrap"><section class="blk"><h2>🗂️ ${t("categories")}</h2>${truncationHtml()}<p class="sub">${role==="freelancer"?(bn?"Category অনুযায়ী Client-এর কাজ খুঁজুন":"Find client jobs by category"):role==="client"?(bn?"Category অনুযায়ী Freelancer Service দেখুন":"See freelancer Services by category"):t("popCatSub")}</p>
  <div class="grid c3">${CATS.map(c=>`<div class="card"><div class="catcard"><span class="ic">${c.icon}</span>
-   <span><b>${bn?c.bn:c.en}</b><span>${role==="freelancer"?`${open.filter(j=>j.cat===c.id).length} ${t("catJobs")}`:role==="client"?`${realOnly(S.gigs||[]).filter(g=>g.cat===c.id&&(!g.status||g.status==="Open")).length} service`:`${realOnly(S.gigs||[]).filter(g=>g.cat===c.id&&(!g.status||g.status==="Open")).length} service · ${open.filter(j=>j.cat===c.id).length} ${t("catJobs")}`}</span></span></div>
+   <span><b>${bn?c.bn:c.en}</b><span>${role==="freelancer"?`${open.filter(j=>j.cat===c.id).length} ${t("catJobs")}`:role==="client"?`${realOnly(S.gigs||[]).filter(g=>g.cat===c.id&&!isBlockedId(g.sellerId)&&(!g.status||g.status==="Open"||g.mine)).length} service`:`${realOnly(S.gigs||[]).filter(g=>g.cat===c.id&&!isBlockedId(g.sellerId)&&(!g.status||g.status==="Open"||g.mine)).length} service · ${open.filter(j=>j.cat===c.id).length} ${t("catJobs")}`}</span></span></div>
   <div class="chips">${c.skills.map(s=>`<button class="chip" data-act="${role==="client"?"catGigs":"skillJobs"}" ${role==="client"?`data-id="${c.id}"`:`data-s="${esc(s)}"`}>${esc(s)}</button>`).join("")}</div>
   ${role!=="client"?`<button class="btn ghost sm" style="margin-top:12px" data-act="catJobs" data-id="${c.id}">${t("seeJobs")} →</button>`:""}
   ${role!=="freelancer"?`<button class="btn ghost sm" style="margin-top:12px" data-act="catGigs" data-id="${c.id}">${bn?"Service দেখুন":"See Services"} →</button>`:""}
@@ -4388,7 +4400,7 @@ function vAuth(){
  return `<div class="wrap"><section class="blk" style="max-width:480px;margin:0 auto">
  <div class="hero" style="background:none;color:var(--text);padding:6px 0 0;text-align:center"><div class="logoBig">${logoSVG()}</div><h2 style="margin:6px 0 0">SkillSphere</h2>
  <p class="muted small" style="margin:2px 0">Your Skills. Your Global Future.</p></div>
- <div class="seg">${segBtn("login",t("login"))}${segBtn("register",t("register"))}${segBtn("forgot",t("forgot"))}</div>
+ <div class="seg">${segBtn("login",t("login"))}${segBtn("register",t("register"))}${segBtn("forgot",t("forgot"))}</div>${fbBannerHtml()}
  <form id="authForm" class="card" style="margin-top:14px">
   ${mode==="register"?`<div class="note">👤 <b>${S.lang==="bn"?"১. Account-এর তথ্য":"1. Account information"}</b></div>
    <label class="fl">${t("name")} *</label><input name="name" type="text" value="${regVal("name",S.me.name)}" required>
@@ -4423,7 +4435,7 @@ function vAccount(){
  const roleLabel=role==="admin"?"👑 Admin":role==="client"?(bn?"Client":"Client"):(bn?"Freelancer":"Freelancer");
  const themeMode=(S.settings&&S.settings.themeMode)||"system";
  const row=(icon,label,act,extra)=>`<button class="acctrow" data-act="${act}" ${extra||""}><span class="ai">${icon}</span><span class="grow">${label}</span><span class="chev">›</span></button>`;
- const drow=(icon,label)=>`<button class="acctrow disabled" data-act="payDisabled"><span class="ai">${icon}</span><span class="grow">${label}<div class="acctnote">${bn?"Payment এখনো চালু হয়নি":"Payments not live yet"}</div></span><span class="badge amber">${bn?"বন্ধ":"Off"}</span></button>`;
+ const drow=(icon,label)=>`<button class="acctrow disabled" data-act="payDisabled"><span class="ai">${icon}</span><span class="grow">${label}<div class="acctnote">${bn?"কাজের payment চালু হয়নি (bid কেনা চালু)":"Job payments not live (bid buying is live)"}</div></span><span class="badge amber">${bn?"বন্ধ":"Off"}</span></button>`;
  return `<div class="wrap"><section class="blk"><div class="acctwrap">
   <h2 style="margin:0 0 4px">${bn?"আমার Account":"Account"}</h2>
   <div class="accthead">${myAvatar()}
@@ -4441,7 +4453,7 @@ function vAccount(){
   </div>
   <div class="acctsec"></div>
   <div class="acctlist">
-   <div class="acctrow"><span class="ai">💲</span><span class="grow">${bn?"Balance (টাকা)":"Balance"}<div class="acctnote">${bn?"Payment এখনো চালু হয়নি":"Payments not live yet"}</div></span><span class="acctbal">—</span></div>
+   <div class="acctrow"><span class="ai">💲</span><span class="grow">${bn?"Balance (টাকা)":"Balance"}<div class="acctnote">${bn?"কাজের payment চালু হয়নি (bid কেনা চালু)":"Job payments not live (bid buying is live)"}</div></span><span class="acctbal">—</span></div>
    ${role==="client"||role==="admin"?drow("💳",bn?"টাকা যোগ করুন":"Add funds"):""}
    ${role==="freelancer"||role==="admin"?drow("🏧",bn?"টাকা তুলুন":"Withdraw funds"):""}
    ${drow("🏛️",bn?"লেনদেনের হিসাব":"Transaction history")}
@@ -5231,8 +5243,8 @@ const PAGES={
         en:["Contact Us","Questions? Message us: WhatsApp +8801411460900 · Website: srshovon.bond"]},
  help:{bn:["Help Center","১. Account খুলুন। ২. Profile সম্পূর্ণ করুন। ৩. কাজ খুঁজে proposal পাঠান, বা client হলে কাজ post করুন। সমস্যা হলে report করুন। কখনো password/OTP কাউকে দেবেন না।"],
         en:["Help Center","1. Create an account. 2. Complete your profile. 3. Find jobs and send proposals, or post a job as a client. Report problems. Never share passwords or OTPs."]},
- terms:{bn:["Terms ও নিয়ম","পরিচালক: Shovon Roy, Freelancer Shovon Digital Agency। Admin নিজেও এখানে freelancer হিসেবে Service দিতে পারেন; তাঁর ক্ষেত্রেও একই নিয়ম। টাকা-পয়সার চুক্তির সিদ্ধান্তে বয়স ১৮+ হতে হবে। Payment এখনো চালু হয়নি (Not Paid) — আগাম টাকা পাঠাবেন না, SkillSphere টাকা ধরে রাখে না, বাইরে পাঠানো টাকা ফেরতের নিশ্চয়তা নেই। কাজ, দাম, সময়, revision ও কী file/link দেওয়া হবে chat-এ লিখিতভাবে ঠিক করুন। নিষিদ্ধ: প্রতারণা, hack/password বের করা, ভুয়া follower/review, spam, হয়রানি, অন্যের কাজ নিজের বলে দেওয়া। AI দিয়ে তৈরি কাজ হলে আগেই জানাতে হবে। Profile-এর অভিজ্ঞতা/শিক্ষা/company নিজের দেওয়া তথ্য — SkillSphere যাচাই করেনি। Dispute: আগে chat-এ জানান, তারপর Report করুন প্রমাণসহ; Admin সতর্ক/পোস্ট সরানো/account বন্ধ করতে পারবেন।"],
-        en:["Terms and Conditions","Operator: Shovon Roy, Freelancer Shovon Digital Agency. The Admin may also offer Services here as a freelancer, under the same rules. Payments are not live yet (Not Paid) — do not send advance money. Using SkillSphere means: give honest information, no fake jobs or reviews, never demand advance money, do not harm others. Accounts may be suspended for breaking rules. Payment terms will be announced when payments launch."]},
+ terms:{bn:["Terms ও নিয়ম","পরিচালক: Shovon Roy, Freelancer Shovon Digital Agency। Admin নিজেও এখানে freelancer হিসেবে Service দিতে পারেন; তাঁর ক্ষেত্রেও একই নিয়ম। টাকা-পয়সার চুক্তির সিদ্ধান্তে বয়স ১৮+ হতে হবে। দুটি payment আলাদা: ① Bid কেনা চালু — মাসে 15টা free bid, কেনা package Approve থেকে 30 দিন, টাকা শুধু Dashboard-এর bid number-এ; ভুল ID ৭ দিনে জানালে যাচাই হবে, ভুল পরিমাণ/দেওয়া-যায়-না এমন package-এর টাকা যাচাইয়ের পর ৭ কর্মদিবসে sender number-এ ফেরত, Approve হলে ফেরত নয়। ② কাজের payment এখনো চালু হয়নি (Not Paid) — কাজের জন্য আগাম টাকা পাঠাবেন না, SkillSphere কাজের টাকা ধরে রাখে না, বাইরে পাঠানো কাজের টাকা ফেরতের নিশ্চয়তা নেই। কাজ, দাম, সময়, revision ও কী file/link দেওয়া হবে chat-এ লিখিতভাবে ঠিক করুন। নিষিদ্ধ: প্রতারণা, hack/password বের করা, ভুয়া follower/review, spam, হয়রানি, অন্যের কাজ নিজের বলে দেওয়া। AI দিয়ে তৈরি কাজ হলে আগেই জানাতে হবে। Profile-এর অভিজ্ঞতা/শিক্ষা/company নিজের দেওয়া তথ্য — SkillSphere যাচাই করেনি। Dispute: আগে chat-এ জানান, তারপর Report করুন প্রমাণসহ; Admin সতর্ক/পোস্ট সরানো/account বন্ধ করতে পারবেন।"],
+        en:["Terms and Conditions","Operator: Shovon Roy, Freelancer Shovon Digital Agency. The Admin may also offer Services here as a freelancer, under the same rules. You must be 18+ to make money agreements. Two payments are separate: (1) Buying bids is live — 15 free bids per month, bought packages run 30 days from Admin approval, money only to the bid number in Dashboard; wrong Transaction ID reported within 7 days will be verified, wrong-amount or cannot-be-given package money is refunded to the sender number within 7 working days after verification, approved packages are not refundable. (2) Job/order payments are not live yet (Not Paid) — do not send advance money for jobs, SkillSphere does not hold job money, and outside job payments have no refund guarantee. Agree work, price, time, revisions and files/links in chat in writing. Prohibited: fraud, hacking/password theft, fake followers/reviews, spam, harassment, passing off others work as your own. Disclose AI-made work in advance. Profile experience/education/company details are self-reported and not verified by SkillSphere. Disputes: message in chat first, then Report with proof; Admin may warn, remove posts, or suspend accounts."]},
  privacy:{bn:["Privacy","নাম, email, profile, পোস্ট, proposal, message, order ও report তথ্য Supabase server-এ সংরক্ষণ করা হয়। Public profile/পোস্ট সবাই দেখতে পারেন; private message সাধারণত দুই পক্ষই দেখেন; report/dispute যাচাইয়ে Admin প্রাসঙ্গিক তথ্য দেখতে পারেন। Password Admin দেখতে পারেন না — OTP/PIN/password কাউকে দেবেন না। তথ্য টাকার বিনিময়ে অন্যের কাছে দেওয়া হবে না। Account মুছতে চাইলে account-এর email থেকে Support-এ অনুরোধ পাঠান; প্রতারণা/dispute-এর record কিছুদিন থাকতে পারে।"],
         en:["Privacy Policy","Your data is used only to run SkillSphere. Passwords are never stored in plain text. We never give your data to others for money. Contact us to delete your account."]},
  guidelines:{bn:["Community নিয়ম","ভদ্র ভাষা ব্যবহার করুন। Spam, ভুয়া প্রতিশ্রুতি, আগাম টাকা চাওয়া, password চাওয়া — এসব নিষেধ। সন্দেহ হলে report করুন।"],
@@ -5246,7 +5258,7 @@ function vPage(){
  }
  const p=PAGES[view.name]||PAGES.about; const c=p[S.lang]||p.en;
  return `<div class="wrap"><section class="blk" style="max-width:720px"><h2>${esc(c[0])}</h2>
- <div class="card" style="margin-top:12px"><p style="margin:0">${esc(c[1])}</p></div></section></div>`;
+ <div class="card" style="margin-top:12px"><p style="margin:0">${esc(c[1])}</p>${view.name==="contact"?`<p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="https://wa.me/8801411460900" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost sm" href="https://srshovon.bond/" target="_blank" rel="noopener">srshovon.bond</a></p>`:""}</div></section></div>`;
 }
 /* ============ Sheets / Forms ============ */
 function proposalSheet(jobId){
@@ -5432,7 +5444,7 @@ document.addEventListener("click",async e=>{
      :m.id==="free"?(bn?("প্রতি মাসে 15টা free bid, বাকি "+(b.remaining!=null?b.remaining:"—")+"টা, মাসের ১ তারিখে নতুন 15টা"):("15 free bids per calendar month, "+(b.remaining!=null?b.remaining:"—")+" left, fresh 15 on the 1st"))
      :(bn?("30 দিনে "+(b.allowance!=null?b.allowance:m.bids)+"টা bid, বাকি "+(b.remaining!=null?b.remaining:"—")+"টা"):((b.allowance!=null?b.allowance:m.bids)+" bids for 30 days, "+(b.remaining!=null?b.remaining:"—")+" left"));
    openSheet(`${sheetHead("Membership")}<p><b>${esc(m.label)}</b></p><p class="muted">${bn?"এখন আপনার":"You are on"} ${esc(m.label)} — ${esc(bidsTxt)}.${m.expiredPackage?("<br>⏰ "+(bn?("আগের "+esc(m.expiredPackage)+" package-এর মেয়াদ শেষ হয়ে গেছে, তাই এখন Free।"):("Your previous "+esc(m.expiredPackage)+" package expired, so you are back on Free."))):m.expiry?("<br>"+(bn?"মেয়াদ শেষ: ":"Ends: ")+"<b>"+esc(m.expiry)+"</b>"):""}</p><button class="btn block" data-act="go" data-v="dashboard">${bn?"🎟️ Bid Package দেখুন":"🎟️ View bid packages"}</button><button class="btn ghost block" data-act="closeSheet" style="margin-top:8px">${t("close")||"Close"}</button>`); }
- else if(act==="payDisabled"){ toast(S.lang==="bn"?"Payment এখনো চালু হয়নি":"Payments are not live yet","bad"); }
+ else if(act==="payDisabled"){ toast(S.lang==="bn"?"কাজের payment এখনো চালু হয়নি — bid কেনা Dashboard থেকে চালু":"Job payments are not live yet — bid buying is live in Dashboard","bad"); }
  else if(act==="acctSupport"){ go("help"); }
  else if(act==="acctTerms"){ go("terms"); }
  else if(act==="settings"){
@@ -5506,9 +5518,11 @@ document.addEventListener("click",async e=>{
  else if(act==="proposalForm"){ if(!canPropose()){ toast(S.lang==="bn"?"Proposal শুধু Freelancer account থেকে পাঠানো যায়":"Proposals need a Freelancer account","bad"); return; }
    const pj=S.jobs.find(x=>x.id===id); if(pj&&jobStatus(pj)!=="Open"){ toast(S.lang==="bn"?"এই কাজ এখন Open নেই — Proposal পাঠানো যাবে না":"This job is not open — proposals are closed","bad"); return; }
    proposalSheet(id); }
+ else if(act==="shareHome"){ const u="https://srshovon.bond/skillsphere-market/?v=45"; if(navigator.share)navigator.share({title:"SkillSphere",url:u}).catch(()=>{}); else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast(S.lang==="bn"?"Link copy হয়েছে":"Link copied","good")); }
+ else if(act==="bidStatusRetry"){ SB.bidStatus=null; sbLoadBidStatus(true).then(()=>render()); }
  else if(act==="bidPkg"){ if(bidPkgBlocked(bidPkgById(id))){ toast(S.lang==="bn"?"আপনার বড় package চালু আছে — একই/ছোট package এখন কেনা যাবে না":"Your bigger package is active — same/smaller package cannot be bought now","bad"); return; } bidPkgSel=id; bidPayDemo=null; render(); }
  else if(act==="copyBidPayNumber"){ try{ await navigator.clipboard.writeText(BID_PAY_NUMBER); toast(S.lang==="bn"?"bKash/Nagad number copy হয়েছে ✓":"bKash/Nagad number copied ✓","good"); }catch(e){ toast(BID_PAY_NUMBER,"good"); } }
- else if(act==="bidPaySubmit"){ const bn=S.lang==="bn"; const pk=bidPkgById(bidPkgSel);
+ else if(act==="bidPaySubmit"){ const bn=S.lang==="bn"; const pk=bidPkgById(bidPkgSel); if(SB.on&&SB.user&&!SB.bidStatus){ toast(bn?"Bid হিসাব আসেনি — টাকা পাঠাবেন না, আবার চেষ্টা করুন":"Bid status not loaded — do not send money, retry","bad"); return; } if(bidStatus().packageId==="unlimited"||bidStatus().isUnlimited){ toast(bn?"Unlimited চালু আছে — এখন টাকা পাঠানোর দরকার নেই":"Unlimited is active — no need to send money now","bad"); return; }
    if(!(SB.on&&SB.client&&SB.user)){ toast(bn?"আগে Login করুন":"Login first","bad"); go("auth",{mode:"login"}); return; }
    if(isAdmin()){ toast(bn?"আপনি Admin — আপনার bid লাগে না":"You are Admin — no bids needed","bad"); return; }
    if(effRole()!=="freelancer"){ toast(bn?"Bid package শুধু Freelancer account-এর জন্য":"Bid packages are for Freelancer accounts","bad"); return; }
@@ -6137,14 +6151,14 @@ function render(){ if(typeof updateNetBanner==="function")updateNetBanner();
  else html=vPage();
  if(isSuspended()&&v!=="auth")
    html=`<div class="suspendedbar">⛔ ${S.lang==="bn"?"আপনার account বন্ধ করা হয়েছে — নতুন কাজ, Proposal, Order/Hire বা Message করা যাবে না।":"Your account is suspended — new jobs, proposals, orders/hires and messages are disabled."}</div>`+html;
- if(corruptState&&v!=="auth"){
+ if(corruptState&&(v==="dashboard"||v==="account")){
    const bn=S.lang==="bn";
    html=`<div class="wrap" style="padding-top:12px"><div class="note warn statebox" role="alert">⚠ ${bn?"এই ফোনের কিছু পুরনো তথ্য নষ্ট ছিল, তাই নিরাপদভাবে ঠিক করা হয়েছে। সমস্যা থাকলে তথ্য reset করুন — server-এর account মুছবে না।":"Some old data on this phone was corrupt and was safely repaired. Reset local data if problems remain — your server account is not deleted."}
      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
      <button class="btn ghost sm" data-act="resetCorrupt">${bn?"Local তথ্য reset করুন":"Reset local data"}</button>
      <button class="btn ghost sm" data-act="dismissCorrupt">${bn?"ঠিক আছে":"OK"}</button></div></div></div>`+html;
  }
- if(v!=="auth")html=`<div class="wrap">${fbBannerHtml()}${["home","services","jobs","gig","job","account"].includes(v)?payWarnHtml():""}</div>`+html;
+ /* v45: global top banner নেই — Chrome hint শুধু Login/Register-এ (vAuth) */
  document.getElementById("app").innerHTML=html;
  associateLabels(document.getElementById("app"));
  /* Batch3-B: page title follows the page (item 44) */
@@ -6194,10 +6208,10 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v44"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v44","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v45"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v45","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=44",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.register("sw.js?v=45",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 
@@ -6211,7 +6225,7 @@ document.addEventListener("click",function(e){
  if(["orderGig","hireGig","hireFree"].includes(act)){
    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
    const bn=S.lang==="bn"; const isOrder=act==="orderGig";
-   /* v44: brief লেখার আগেই role যাচাই — Freelancer লিখে পরে বাধা পাবে না */
+   /* v45: brief লেখার আগেই role যাচাই — Freelancer লিখে পরে বাধা পাবে না */
    if(typeof SB!=="undefined"&&SB.on&&SB.user&&typeof canHire==="function"&&!canHire()){
      toast(bn?"Order / Hire শুধু Client account থেকে করা যায় — বিবরণ লেখার দরকার নেই":"Order / Hire needs a Client account — no need to write a brief","bad"); return; }
    if(typeof SB!=="undefined"&&SB.on&&!SB.user){
