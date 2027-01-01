@@ -14,22 +14,22 @@
 <meta property="og:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta property="og:description" content="Freelancing marketplace: client কাজ post করবেন, freelancer proposal পাঠাবেন, Service কিনতে পারবেন।">
 <meta property="og:url" content="https://srshovon.bond/skillsphere-market/">
-<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=8">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon-512.png?v=25">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:description" content="Find work. Hire talent. Build your future. Freelancing marketplace by Shovon Roy.">
-<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=8">
+<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon-512.png?v=25">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=8","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=8","slogan":"Your Skills. Your Global Future."}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon-512.png?v=25","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon-512.png?v=25","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v5">
+<meta name="app-version" content="skillsphere-market-v25">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="manifest" href="manifest.webmanifest?v=8">
+<link rel="manifest" href="manifest.webmanifest?v=25">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="icon.svg?v=8" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=8">
+<link rel="icon" href="icon-192.png?v=25" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=25">
 <style>
 :root{
   --navy:#142B55; --purple:#7657E8; --blue:#3987FF; --bg:#F5F7FC; --card:#FFFFFF;
@@ -477,6 +477,32 @@ nav.bottom button .bi{font-size:22px}
 .catcard{min-width:0}.catcard b,.catcard span{overflow-wrap:break-word}
 @media(max-width:640px){.chiprow{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.chiprow .chip{font-size:13px;padding:9px 8px;min-height:52px}}
 .presence{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700}.presence i{width:9px;height:9px;border-radius:50%;background:#9AA3B2;display:inline-block}.presence.on{color:#12805C}.presence.on i{background:#16A34A;box-shadow:0 0 0 3px #D9F5E5}.presence.off{color:#7A8499}
+
+/* Remaining-fix preview: accessibility, small phones, dark mode, load-more */
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html[data-theme="dark"] .searchbar{background:var(--card)}
+html[data-theme="dark"] .searchbar input{color:var(--text)}
+html[data-theme="dark"] .badge.green{background:#123B27}html[data-theme="dark"] .badge.red{background:#4A1D24}
+html[data-theme="dark"] .badge.amber{background:#453410}html[data-theme="dark"] .badge.blue{background:#18345E}
+html[data-theme="dark"] .setpill{background:#453410;color:#F5D48A}
+.reg2{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:560px){.reg2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}.reg2>*{min-width:0}
+.loadmore{display:block;margin:16px auto 4px;min-width:min(320px,100%)}
+.statebox{margin:14px 0}.statebox .btn{margin-top:10px}
+@media(max-width:520px){.grid.c2{grid-template-columns:1fr}.setgrid{grid-template-columns:1fr!important}.acctrow select{min-width:112px}}
+
+/* small-details fix: tap targets, overflow, dark badges, contrast */
+.iconbtn{width:44px;height:44px}.xbtn{width:44px;height:44px}.chip{min-height:40px;padding-top:9px;padding-bottom:9px}
+.msg,.kv b{overflow-wrap:anywhere}.chatbar{bottom:calc(92px + env(safe-area-inset-bottom))}
+@media(min-width:900px){.chatbar{bottom:10px}}
+.sheetin{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+.btn.blue{background:#1D6FF2}.btn.green{background:#166534}
+.badge.amber{color:#92400E}.badge.green{color:#166534}.badge.red{color:#B91C1C}
+html[data-theme="dark"] .badge.green{background:#123B27;color:#86EFAC}
+html[data-theme="dark"] .badge.red{background:#4A1D24;color:#FCA5A5}
+html[data-theme="dark"] .badge.amber{background:#453410;color:#FCD34D}
+html[data-theme="dark"] .badge.blue{background:#18345E;color:#93C5FD}
+@media(max-width:560px){.userchip{max-width:110px}.bottomnav button{font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -486,9 +512,9 @@ nav.bottom button .bi{font-size:22px}
 <div id="foot"></div>
 <nav class="bottom" id="bottomnav"></nav>
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=15"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=25"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -503,9 +529,18 @@ nav.bottom button .bi{font-size:22px}
    (নমুনা তথ্য, তথ্য এই ফোনেই থাকে)। ঘর ভরলেই আসল login,
    আসল job আর proposal server-এ যাবে।
    ============================================================ */
-const SUPABASE_URL = localStorage.getItem("skillsphere_sb_url")||"https://zsxmygkgrdzbzriznkkn.supabase.co";
-const SUPABASE_ANON_KEY = localStorage.getItem("skillsphere_sb_anon")||"sb_publishable__t-qe8sADf9LnJAhiddCDQ_oHx_gxEy";
-const SB = { on:false, recoveryPending:false, client:null, user:null, profile:null, convs:[], unread:0, chatId:"", chatMsgs:[], msgChannel:null, msgBusy:false, adminStats:null, adminStatsBusy:false, notifs:[] };
+const SUPABASE_URL = "https://zsxmygkgrdzbzriznkkn.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable__t-qe8sADf9LnJAhiddCDQ_oHx_gxEy";
+const SB = { on:false, recoveryPending:false, client:null, user:null, profile:null, convs:[], unread:0, chatId:"", chatMsgs:[], chatHasOlder:false, chatOtherReadAt:0, msgChannel:null, msgBusy:false, adminStats:null, adminStatsBusy:false, notifs:[], dataState:"idle", dataError:"", dataLoadedAt:0, settingsUpdatedAt:"", auditRows:null };
+const LIST_LIMITS={jobs:50,services:50,freelancers:50};
+let pendingRoute=null, pendingRestore=null;
+function goAfterAuth(){
+  dashTab="overview";
+  if(pendingRoute){ const pr=pendingRoute; pendingRoute=null;
+    setTimeout(()=>{ if(SB.user)go(pr.name,pr.params); else go("dashboard"); },700);
+    go("dashboard"); return; }
+  go("dashboard");
+}
 /* Admin lock: only a server profile with role=admin (Shovon) is Admin.
    localStorage / S.role can NEVER make anyone Admin. */
 function isAdmin(){ return !!(SB.on && SB.user && SB.profile && SB.profile.role==="admin" && !SB.profile.is_suspended); }
@@ -557,12 +592,12 @@ function personStats(id,isSelf){
 }
 function starsHtml(rating){
  if(rating==null) return "☆☆☆☆☆";
- const full=Math.round(Number(rating)); return "★".repeat(full)+"☆".repeat(Math.max(0,5-full));
+ const full=Math.max(0,Math.min(5,Math.round(Number(rating)||0))); return "★".repeat(full)+"☆".repeat(5-full);
 }
 function reviewSummary(id,isSelf){
  const bn=S.lang==="bn", st=personStats(id,isSelf);
  if(!st.reviewCount) return `⭐ ${bn?"এখনো review নেই":"No reviews yet"} · 0 review`;
- return `⭐ ${st.avgRating.toFixed(1)} · ${st.reviewCount} review`;
+ return `⭐ ${st.avgRating==null?"—":Math.max(0,Math.min(5,st.avgRating)).toFixed(1)} · ${st.reviewCount} review`;
 }
 function workStatsHtml(person){
  const bn=S.lang==="bn", st=personStats(person.id,person.isSelf);
@@ -698,40 +733,71 @@ async function sbLoadNotifications(){
    Hire inserts into hire_requests (migration 010 trigger notifies freelancer).
    If the table/trigger is not run yet, the message still goes; no fake success. */
 async function sbCreateOrder(g){
-  if(!SB.on||!SB.user||!sbUuid(g.id)||!sbUuid(g.sellerId)) return {ok:false,skipped:true};
+  if(!SB.on||!SB.user||!sbUuid(g.id)||!sbUuid(g.sellerId)||g.sellerId===SB.user.id||!(Number(g.price)>0)) return {ok:false,skipped:true};
   try{
     const ex=await SB.client.from("gig_orders").select("id,status,created_at")
       .eq("gig_id",g.id).eq("buyer_id",SB.user.id)
-      .in("status",["Requested","Accepted","In Progress"])
+      .in("status",["Requested","Accepted","In Progress","Submitted"])
       .order("created_at",{ascending:false}).limit(1);
-    if(!ex.error&&ex.data&&ex.data.length) return {ok:true,existing:true};
+    if(!ex.error&&ex.data&&ex.data.length) return {ok:true,existing:true,created:false,id:ex.data[0].id,status:ex.data[0].status};
     const ins=await SB.client.from("gig_orders").insert({
       gig_id:g.id, buyer_id:SB.user.id, seller_id:g.sellerId,
-      price:Number(g.price)>0?Number(g.price):1, currency:g.currency||"BDT",
+      price:Number(g.price), currency:g.currency||"BDT",
       status:"Requested", payment_state:"Not Paid"}).select().single();
     if(ins.error) throw ins.error;
-    return {ok:true};
-  }catch(e){ return {ok:false,error:e}; }
+    return {ok:true,created:true,existing:false,id:ins.data.id,status:ins.data.status};
+  }catch(e){
+    if(/duplicate|unique|23505/i.test(e.message||"")){
+      const ex2=await SB.client.from("gig_orders").select("id,status").eq("gig_id",g.id).eq("buyer_id",SB.user.id)
+        .in("status",["Requested","Accepted","In Progress","Submitted"]).order("created_at",{ascending:false}).limit(1);
+      if(!ex2.error&&ex2.data&&ex2.data.length)return {ok:true,existing:true,created:false,id:ex2.data[0].id,status:ex2.data[0].status};
+    }
+    return {ok:false,error:e}; }
 }
 async function sbCreateHire(freelancerId,title,gigId){
   if(!SB.on||!SB.user||!sbUuid(freelancerId)||freelancerId===SB.user.id) return {ok:false,skipped:true};
   try{
     const ex=await SB.client.from("hire_requests").select("id,status,created_at")
       .eq("client_id",SB.user.id).eq("freelancer_id",freelancerId)
-      .in("status",["Requested","Accepted"])
+      .in("status",["Requested","Accepted","In Progress","Submitted"])
       .order("created_at",{ascending:false}).limit(1);
-    if(!ex.error&&ex.data&&ex.data.length &&
-       Date.now()-new Date(ex.data[0].created_at).getTime()<24*3600*1000)
-      return {ok:true,existing:true};
+    if(!ex.error&&ex.data&&ex.data.length)
+      return {ok:true,existing:true,created:false,id:ex.data[0].id,status:ex.data[0].status};
     const ins=await SB.client.from("hire_requests").insert({
       client_id:SB.user.id, freelancer_id:freelancerId,
       gig_id:sbUuid(gigId)?gigId:null, title:String(title||"Hire request").slice(0,200),
       status:"Requested", payment_state:"Not Paid"}).select().single();
     if(ins.error) throw ins.error;
-    return {ok:true};
-  }catch(e){ return {ok:false,error:e,needsSql:true}; }
+    return {ok:true,created:true,existing:false,id:ins.data.id,status:ins.data.status};
+  }catch(e){
+    if(/duplicate|unique|23505/i.test(e.message||"")){
+      const ex2=await SB.client.from("hire_requests").select("id,status").eq("client_id",SB.user.id).eq("freelancer_id",freelancerId)
+        .in("status",["Requested","Accepted","In Progress","Submitted"]).order("created_at",{ascending:false}).limit(1);
+      if(!ex2.error&&ex2.data&&ex2.data.length)return {ok:true,existing:true,created:false,id:ex2.data[0].id,status:ex2.data[0].status};
+    }
+    return {ok:false,error:e,needsSql:true}; }
 }
 
+const orderHireBusy=new Set();
+async function sbSetOrderHireStatus(kind,id,next){
+  const bn=S.lang==="bn", key=kind+":"+id;
+  if(orderHireBusy.has(key))return;
+  if(!SB.on||!SB.user){ toast(bn?"আগে Login করুন":"Login first","bad"); return; }
+  orderHireBusy.add(key);
+  try{
+    const rpc=await SB.client.rpc(kind==="order"?"set_order_status":"set_hire_status",
+      kind==="order"?{p_order_id:id,p_status:next}:{p_hire_id:id,p_status:next});
+    if(rpc.error)throw rpc.error;
+    await sbLoadData(); render();
+    const labels={Accepted:bn?"Accept হয়েছে ✓":"Accepted ✓",Declined:bn?"Decline করা হয়েছে":"Declined",
+      Cancelled:bn?"Cancel করা হয়েছে":"Cancelled","In Progress":bn?"কাজ শুরু হয়েছে ✓":"Work started ✓",
+      Submitted:bn?"কাজ জমা দেওয়া হয়েছে ✓":"Marked delivered ✓",
+      Completed:bn?"কাজ শেষ হয়েছে ✓ এখন Review দিতে পারবেন":"Completed ✓ You can now review"};
+    toast(labels[next]||(bn?"Save হয়েছে ✓":"Saved ✓"),"good");
+    if(next==="Completed"&&rpc.data&&rpc.data.project_id)reviewSheet(rpc.data.project_id);
+  }catch(e){ toast(sbErr(e),"bad"); await sbLoadData(); }
+  finally{ orderHireBusy.delete(key); }
+}
 /* ===== Audit critical fixes ===== */
 function sbUnsubscribeAll(){
   ["notifChannel","msgChannel"].forEach(function(k){
@@ -815,7 +881,7 @@ function sbSubscribeNotifications(){
 function sbUuid(x){ return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(x||"")); }
 function sbErr(e){
   const m = (e && (e.message || e.error_description)) || String(e || "");
-  if (/duplicate|unique|23505/i.test(m)) return t("dupProposal");
+  if (/duplicate|unique|23505/i.test(m)) return /proposal/i.test(m)?t("dupProposal"):(S.lang==="bn"?"এটা আগেই করা আছে":"This already exists");
   if (/Invalid login credentials/i.test(m)) return S.lang==="bn" ? "Email বা password ঠিক হয়নি" : "Wrong email or password";
   if (/already registered/i.test(m)) return S.lang==="bn" ? "এই email-এ account আছে, Login করুন" : "Account exists, please login";
   const bn=S.lang==="bn";
@@ -827,9 +893,15 @@ function sbErr(e){
   if (/gigs_price_check/i.test(m)) return bn?"দাম ০-এর বেশি দিন":"Price must be more than 0";
   if (/gigs_delivery_days_check/i.test(m)) return bn?"Delivery ১ থেকে ৯০ দিনের মধ্যে দিন":"Delivery must be 1 to 90 days";
   if (/check constraint|23514/i.test(m)) return bn?"কিছু তথ্য ঠিক হয়নি — নাম, বিবরণ আর দাম আবার দেখুন":"Some details are not valid — check title, description and price";
-  if (/infinite recursion|42P17/i.test(m)) return S.lang==="bn" ? "Message-এর server setting ঠিক করা বাকি — Admin-কে 006 file Run করতে বলুন" : "Message server setting pending — ask Admin to run file 006";
+  if (/infinite recursion|42P17/i.test(m)) return S.lang==="bn" ? "এই সুবিধা এখনো চালু হয়নি, কিছুক্ষণ পরে আবার চেষ্টা করুন" : "This feature is not available yet, please try again later";
   if (/row-level security|permission|policy/i.test(m)) return S.lang==="bn" ? "এই কাজটা এখন করা যাচ্ছে না — Login ঠিক আছে কিনা দেখে আবার চেষ্টা করুন" : "Not allowed — check login and try again";
-  return m || (S.lang==="bn" ? "Server-এ সমস্যা হয়েছে" : "Server error");
+  if (/email.*confirm|confirm.*email|not confirmed/i.test(m)) return bn?"আগে email-এর confirm link-এ চাপ দিন, তারপর Login করুন":"Confirm your email first, then login";
+  if (/rate limit|too many/i.test(m)) return bn?"অনেকবার চেষ্টা হয়েছে — কিছুক্ষণ পরে আবার চেষ্টা করুন":"Too many attempts — try again later";
+  if (/fetch|network|offline|failed to fetch/i.test(m)) return bn?"Internet/server-এ যোগাযোগ হয়নি — net দেখে আবার চেষ্টা করুন":"Could not reach the server — check your connection";
+  if (/019|accept_proposal|set_order_status|set_hire_status|job_proposal_counts|merge_user_settings|schema cache|does not exist|42P01|42883/i.test(m)) return bn?"এই সুবিধা এখনো চালু হয়নি, কিছুক্ষণ পরে আবার চেষ্টা করুন":"This feature is not available yet, please try again later";
+  if (/already.*accepted|need.*full|freelancers_needed/i.test(m)) return bn?"এই কাজে দরকারি freelancer নেওয়া হয়ে গেছে":"This job already has enough freelancers";
+  if (bn) return "Server-এ সমস্যা হয়েছে — আবার চেষ্টা করুন";
+  return m || "Server error";
 }
 function validJob(title,desc,budget){ const bn=S.lang==="bn";
   if(String(title||"").trim().length<5) return bn?"কাজের নাম কমপক্ষে ৫ অক্ষর লিখুন":"Job title must be at least 5 characters";
@@ -840,7 +912,7 @@ function validGig(title,desc,price,days){ const bn=S.lang==="bn";
   if(String(title||"").trim().length<5) return bn?"Service-এর নাম কমপক্ষে ৫ অক্ষর লিখুন":"Service title must be at least 5 characters";
   if(String(desc||"").trim().length<10) return bn?"Service-এর বিবরণ কমপক্ষে ১০ অক্ষর লিখুন":"Service description must be at least 10 characters";
   if(!(Number(price)>0)) return bn?"দাম ০-এর বেশি দিন":"Price must be more than 0";
-  if(!(Number(days)>=1&&Number(days)<=90)) return bn?"Delivery ১ থেকে ৯০ দিনের মধ্যে দিন":"Delivery must be 1 to 90 days";
+  if(!(Number.isInteger(Number(days))&&Number(days)>=1&&Number(days)<=90)) return bn?"Delivery ১ থেকে ৯০ দিনের মধ্যে দিন":"Delivery must be 1 to 90 days";
   return ""; }
 function sbIsRecoveryUrl(){
   try{
@@ -1021,7 +1093,7 @@ function sbMapJob(j, names){
     skills:j.required_skills || [], exp:j.experience_level, budget:Number(j.budget),
     currency:j.currency, type:j.payment_type, duration:j.duration || "",
     deadline:j.deadline || "", need:j.freelancers_needed, status:j.status,
-    by:(names && names[j.client_id] && names[j.client_id].full_name) || "SkillSphere Client", byPhoto:(names && names[j.client_id] && names[j.client_id].avatar_url) || "", clientId:j.client_id,
+    by:(names && names[j.client_id] && names[j.client_id].full_name) || "SkillSphere Client", byPhoto:(names && names[j.client_id] && names[j.client_id].avatar_url) || "",byBanner:(names[j.client_id]||{}).banner_url||"", clientId:j.client_id,
     country:j.country || "", at:new Date(j.created_at).getTime() };
 }
 /* Security (SQL 018): public identity via public_profiles view only.
@@ -1029,15 +1101,19 @@ function sbMapJob(j, names){
 async function sbNames(ids, cols){
   cols = cols || "id,full_name,avatar_url";
   let r = await SB.client.from("public_profiles").select(cols).in("id", ids);
-  if (r.error) r = await SB.client.from("profiles").select(cols).in("id", ids);
+  if (r.error && /banner_url|role_public|is_online/.test(cols))
+    r = await SB.client.from("public_profiles").select(cols.replace(/,?(banner_url|role_public|is_online)/g,"")).in("id", ids);
+  if (r.error) r = await SB.client.from("profiles").select(cols.replace(/,?(role_public|is_online)/g,"")).in("id", ids);
   return (r && !r.error && r.data) ? r.data : [];
 }
 async function sbLoadData(){
   if (!SB.on) return;
+  SB.dataState="loading";
   try {
     let jq = SB.client.from("jobs").select("*");
     if (!isAdmin()) jq = jq.in("status", ["Open","In Progress","Completed"]);
-    const jr = await jq.order("created_at", { ascending:false }).limit(isAdmin()?200:50);
+    const jr = await jq.order("created_at", { ascending:false }).limit(500);
+    if(jr.error) throw jr.error;
     let rows = jr.data || [];
     if (SB.user) {
       const own = await SB.client.from("jobs").select("*")
@@ -1061,15 +1137,19 @@ async function sbLoadData(){
     const ids = [...new Set(rows.map(function(j){ return j.client_id; }))];
     let names = {};
     if (ids.length) {
-      (await sbNames(ids)).forEach(function(p){ names[p.id] = p; });
+      (await sbNames(ids,"id,full_name,avatar_url,banner_url")).forEach(function(p){ names[p.id] = p; });
     }
     S.jobs = rows.map(function(j){ return sbMapJob(j, names); });
+    try{ const pc=await SB.client.from("job_proposal_counts").select("*").limit(1000);
+      if(!pc.error&&pc.data){ const cmap={}; pc.data.forEach(x=>cmap[x.job_id]=Number(x.proposal_count)||0);
+        S.jobs.forEach(j=>{ if(cmap[j.id]!=null)j.proposalCount=cmap[j.id]; }); }
+    }catch(e){}
     S.jobStatus = {};
-    let fr = await SB.client.from("freelancer_directory").select("*").limit(50);
+    let fr = await SB.client.from("freelancer_directory").select("*").limit(500);
     let fps = {};
     if (fr.error) { /* before SQL 018 */
       fr = await SB.client.from("profiles").select("id,full_name,avatar_url,country,bio,created_at")
-        .eq("role", "freelancer").eq("is_suspended", false).limit(50);
+        .eq("role", "freelancer").eq("is_suspended", false).limit(500);
       const fids = (fr.data || []).map(function(p){ return p.id; });
       if (fids.length) {
         const r2 = await SB.client.from("freelancer_profiles").select("*").in("user_id", fids);
@@ -1089,7 +1169,7 @@ async function sbLoadData(){
         const fp = fps[p.id] || {};
         const skills = Array.isArray(fp.skills) ? fp.skills : [];
         const fields=[p.full_name,fp.title,p.country,p.bio,skills.length?p.id:"",p.avatar_url,fp.experience];
-        return { id:p.id, remote:1, name:p.full_name || "Freelancer", photo:p.avatar_url || "", lastSeen:p.is_online?new Date().toISOString():"",
+        return { id:p.id, remote:1, name:p.full_name || "Freelancer", photo:p.avatar_url || "", banner:p.banner_url||"", lastSeen:p.is_online?new Date().toISOString():"",
           title:fp.title || "", country:p.country || "", bio:(fp.bio!=null?fp.bio:p.bio) || "",
           completedProjects:Number(fp.completed_projects)||0,
           skills:skills, cat:fp.category_id || "", availability:fp.availability||"", experience:fp.experience||"", education:fp.education||"",
@@ -1209,27 +1289,55 @@ async function sbLoadData(){
     } catch(e4) { /* reviews/stats views not migrated yet: real empty state */ }
     try{
       const gr = await SB.client.from("gigs").select("*")
-        .eq("status","Open").order("created_at",{ascending:false}).limit(50);
+        .eq("status","Open").order("created_at",{ascending:false}).limit(500);
       if(!gr.error && gr.data){
         const sids=[...new Set(gr.data.map(function(x){return x.seller_id;}))];
         let snames={};
-        if(sids.length){ const sp={data:await sbNames(sids,"id,full_name,country,avatar_url")};
+        if(sids.length){ const sp={data:await sbNames(sids,"id,full_name,country,avatar_url,banner_url")};
           (sp.data||[]).forEach(function(x){snames[x.id]=x;}); }
         const remote=gr.data.map(function(x){return {id:x.id,remote:1,
           mine:SB.user&&x.seller_id===SB.user.id?1:0,title:x.title,cat:x.category_id,
           desc:x.description,price:Number(x.price),currency:x.currency||"BDT",
           deliveryDays:x.delivery_days,seller:(snames[x.seller_id]||{}).full_name||"SkillSphere Seller",
-          sellerId:x.seller_id,sellerPhoto:(snames[x.seller_id]||{}).avatar_url||"",country:(snames[x.seller_id]||{}).country||"",
+          sellerId:x.seller_id,sellerPhoto:(snames[x.seller_id]||{}).avatar_url||"",sellerBanner:(snames[x.seller_id]||{}).banner_url||"",country:(snames[x.seller_id]||{}).country||"",
           at:new Date(x.created_at).getTime()};});
+        const seenG={}; const remoteDedup=remote.filter(function(g){
+          const k=[g.sellerId,String(g.title||"").trim().toLowerCase(),String(g.desc||"").trim(),g.price,g.currency].join("|");
+          const prev=seenG[k];
+          if(prev&&Math.abs(prev.at-g.at)<10*60*1000)return false;
+          seenG[k]=g; return true; });
         const mineLocal=(S.gigs||[]).filter(function(x){return x.mine&&!x.remote;});
-        S.gigs=remote.concat(mineLocal);
-        if(remote.length) S.gigs=S.gigs.filter(function(x){return !x.sample;});
+        S.gigs=remoteDedup.concat(mineLocal).filter(function(x){return !x.sample;});
       }
     }catch(e2){ /* gigs table not migrated yet: keep labelled sample gigs */ }
-    save(); render(); sbLoadPortfolio();
-  } catch(e){ /* keep local data if server unreachable */ }
+    SB.dataState="ready"; SB.dataError=""; SB.dataLoadedAt=Date.now();
+    save(); render(); sbLoadPortfolio(); sbLoadDeepLinkTarget();
+  } catch(e){ SB.dataState="error"; SB.dataError=sbErr(e); render(); }
 }
 
+async function sbLoadDeepLinkTarget(){
+  if(!SB.on)return;
+  try{
+    if(view.name==="job"&&sbUuid(view.id)&&!S.jobs.some(j=>j.id===view.id)){
+      const r=await SB.client.from("jobs").select("*").eq("id",view.id).maybeSingle();
+      if(!r.error&&r.data){ const names={}; (await sbNames([r.data.client_id],"id,full_name,avatar_url,banner_url")).forEach(x=>names[x.id]=x);
+        S.jobs.unshift(sbMapJob(r.data,names)); render(); }
+    } else if(view.name==="gig"&&sbUuid(view.id)&&!(S.gigs||[]).some(g=>g.id===view.id)){
+      const r=await SB.client.from("gigs").select("*").eq("id",view.id).maybeSingle();
+      if(!r.error&&r.data){ const x=r.data; const sn={}; (await sbNames([x.seller_id],"id,full_name,country,avatar_url,banner_url")).forEach(y=>sn[y.id]=y);
+        S.gigs.unshift({id:x.id,remote:1,mine:SB.user&&x.seller_id===SB.user.id?1:0,title:x.title,cat:x.category_id,desc:x.description,price:Number(x.price),currency:x.currency||"BDT",deliveryDays:x.delivery_days,seller:(sn[x.seller_id]||{}).full_name||"SkillSphere Seller",sellerId:x.seller_id,sellerPhoto:(sn[x.seller_id]||{}).avatar_url||"",sellerBanner:(sn[x.seller_id]||{}).banner_url||"",country:(sn[x.seller_id]||{}).country||"",at:new Date(x.created_at).getTime()}); render(); }
+    } else if((view.name==="person"||view.name==="freelancer")&&sbUuid(view.id)&&view.id!=="me"&&!S.freelancers.some(f=>f.id===view.id)){
+      const rows=await sbNames([view.id],"id,full_name,avatar_url,banner_url,country,bio,role_public,is_online");
+      if(rows.length){ const x=rows[0];
+        if(!S.freelancers.some(f=>f.id===x.id))S.freelancers.unshift({id:x.id,remote:1,name:x.full_name||"SkillSphere User",photo:x.avatar_url||"",banner:x.banner_url||"",title:x.role_public==="client"?"Client":"Freelancer",country:x.country||"",bio:x.bio||"",skills:[],cat:"",completion:0,portfolio:[],lastSeen:x.is_online?new Date().toISOString():"",rolePublic:x.role_public});
+        /* client profile: load their public jobs too */
+        const jr=await SB.client.from("jobs").select("*").eq("client_id",view.id).in("status",["Open","In Progress","Completed"]).order("created_at",{ascending:false}).limit(50);
+        if(!jr.error&&jr.data){ const names={}; names[x.id]=x;
+          jr.data.forEach(j=>{ if(!S.jobs.some(y=>y.id===j.id))S.jobs.push(sbMapJob(j,names)); }); }
+        render(); }
+    }
+  }catch(e){}
+}
 /* ============ Real server messaging (participants only, RLS) ============ */
 function msgLoginFirst(){
   toast(S.lang==="bn" ? "আগে Login করুন, তারপর Message পাঠাতে পারবেন" : "Login first to send messages", "bad");
@@ -1246,11 +1354,12 @@ async function sbLoadConversations(){
     const ids = myRows.map(function(r){ return r.conversation_id; });
     if (!ids.length) { SB.convs = []; SB.unread = 0; SB.msgBusy = false; render(); return; }
     const members = await SB.client.from("conversation_members")
-      .select("conversation_id,user_id").in("conversation_id", ids);
+      .select("conversation_id,user_id,last_read_at").in("conversation_id", ids);
     if (members.error) throw members.error;
-    const otherByConv = {};
+    const otherByConv = {}, otherReadByConv = {};
     (members.data || []).forEach(function(m){
-      if (m.user_id !== SB.user.id) otherByConv[m.conversation_id] = m.user_id;
+      if (m.user_id !== SB.user.id){ otherByConv[m.conversation_id] = m.user_id;
+        otherReadByConv[m.conversation_id] = m.last_read_at ? new Date(m.last_read_at).getTime() : 0; }
     });
     const otherIds = [...new Set(Object.values(otherByConv))];
     let names = {};
@@ -1274,7 +1383,7 @@ async function sbLoadConversations(){
       const last = lastByConv[id];
       return { id:id, remote:1, otherId:otherByConv[id] || "",
         with:(names[otherByConv[id]]||{}).full_name || "SkillSphere User", photo:(names[otherByConv[id]]||{}).avatar_url || "",
-        lastText:last ? last.body : "", lastAt:last ? new Date(last.created_at).getTime() : 0,
+        lastText:last ? last.body : "", lastAt:last ? new Date(last.created_at).getTime() : 0, otherReadAt:otherReadByConv[id]||0,
         unread:unreadByConv[id] || 0 };
     }).sort(function(a,b){ return b.lastAt - a.lastAt; });
     SB.unread = SB.convs.reduce(function(n,c){ return n + c.unread; }, 0);
@@ -1290,29 +1399,72 @@ async function sbMarkRead(convId){
     .update({ last_read_at:new Date().toISOString() })
     .eq("conversation_id", convId).eq("user_id", SB.user.id); } catch(e){}
 }
+function mapChatMsg(m){ return {id:m.id,from:m.sender_id===SB.user.id?"me":"them",text:m.body,at:new Date(m.created_at).getTime()}; }
 async function sbOpenChat(convId){
   if (!SB.on || !SB.user) { msgLoginFirst(); return; }
-  SB.chatId = convId; SB.chatMsgs = [];
-  go("chat", { id:convId });
+  SB.chatId = convId; const _chatGen=(SB.chatGen=(SB.chatGen||0)+1); SB.chatMsgs = []; SB.chatHasOlder=false;
+  const conv=(SB.convs||[]).find(c=>c.id===convId);
+  SB.chatOtherReadAt=conv?(conv.otherReadAt||0):0;
+  if(view.name!=="chat"||view.id!==convId)go("chat",{id:convId});
   try {
+    const mem=await SB.client.from("conversation_members")
+      .select("user_id,last_read_at").eq("conversation_id",convId);
+    if(!mem.error&&mem.data){ const other=mem.data.find(m=>m.user_id!==SB.user.id);
+      if(other)SB.chatOtherReadAt=other.last_read_at?new Date(other.last_read_at).getTime():0; }
     const r = await SB.client.from("messages")
       .select("id,conversation_id,sender_id,body,created_at")
-      .eq("conversation_id", convId).order("created_at", { ascending:true }).limit(200);
+      .eq("conversation_id", convId)
+      .order("created_at", { ascending:false }).order("id",{ascending:false}).limit(101);
     if (r.error) throw r.error;
-    SB.chatMsgs = (r.data || []).map(function(m){
-      return { id:m.id, from:m.sender_id === SB.user.id ? "me" : "them",
-        text:m.body, at:new Date(m.created_at).getTime() };
-    });
+    if(SB.chatGen!==_chatGen||SB.chatId!==convId)return; const rows=r.data||[]; SB.chatHasOlder=rows.length>100;
+    SB.chatMsgs = rows.slice(0,100).reverse().map(mapChatMsg);
     await sbMarkRead(convId);
   } catch(e) { toast(sbErr(e), "bad"); }
   render();
   const cb = document.getElementById("chatbox"); if (cb) cb.scrollTop = cb.scrollHeight;
 }
-async function sbSendText(convId, text){
-  const r = await SB.client.from("messages")
-    .insert({ conversation_id:convId, sender_id:SB.user.id, body:text });
+async function sbLoadOlderChat(){
+  if(!SB.on||!SB.user||!SB.chatId||!SB.chatMsgs.length||SB.chatLoadingOlder)return;
+  SB.chatLoadingOlder=true;
+  const oldest=SB.chatMsgs[0], cb=document.getElementById("chatbox");
+  const oldH=cb?cb.scrollHeight:0, oldTop=cb?cb.scrollTop:0;
+  try{
+    const r=await SB.client.from("messages")
+      .select("id,conversation_id,sender_id,body,created_at")
+      .eq("conversation_id",SB.chatId)
+      .lt("created_at",new Date(oldest.at).toISOString())
+      .order("created_at",{ascending:false}).order("id",{ascending:false}).limit(101);
+    if(r.error)throw r.error;
+    if(SB.chatGen!==_chatGen||SB.chatId!==convId)return; const rows=r.data||[]; SB.chatHasOlder=rows.length>100;
+    const older=rows.slice(0,100).reverse().map(mapChatMsg)
+      .filter(m=>!SB.chatMsgs.some(x=>x.id===m.id));
+    SB.chatMsgs=older.concat(SB.chatMsgs);
+    render();
+    const cb2=document.getElementById("chatbox");
+    if(cb2)cb2.scrollTop=oldTop+(cb2.scrollHeight-oldH);
+  }catch(e){ toast(sbErr(e),"bad"); }
+  SB.chatLoadingOlder=false;
+}
+function newClientMsgId(){ return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():
+  "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==="x"?r:(r&0x3|0x8)).toString(16);}); }
+async function sbSendText(convId, text, clientMsgId){
+  const row={ conversation_id:convId, sender_id:SB.user.id, body:text };
+  if(clientMsgId)row.client_message_id=clientMsgId;
+  let r = await SB.client.from("messages").insert(row)
+    .select("id,conversation_id,sender_id,body,created_at").single();
+  if(r.error&&clientMsgId&&/client_message_id|schema cache|42703/i.test(r.error.message||"")){
+    delete row.client_message_id;
+    r=await SB.client.from("messages").insert(row)
+      .select("id,conversation_id,sender_id,body,created_at").single();
+  }
+  if(r.error&&clientMsgId&&/duplicate|unique|23505/i.test(r.error.message||"")){
+    const ex=await SB.client.from("messages")
+      .select("id,conversation_id,sender_id,body,created_at")
+      .eq("sender_id",SB.user.id).eq("client_message_id",clientMsgId).maybeSingle();
+    if(!ex.error&&ex.data)return ex.data;
+  }
   if (r.error) throw r.error;
-  return { conversation_id:convId, body:text };
+  return r.data;
 }
 async function sbStartConversation(otherId, otherName, firstText){
   if (isBlockedId(otherId)) { toast(S.lang==="bn" ? "এই user-কে আপনি Block করেছেন — Settings থেকে Unblock করুন" : "You blocked this user — unblock in Settings", "bad"); return true; }
@@ -1371,18 +1523,21 @@ function sbSubscribeMessages(){
       .on("postgres_changes", { event:"INSERT", schema:"public", table:"messages" },
         function(payload){
           const m = payload.new || {};
-          if (!m.id || m.sender_id === SB.user.id) return;
+          if (!m.id) return;
           if (view.name === "chat" && SB.chatId === m.conversation_id) {
             if (!SB.chatMsgs.some(function(x){ return x.id === m.id; }))
-              SB.chatMsgs.push({ id:m.id, from:"them", text:m.body,
-                at:new Date(m.created_at).getTime() });
-            sbMarkRead(m.conversation_id); render();
+              SB.chatMsgs.push(mapChatMsg(m));
+            if(m.sender_id!==SB.user.id)sbMarkRead(m.conversation_id); render();
             const cb = document.getElementById("chatbox"); if (cb) cb.scrollTop = cb.scrollHeight;
-          } else {
+          } else if(m.sender_id!==SB.user.id) {
             sbLoadConversations();
             if(notifAllowed("message")) toast(S.lang==="bn" ? "নতুন Message এসেছে 💬" : "New message 💬", "good");
-          }
+          } else sbLoadConversations();
         })
+      .on("postgres_changes",{event:"UPDATE",schema:"public",table:"conversation_members"},
+        function(payload){ const m=payload.new||{};
+          if(m.user_id&&SB.user&&m.user_id!==SB.user.id&&view.name==="chat"&&SB.chatId===m.conversation_id){
+            SB.chatOtherReadAt=m.last_read_at?new Date(m.last_read_at).getTime():SB.chatOtherReadAt; render(); } })
       .subscribe();
   } catch(e) { SB.msgChannel = null; }
 }
@@ -1426,7 +1581,8 @@ async function sbHandleForm(f, g){
         if (vErr) { toast(vErr, "bad"); return true; }
         const { data, error } = await SB.client.auth.signUp({
           email: email, password: pw,
-          options: { data: { full_name: g("name"), role: role,
+          options: { emailRedirectTo: location.origin + location.pathname,
+            data: { full_name: g("name"), role: role,
             phone: d.phone, country: d.country, city: d.city, bio: d.bio,
             title: d.title, category: d.category, experience: d.experience,
             exp_years: d.expYears, skills: d.skills.join(", "), education: d.education,
@@ -1455,12 +1611,15 @@ async function sbHandleForm(f, g){
               if (r1.error) await SB.client.from("client_profiles").upsert(cp);
             }
             /* phone + city stay private in user_settings (own account + Admin only, SQL 016/017) */
-            await SB.client.from("user_settings").upsert({ user_id: data.user.id,
+            const us=await SB.client.from("user_settings").upsert({ user_id: data.user.id,
               phone: d.phone, settings: Object.assign({}, S.settings, { city: d.city,
                 prefCats: role==="freelancer" ? d.category : (S.settings.prefCats||""),
                 clientCats: role==="client" ? d.category : (S.settings.clientCats||"") }),
               updated_at: new Date().toISOString() });
-          } catch(e) { /* signup metadata already carries the details; SQL 017 trigger saves them server-side */ }
+            if(us.error)throw us.error;
+          } catch(e) {
+            toast(S.lang==="bn"?"Account তৈরি হয়েছে, কিন্তু কিছু তথ্য save হয়নি — Login করে Settings থেকে আবার save করুন":"Account created, but some details did not save — login and save again from Settings","bad");
+          }
         }
         if (!data.session) {
           toast(S.lang==="bn" ? "Email-এ confirm link গেছে, চাপ দিয়ে তারপর Login করুন"
@@ -1468,7 +1627,7 @@ async function sbHandleForm(f, g){
           go("auth", { mode:"login" }); return true;
         }
         toast(t("welcome") + ", " + S.me.name + " ✓", "good");
-        dashTab = "overview"; go("dashboard"); return true;
+        goAfterAuth(); return true;
       }
       let { error } = await SB.client.auth.signInWithPassword(
         { email: email, password: pw });
@@ -1480,7 +1639,7 @@ async function sbHandleForm(f, g){
       if (error) { toast(sbErr(error), "bad"); return true; }
       S.me.email = email; save();
       toast(t("welcome") + " ✓", "good");
-      dashTab = "overview"; go("dashboard"); return true;
+      goAfterAuth(); return true;
     }
     if (f.id === "postJobForm") {
       if (!SB.user) { toast(S.lang==="bn" ? "আগে Client account-এ Login করুন" : "Login as a client first", "bad"); go("auth",{mode:"login"}); return true; }
@@ -1489,7 +1648,7 @@ async function sbHandleForm(f, g){
       const row = { client_id: SB.user.id, title: g("title"), category_id: g("cat"),
         description: g("desc"),
         required_skills: g("skills").split(",").map(function(s){return s.trim();}).filter(Boolean),
-        experience_level: g("exp"), budget: Number(g("budget")) || 0,
+        experience_level: g("exp"), budget: parseMoney(g("budget")),
         currency: g("currency"), payment_type: g("type"), duration: g("duration"),
         deadline: g("deadline") || null, freelancers_needed: Number(g("need")) || 1,
         country: S.me.country || "", status: "Open" };
@@ -1502,6 +1661,14 @@ async function sbHandleForm(f, g){
         toast(S.lang==="bn" ? "নমুনা কাজ server-এ edit হয় না" : "Sample jobs cannot be edited on the server", "bad");
         return true;
       } else {
+        const recent=await SB.client.from("jobs").select("id,title,created_at")
+          .eq("client_id",SB.user.id).eq("title",row.title)
+          .gte("created_at",new Date(Date.now()-10*60*1000).toISOString())
+          .order("created_at",{ascending:false}).limit(1);
+        if(!recent.error&&recent.data&&recent.data.length){
+          toast(S.lang==="bn"?"একই কাজ একটু আগেই post হয়েছে — duplicate পাঠানো হয়নি":"This job was just posted — duplicate not sent","good");
+          await sbLoadData(); go("job",{id:recent.data[0].id}); return true;
+        }
         res = await SB.client.from("jobs").insert(row).select().single();
       }
       if (res.error) { toast(sbErr(res.error), "bad"); return true; }
@@ -1516,9 +1683,13 @@ async function sbHandleForm(f, g){
         .eq("job_id", jobId).eq("freelancer_id", SB.user.id)
         .in("status", ["Submitted","Under Review","Shortlisted","Accepted"]);
       if (dup.data && dup.data.length) { closeSheet(); toast(t("dupProposal"), "bad"); return true; }
+      const cover=g("cover"), budget=parseMoney(g("budget"));
+      if(cover.length<20){ toast(S.lang==="bn"?"Proposal-এর লেখা কমপক্ষে ২০ অক্ষর লিখুন":"Write at least 20 characters in your proposal","bad"); return true; }
+      if(!(budget>0)){ toast(S.lang==="bn"?"সঠিক টাকার পরিমাণ লিখুন (যেমন 3000)":"Enter a valid amount (e.g. 3000)","bad"); return true; }
+      if(!g("delivery")){ toast(S.lang==="bn"?"কত দিনে delivery দেবেন লিখুন":"Enter your delivery time","bad"); return true; }
       const { error } = await SB.client.from("proposals").insert({
-        job_id: jobId, freelancer_id: SB.user.id, cover_letter: g("cover"),
-        proposed_budget: Number(g("budget")) || 0, delivery_time: g("delivery"),
+        job_id: jobId, freelancer_id: SB.user.id, cover_letter: cover,
+        proposed_budget: budget, delivery_time: g("delivery"),
         relevant_experience: g("exp"),
         portfolio_links: g("link") ? [g("link")] : [], status: "Submitted" });
       if (error) { toast(sbErr(error), "bad"); return true; }
@@ -1532,13 +1703,21 @@ async function sbHandleForm(f, g){
       const vErr = validGig(g("title"), g("desc"), g("price"), g("days"));
       if (vErr) { toast(vErr, "bad"); return true; }
       const row={seller_id:SB.user.id,title:g("title"),category_id:g("cat"),
-        description:g("desc"),price:Number(g("price"))||0,currency:g("currency")||"BDT",
+        description:g("desc"),price:parseMoney(g("price")),currency:g("currency")||"BDT",
         delivery_days:Number(g("days"))||3,status:"Open"};
       let res;
       if(view.editId && sbUuid(view.editId)){
         const upd=Object.assign({},row); delete upd.seller_id; delete upd.status;
         res=await SB.client.from("gigs").update(upd).eq("id",view.editId).eq("seller_id",SB.user.id).select().single();
       } else {
+        const recent=await SB.client.from("gigs").select("id,title,created_at")
+          .eq("seller_id",SB.user.id).eq("title",row.title)
+          .gte("created_at",new Date(Date.now()-10*60*1000).toISOString())
+          .order("created_at",{ascending:false}).limit(1);
+        if(!recent.error&&recent.data&&recent.data.length){
+          toast(S.lang==="bn"?"একই Service একটু আগেই post হয়েছে — duplicate পাঠানো হয়নি":"This service was just posted — duplicate not sent","good");
+          await sbLoadData(); go("gig",{id:recent.data[0].id}); return true;
+        }
         res=await SB.client.from("gigs").insert(row).select().single();
       }
       if(res.error){
@@ -1574,8 +1753,12 @@ async function sbHandleForm(f, g){
       if (!txt) return true;
       if (txt.length > 4000) { toast(S.lang==="bn" ? "Message বেশি বড় — ছোট করে লিখুন" : "Message too long", "bad"); return true; }
       const convId = view.id;
-      const sent = await sbSendText(convId, txt);
-      SB.chatMsgs.push({ id:sent.id, from:"me", text:txt, at:new Date(sent.created_at).getTime() });
+      if(inp)inp.value="";
+      let sent;
+      try{ sent = await sbSendText(convId, txt, newClientMsgId()); }
+      catch(e){ if(inp)inp.value=txt; throw e; }
+      if(!SB.chatMsgs.some(x=>x.id===sent.id))
+        SB.chatMsgs.push({ id:sent.id, from:"me", text:sent.body||txt, at:new Date(sent.created_at).getTime() });
       const c = SB.convs.find(function(x){ return x.id === convId; });
       if (c) { c.lastText = txt; c.lastAt = Date.now(); }
       render(); toast(t("msgSent"), "good");
@@ -1591,11 +1774,13 @@ async function sbHandleForm(f, g){
         full_name: S.me.name, country: S.me.country, bio: S.me.bio }).eq("id", SB.user.id);
       if (r1.error) { toast(sbErr(r1.error), "bad"); return true; }
       if (S.role === "client") {
-        await SB.client.from("client_profiles").upsert(
+        const r2=await SB.client.from("client_profiles").upsert(
           { user_id: SB.user.id, company_name: S.me.company });
+        if(r2.error){ toast(sbErr(r2.error),"bad"); return true; }
       } else if (S.role === "freelancer") {
-        await SB.client.from("freelancer_profiles").upsert(
+        const r2=await SB.client.from("freelancer_profiles").upsert(
           { user_id: SB.user.id, title: S.me.title });
+        if(r2.error){ toast(sbErr(r2.error),"bad"); return true; }
         if (S.me.skills.length) {
           const sk = await SB.client.from("skills").select("id,name")
             .in("name", S.me.skills);
@@ -1648,7 +1833,7 @@ noData:"এখনো কিছু নেই",typeMsg:"Message লিখুন…
 block:"Block",report:"Report",reported:"Report পাঠানো হয়েছে ✓",blocked:"Block করা হয়েছে",
 name:"নাম",title:"পেশা / Title",bio:"নিজের সম্পর্কে",photo:"ছবি যোগ করুন",banner:"Banner যোগ করুন",remove:"সরান",
 email:"Email",password:"Password",forgot:"Password ভুলে গেছেন?",register:"Account খুলুন",iAm:"আমি একজন",freelancer:"Freelancer",client:"Client",
-authNote:"এটা preview — আসল account/login Supabase project setup-এর পর চালু হবে। এখন তথ্য এই ফোনেই থাকে, password কোথাও পাঠানো হয় না।",
+authNote:"Password সুরক্ষিতভাবে server-এ যাচাই হয়, কেউ দেখতে পায় না। কাউকে password/OTP দেবেন না।",
 forgotNote:"আপনার email-এ password বদলানোর link যাবে। Link-এ চাপ দিয়ে নতুন password দিন। Email না এলে spam folder দেখুন।",
 sendReset:"Reset link পাঠান",resetSent:"Preview: আসল reset email server চালু হলে যাবে।",
 welcome:"স্বাগতম",admin:"Admin",users:"User",reports:"Report",audit:"Audit log",moderate:"Moderation",
@@ -1656,18 +1841,18 @@ suspend:"Suspend",restore:"ফিরিয়ে আনুন",approve:"Approve"
 adminNote:"আপনি Admin — user, কাজ আর report এখান থেকে দেখুন।",
 previewMode:"Preview mode",roleView:"দেখুন:",backup:"Backup নামান",restoreData:"Backup খুলুন",resetDemo:"নমুনা তথ্য reset",
 about:"আমাদের সম্পর্কে",contact:"যোগাযোগ",help:"Help Center",terms:"Terms",privacy:"Privacy",guidelines:"Community নিয়ম",
-home:"হোম",talent:"Talent",dash:"Dashboard",notif:"Notification",markRead:"সব পড়া হয়েছে",paymentState:"Payment অবস্থা",notPaid:"Not Paid",
+home:"হোম",talent:"Talent",dash:"Dashboard",notif:"Notification",markRead:"সব পড়া হিসেবে চিহ্নিত করুন",close:"বন্ধ করুন",paymentState:"Payment অবস্থা",notPaid:"Not Paid",
 recJobs:"আপনার জন্য কাজ",recentNotif:"সাম্প্রতিক notification",viewAll:"সব দেখুন",back:"← ফিরে যান",
 searchFreePh:"নাম বা skill দিয়ে খুঁজুন…",allSkills:"সব skill",sortNew:"নতুন আগে",sortBudget:"বাজেট বেশি আগে",
 confirmDel:"সত্যিই মুছবেন?",yes:"হ্যাঁ",no:"না",savedOk:"Save হয়েছে ✓",deletedOk:"মোছা হয়েছে",
 editJob:"কাজ edit করুন",proposalsFor:"এই কাজে আসা proposal",noProposals:"এখনো কোনো proposal আসেনি।",
 shortlistBtn:"Shortlist করুন",accept:"Accept",shortlistP:"Shortlist",rejectP:"Reject",
 totalUsers:"মোট user",totalJobs:"মোট কাজ",totalProposals:"মোট proposal",totalReports:"মোট report",
-settings:"Setting",language:"ভাষা",theme:"Dark mode",dark:"Dark",light:"Light",
+settings:"Settings",language:"ভাষা",theme:"Dark mode",dark:"Dark",light:"Light",
 catJobs:"টি কাজ",joined:"যোগ দিয়েছেন",company:"Company",website:"Website",
 faq1q:"SkillSphere-এ কাজ পেতে টাকা লাগবে?",faq1a:"না। Account খোলা আর proposal পাঠানো free। কেউ joining fee চাইলে দেবেন না, report করুন।",
 faq2q:"টাকা কীভাবে পাবো?",faq2a:"এখন payment system চালু হয়নি। নিরাপদ payment পরে আসবে, তখন নিয়ম জানানো হবে। এর আগে অচেনা কাউকে টাকা পাঠাবেন না।",
-faq3q:"আমি কি বাংলায় ব্যবহার করতে পারব?",faq3a:"হ্যাঁ, উপরের বাংলা/EN বাটনে ভাষা বদলানো যায়।",
+faq3q:"আমি কি বাংলায় ব্যবহার করতে পারব?",faq3a:"হ্যাঁ, উপরের বাংলা/EN বাটনে ভাষা বদলানো যায়। Login করার পর Account/Settings থেকেও বদলাতে পারবেন।",
 faq4q:"ভুয়া কাজ বুঝব কীভাবে?",faq4a:"আগে টাকা, ID ছবি বা password চাইলে সেটা ভুয়া। Report করুন।",
 previewBar:"Preview — নমুনা তথ্যসহ। আসল login/database Supabase setup-এর পর চালু হবে।",
 msgSent:"Message পাঠানো হয়েছে ✓",convWith:"এর সঙ্গে কথা",unread:"পড়া হয়নি",
@@ -1709,7 +1894,7 @@ noData:"Nothing here yet",typeMsg:"Type a message…",send:"Send",msgNote:"Real 
 block:"Block",report:"Report",reported:"Report sent ✓",blocked:"Blocked",
 name:"Full Name",title:"Professional Title",bio:"About you",photo:"Add photo",banner:"Add banner",remove:"Remove",
 email:"Email",password:"Password",forgot:"Forgot Password?",register:"Create Account",iAm:"I am a",freelancer:"Freelancer",client:"Client",
-authNote:"Preview — real accounts/login start after Supabase project setup. Data stays on this phone; your password is never sent anywhere.",
+authNote:"Your password is verified securely on the server and nobody can see it. Never share your password or OTP.",
 forgotNote:"A password reset link will be emailed to you. Open it to set a new password. Check spam if it does not arrive.",
 sendReset:"Send Reset Link",resetSent:"Preview: real reset email comes after server setup.",
 welcome:"Welcome",admin:"Admin",users:"Users",reports:"Reports",audit:"Audit Log",moderate:"Moderation",
@@ -1717,7 +1902,7 @@ suspend:"Suspend",restore:"Restore",approve:"Approve",reject:"Reject",closeJob:"
 adminNote:"You are Admin — manage users, jobs and reports here.",
 previewMode:"Preview mode",roleView:"View as:",backup:"Download Backup",restoreData:"Restore Backup",resetDemo:"Reset sample data",
 about:"About Us",contact:"Contact Us",help:"Help Center",terms:"Terms and Conditions",privacy:"Privacy Policy",guidelines:"Community Guidelines",
-home:"Home",talent:"Talent",dash:"Dashboard",notif:"Notifications",markRead:"Mark all read",paymentState:"Payment state",notPaid:"Not Paid",
+home:"Home",talent:"Talent",dash:"Dashboard",notif:"Notifications",markRead:"Mark all read",close:"Close",paymentState:"Payment state",notPaid:"Not Paid",
 recJobs:"Recommended jobs",recentNotif:"Recent notifications",viewAll:"View all",back:"← Back",
 searchFreePh:"Search by name or skill…",allSkills:"All skills",sortNew:"Newest first",sortBudget:"Highest budget",
 confirmDel:"Really delete?",yes:"Yes",no:"No",savedOk:"Saved ✓",deletedOk:"Deleted",
@@ -1791,7 +1976,7 @@ if(!S.jobs) S=seed();
 if(!S.loggedIn && S.me && S.me.name==="Shovon Roy" && !S.me.email){
   S.me={name:"",title:"",country:"",bio:"",skills:[],photo:"",banner:"",email:"",company:""};
 }
-let view={name:"home"}, jobFilter={q:"",cat:"",exp:"",type:"",budget:"",sort:"new"}, freeFilter={q:"",cat:""}, gigFilter={q:"",cat:""};
+let view={name:"home"}, jobFilter={q:"",cat:"",exp:"",type:"",budget:"",sort:"new"}, freeFilter={q:"",cat:"",avail:"",exp:"",sort:"new"}, gigFilter={q:"",cat:"",sort:"new",maxDays:""};
 if(!S.gigs)S.gigs=seed().gigs; if(!S.orders)S.orders=[]; if(!S.hireRequests)S.hireRequests=[]; if(!S.projects)S.projects=[]; if(!S.reviews)S.reviews=[]; if(!S.profileStats)S.profileStats={};
 let dashTab="overview", adminTab="overview", faqOpen=-1, setSec="account";
 let adminUserQ="", adminUserRole="all";
@@ -1804,23 +1989,53 @@ function t(k){ return (I18N[S.lang]&&I18N[S.lang][k])||I18N.en[k]||k; }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function catName(id){ const c=CATS.find(x=>x.id===id); return c?(S.lang==="bn"?c.bn:c.en):id; }
 function catIcon(id){ const c=CATS.find(x=>x.id===id); return c?c.icon:"💼"; }
-function money(j){ return (j.currency==="BDT"?"৳":j.currency+" ")+Number(j.budget).toLocaleString("en-IN")+(j.type==="hourly"?"/hr":""); }
-function fmtDate(ts){ const d=new Date(ts); const f=(S.settings&&S.settings.dateFormat)||"dmy"; if(f==="iso")return d.toISOString().slice(0,10); return d.toLocaleDateString(S.lang==="bn"?"bn-BD":(f==="mdy"?"en-US":"en-GB"),{day:"numeric",month:"short",year:"numeric",timeZone:(S.settings&&S.settings.timezone)||undefined}); }
-function fmtTime(ts){ return new Date(ts).toLocaleString(S.lang==="bn"?"bn-BD":"en-GB",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}); }
+function safeCurrency(c){ return ["BDT","USD","EUR","GBP","INR"].includes(c)?c:"BDT"; }
+function money(j){ const c=safeCurrency(j.currency); return (c==="BDT"?"৳":c+" ")+(Number(j.budget)||0).toLocaleString("en-IN")+(j.type==="hourly"?(S.lang==="bn"?"/ঘণ্টা":"/hr"):""); }
+function safeImgUrl(u){ u=String(u||"").trim(); if(/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(u))return u; if(/^https:\/\/[^\s"'()<>]+$/.test(u))return u; return ""; }
+function fmtDate(ts){ const d=new Date(ts); if(!ts||isNaN(d))return ""; const f=(S.settings&&S.settings.dateFormat)||"dmy"; if(f==="iso")return d.toISOString().slice(0,10); return d.toLocaleDateString(S.lang==="bn"?"bn-BD":(f==="mdy"?"en-US":"en-GB"),{day:"numeric",month:"short",year:"numeric",timeZone:(S.settings&&S.settings.timezone)||undefined}); }
+function fmtTime(ts){ const d=new Date(ts); if(!ts||isNaN(d)) return ""; const tz=(S.settings&&S.settings.timezone)||undefined; const now=new Date(); const sameDay=d.toDateString()===now.toDateString(); const opts=sameDay?{hour:"numeric",minute:"2-digit",timeZone:tz}:(d.getFullYear()===now.getFullYear()?{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",timeZone:tz}:{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit",timeZone:tz}); try{return d.toLocaleString(S.lang==="bn"?"bn-BD":"en-GB",opts);}catch(e){delete opts.timeZone;return d.toLocaleString(S.lang==="bn"?"bn-BD":"en-GB",opts);} }
+function parseMoney(v){ const bnDigits="০১২৩৪৫৬৭৮৯"; let x=String(v==null?"":v).trim().replace(/[০-৯]/g,c=>bnDigits.indexOf(c)).replace(/^(?:৳|BDT|USD|\$)\s*/i,"").replace(/,/g,""); if(!/^\d+(\.\d{1,2})?$/.test(x))return 0; const n=Number(x); return isFinite(n)&&n>=0?n:0; }
+function shareUrl(kind,id){ return location.origin+location.pathname+"#"+kind+"/"+encodeURIComponent(id); }
+async function shareItem(kind,id,title){ const url=shareUrl(kind,id); const bn=S.lang==="bn";
+  try{ if(navigator.share){ await navigator.share({title:title||"SkillSphere",text:(title||"SkillSphere")+" — SkillSphere",url}); return; } }catch(e){ if(e&&e.name==="AbortError")return; }
+  try{ await navigator.clipboard.writeText(url); toast(bn?"Link copy হয়েছে ✓":"Link copied ✓","good"); }
+  catch(e){ prompt(bn?"এই link-টা copy করুন":"Copy this link",url); } }
+function shareBtn(kind,id,title){ if(!sbUuid(id))return ""; return `<button class="btn outline sm" data-act="shareItem" data-kind="${kind}" data-id="${esc(id)}" data-title="${esc(title||"SkillSphere")}">🔗 ${S.lang==="bn"?"Share করুন":"Share"}</button>`; }
+function dataStateHtml(){ const bn=S.lang==="bn";
+  if(SB.on&&SB.dataState==="loading"&&!SB.dataLoadedAt) return `<div class="note statebox" role="status">⏳ ${bn?"Server থেকে তথ্য আসছে…":"Loading from server…"}</div>`;
+  if(SB.on&&SB.dataState==="error") return `<div class="note warn statebox" role="alert">⚠ ${bn?"Server থেকে নতুন তথ্য আসেনি। আগের তথ্য দেখাচ্ছি, খালি মনে হলে আবার চেষ্টা করুন।":"Could not load fresh data. Showing what we have — please retry."}<br><button class="btn ghost sm" data-act="retryData">↻ ${bn?"আবার চেষ্টা করুন":"Retry"}</button></div>`;
+  return ""; }
+function proposalCountFor(j){ if(j&&j.proposalCount!=null)return Number(j.proposalCount)||0; return proposalsFor(j?j.id:"").length; }
 function initials(n){ return String(n||"S").replace(/^Sample — /,"").split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"S"; }
-function avatarHtml(name,photo,style){ return `<span class="avatar"${style?` style="${style}"`:""}>${photo?`<img src="${esc(photo)}" alt="">`:esc(initials(name||"S"))}</span>`; }
+function avatarHtml(name,photo,style){ return `<span class="avatar"${style?` style="${style}"`:""}>${safeImgUrl(photo)?`<img src="${esc(safeImgUrl(photo))}" alt="">`:esc(initials(name||"S"))}</span>`; }
 function myAvatar(style){ return avatarHtml(S.me.name||"S",S.me.photo,style); }
-async function syncPhoto(){ if(!SB.on||!SB.user) return;
-  try{ const v=(S.me.photo&&S.me.photo.length<500000)?S.me.photo:null;
-    await SB.client.from("profiles").update({avatar_url:v}).eq("id",SB.user.id);
-    if(SB.profile) SB.profile.avatar_url=v; sbLoadData(); }catch(e){} }
+async function syncImages(){
+  if(!SB.on||!SB.user)return {ok:true,local:true};
+  const patch={};
+  if(!S.me.photo)patch.avatar_url=null;
+  else if(S.me.photo.length<500000)patch.avatar_url=S.me.photo;
+  else return {ok:false,error:new Error("image too large")};
+  if(S.me.banner&&S.me.banner.length<900000)patch.banner_url=S.me.banner;
+  else if(!S.me.banner)patch.banner_url=null;
+  else return {ok:false,error:new Error("image too large")};
+  let r=await SB.client.from("profiles").update(patch).eq("id",SB.user.id);
+  if(r.error&&/banner_url/.test(r.error.message||"")){ delete patch.banner_url;
+    r=await SB.client.from("profiles").update(patch).eq("id",SB.user.id);
+    if(!r.error)return {ok:false,partial:true,error:new Error("banner column")}; }
+  if(r.error)return {ok:false,error:r.error};
+  if(SB.profile)Object.assign(SB.profile,patch);
+  sbLoadData(); return {ok:true};
+}
+async function syncPhoto(){ return syncImages(); }
 function toast(msg,kind){ const el=document.getElementById("toast"); el.textContent=msg; el.className="show "+(kind||"");
-  clearTimeout(el._t); el._t=setTimeout(()=>{el.className="";},2600); }
+  clearTimeout(el._t); const ms=Math.min(9000,Math.max(3200,String(msg||"").length*70)); el._t=setTimeout(()=>{el.className="";},ms); }
 function logoSVG(){ return `<svg viewBox="20 20 160 160" aria-hidden="true"><defs><linearGradient id="lg5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3987FF"/><stop offset="1" stop-color="#7657E8"/></linearGradient></defs><polygon points="100,28 162,64 162,136 100,172 38,136 38,64" fill="#142B55"/><polygon points="100,40 152,70 152,130 100,160 48,130 48,70" fill="none" stroke="url(#lg5)" stroke-width="5"/><text x="100" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="78" font-weight="700" fill="#fff">S</text></svg>`; }
 function realOnly(list){ return SB.on?list.filter(x=>!x.sample):list; }
 function sampleBadge(x){ return x&&x.sample?` <span class="badge sample">${t("sample")}</span>`:""; }
-function statusBadge(st){ const m={Open:"green",Closed:"red",Rejected:"red",Submitted:"blue","Under Review":"amber",Shortlisted:"amber",Accepted:"green",Withdrawn:"red",Draft:"amber","In Progress":"blue",Completed:"green"};
-  return `<span class="badge ${m[st]||""}">${esc(st)}</span>`; }
+function statusBadge(st){ const m={Open:"green",Closed:"red",Rejected:"red",Submitted:"blue","Under Review":"amber",Shortlisted:"amber",Accepted:"green",Withdrawn:"red",Draft:"amber","In Progress":"blue",Completed:"green",Requested:"amber",Declined:"red",Cancelled:"red",Resolved:"green",Suspended:"red"};
+  const bnMap={Open:"খোলা",Closed:"বন্ধ",Rejected:"Rejected (বাতিল)",Submitted:"পাঠানো হয়েছে","Under Review":"দেখা হচ্ছে",Shortlisted:"Shortlist করা",Accepted:"Accept করা",Withdrawn:"ফিরিয়ে নেওয়া",Draft:"Draft","In Progress":"কাজ চলছে",Completed:"শেষ হয়েছে",Requested:"অনুরোধ এসেছে",Declined:"Decline করা",Cancelled:"Cancel করা",Resolved:"সমাধান হয়েছে",Suspended:"বন্ধ করা"};
+  const label=S.lang==="bn"?(bnMap[st]||st):st;
+  return `<span class="badge ${m[st]||""}">${esc(label)}</span>`; }
 function jobStatus(j){ return j.status; }
 function myProposals(){ return S.proposals.filter(p=>p.mine); }
 function proposalsFor(jobId){ return S.proposals.filter(p=>p.jobId===jobId); }
@@ -1828,16 +2043,79 @@ function unreadCount(){ return realOnly(S.notifications).filter(n=>!n.read).leng
 function completion(){ const m=S.me; let n=0; const total=6;
   if(m.name)n++; if(m.title)n++; if(m.bio)n++; if(m.country)n++; if(m.skills&&m.skills.length)n++; if(m.photo)n++;
   return Math.round(n/total*100); }
-function go(name,params){
+function routeHash(v){ v=v||view;
+  if(v.name==="job"&&v.id)return "#job/"+encodeURIComponent(v.id);
+  if(v.name==="gig"&&v.id)return "#service/"+encodeURIComponent(v.id);
+  if((v.name==="person"||v.name==="freelancer")&&v.id)return "#profile/"+encodeURIComponent(v.id);
+  if(v.name==="chat"&&v.id)return "#chat/"+encodeURIComponent(v.id);
+  if(v.name==="auth")return "#auth-"+(v.mode||"login");
+  return "#"+v.name; }
+function parseRouteHash(){ const h=(location.hash||"").replace(/^#/,"");
+  const m=h.match(/^(job|service|profile|chat)\/(.+)$/);
+  if(m){ let id; try{id=decodeURIComponent(m[2]);}catch(e){return {name:"home"};}
+    if(m[1]==="job")return {name:"job",id};
+    if(m[1]==="service")return {name:"gig",id};
+    if(m[1]==="profile")return {name:"person",id};
+    return {name:"chat",id}; }
+  const pages=["home","services","creategig","jobs","freelancers","categories","postjob","dashboard","account","messages","notifications","about","contact","help","faq","terms","privacy","guidelines"];
+  if(pages.includes(h))return {name:h};
+  if(h==="auth-register")return {name:"auth",mode:"register"};
+  if(h==="auth-login"||h==="auth")return {name:"auth",mode:"login"};
+  if(h==="auth-forgot")return {name:"auth",mode:"forgot"};
+  return null; }
+function routeAllowed(name){
+  const role=viewerRole(), bn=S.lang==="bn";
+  const needLogin=["dashboard","account","messages","chat","notifications","postjob","creategig"];
+  if(SB.on&&needLogin.includes(name)&&!SB.user)
+    return {ok:false,msg:bn?"আগে Login করুন":"Login first",auth:"login"};
+  if(name==="postjob"&&!(role==="client"||role==="admin"))
+    return {ok:false,msg:bn?"কাজ post শুধু Client account থেকে":"Job posting is for Client accounts",auth:"register"};
+  if(name==="creategig"&&!(role==="freelancer"||role==="admin"))
+    return {ok:false,msg:bn?"Service বিক্রি শুধু Freelancer account থেকে":"Selling a Service is for Freelancer accounts",auth:"register"};
+  if(name==="freelancers"&&!canFindFreelancers())return {ok:false,notice:"freelancers"};
+  if(name==="adminUser"&&!isAdmin())return {ok:false,msg:bn?"শুধু Admin":"Admin only"};
+  return {ok:true}; }
+function go(name,params,opts){
+ opts=opts||{};
  if(SB.mfaPending && name!=="auth"){ toast(S.lang==="bn"?"আগে 2FA code দিয়ে যাচাই করুন":"Verify your 2FA code first","bad"); sbMfaGate(); return; }
  if(SB.recoveryPending && !(name==="auth"&&params&&params.mode==="recovery")){
    view={name:"auth",mode:"recovery"};
    toast(S.lang==="bn"?"আগে নতুন password দিয়ে save করুন":"Save a new password first","bad");
    render(); return;
  }
- view=Object.assign({name},params||{}); if(name==="messages"&&SB.on&&SB.user) sbLoadConversations(); try{history.replaceState(null,"","#"+name+(params&&params.mode?"-"+params.mode:""));}catch(e){} window.scrollTo(0,0); render(); }
-function openSheet(html){ document.getElementById("sheetIn").innerHTML=html; document.getElementById("sheet").classList.add("open"); }
-function closeSheet(){ document.getElementById("sheet").classList.remove("open"); }
+ const allow=routeAllowed(name);
+ if(!allow.ok){
+   if(allow.notice){ view={name}; render(); return; }
+   pendingRoute={name,params:params||{}};
+   toast(allow.msg,"bad");
+   if(allow.auth&&!(SB.on&&SB.user)){ view={name:"auth",mode:allow.auth}; }
+   else if(!SB.user){ view={name:"auth",mode:"login"}; }
+   else view={name:"home"};
+   try{history.pushState({view},'',routeHash(view));}catch(e){}
+   window.scrollTo(0,0); render(); return;
+ }
+ view=Object.assign({name},params||{});
+ if(name==="messages"&&SB.on&&SB.user) sbLoadConversations();
+ if(name==="chat"&&params&&params.id&&SB.on&&SB.user&&SB.chatId!==params.id) sbOpenChat(params.id);
+ try{ const hash=routeHash(view);
+   if(opts.replace||location.hash===hash)history.replaceState({view},'',hash);
+   else history.pushState({view},'',hash);
+ }catch(e){}
+ window.scrollTo(0,0); render(); }
+window.addEventListener("popstate",function(){
+  const v=parseRouteHash()||{name:"home"};
+  if(SB.recoveryPending){ view={name:"auth",mode:"recovery"}; render(); return; }
+  if(SB.mfaPending&&v.name!=="auth"){ sbMfaGate(); return; }
+  const allow=routeAllowed(v.name);
+  if(!allow.ok&&!allow.notice){ pendingRoute=v; view={name:"auth",mode:allow.auth||"login"}; render(); return; }
+  view=v; if(v.name==="messages"&&SB.on&&SB.user)sbLoadConversations();
+  if(v.name==="chat"&&v.id&&SB.on&&SB.user&&SB.chatId!==v.id)sbOpenChat(v.id);
+  render();
+});
+let _sheetReturnFocus=null;
+function openSheet(html){ _sheetReturnFocus=document.activeElement; const sh=document.getElementById("sheet"); sh.setAttribute("role","dialog"); sh.setAttribute("aria-modal","true"); document.getElementById("sheetIn").innerHTML=html; associateLabels(sh); sh.classList.add("open"); const f=sh.querySelector("input,select,textarea,button:not(.xbtn),button"); if(f)setTimeout(()=>f.focus(),30); }
+function closeSheet(){ if(SB.mfaPending)return; document.getElementById("sheet").classList.remove("open"); if(_sheetReturnFocus&&_sheetReturnFocus.focus)_sheetReturnFocus.focus(); }
+document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&document.getElementById("sheet").classList.contains("open"))closeSheet(); });
 function sheetHead(title){ return `<button class="xbtn" data-act="closeSheet" aria-label="Close">✕</button><h3>${esc(title)}</h3>`; }
 /* ============ Chrome ============ */
 function renderChrome(){
@@ -1856,17 +2134,17 @@ function renderChrome(){
  document.getElementById("topbar").innerHTML=`
   <button class="logo" data-act="go" data-v="home">${logoSVG()}<span>SkillSphere<small>Your Skills. Your Global Future.</small></span></button>
   <nav class="main">${canBrowseServices()?navBtn("services",S.lang==="bn"?"Service":"Services"):""}${canBrowseJobs()?navBtn("jobs",t("findJobs")):""}${canFindFreelancers()?navBtn("freelancers",t("findTalent")):""}${navBtn("messages","💬 "+t("messages")+(SB.unread?" ("+SB.unread+")":""))}${isAdmin()?navBtn("dashboard","👑 Admin"):""}<button data-act="go" data-v="account" class="${view.name==="account"?"on":""}">👤 ${S.lang==="bn"?"Account":"Account"}</button></nav>
-  <div class="topright">${S.loggedIn?`<button class="iconbtn" data-act="go" data-v="notifications" aria-label="Notification">🔔${unreadCount()?`<span class="dot">${unreadCount()}</span>`:""}</button>`:""}
+  <div class="topright"><button class="btn ghost sm" data-act="toggleLang" aria-label="${S.lang==="bn"?"Switch to English":"বাংলায় বদলান"}">${S.lang==="bn"?"EN":"বাংলা"}</button>${S.loggedIn?`<button class="iconbtn" data-act="go" data-v="notifications" aria-label="${S.lang==="bn"?"Notification":"Notifications"}${unreadCount()?", "+unreadCount():""}">🔔${unreadCount()?`<span class="dot">${unreadCount()}</span>`:""}</button>`:""}
    ${S.loggedIn?`<button class="userchip" data-act="go" data-v="account">${myAvatar()}<span>${esc(S.me.name||"")}</span></button><button class="btn ghost sm" data-act="logout">${t("logout")}</button>`
               :`<button class="btn ghost sm" data-act="go" data-v="auth" data-mode="login">${t("login")}</button><button class="btn sm" data-act="go" data-v="auth" data-mode="register">${t("register")}</button>`}
   </div>`;
  const bn=(v,icon,label)=>`<button data-act="go" data-v="${v}" class="${(view.name===v&&!(v==="dashboard"&&setActive))||(v==="messages"&&view.name==="chat")?"on":""}"><span class="bi">${icon}</span>${label}${v==="messages"&&SB.unread?`<span class="dot">${SB.unread}</span>`:""}${v==="notifications"&&unreadCount()?`<span class="dot">${unreadCount()}</span>`:""}</button>`;
  const _vr=viewerRole();
  const _bottom=_vr==="freelancer"
-   ? [bn("home","🏠",t("home")),bn("jobs","💼",t("jobs")),bn("messages","💬","Message"),bn("dashboard","📊",t("dash")),bn("account","👤","Profile")]
+   ? [bn("home","🏠",t("home")),bn("jobs","💼",t("jobs")),bn("messages","💬",S.lang==="bn"?"মেসেজ":"Message"),bn("dashboard","📊",t("dash")),bn("account","👤",S.lang==="bn"?"প্রোফাইল":"Profile")]
    : _vr==="client"
-   ? [bn("home","🏠",t("home")),bn("services","🛍️","Service"),bn("freelancers","👥",S.lang==="bn"?"Freelancer":"Freelancers"),bn("messages","💬","Message"),bn("dashboard","📊",t("dash")),bn("account","👤","Profile")]
-   : [bn("home","🏠",t("home")),bn("services","🛍️","Service"),bn("jobs","💼",t("jobs")),bn("messages","💬","Message"),bn("dashboard","📊",t("dash")),bn("account","👤","Profile")];
+   ? [bn("home","🏠",t("home")),bn("services","🛍️","Service"),bn("freelancers","👥",S.lang==="bn"?"Freelancer":"Freelancers"),bn("messages","💬",S.lang==="bn"?"মেসেজ":"Message"),bn("dashboard","📊",t("dash")),bn("account","👤",S.lang==="bn"?"প্রোফাইল":"Profile")]
+   : [bn("home","🏠",t("home")),bn("services","🛍️","Service"),bn("jobs","💼",t("jobs")),bn("messages","💬",S.lang==="bn"?"মেসেজ":"Message"),bn("dashboard","📊",t("dash")),bn("account","👤",S.lang==="bn"?"প্রোফাইল":"Profile")];
  const _bnEl=document.getElementById("bottomnav");
  _bnEl.style.gridTemplateColumns=`repeat(${_bottom.length},minmax(0,1fr))`;
  _bnEl.innerHTML=_bottom.join("");
@@ -1876,7 +2154,7 @@ function renderChrome(){
    <p class="small" style="opacity:.85">Your Skills. Your Global Future.<br>Empowering people worldwide to turn their skills into opportunities.</p></div>
   <div><h4>SkillSphere</h4>${canBrowseServices()?fl("services",S.lang==="bn"?"Service কিনুন":"Buy a Service"):""}${canBrowseJobs()?fl("jobs",t("findJobs")):""}${canFindFreelancers()?fl("freelancers",t("findTalent")):""}${viewerRole()==="client"||viewerRole()==="admin"||viewerRole()==="guest"?fl("postjob",t("postJob")):""}${viewerRole()==="freelancer"||viewerRole()==="admin"||viewerRole()==="guest"?fl("creategig",S.lang==="bn"?"Service বিক্রি করুন":"Sell a Service"):""}</div>
   <div><h4>${t("help")}</h4>${fl("about",t("about"))}${fl("contact",t("contact"))}${fl("help",t("help"))}${fl("faq",t("faq"))}</div>
-  <div><h4>Legal</h4>${fl("terms",t("terms"))}${fl("privacy",t("privacy"))}${fl("guidelines",t("guidelines"))}</div>
+  <div><h4>${S.lang==="bn"?"আইনি তথ্য":"Legal"}</h4>${fl("terms",t("terms"))}${fl("privacy",t("privacy"))}${fl("guidelines",t("guidelines"))}</div>
  </div><p class="small" style="opacity:.7;margin-top:22px">© 2027 SkillSphere — Your Skills. Your Global Future.</p></div></footer>`;
 
 }
@@ -1901,8 +2179,8 @@ function jobCard(j){ const st=jobStatus(j);
    <span>${jobPostBadge()} <span class="badge">${catIcon(j.cat)} ${esc(catName(j.cat))}</span></span><span>${statusBadge(st)}${sampleBadge(j)}</span></div>
   <h3>${esc(j.title)}</h3><p>${esc(j.desc)}</p>
   <div class="chips">${(j.skills||[]).map(s=>`<button class="chip" data-act="skillJobs" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
-  <div class="meta"><span>💰 <b>${money(j)}</b></span><span>📈 ${t(j.exp)||esc(j.exp)}</span><span>📅 ${esc(j.deadline||"")}</span>
-   <button class="chip" data-act="personDetail" data-id="${esc(j.mine?"me":(j.clientId||j.by))}" title="${S.lang==="bn"?"Client-এর Profile ও post করা কাজ দেখুন":"View client profile and posted jobs"}" style="display:inline-flex;align-items:center;gap:6px">${avatarHtml(j.by,j.byPhoto||(j.mine?S.me.photo:""),"width:24px;height:24px;font-size:10px")} ${esc(j.by)} ›</button><span>📝 ${proposalsFor(j.id).length} ${t("proposals")}</span></div>
+  <div class="meta"><span>💰 <b>${money(j)}</b></span><span>📈 ${t(j.exp)||esc(j.exp)}</span>${j.deadline?`<span>📅 ${esc(fmtDate(Date.parse(j.deadline))||j.deadline)}</span>`:""}
+   <button class="chip" data-act="personDetail" data-id="${esc(j.mine?"me":(j.clientId||j.by))}" title="${S.lang==="bn"?"Client-এর Profile ও post করা কাজ দেখুন":"View client profile and posted jobs"}" style="display:inline-flex;align-items:center;gap:6px">${avatarHtml(j.by,j.byPhoto||(j.mine?S.me.photo:""),"width:24px;height:24px;font-size:10px")} ${esc(j.by)} ›</button><span>📝 ${proposalCountFor(j)} ${t("proposals")}</span></div>
   <div style="display:flex;gap:8px;margin-top:13px">
    <button class="btn sm" data-act="jobDetail" data-id="${j.id}">${t("jobDetail")}</button>
    <button class="btn ghost sm" data-act="saveJob" data-id="${j.id}">${S.savedJobs.includes(j.id)?"🔖 "+t("saved"):"🔖 "+t("save")}</button>
@@ -1927,9 +2205,9 @@ function freeCard(f){
 /* ============ Home ============ */
 function vHome(){
  const role=viewerRole(), bn=S.lang==="bn";
- const open=realOnly(S.jobs).filter(j=>jobStatus(j)==="Open");
- const gigs=(S.gigs||[]).slice(0,6);
- const frees=realOnly(S.freelancers).filter(f=>!S.suspended[f.id]).slice(0,4);
+ const open=realOnly(S.jobs).filter(j=>jobStatus(j)==="Open"&&!isBlockedId(j.clientId));
+ const gigs=(S.gigs||[]).filter(g=>!isBlockedId(g.sellerId)).slice(0,6);
+ const frees=realOnly(S.freelancers).filter(f=>!S.suspended[f.id]&&!isBlockedId(f.id)).slice(0,4);
  const fg=gigs.find(g=>!g.sample)||gigs[0], fj=open[0];
  const pop=[["Canva Design","canva"],["Facebook Marketing","facebook"],["Data Entry","data entry"],["YouTube SEO","youtube seo"]];
  const heroTitle=role==="freelancer"
@@ -1968,7 +2246,7 @@ function vHome(){
      ${avatarHtml(fj.by,fj.byPhoto||(fj.mine?S.me.photo:""))}
      <span style="flex:1;min-width:0"><h3>${esc(fj.title)}</h3><small>${esc(fj.by)} · ${esc(catName(fj.cat))}</small></span>
      <span style="text-align:right"><small>Budget</small><br><b style="font-size:20px">${money(fj)}</b></span></div>
-     <div class="gtags"><span class="gtag">● Open</span><span class="gtag">📝 ${proposalsFor(fj.id).length} proposal</span></div></button>`
+     <div class="gtags"><span class="gtag">● Open</span><span class="gtag">📝 ${proposalCountFor(fj)} proposal</span></div></button>`
     :`<button class="glassCard" data-act="go" data-v="${role==="freelancer"?"jobs":"postjob"}"><h3>💼 ${role==="freelancer"?(bn?"নতুন কাজের জন্য অপেক্ষা করুন":"Wait for new jobs"):(bn?"কাজ দরকার? Post করুন":"Need work done? Post a job")}</h3>
      <small>${role==="freelancer"?(bn?"Client কাজ post করলেই এখানে আসবে।":"Client jobs will appear here."):(bn?"Freelancer-রা proposal পাঠাবেন, আপনি বেছে নেবেন।":"Freelancers will send proposals for you to choose.")}</small></button>`;
  const findGlass=`<button class="glassCard" data-act="go" data-v="freelancers"><h3>👥 ${bn?"Freelancer খুঁজুন":"Find freelancers"}</h3>
@@ -1988,7 +2266,7 @@ function vHome(){
    <h1>${heroTitle}</h1>
    <p class="lead">${heroLead}</p>
    <form id="heroSearch" class="searchbar">
-    <input id="heroQ" type="text" placeholder="${role==="freelancer"?(bn?"কী কাজ খুঁজছেন? যেমন: Canva design":"What work are you looking for? e.g. Canva design"):(bn?"কী কাজ দরকার? যেমন: logo design":"What do you need? e.g. logo design")}">
+    <input id="heroQ" type="text" placeholder="${role==="freelancer"?(bn?"কী কাজ খুঁজছেন? যেমন: Canva design":"What work are you looking for? e.g. Canva design"):(bn?"কী কাজ দরকার? যেমন: logo design":"What do you need? e.g. logo design")}" aria-label="${bn?'খুঁজুন':'Search'}">
     <button class="btn sm" type="submit">🔎 ${t("search")}</button></form>
    <div class="popular"><span>${bn?"জনপ্রিয়:":"Popular:"}</span>${pop.map(x=>`<button data-act="popSearch" data-q="${x[1]}">${x[0]}</button>`).join("")}</div>
    <div class="choice2">${choice}</div>
@@ -2002,7 +2280,7 @@ function vHome(){
   </div>
   <div class="glassWrap">${glass}</div>
  </div></div></div>
- <div class="wrap">
+ <div class="wrap">${dataStateHtml()}
  <section class="blk"><div class="sechead"><div><h2>${bn?"Category বেছে নিন":"Choose a category"}</h2>
   <p class="sub">${role==="freelancer"?(bn?"Category অনুযায়ী Client-এর কাজ খুঁজুন":"Find client jobs by category"):role==="client"?(bn?"Category অনুযায়ী Freelancer Service দেখুন":"See freelancer Services by category"):(bn?"আপনার দরকারি কাজটা এক tap-এই খুঁজুন":"Find what you need in one tap")}</p></div></div>
   <div class="grid cats" style="margin-top:16px">${CATS.map(c=>{
@@ -2041,14 +2319,14 @@ function vHome(){
  </div>`;
 }
 /* ============ Services / Gigs (Fiverr side) ============ */
-function gigPrice(g){ return (g.currency==="BDT"?"৳":g.currency+" ")+Number(g.price).toLocaleString("en-IN"); }
+function gigPrice(g){ const c=safeCurrency(g.currency); return (c==="BDT"?"৳":c+" ")+(Number(g.price)||0).toLocaleString("en-IN"); }
 function gigCard(g){ const bn=S.lang==="bn";
  return `<div class="card gigcard">
   <div class="gigcover"><span class="gi">${catIcon(g.cat)}</span><b>${esc(catName(g.cat))}</b></div>
   <div style="padding:10px 14px 0">${gigPostBadge()}</div>
   <div class="gigbody">
    <div class="seller">${avatarHtml(g.seller,g.sellerPhoto||(g.mine?S.me.photo:""))}
-    <span><button data-act="personDetail" data-id="${esc(g.mine?"me":(g.sellerId||g.seller))}" title="${S.lang==="bn"?"Freelancer-এর Profile ও Service দেখুন":"View freelancer profile and services"}" style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left"><b>${esc(g.seller)} ›</b></button>${sampleBadge(g)}${g.localOnly?` <span class="badge sample">${S.lang==="bn"?"এই ফোনে":"On this phone"}</span>`:""}<div class="muted small">🌍 ${esc(g.country||"")}</div></span></div>
+    <span><button data-act="personDetail" data-id="${esc(g.mine?"me":(g.sellerId||g.seller))}" title="${S.lang==="bn"?"Freelancer-এর Profile ও Service দেখুন":"View freelancer profile and services"}" style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left"><b>${esc(g.seller)} ›</b></button>${sampleBadge(g)}${g.localOnly?` <span class="badge sample">${S.lang==="bn"?"এই ফোনে":"On this phone"}</span>`:""}${g.country?`<div class="muted small">🌍 ${esc(g.country)}</div>`:""}</span></div>
    <h3>${esc(g.title)}</h3>
    <div class="meta"><span>⏱ ${g.deliveryDays} ${bn?"দিনে delivery":"days delivery"}</span><span>✅ ${personStats(g.sellerId).completedJobs} ${bn?"কাজ শেষ":"completed"}</span><span>${reviewSummary(g.sellerId)}</span></div>
    <div class="gigfoot"><span class="price"><small class="muted">${bn?"শুরু":"From"}</small><br><b>${gigPrice(g)}</b></span>
@@ -2061,26 +2339,42 @@ function filteredGigs(){
  const q=gigFilter.q.trim().toLowerCase();
  if(q) list=list.filter(g=>(g.title+" "+g.desc+" "+g.seller+" "+catName(g.cat)).toLowerCase().includes(q));
  if(gigFilter.cat) list=list.filter(g=>g.cat===gigFilter.cat);
- return list.sort((a,b)=>b.at-a.at);
+ if(gigFilter.maxDays) list=list.filter(g=>Number(g.deliveryDays)<=Number(gigFilter.maxDays));
+ if(gigFilter.sort==="priceLow")list.sort((a,b)=>a.price-b.price);
+ else if(gigFilter.sort==="priceHigh")list.sort((a,b)=>b.price-a.price);
+ else if(gigFilter.sort==="fast")list.sort((a,b)=>a.deliveryDays-b.deliveryDays);
+ else list.sort((a,b)=>b.at-a.at);
+ return list;
 }
 function vServices(){ const bn=S.lang==="bn"; const list=filteredGigs(); const mineOnly=viewerRole()==="freelancer";
  const hasSample=list.some(g=>g.sample);
+ const shown=list.slice(0,LIST_LIMITS.services);
+ const searching=!!(gigFilter.q||gigFilter.cat||gigFilter.maxDays);
+ const opt=(v,label,cur)=>`<option value="${v}" ${cur===v?"selected":""}>${label}</option>`;
  return `<div class="wrap"><section class="blk"><h2>🛍️ ${mineOnly?(bn?"আমার Service":"My Services"):(bn?"Service কিনুন":"Buy a Service")}</h2>${postTypeTabs("services")}
  <p class="sub">${mineOnly?(bn?"এগুলো আপনার Service — Client-রা দেখে Order / Hire করবেন। অন্য freelancer-এর Service কেনা Client account থেকে হয়।":"These are your Services — clients will order / hire from them. Buying other freelancers' Services is for Client accounts."):(bn?"পছন্দের service বেছে seller-কে message করুন। টাকা লেনদেন এখনো চালু হয়নি।":"Pick a service and message the seller. Payments are not active yet.")}</p>
  <div class="filters"><form id="gigSearchForm" class="searchbar" style="border:1.5px solid var(--line)">
-   <input id="gigQ" type="text" placeholder="${bn?"Service খুঁজুন… যেমন: logo, Canva":"Search services… e.g. logo, Canva"}" value="${esc(gigFilter.q)}">
+   <input id="gigQ" type="text" placeholder="${bn?"Service খুঁজুন… যেমন: logo, Canva":"Search services… e.g. logo, Canva"}" value="${esc(gigFilter.q)}" aria-label="${bn?'খুঁজুন':'Search'}">
    <button class="btn sm" type="submit">🔎 ${t("search")}</button></form></div>
+ <div class="row" style="margin:8px 0">
+   <select id="gSort" aria-label="${bn?"সাজান":"Sort"}" style="flex:1;min-width:140px">${opt("new",bn?"নতুন আগে":"Newest first",gigFilter.sort)}${opt("priceLow",bn?"দাম কম আগে":"Price: low first",gigFilter.sort)}${opt("priceHigh",bn?"দাম বেশি আগে":"Price: high first",gigFilter.sort)}${opt("fast",bn?"দ্রুত delivery আগে":"Fastest delivery",gigFilter.sort)}</select>
+   <select id="gDays" aria-label="${bn?"Delivery সময়":"Delivery time"}" style="flex:1;min-width:140px">${opt("",bn?"যেকোনো delivery সময়":"Any delivery time",gigFilter.maxDays)}${opt("2",bn?"২ দিনের মধ্যে":"Within 2 days",gigFilter.maxDays)}${opt("3",bn?"৩ দিনের মধ্যে":"Within 3 days",gigFilter.maxDays)}${opt("7",bn?"৭ দিনের মধ্যে":"Within 7 days",gigFilter.maxDays)}</select>
+   ${searching?`<button class="btn ghost sm" data-act="clearGigFilters">✕ ${bn?"Filter মুছুন":"Clear filters"}</button>`:""}
+ </div>
  <div class="chiprow"><button class="chip ${!gigFilter.cat?"on":""}" data-act="catGigs" data-id="">${t("allCat")}</button>
   ${CATS.map(c=>`<button class="chip ${gigFilter.cat===c.id?"on":""}" data-act="catGigs" data-id="${c.id}">${c.icon} ${bn?c.bn:c.en}</button>`).join("")}</div>
  ${hasSample?`<div class="note warn">⚠ ${bn?"নিচের service-গুলো নমুনা — আসল seller service দিলে এখানে আসবে।":"Services below are samples — real seller services will appear here."}</div>`:""}
- <div class="grid c2">${list.map(gigCard).join("")||`<div class="card empty"><span class="big">🛍️</span><b>${bn?"এখনো service নেই":"No services yet"}</b><br><button class="btn" data-act="go" data-v="creategig">＋ ${bn?"আপনার service দিন":"Sell your service"}</button></div>`}</div>
+ ${dataStateHtml()}
+ <div class="grid c2">${shown.map(gigCard).join("")||`<div class="card empty"><span class="big">🛍️</span><b>${searching?(bn?"খোঁজার মতো Service পাওয়া যায়নি":"No services match your search"):(bn?"এখনো service নেই":"No services yet")}</b>${searching?`<br><button class="btn ghost" data-act="clearGigFilters">✕ ${bn?"Filter মুছে সব দেখুন":"Clear filters"}</button>`:`<br><button class="btn" data-act="go" data-v="creategig">＋ ${bn?"আপনার service দিন":"Sell your service"}</button>`}</div>`}</div>
+ ${list.length>shown.length?`<button class="btn ghost loadmore" data-act="loadMore" data-kind="services">⬇ ${bn?"আরো Service দেখুন":"Load more services"} (${shown.length}/${list.length})</button>`:""}
  ${viewerRole()!=="client"?`<div style="margin-top:16px"><button class="btn outline block" data-act="go" data-v="creategig">＋ ${bn?"আপনিও service বিক্রি করুন":"Sell your own service"}</button></div>`:""}
  </section></div>`;
 }
 function vGigDetail(){ const bn=S.lang==="bn";
  const g=(S.gigs||[]).find(x=>x.id===view.id);
- if(!g) return `<div class="wrap"><div class="empty">${t("noData")}</div></div>`;
- const ordered=(S.orders||[]).some(o=>o.gigId===g.id);
+ if(!g) return `<div class="wrap">${dataStateHtml()}<div class="empty">${SB.dataState==="loading"?(bn?"Service আনা হচ্ছে…":"Loading service…"):t("noData")}</div></div>`;
+ if(isBlockedId(g.sellerId)) return `<div class="wrap"><div class="empty">🚫 ${bn?"আপনি এই user-কে Block করেছেন — তার Service দেখানো হচ্ছে না।":"You blocked this user — their service is hidden."}<br><button class="btn ghost" data-act="go" data-v="services">${t("back")}</button></div></div>`;
+ const ordered=(S.orders||[]).some(o=>o.gigId===g.id&&["Requested","Accepted","In Progress","Submitted"].includes(o.status||"Requested"));
  return `<div class="wrap"><section class="blk">
  <button class="btn ghost sm" data-act="go" data-v="services">${t("back")}</button>
  <div class="card gigcard" style="margin-top:12px">
@@ -2103,6 +2397,7 @@ function vGigDetail(){ const bn=S.lang==="bn";
         +`<button class="btn ghost" data-act="contactSeller" data-id="${g.id}">💬 ${bn?"Freelancer-কে Message":"Message freelancer"}</button>`
       :`<span class="badge" style="padding:10px 14px">ℹ️ ${bn?"Order / Hire শুধু Client account থেকে":"Order / Hire is for Client accounts"}</span><button class="btn ghost" data-act="contactSeller" data-id="${g.id}">💬 ${bn?"Freelancer-কে Message":"Message freelancer"}</button>`}
    </div>
+   <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${shareBtn("service",g.id,g.title)}</div>
    ${!canDelGig(g)?`<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn outline sm" data-act="reportGig" data-id="${g.id}">🚩 ${t("report")}</button><button class="btn outline sm" data-act="blockUser" data-id="${esc(g.sellerId||"")}" data-name="${esc(g.seller)}">🚫 ${t("block")}</button></div>`:""}
    <div class="note warn">🛡️ ${bn?"আগে টাকা পাঠাবেন না। Payment system চালু হলে নিরাপদে টাকা যাবে।":"Never pay in advance. Safe payments come later."}</div>
   </div></div>
@@ -2121,7 +2416,7 @@ function vCreateGig(){ const bn=S.lang==="bn"; const eg=view.editId?(S.gigs||[])
   <p class="hint">${bn?"কমপক্ষে ৫ অক্ষর। “আমি … করব” দিয়ে শুরু করলে client সহজে বোঝে।":"At least 5 characters. Start with “I will …” so clients understand fast."}</p>
   <label class="fl">${t("category")} *</label>
   <select name="cat">${CATS.map(c=>`<option value="${c.id}" ${eg&&eg.cat===c.id?"selected":""}>${c.icon} ${bn?c.bn:c.en}</option>`).join("")}</select>
-  <label class="fl">${bn?"কী কী পাবেন client":"What the client gets"} *</label>
+  <label class="fl">${bn?"Client কী কী পাবেন":"What the client gets"} *</label>
   <textarea name="desc" rows="4" minlength="10" placeholder="${bn?"কী কাজ, কয়টা, কতবার বদল — পরিষ্কার করে লিখুন":"What work, how many, revisions — write clearly"}" required>${esc(eg?eg.desc:"")}</textarea>
   <p class="hint">${bn?"বিবরণ কমপক্ষে ১০ অক্ষর লিখুন।":"Write at least 10 characters."}</p>
   <label class="fl">${bn?"দাম শুরু (টাকা)":"Starting price"} *</label>
@@ -2151,21 +2446,33 @@ function filteredJobs(){
 }
 function vJobs(){
  const list=filteredJobs(); const mineOnly=viewerRole()==="client"; const bn=S.lang==="bn";
+ const shown=list.slice(0,LIST_LIMITS.jobs);
+ const searching=!!(jobFilter.q||jobFilter.cat||jobFilter.exp||jobFilter.type||jobFilter.budget);
  const opt=(v,label,cur)=>`<option value="${v}" ${cur===v?"selected":""}>${label}</option>`;
  return `<div class="wrap"><section class="blk"><h2>💼 ${mineOnly?(bn?"আমার post করা কাজ":"Jobs I posted"):t("findJobs")}</h2>${postTypeTabs("jobs")}
  <p class="sub">${mineOnly?(bn?"Freelancer-রা এই কাজগুলো দেখে Proposal পাঠাবেন। ":"Freelancers will see these jobs and send proposals. "):""}${list.length} ${t("catJobs")}</p>
  <div class="filters">
   <form id="jobSearchForm" class="searchbar" style="border:1.5px solid var(--line)">
-   <input id="jobQ" type="text" placeholder="${t("searchPh")}" value="${esc(jobFilter.q)}">
+   <input id="jobQ" type="text" placeholder="${t("searchPh")}" value="${esc(jobFilter.q)}" aria-label="${bn?'খুঁজুন':'Search'}">
    <button class="btn sm" type="submit">🔎 ${t("search")}</button></form>
   <div class="row">
-   <select id="fCat" style="flex:1;min-width:150px">${opt("",t("allCat"),jobFilter.cat)}${CATS.map(c=>opt(c.id,(S.lang==="bn"?c.bn:c.en),jobFilter.cat)).join("")}</select></div>
+   <select id="fCat" aria-label="${t("category")}" style="flex:1;min-width:140px">${opt("",t("allCat"),jobFilter.cat)}${CATS.map(c=>opt(c.id,(S.lang==="bn"?c.bn:c.en),jobFilter.cat)).join("")}</select>
+   <select id="fExp" aria-label="${bn?"অভিজ্ঞতা":"Experience"}" style="flex:1;min-width:130px">${opt("",bn?"সব অভিজ্ঞতা":"Any experience",jobFilter.exp)}${opt("beginner",bn?"নতুনদের জন্য":"Beginner",jobFilter.exp)}${opt("intermediate","Intermediate",jobFilter.exp)}${opt("expert","Expert",jobFilter.exp)}</select>
+   <select id="fType" aria-label="${bn?"কাজের ধরন":"Job type"}" style="flex:1;min-width:130px">${opt("",bn?"Fixed + Hourly":"Fixed + Hourly",jobFilter.type)}${opt("fixed","Fixed",jobFilter.type)}${opt("hourly","Hourly",jobFilter.type)}</select>
+   <select id="fBudget" aria-label="Budget" style="flex:1;min-width:130px">${opt("",bn?"সব Budget":"Any budget",jobFilter.budget)}${opt("0-1000","৳0–1,000",jobFilter.budget)}${opt("1000-5000","৳1,000–5,000",jobFilter.budget)}${opt("5000-20000","৳5,000–20,000",jobFilter.budget)}${opt("20000-","৳20,000+",jobFilter.budget)}</select>
+   <select id="fSort" aria-label="${bn?"সাজান":"Sort"}" style="flex:1;min-width:130px">${opt("new",bn?"নতুন আগে":"Newest first",jobFilter.sort)}${opt("budget",bn?"Budget বেশি আগে":"Highest budget",jobFilter.sort)}</select>
+   ${searching?`<button class="btn ghost sm" data-act="clearFilters">✕ ${bn?"Filter মুছুন":"Clear filters"}</button>`:""}
+  </div>
  </div>
- <div class="grid c2">${list.map(jobCard).join("")||`<div class="card empty"><span class="big">📣</span><b>${S.lang==="bn"?"এখনো কাজ নেই":"No jobs yet"}</b>${viewerRole()==="freelancer"?(S.lang==="bn"?"Client কাজ post করলেই এখানে আসবে।":"Client jobs will appear here."):(S.lang==="bn"?"প্রথম কাজ post করুন।":"Post the first job.")}${viewerRole()==="freelancer"?"":`<br><button class="btn" data-act="go" data-v="postjob">＋ ${t("postJob")}</button>`}</div>`}</div>
+ ${dataStateHtml()}
+ <div class="grid c2">${shown.map(jobCard).join("")||`<div class="card empty"><span class="big">📣</span><b>${searching?(bn?"খোঁজার মতো কাজ পাওয়া যায়নি":"No jobs match your search"):(S.lang==="bn"?"এখনো কাজ নেই":"No jobs yet")}</b>${searching?`<br><button class="btn ghost" data-act="clearFilters">✕ ${bn?"Filter মুছে সব দেখুন":"Clear filters"}</button>`:viewerRole()==="freelancer"?(S.lang==="bn"?"Client কাজ post করলেই এখানে আসবে।":"Client jobs will appear here."):(S.lang==="bn"?"প্রথম কাজ post করুন।":"Post the first job.")}${!searching&&viewerRole()!=="freelancer"?`<br><button class="btn" data-act="go" data-v="postjob">＋ ${t("postJob")}</button>`:""}</div>`}</div>
+ ${list.length>shown.length?`<button class="btn ghost loadmore" data-act="loadMore" data-kind="jobs">⬇ ${bn?"আরো কাজ দেখুন":"Load more jobs"} (${shown.length}/${list.length})</button>`:""}
  </section></div>`;
 }
 function vJobDetail(){
- const j=S.jobs.find(x=>x.id===view.id); if(!j) return `<div class="wrap"><div class="empty">${t("noData")}</div></div>`;
+ const j=S.jobs.find(x=>x.id===view.id); const bn=S.lang==="bn";
+ if(!j) return `<div class="wrap">${dataStateHtml()}<div class="empty">${SB.dataState==="loading"?(bn?"কাজ আনা হচ্ছে…":"Loading job…"):t("noData")}</div></div>`;
+ if(isBlockedId(j.clientId)) return `<div class="wrap"><div class="empty">🚫 ${bn?"আপনি এই user-কে Block করেছেন — তার কাজ দেখানো হচ্ছে না।":"You blocked this user — their job is hidden."}<br><button class="btn ghost" data-act="go" data-v="jobs">${t("back")}</button></div></div>`;
  const st=jobStatus(j), mine=myProposals().find(p=>p.jobId===j.id&&p.status!=="Withdrawn");
  const ownJob=!!(j.mine||(SB.on&&SB.user&&j.clientId===SB.user.id));
  const props=proposalsFor(j.id);
@@ -2180,11 +2487,11 @@ function vJobDetail(){
    <div class="kv"><span>${t("budget")}</span><b>${money(j)} (${j.type==="hourly"?t("hourly"):t("fixed")})</b></div>
    <div class="kv"><span>${t("expLevel")}</span><b>${t(j.exp)||esc(j.exp)}</b></div>
    <div class="kv"><span>${t("duration")}</span><b>${esc(j.duration||"-")}</b></div>
-   <div class="kv"><span>${t("deadline")}</span><b>${esc(j.deadline||"-")}</b></div>
+   <div class="kv"><span>${t("deadline")}</span><b>${j.deadline?esc(fmtDate(Date.parse(j.deadline))||j.deadline):(S.lang==="bn"?"দেওয়া হয়নি":"Not given")}</b></div>
    <div class="kv"><span>${t("needCount")}</span><b>${j.need||1}</b></div>
    <div class="kv"><span>${t("postedBy")}</span><b><button class="chip" data-act="personDetail" data-id="${esc(j.mine?"me":(j.clientId||j.by))}">👤 ${esc(j.by)} · ${S.lang==="bn"?"Profile ও তার কাজ দেখুন":"View profile & their jobs"} ›</button> 🌍 ${esc(j.country||"")}</b></div>
-   <div class="kv"><span>${t("paymentState")}</span><b>${t("notPaid")} <span class="muted small">(preview)</span></b></div>
-   <div class="kv"><span>${t("proposals")}</span><b>${props.length}</b></div>
+   <div class="kv"><span>${t("paymentState")}</span><b>${t("notPaid")} <span class="muted small">${S.lang==="bn"?"(payment পরে আসবে)":"(payments coming later)"}</span></b></div>
+   <div class="kv"><span>${t("proposals")}</span><b>${proposalCountFor(j)}</b></div>
   </div>
   <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
    ${ownJob?`<span class="badge" style="padding:10px 14px">👑 ${S.lang==="bn"?"এটা আপনার নিজের কাজ":"This is your own job"}</span>`
@@ -2194,6 +2501,7 @@ function vJobDetail(){
    ${!ownJob?`<button class="btn ghost" data-act="msgClient" data-id="${j.id}">💬 ${S.lang==="bn"?"Client-কে Message":"Message client"}</button>`:""}
    <button class="btn ghost" data-act="saveJob" data-id="${j.id}">${S.savedJobs.includes(j.id)?"🔖 "+t("saved"):"🔖 "+t("save")}</button>
    ${canDelJob(j)?`<button class="btn ghost sm" data-act="editJob" data-id="${j.id}">✏️ ${S.lang==="bn"?"Edit করুন":"Edit"}</button>`+delBtn("delJob",j.id):""}
+   ${shareBtn("job",j.id,j.title)}
    <button class="btn outline" data-act="reportJob" data-id="${j.id}">🚩 ${t("report")}</button>
   </div></div>
  ${(ownJob||isAdmin())?`<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px">${t("proposalsFor")}</h3>
@@ -2214,7 +2522,7 @@ function proposalRow(p,manage){
      ?`<span class="badge green" style="padding:8px 12px">⭐ ${bn?"Review দেওয়া হয়েছে":"Reviewed"} ${Number(reviewed.rating).toFixed(1)}</span>`
      :`<button class="btn sm" data-act="reviewProject" data-id="${proj.id}">⭐ ${bn?"Review দিন":"Write a review"}</button>`):""}
    ${viewerRole()==="freelancer"&&proj.status==="Completed"?`<span class="badge" style="padding:8px 12px">⭐ ${bn?"Client review দিতে পারবেন":"Client can now review"}</span>`:""}`
-  :(p.status==="Accepted"&&viewerRole()==="client"?`<span class="badge amber" style="padding:8px 12px">${bn?"Project তৈরি হচ্ছে…":"Project starting…"}</span>`:"");
+  :(p.status==="Accepted"&&viewerRole()==="client"?`<button class="btn green sm" data-act="propStatus" data-id="${p.id}" data-st="Accepted">↻ ${bn?"Project তৈরি আবার চেষ্টা করুন":"Retry creating project"}</button>`:"");
  return `<div class="listrow" style="align-items:flex-start">${avatarHtml(p.from||S.me.name,p.photo||(p.mine?S.me.photo:""),"width:42px;height:42px;font-size:15px")}
  <div class="grow" style="flex:1;min-width:0"><b>${esc(p.from||S.me.name)}</b>${p.sample?` <span class="badge sample">${t("sample")}</span>`:""} ${statusBadge(p.status)}
   <div class="small muted">${j?esc(j.title)+" · ":""}💰 ${esc(p.budget)} · ⏱ ${esc(p.delivery)} · ${fmtTime(p.at)}</div>
@@ -2238,14 +2546,29 @@ function vFreelancers(){
  const q=freeFilter.q.trim().toLowerCase();
  if(q) list=list.filter(f=>(f.name+" "+f.title+" "+(f.bio||"")+" "+catName(f.cat)+" "+(f.skills||[]).join(" ")).toLowerCase().includes(q));
  if(freeFilter.cat) list=list.filter(f=>f.cat===freeFilter.cat);
+ if(freeFilter.avail==="available") list=list.filter(f=>f.availability==="available"!==false);
+ if(freeFilter.avail==="online") list=list.filter(f=>f.lastSeen&&Date.now()-new Date(f.lastSeen).getTime()<5*60*1000);
+ if(freeFilter.exp) list=list.filter(f=>String(f.experience||"").toLowerCase().includes(freeFilter.exp));
+ if(freeFilter.sort==="completed")list.sort((a,b)=>personStats(b.id).completedJobs-personStats(a.id).completedJobs);
+ else if(freeFilter.sort==="rating")list.sort((a,b)=>(personStats(b.id).avgRating||0)-(personStats(a.id).avgRating||0));
+ const bn=S.lang==="bn", shown=list.slice(0,LIST_LIMITS.freelancers);
+ const searching=!!(freeFilter.q||freeFilter.cat||freeFilter.avail||freeFilter.exp);
  const opt=(v,label,cur)=>`<option value="${v}" ${cur===v?"selected":""}>${label}</option>`;
  return `<div class="wrap"><section class="blk"><h2>👥 ${t("findFreelancers")}</h2>
  <p class="sub">${list.length} ${t("freelancers")}</p>
  <div class="filters"><form id="freeSearchForm" class="searchbar" style="border:1.5px solid var(--line)">
-   <input id="freeQ" type="text" placeholder="${t("searchFreePh")}" value="${esc(freeFilter.q)}">
+   <input id="freeQ" type="text" placeholder="${t("searchFreePh")}" value="${esc(freeFilter.q)}" aria-label="${bn?'খুঁজুন':'Search'}">
    <button class="btn sm" type="submit">🔎 ${t("search")}</button></form>
-  <select id="freeCat">${opt("",t("allCat"),freeFilter.cat)}${CATS.map(c=>opt(c.id,(S.lang==="bn"?c.bn:c.en),freeFilter.cat)).join("")}</select></div>
- <div class="grid c2">${list.map(freeCard).join("")||`<div class="card empty"><span class="big">👥</span>${t("noData")}</div>`}</div>
+  <div class="row">
+  <select id="freeCat" aria-label="${t("category")}" style="flex:1;min-width:130px">${opt("",t("allCat"),freeFilter.cat)}${CATS.map(c=>opt(c.id,(S.lang==="bn"?c.bn:c.en),freeFilter.cat)).join("")}</select>
+  <select id="freeAvail" aria-label="${bn?"অবস্থা":"Availability"}" style="flex:1;min-width:130px">${opt("",bn?"সবাই":"Everyone",freeFilter.avail)}${opt("available",bn?"কাজ নিতে প্রস্তুত":"Available for work",freeFilter.avail)}${opt("online",bn?"এখন Online":"Online now",freeFilter.avail)}</select>
+  <select id="freeExp" aria-label="${bn?"অভিজ্ঞতা":"Experience"}" style="flex:1;min-width:130px">${opt("",bn?"সব অভিজ্ঞতা":"Any experience",freeFilter.exp)}${opt("1",bn?"১ বছর+":"1+ year",freeFilter.exp)}${opt("2",bn?"২ বছর+":"2+ years",freeFilter.exp)}${opt("3",bn?"৩ বছর+":"3+ years",freeFilter.exp)}</select>
+  <select id="freeSort" aria-label="${bn?"সাজান":"Sort"}" style="flex:1;min-width:130px">${opt("new",bn?"সাধারণ":"Default",freeFilter.sort)}${opt("completed",bn?"বেশি কাজ শেষ আগে":"Most completed first",freeFilter.sort)}${opt("rating",bn?"ভালো rating আগে":"Best rating first",freeFilter.sort)}</select>
+  ${searching?`<button class="btn ghost sm" data-act="clearFreeFilters">✕ ${bn?"Filter মুছুন":"Clear filters"}</button>`:""}
+  </div></div>
+ ${dataStateHtml()}
+ <div class="grid c2">${shown.map(freeCard).join("")||`<div class="card empty"><span class="big">👥</span><b>${searching?(bn?"খোঁজার মতো Freelancer পাওয়া যায়নি":"No freelancers match your search"):(bn?"এখনো Freelancer আসেনি":"No freelancers yet")}</b>${searching?`<br><button class="btn ghost" data-act="clearFreeFilters">✕ ${bn?"Filter মুছে সব দেখুন":"Clear filters"}</button>`:""}</div>`}</div>
+ ${list.length>shown.length?`<button class="btn ghost loadmore" data-act="loadMore" data-kind="freelancers">⬇ ${bn?"আরো Freelancer দেখুন":"Load more freelancers"} (${shown.length}/${list.length})</button>`:""}
  </section></div>`;
 }
 function vFreeDetail(){
@@ -2277,7 +2600,7 @@ function vFreeDetail(){
  ${(S.gigs||[]).filter(g=>g.sellerId===f.id).length?`<section class="blk"><h2>🛍️ ${S.lang==="bn"?"তার Service":"Their Services"}</h2>
   <div class="grid c2" style="margin-top:12px">${(S.gigs||[]).filter(g=>g.sellerId===f.id).map(gigCard).join("")}</div></section>`:""}
  <section class="blk"><h2>${t("portfolio")}</h2><div class="pfgrid" style="margin-top:12px">
-  ${(f.portfolio||[]).map(p=>`<div class="card pfitem">${p.img?`<img src="${p.img}" alt="">`:`<div class="noimg">${catIcon(p.cat)}</div>`}
+  ${(f.portfolio||[]).map(p=>`<div class="card pfitem">${safeImgUrl(p.img)?`<img src="${esc(safeImgUrl(p.img))}" alt="${esc(p.title||"")}">`:`<div class="noimg">${catIcon(p.cat)}</div>`}
     <b style="display:block;margin-top:9px">${esc(p.title)}${sampleBadge(f)}</b><span class="muted small">${esc(p.desc||"")}</span></div>`).join("")
     ||`<div class="card empty">${t("noData")}</div>`}</div></section>
  ${reviewsSection({id:f.id,isSelf:!!(SB.user&&f.id===SB.user.id),role:"freelancer",name:f.name})}
@@ -2295,23 +2618,24 @@ function resolvePerson(pid){
  const selfId=(SB.user&&SB.user.id)||"me";
  if(pid==="me"||(SB.user&&pid===SB.user.id)){
    return {id:selfId,isSelf:true,role:effRole(),name:S.me.name||"",photo:S.me.photo||"",
-     title:S.me.title||"",country:S.me.country||"",bio:S.me.bio||"",skills:S.me.skills||[],
+     title:S.me.title||"",country:S.me.country||"",bio:S.me.bio||"",skills:S.me.skills||[],banner:S.me.banner||"",
      portfolio:S.portfolio||[],completion:completion(),lastSeen:new Date().toISOString()};
  }
  const f=S.freelancers.find(x=>x.id===pid);
  if(f) return Object.assign({},f,{isSelf:false,role:"freelancer"});
  const j=S.jobs.find(x=>x.clientId===pid||(!x.clientId&&x.by===pid));
- if(j) return {id:j.clientId||j.by,isSelf:false,role:"client",name:j.by,photo:j.byPhoto||"",
+ if(j) return {id:j.clientId||j.by,isSelf:false,role:"client",name:j.by,photo:j.byPhoto||"",banner:j.byBanner||"",
    title:bn?"Client — কাজ দেন":"Client — posts jobs",country:j.country||"",bio:"",skills:[],portfolio:[],sample:j.sample};
  const g=(S.gigs||[]).find(x=>x.sellerId===pid||x.seller===pid);
- if(g) return {id:g.sellerId||g.seller,isSelf:false,role:"freelancer",name:g.seller,photo:g.sellerPhoto||"",
+ if(g) return {id:g.sellerId||g.seller,isSelf:false,role:"freelancer",name:g.seller,photo:g.sellerPhoto||"",banner:g.sellerBanner||"",
    title:bn?"Freelancer":"Freelancer",country:g.country||"",bio:"",skills:[],portfolio:[],sample:g.sample};
  return null;
 }
 function vPersonProfile(){
  const bn=S.lang==="bn";
  const person=resolvePerson(view.id);
- if(!person) return `<div class="wrap"><div class="empty">${t("noData")}</div></div>`;
+ if(!person) return `<div class="wrap">${dataStateHtml()}<div class="empty">${SB.dataState==="loading"?(bn?"Profile আনা হচ্ছে…":"Loading profile…"):t("noData")}</div></div>`;
+ if(!person.isSelf&&isBlockedId(person.id)) return `<div class="wrap"><div class="empty">🚫 ${bn?"আপনি এই user-কে Block করেছেন — তার Profile দেখানো হচ্ছে না।":"You blocked this user — their profile is hidden."}<br><button class="btn ghost" data-act="go" data-v="home">${t("back")}</button></div></div>`;
  const jobs=personJobs(person.id,person.name,person.isSelf);
  const gigs=personGigs(person.id,person.name,person.isSelf);
  const role=person.role;
@@ -2346,7 +2670,7 @@ function vPersonProfile(){
         ${canPropose()?`<span class="badge" style="padding:10px 14px">ℹ️ ${bn?"নিচের কাজে Proposal পাঠাতে কাজটা খুলুন":"Open a job below to send a proposal"}</span>`:""}`;
  return `<div class="wrap"><section class="blk">
   <button class="btn ghost sm" data-act="go" data-v="${person.isSelf?"account":role==="client"?"jobs":canFindFreelancers()?"freelancers":"home"}">${t("back")}</button>
-  <div class="card" style="margin-top:12px"><div class="banner"></div>
+  <div class="card" style="margin-top:12px"><div class="banner" ${safeImgUrl(person.banner)?`style="background-image:url(&quot;${esc(safeImgUrl(person.banner))}&quot;);background-size:cover;background-position:center"`:""}></div>
    <div class="pfhead">${avatarHtml(person.name,person.photo)}</div>
    <h2 style="margin:8px 0 2px">${esc(person.name)}${sampleBadge(person)} <span class="badge">${roleBadge}</span></h2>
    <div class="muted">${esc(person.title||"")}${person.country?" · 🌍 "+esc(person.country):""}</div><div style="margin-top:4px">${presenceHtml(person.lastSeen,person.isSelf)}</div>
@@ -2359,12 +2683,13 @@ function vPersonProfile(){
    ${(person.skills||[]).length?`<b class="small">${t("skills")}</b>
    <div class="chips">${person.skills.map(x=>`<button class="chip" data-act="${canFindFreelancers()?"skillFree":"skillJobs"}" data-s="${esc(x)}">${esc(x)}</button>`).join("")}</div>`:""}
    <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">${actions}
+    ${shareBtn("profile",person.isSelf?(SB.user?SB.user.id:""):person.id,person.name)}
     ${!person.isSelf&&role==="freelancer"?`<button class="btn ghost" data-act="saveFree" data-id="${person.id}">${S.savedFree.includes(person.id)?"⭐ "+t("shortlisted"):"⭐ "+t("shortlist")}</button>`:""}
     ${!person.isSelf?`<button class="btn outline" data-act="reportFree" data-id="${person.id}">🚩 ${t("report")}</button><button class="btn outline" data-act="blockUser" data-id="${person.id}" data-name="${esc(person.name)}">🚫 ${t("block")}</button>`:""}
    </div></div>
   ${role==="client"||(role==="admin"&&jobs.length>=gigs.length)?jobsSec+gigsSec:gigsSec+jobsSec}
   ${(person.portfolio||[]).length?`<section class="blk"><h2>${t("portfolio")}</h2><div class="pfgrid" style="margin-top:12px">
-   ${person.portfolio.map(x=>`<div class="card pfitem">${x.img?`<img src="${x.img}" alt="">`:`<div class="noimg">${catIcon(x.cat)}</div>`}
+   ${person.portfolio.map(x=>`<div class="card pfitem">${safeImgUrl(x.img)?`<img src="${esc(safeImgUrl(x.img))}" alt="${esc(x.title||"")}">`:`<div class="noimg">${catIcon(x.cat)}</div>`}
      <b style="display:block;margin-top:9px">${esc(x.title)}${sampleBadge(person)}</b><span class="muted small">${esc(x.desc||"")}</span></div>`).join("")}
    </div></section>`:""}
   ${reviewsSection(person)}
@@ -2385,9 +2710,9 @@ function vAdminUserProfile(){
  const person={id:u.id,isSelf:!!self,role:u.role,name:u.full_name||"SkillSphere User"};
  return `<div class="wrap"><section class="blk">
   <button class="btn ghost sm" data-act="adminBackUsers">← ${bn?"User তালিকায় ফিরুন":"Back to user list"}</button>
-  <div class="card" style="margin-top:12px"><div class="banner" ${u.banner_url?`style="background-image:url('${esc(u.banner_url)}');background-size:cover;background-position:center"`:""}></div>
+  <div class="card" style="margin-top:12px"><div class="banner" ${u.banner_url?`style="background-image:url(&quot;${esc(safeImgUrl(u.banner_url))}&quot;);background-size:cover;background-position:center"`:""}></div>
    <div class="pfhead">${avatarHtml(u.full_name,u.avatar_url,"width:96px;height:96px;font-size:32px")}</div>
-   <h2 style="margin:8px 0 2px">${esc(u.full_name||"SkillSphere User")} ${adminRoleBadge(u.role)}${self?` <span class="badge">${bn?"আপনি নিজে":"You"}</span>`:""}${u.is_suspended?` ${statusBadge("Rejected")}`:""}</h2>
+   <h2 style="margin:8px 0 2px">${esc(u.full_name||"SkillSphere User")} ${adminRoleBadge(u.role)}${self?` <span class="badge">${bn?"আপনি নিজে":"You"}</span>`:""}${u.is_suspended?` <span class="badge red">${bn?"বন্ধ করা":"Suspended"}</span>`:""}</h2>
    <div class="muted">${esc(u.title||u.company_name||"")}${u.country?" · 🌍 "+esc(u.country):""}</div>
    <div style="margin-top:6px">${adminPresence(u)}</div>
    <div class="meta" style="margin-top:10px">
@@ -2455,8 +2780,8 @@ function vPostJob(){
    <div><label class="fl">${t("payType")}</label><select name="type">
      <option value="fixed" ${j&&j.type==="fixed"?"selected":""}>${t("fixed")}</option>
      <option value="hourly" ${j&&j.type==="hourly"?"selected":""}>${t("hourly")}</option></select></div>
-   <div><label class="fl">${t("duration")}</label><input name="duration" type="text" value="${v("duration")}" placeholder="1 month"></div>
-   <div><label class="fl">${t("deadline")}</label><input name="deadline" type="date" value="${v("deadline")}"></div>
+   <div><label class="fl">${t("duration")}</label><input name="duration" type="text" value="${v("duration")}" placeholder="${bn?"যেমন: ১ মাস":"e.g. 1 month"}"></div>
+   <div><label class="fl">${t("deadline")}</label><input name="deadline" type="date" min="${new Date().toISOString().slice(0,10)}" value="${v("deadline")}"></div>
    <div><label class="fl">${t("needCount")}</label><input name="need" type="number" min="1" max="20" value="${v("need",1)}"></div>
   </div>
   <div class="note warn">🛡️ ${t("safe2p")}</div>
@@ -2472,7 +2797,7 @@ function regDetailsHtml(){
  const bn=S.lang==="bn", role=S.role==="client"?"client":"freelancer";
  const catOpts=sel=>`<option value="">${bn?"— বেছে নিন —":"— Choose —"}</option>`+CATS.map(c=>`<option value="${c.id}" ${sel===c.id?"selected":""}>${c.icon} ${bn?c.bn:c.en}</option>`).join("");
  const common=`
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+  <div class="reg2">
    <div><label class="fl">🌍 ${bn?"দেশ":"Country"} *</label><input name="country" type="text" value="${regVal("country","Bangladesh")}" required></div>
    <div><label class="fl">🏙️ ${bn?"শহর / এলাকা":"City / area"}</label><input name="city" type="text" value="${regVal("city")}" placeholder="${bn?"যেমন: Dhaka":"e.g. Dhaka"}"></div>
   </div>
@@ -2482,19 +2807,19 @@ function regDetailsHtml(){
   ${common}
   <label class="fl">💼 ${bn?"আপনি কী কাজ করেন (পেশা / Title)":"What work do you do (profession / title)"} *</label>
   <input name="title" type="text" maxlength="160" value="${regVal("title")}" placeholder="${bn?"যেমন: Canva Graphic Designer":"e.g. Canva Graphic Designer"}" required>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+  <div class="reg2">
    <div><label class="fl">🗂️ ${bn?"কাজের ধরন (Category)":"Work category"} *</label><select name="category" required>${catOpts(regDraft.category||"")}</select></div>
-   <div><label class="fl">🧭 ${bn?"কত দিনের অভিজ্ঞতা":"How much experience"} *</label><select name="expYears" required><option value="">${bn?"— বেছে নিন —":"— Choose —"}</option>${EXP_OPTS.map(o=>`<option value="${o[0]}" ${regDraft.expYears===o[0]?"selected":""}>${bn?o[1]:o[2]}</option>`).join("")}</select></div>
+   <div><label class="fl">🧭 ${bn?"কত বছরের অভিজ্ঞতা":"How much experience"} *</label><select name="expYears" required><option value="">${bn?"— বেছে নিন —":"— Choose —"}</option>${EXP_OPTS.map(o=>`<option value="${o[0]}" ${regDraft.expYears===o[0]?"selected":""}>${bn?o[1]:o[2]}</option>`).join("")}</select></div>
   </div>
   <label class="fl">📝 ${bn?"অভিজ্ঞতার বিবরণ":"Experience details"} <small class="muted">(${bn?"কী কী কাজ করেছেন, কোথায় শিখেছেন":"what work you did, where you learned"})</small></label>
   <textarea name="expDetails" rows="3" maxlength="1500" placeholder="${bn?"যেমন: নিজের Facebook page-এর জন্য ৬ মাস ধরে Canva post design করছি।":"e.g. Designing Canva posts for my own Facebook page for 6 months."}">${regVal("expDetails")}</textarea>
   <label class="fl">🛠️ Skill * <small class="muted">(${bn?"কমা দিয়ে আলাদা করুন":"separate with commas"})</small></label>
   <input name="skills" type="text" value="${regVal("skills")}" placeholder="Canva, Poster, Banner" required>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+  <div class="reg2">
    <div><label class="fl">🎓 ${bn?"শিক্ষা":"Education"}</label><input name="education" type="text" maxlength="300" value="${regVal("education")}" placeholder="${bn?"যেমন: HSC":"e.g. HSC"}"></div>
    <div><label class="fl">🗣️ ${bn?"ভাষা":"Languages"}</label><input name="languages" type="text" value="${regVal("languages","Bangla")}" placeholder="Bangla, English"></div>
   </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+  <div class="reg2">
    <div><label class="fl">💰 ${bn?"ঘণ্টার দাম (৳, ইচ্ছা হলে)":"Hourly rate (BDT, optional)"}</label><input name="hourly" type="number" min="0" step="any" value="${regVal("hourly")}" placeholder="300"></div>
    <div><label class="fl">🟢 ${bn?"এখন কাজ নিতে পারবেন?":"Available for work?"}</label><select name="availability">
     <option value="available" ${regDraft.availability!=="busy"&&regDraft.availability!=="away"?"selected":""}>🟢 ${bn?"হ্যাঁ, কাজ নিতে প্রস্তুত":"Yes, ready for work"}</option>
@@ -2534,7 +2859,7 @@ function regValidate(d,role){
  if(role==="freelancer"){
   if(!d.title) return bn?"আপনি কী কাজ করেন, তা লিখুন":"Write what work you do";
   if(!d.category) return bn?"কাজের ধরন (Category) বেছে নিন":"Choose your work category";
-  if(!d.expYears) return bn?"কত দিনের অভিজ্ঞতা, তা বেছে নিন":"Choose how much experience you have";
+  if(!d.expYears) return bn?"কত বছরের অভিজ্ঞতা, তা বেছে নিন":"Choose how much experience you have";
   if(!d.skills.length) return bn?"কমপক্ষে একটা Skill লিখুন":"Write at least one skill";
   if(d.hourly!=null&&(isNaN(d.hourly)||d.hourly<0)) return bn?"ঘণ্টার দাম ঠিক নয়":"Invalid hourly rate";
  }else{
@@ -2605,34 +2930,34 @@ function vAccount(){
  const row=(icon,label,act,extra)=>`<button class="acctrow" data-act="${act}" ${extra||""}><span class="ai">${icon}</span><span class="grow">${label}</span><span class="chev">›</span></button>`;
  const drow=(icon,label)=>`<button class="acctrow disabled" data-act="payDisabled"><span class="ai">${icon}</span><span class="grow">${label}<div class="acctnote">${bn?"Payment এখনো চালু হয়নি":"Payments not live yet"}</div></span><span class="chev">›</span></button>`;
  return `<div class="wrap"><section class="blk"><div class="acctwrap">
-  <h2 style="margin:0 0 4px">Account</h2>
+  <h2 style="margin:0 0 4px">${bn?"আমার Account":"Account"}</h2>
   <div class="accthead">${myAvatar()}
    <div><h2>${esc(S.me.name||"")}</h2><div class="acctuser">@${esc(acctUsername())}</div>
-   <div style="margin-top:6px"><span class="badge">${roleLabel}</span> ${role==="client"?`<span class="badge green">${bn?"Free Client Account":"Free Client Account"}</span>`:`<span class="badge green">Free Membership</span>`}</div></div></div>
+   <div style="margin-top:6px"><span class="badge">${roleLabel}</span> ${role==="client"?`<span class="badge green">${bn?"Free Client Account (ফ্রি)":"Free Client Account"}</span>`:`<span class="badge green">${bn?"Free Membership (ফ্রি)":"Free Membership"}</span>`}</div></div></div>
   <div class="acctlist">
-   ${row("👤",bn?"View profile":"View profile","acctProfile")}
-   ${role==="freelancer"||role==="admin"?row("🛡️","Membership","acctMembership"):""}
+   ${row("👤",bn?"Profile দেখুন":"View profile","acctProfile")}
+   ${role==="freelancer"||role==="admin"?row("🛡️",bn?"Membership (সদস্য)":"Membership","acctMembership"):""}
    ${role==="freelancer"?`<button class="acctrow" data-act="go" data-v="creategig"><span class="ai">🛍️</span><span class="grow">${bn?"আমার Service বিক্রি করুন":"Sell my Service"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="jobs"><span class="ai">💼</span><span class="grow">${bn?"কাজ খুঁজুন":"Find work"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="dashboard"><span class="ai">📝</span><span class="grow">${bn?"আমার Proposal ও Dashboard":"My proposals & dashboard"}</span><span class="chev">›</span></button>`:""}
    ${role==="client"?`<button class="acctrow" data-act="go" data-v="postjob"><span class="ai">📣</span><span class="grow">${bn?"কাজ post করুন":"Post a job"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="dashboard"><span class="ai">📋</span><span class="grow">${bn?"আমার কাজ ও Proposal":"My jobs & proposals"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="freelancers"><span class="ai">👥</span><span class="grow">${bn?"Freelancer খুঁজুন":"Find freelancers"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="services"><span class="ai">🛍️</span><span class="grow">${bn?"Service কিনুন":"Buy a Service"}</span><span class="chev">›</span></button>`:""}
    ${role==="admin"?`<button class="acctrow" data-act="go" data-v="dashboard"><span class="ai">👑</span><span class="grow">Admin Dashboard</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="freelancers"><span class="ai">👥</span><span class="grow">${bn?"Freelancer খুঁজুন":"Find freelancers"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="services"><span class="ai">🛍️</span><span class="grow">Service</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="jobs"><span class="ai">💼</span><span class="grow">${bn?"কাজ খুঁজুন":"Find work"}</span><span class="chev">›</span></button>`:""}
-   ${row("⚙️",bn?"Settings":"Settings","settings")}
-   <div class="acctrow"><span class="ai">🎨</span><span class="grow">Theme: ${themeMode==="dark"?"Dark":themeMode==="light"?"Light":"System"}</span>
+   ${row("⚙️",bn?"সেটিংস":"Settings","settings")}
+   <div class="acctrow"><span class="ai">🎨</span><span class="grow">${bn?"থিম":"Theme"}: ${themeMode==="dark"?(bn?"Dark (কালো)":"Dark"):themeMode==="light"?(bn?"Light (সাদা)":"Light"):(bn?"System (ফোনের মতো)":"System")}</span>
     <select id="acctTheme" aria-label="Theme"><option value="light" ${themeMode==="light"?"selected":""}>Light</option><option value="dark" ${themeMode==="dark"?"selected":""}>Dark</option><option value="system" ${themeMode==="system"?"selected":""}>System</option></select></div>
   </div>
   <div class="acctsec"></div>
   <div class="acctlist">
-   <div class="acctrow"><span class="ai">💲</span><span class="grow">Balance<div class="acctnote">${bn?"Payment এখনো চালু হয়নি":"Payments not live yet"}</div></span><span class="acctbal">$0.00 USD</span></div>
-   ${role==="client"||role==="admin"?drow("💳",bn?"Add funds":"Add funds"):""}
-   ${role==="freelancer"||role==="admin"?drow("🏧",bn?"Withdraw funds":"Withdraw funds"):""}
-   ${drow("🏛️",bn?"Transaction history":"Transaction history")}
-   ${role==="client"||role==="admin"?drow("🔁",bn?"Payment sharing":"Payment sharing"):""}
+   <div class="acctrow"><span class="ai">💲</span><span class="grow">${bn?"Balance (টাকা)":"Balance"}<div class="acctnote">${bn?"Payment এখনো চালু হয়নি":"Payments not live yet"}</div></span><span class="acctbal">৳0</span></div>
+   ${role==="client"||role==="admin"?drow("💳",bn?"টাকা যোগ করুন":"Add funds"):""}
+   ${role==="freelancer"||role==="admin"?drow("🏧",bn?"টাকা তুলুন":"Withdraw funds"):""}
+   ${drow("🏛️",bn?"লেনদেনের হিসাব":"Transaction history")}
+   ${role==="client"||role==="admin"?drow("🔁",bn?"Payment ভাগ করা":"Payment sharing"):""}
   </div>
   <div class="acctsec"></div>
   <div class="acctlist">
-   ${row("❓","Support","acctSupport")}
-   <div class="acctrow"><span class="ai">🌐</span><span class="grow">Language</span>
+   ${row("❓",bn?"সাহায্য (Support)":"Support","acctSupport")}
+   <div class="acctrow"><span class="ai">🌐</span><span class="grow">${bn?"ভাষা":"Language"}</span>
     <select id="acctLang" aria-label="Language"><option value="en" ${S.lang==="en"?"selected":""}>English</option><option value="bn" ${S.lang==="bn"?"selected":""}>বাংলা</option></select></div>
-   ${row("📄",bn?"Terms and conditions":"Terms and conditions","acctTerms")}
+   ${row("📄",bn?"শর্তাবলি":"Terms and conditions","acctTerms")}
    ${row("↩️",t("logout"),"logout")}
   </div>
   <p class="hint" style="text-align:center;margin-top:14px">SkillSphere · Your Skills. Your Global Future.</p>
@@ -2661,14 +2986,30 @@ function orderHireSection(){
  const hires=(S.hireRequests||[]).filter(o=>!o.sample);
  const inO=orders.filter(o=>(uid&&o.sellerId===uid)||(!uid&&o.sellerId==="me")), outO=orders.filter(o=>uid?o.buyerId===uid:!o.sellerId);
  const inH=hires.filter(o=>(uid&&o.freelancerId===uid)||(!uid&&o.freelancerId==="me")), outH=hires.filter(o=>uid?o.clientId===uid:!o.freelancerId);
- const row=(icon,title,who,st,at)=>`<div class="listrow"><div style="flex:1;min-width:0">
-   <b>${icon} ${esc(title||"")}</b> ${statusBadge(st||"Requested")}
-   <div class="small muted">${esc(who||"")} · Payment: Not Paid · ${fmtTime(at)}</div></div></div>`;
+ const btn=(kind,o,st,label,cls)=>`<button class="btn ${cls||"ghost"} sm" data-act="orderHireStatus" data-kind="${kind}" data-id="${o.id}" data-st="${st}">${label}</button>`;
+ const actions=(kind,o,dir)=>{
+   const st=o.status||"Requested"; let b=[];
+   if(dir==="in"){
+     if(st==="Requested")b=[btn(kind,o,"Accepted","✅ "+(bn?"Accept করুন":"Accept"),"green"),btn(kind,o,"Declined","✕ "+(bn?"Decline করুন":"Decline"),"outline")];
+     else if(st==="Accepted")b=[btn(kind,o,"In Progress","🚀 "+(bn?"কাজ শুরু করুন":"Start work"),"green"),btn(kind,o,"Cancelled",bn?"Cancel করুন":"Cancel","outline")];
+     else if(st==="In Progress")b=[btn(kind,o,"Submitted","📤 "+(bn?"কাজ জমা দিয়েছি":"Mark delivered"),"green"),btn(kind,o,"Cancelled",bn?"Cancel করুন":"Cancel","outline")];
+     else if(st==="Submitted")b=[`<span class="badge amber" style="padding:8px 12px">⏳ ${bn?"Client শেষ হয়েছে বললে Complete হবে":"Waiting for client to confirm"}</span>`];
+   }else{
+     if(st==="Requested"||st==="Accepted")b=[btn(kind,o,"Cancelled",bn?"Cancel করুন":"Cancel","outline")];
+     else if(st==="Submitted")b=[btn(kind,o,"Completed","✅ "+(bn?"কাজ শেষ হয়েছে":"Confirm completed"),"green")];
+     else if(st==="In Progress")b=[`<span class="badge blue" style="padding:8px 12px">🚀 ${bn?"কাজ চলছে":"Work in progress"}</span>`];
+   }
+   return b.length?`<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${b.join("")}</div>`:"";
+ };
+ const row=(kind,icon,o,who,dir)=>`<div class="listrow" style="align-items:flex-start"><div style="flex:1;min-width:0">
+   <b>${icon} ${esc(o.title||"")}</b> ${statusBadge(o.status||"Requested")}
+   <div class="small muted">${esc(who||"")} · Payment: ${esc(o.paymentState||"Not Paid")} · ${fmtTime(o.at)}</div>
+   ${actions(kind,o,dir)}</div></div>`;
  const parts=[];
- if(inO.length) parts.push(`<h3>🛒 ${bn?"আসা Order":"Incoming orders"} (${inO.length})</h3>`+inO.map(o=>row("🛒",o.title,(bn?"Client: ":"Client: ")+(o.buyerName||""),o.status,o.at)).join(""));
- if(inH.length) parts.push(`<h3>🤝 ${bn?"আসা Hire request":"Incoming hire requests"} (${inH.length})</h3>`+inH.map(o=>row("🤝",o.title,(bn?"Client: ":"Client: ")+(o.clientName||""),o.status,o.at)).join(""));
- if(outO.length) parts.push(`<h3>🛒 ${bn?"আমার Order":"My orders"} (${outO.length})</h3>`+outO.map(o=>row("🛒",o.title,o.sellerName?(bn?"Freelancer: ":"Freelancer: ")+o.sellerName:"",o.status,o.at)).join(""));
- if(outH.length) parts.push(`<h3>🤝 ${bn?"আমার Hire request":"My hire requests"} (${outH.length})</h3>`+outH.map(o=>row("🤝",o.title,o.freelancerName?(bn?"Freelancer: ":"Freelancer: ")+o.freelancerName:"",o.status,o.at)).join(""));
+ if(inO.length) parts.push(`<h3>🛒 ${bn?"আসা Order":"Incoming orders"} (${inO.length})</h3>`+inO.map(o=>row("order","🛒",o,(bn?"Client: ":"Client: ")+(o.buyerName||""),"in")).join(""));
+ if(inH.length) parts.push(`<h3>🤝 ${bn?"আসা Hire request":"Incoming hire requests"} (${inH.length})</h3>`+inH.map(o=>row("hire","🤝",o,(bn?"Client: ":"Client: ")+(o.clientName||""),"in")).join(""));
+ if(outO.length) parts.push(`<h3>🛒 ${bn?"আমার Order":"My orders"} (${outO.length})</h3>`+outO.map(o=>row("order","🛒",o,o.sellerName?(bn?"Freelancer: ":"Freelancer: ")+o.sellerName:"","out")).join(""));
+ if(outH.length) parts.push(`<h3>🤝 ${bn?"আমার Hire request":"My hire requests"} (${outH.length})</h3>`+outH.map(o=>row("hire","🤝",o,o.freelancerName?(bn?"Freelancer: ":"Freelancer: ")+o.freelancerName:"","out")).join(""));
  return `<section class="blk"><h2>🛒🤝 ${bn?"Order ও Hire":"Orders & Hire requests"}</h2>
   <div class="card">${parts.length?parts.join(""):`<div class="empty"><span class="big">🛒</span>${bn?"এখনো কোনো Order/Hire নেই। Client Order/Hire করলে এখানে আর উপরে 🔔 notification-এ আসবে।":"No orders/hire requests yet. They will appear here and in the 🔔 bell."}</div>`}</div></section>`;
 }
@@ -2716,7 +3057,7 @@ function vFreeDash(){
  } else if(dashTab==="portfolio"){
   body=`<button class="btn" data-act="pfForm">＋ ${t("addWork")}</button>
   <div class="pfgrid" style="margin-top:14px">${S.portfolio.map((p,i)=>`
-   <div class="card pfitem">${p.img?`<img src="${p.img}" alt="">`:`<div class="noimg">${catIcon(p.cat)}</div>`}
+   <div class="card pfitem">${safeImgUrl(p.img)?`<img src="${esc(safeImgUrl(p.img))}" alt="${esc(p.title||"")}">`:`<div class="noimg">${catIcon(p.cat)}</div>`}
     <b style="display:block;margin-top:9px">${esc(p.title)}</b>
     <span class="muted small">${esc(catName(p.cat))} · ${fmtDate(p.at)}</span>
     <div class="small">${esc(p.desc||"")}</div>
@@ -2736,7 +3077,7 @@ function vFreeDash(){
 function profileForm(){
  const m=S.me;
  return `<form id="profileForm" class="card">
-  <div class="banner">${m.banner?`<img src="${m.banner}" alt="">`:""}</div>
+  <div class="banner">${safeImgUrl(m.banner)?`<img src="${esc(safeImgUrl(m.banner))}" alt="">`:""}</div>
   <div class="pfhead">${avatarHtml(m.name,m.photo)}</div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
    <button type="button" class="btn ghost sm" data-act="pickImg" data-kind="photo">📷 ${t("photo")}</button>
@@ -2779,11 +3120,20 @@ async function sbSaveSettings(extra){
       if(r2.error) throw r2.error; }
   }
   const settingsCopy=Object.assign({},S.settings,{lang:S.lang,theme:S.theme});
-  r=await SB.client.from("user_settings").upsert({user_id:SB.user.id,phone:S.settings.phone||"",settings:settingsCopy,updated_at:new Date().toISOString()});
-  if(r.error) partial=true;
+  r=await SB.client.rpc("merge_user_settings",{p_settings:settingsCopy,p_phone:S.settings.phone||""});
+  if(r.error){
+    /* SQL 019 not run yet: read-merge-write so a stale device keeps newer keys */
+    const cur=await SB.client.from("user_settings").select("settings").eq("user_id",SB.user.id).maybeSingle();
+    const merged=Object.assign({},(cur.data&&cur.data.settings)||{},settingsCopy);
+    if(cur.data&&cur.data.settings){
+      ["notif","privacy"].forEach(k=>{ merged[k]=Object.assign({},cur.data.settings[k]||{},settingsCopy[k]||{}); });
+    }
+    r=await SB.client.from("user_settings").upsert({user_id:SB.user.id,phone:S.settings.phone||"",settings:merged,updated_at:new Date().toISOString()});
+    if(r.error) partial=true;
+  }
   if(SB.profile)Object.assign(SB.profile,prof);
   return partial
-    ? L("কিছু account-এ save হয়েছে; বাকিটার জন্য Admin-কে 016 SQL Run করতে হবে","Partly saved to your account; Admin must run SQL 016 for the rest")
+    ? L("কিছু account-এ save হয়েছে; বাকিটা এখনো চালু হয়নি","Partly saved to your account; the rest is not available yet")
     : L("Account-এ save হয়েছে ✓","Saved to your account ✓");
 }
 
@@ -2807,11 +3157,14 @@ async function sbLoadBlocked(){
 async function sbLoadReports(){
   if(!SB.on||!SB.user||!isAdmin()) return;
   try{
-    const r=await SB.client.from("reports").select("*").order("created_at",{ascending:false}).limit(100);
-    (r.data||[]).forEach(function(x){
-      if(!S.reports.some(y=>y.id===x.id))
-        S.reports.push({id:x.id,remote:1,about:(x.reported_type||"report"),reason:x.reason,at:new Date(x.created_at).getTime(),status:x.status||"Open"});
-    });
+    const r=await SB.client.from("reports").select("*").order("created_at",{ascending:false}).limit(200);
+    if(r.error)throw r.error;
+    const rows=r.data||[];
+    const ids=[...new Set(rows.flatMap(x=>[x.reporter_id,x.reported_user_id]).filter(Boolean))];
+    const names={}; if(ids.length)(await sbNames(ids)).forEach(x=>names[x.id]=x.full_name);
+    S.reports=rows.map(x=>({id:x.id,remote:1,about:(x.reported_type||"report"),reason:x.reason,
+      reporter:names[x.reporter_id]||"",reported:names[x.reported_user_id]||"",
+      at:new Date(x.created_at).getTime(),status:x.status||"Open"}));
     save(); render();
   }catch(e){}
 }
@@ -2883,8 +3236,15 @@ async function sbUnblockUser(userId,name){
     const r=await SB.client.from("blocked_users").delete().eq("blocker_id",SB.user.id).eq("blocked_id",userId);
     if(r.error){ toast(sbErr(r.error),"bad"); return; }
     SB.blockedUsers=(SB.blockedUsers||[]).filter(b=>b.id!==userId);
-    /* reopen conversation block flag too */
-    try{ await SB.client.from("conversation_members").update({is_blocked:false}).eq("user_id",SB.user.id); }catch(e){}
+    /* reopen only conversations with this user */
+    try{
+      const mine=await SB.client.from("conversation_members").select("conversation_id").eq("user_id",SB.user.id);
+      const theirs=await SB.client.from("conversation_members").select("conversation_id").eq("user_id",userId);
+      const theirSet=new Set((theirs.data||[]).map(x=>x.conversation_id));
+      const shared=(mine.data||[]).map(x=>x.conversation_id).filter(id=>theirSet.has(id));
+      if(shared.length)await SB.client.from("conversation_members")
+        .update({is_blocked:false}).eq("user_id",SB.user.id).in("conversation_id",shared);
+    }catch(e){}
     sbLoadConversations();
   }
   S.blocked=(S.blocked||[]).filter(b=>b!==name);
@@ -2892,11 +3252,15 @@ async function sbUnblockUser(userId,name){
   save(); render(); toast(bn?"Unblock হয়েছে ✓":"Unblocked ✓","good");
 }
 async function sbReport(kind,text){
-  S.reports.push({id:"r"+Date.now(),about:kind,reason:text,at:Date.now(),status:"Open"}); save();
-  if(SB.on&&SB.user&&SB.client){try{
+  if(SB.on&&SB.user&&SB.client){
     let r=await SB.client.from("reports").insert({reporter_id:SB.user.id,reported_type:"support",reason:(kind+": "+text).slice(0,2000),status:"Open"});
-    if(r.error) await SB.client.from("reports").insert({reporter_id:SB.user.id,reason:(kind+": "+text).slice(0,2000),status:"Open"});
-  }catch(e){}}
+    if(r.error) r=await SB.client.from("reports").insert({reporter_id:SB.user.id,reason:(kind+": "+text).slice(0,2000),status:"Open"});
+    if(r.error)throw r.error;
+  } else if(SB.on&&!SB.user){
+    throw new Error(S.lang==="bn"?"আগে Login করুন":"Login first");
+  }
+  S.reports.push({id:"r"+Date.now(),about:kind,reason:text,at:Date.now(),status:"Open"}); save();
+  return true;
 }
 function settingsCard(){
  const st=S.settings, role=effRole(), email=(SB.user&&SB.user.email)||S.me.email||"";
@@ -3129,7 +3493,7 @@ function vAdmin(){
     <button data-act="adminUserProfile" data-id="${u.id}" title="${bn?"Profile দেখুন":"View profile"}" style="background:none;border:0;padding:0;cursor:pointer">${avatarHtml(u.full_name,u.avatar_url,"width:56px;height:56px;font-size:19px")}</button>
     <div style="flex:1;min-width:190px">
      <button data-act="adminUserProfile" data-id="${u.id}" style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left"><b>${esc(u.full_name||"SkillSphere User")} ›</b></button>
-     ${adminRoleBadge(u.role)}${self?` <span class="badge">${bn?"আপনি নিজে":"You"}</span>`:""}${u.is_suspended?` ${statusBadge("Rejected")}`:""}
+     ${adminRoleBadge(u.role)}${self?` <span class="badge">${bn?"আপনি নিজে":"You"}</span>`:""}${u.is_suspended?` <span class="badge red">${bn?"বন্ধ করা":"Suspended"}</span>`:""}
      <div class="small muted">${esc(u.title||u.company_name||"")}${u.country?" · 🌍 "+esc(u.country):""}</div>
      <div class="small" style="margin-top:3px">${adminPresence(u)}</div>
      <div class="small muted">🔑 ${bn?"শেষ Login":"Last login"}: <b>${u.last_sign_in_at?adminWhen(u.last_sign_in_at):(SB.adminUsersNeedsSql?(bn?"014 SQL Run করলে আসবে":"Run SQL 014"):"—")}</b>
@@ -3165,7 +3529,7 @@ function vAdmin(){
  } else if(adminTab==="reports"){
   body=`<div class="card">${realOnly(S.reports).length?realOnly(S.reports).slice().reverse().map(r=>`
    <div class="listrow"><div style="flex:1;min-width:0"><b>${esc(r.about)}</b>${sampleBadge(r)} ${statusBadge(r.status==="Open"?"Under Review":"Completed")}
-   <div class="small muted">${esc(r.reason)} · ${fmtTime(r.at)}</div></div>
+   <div class="small muted">${r.reporter?`👤 ${bn?"Report করেছেন":"Reported by"}: <b>${esc(r.reporter)}</b>${r.reported?` · ${bn?"যার বিরুদ্ধে":"Against"}: <b>${esc(r.reported)}</b>`:""}<br>`:""}${esc(r.reason)} · ${fmtTime(r.at)}</div></div>
    ${r.status==="Open"?`<button class="btn green sm" data-act="reportDone" data-id="${r.id}">✓ ${bn?"সমাধান":"Resolve"}</button>`:""}
    </div>`).join(""):`<div class="empty">${t("noData")}</div>`}</div>`;
  } else if(adminTab==="reviews"){
@@ -3174,7 +3538,8 @@ function vAdmin(){
    :`<div class="card empty"><span class="big">⭐</span>${t("noReviews")}<br><span class="small">${bn?"আসল review শুধু শেষ হওয়া project-এর পর আসবে।":"Real reviews come only after completed projects."}</span></div>`;
  } else if(adminTab==="settings"){ body=settingsCard(); }
  else if(adminTab==="audit"){
-  body=`<div class="card">${S.audit.length?S.audit.slice().reverse().map(a=>`
+  const auditList=(SB.auditRows&&SB.auditRows.length)?SB.auditRows:S.audit.slice().reverse();
+  body=`<div class="card">${auditList.length?auditList.map(a=>`
    <div class="listrow"><div style="flex:1"><b>${esc(a.action)}</b><div class="small muted">${esc(a.detail)} · ${fmtTime(a.at)}</div></div></div>`).join("")
    :`<div class="empty"><span class="big">🧾</span>${t("noData")}</div>`}</div>`;
  }
@@ -3184,7 +3549,23 @@ function vAdmin(){
  <div class="tabs">${tabs.map(x=>`<button class="${adminTab===x[0]?"on":""}" data-act="adminTab" data-tab="${x[0]}">${x[1]}</button>`).join("")}</div>
  ${body}</section></div>`;
 }
-function audit(action,detail){ S.audit.push({action,detail,at:Date.now()}); }
+function audit(action,detail){
+  S.audit.push({action,detail,at:Date.now()});
+  if(SB.on&&SB.user&&isAdmin()){
+    SB.client.from("admin_audit_logs").insert({admin_id:SB.user.id,action:String(action).slice(0,200),
+      detail:String(detail||"").slice(0,500)}).then(()=>{},()=>{});
+  }
+}
+async function sbLoadAudit(){
+  if(!SB.on||!SB.user||!isAdmin())return;
+  try{
+    const r=await SB.client.from("admin_audit_logs").select("*").order("created_at",{ascending:false}).limit(100);
+    if(r.error||!r.data||!r.data.length)return;
+    SB.auditRows=r.data.map(x=>({action:x.action,
+      detail:x.detail||"",at:new Date(x.created_at).getTime()}));
+    render();
+  }catch(e){}
+}
 /* ============ Messages / Notifications ============ */
 function vMessages(){
  const bn=S.lang==="bn";
@@ -3228,10 +3609,10 @@ function vChat(){
    <button class="btn outline sm" data-act="blockConv" data-id="${c.id}">🚫 ${t("block")}</button>
    <button class="btn outline sm" data-act="reportConv" data-id="${c.id}">🚩 ${t("report")}</button></div>
   <div class="note">🛡️ ${t("msgNote")}</div>
-  <div class="chatbox" id="chatbox">${msgs.length?msgs.map(m=>`<div class="msg ${m.from==="me"?"me":""}">${esc(m.text)}
-    <time>${fmtTime(m.at)}${m.from==="me"?" ✓✓":""}</time></div>`).join("")
+  <div class="chatbox" id="chatbox">${rc&&SB.chatHasOlder?`<button class="btn ghost sm" data-act="chatOlder" style="align-self:center">${bn?"↑ আগের message দেখুন":"↑ Load older messages"}</button>`:""}${msgs.length?msgs.map(m=>`<div class="msg ${m.from==="me"?"me":""}">${esc(m.text)}
+    <time>${fmtTime(m.at)}${m.from==="me"?(m.at&&SB.chatOtherReadAt>=m.at?' <span style="color:#BFE3FF;font-weight:800">✓✓</span>':" ✓"):""}</time></div>`).join("")
    :`<div class="empty"><span class="big">👋</span>${bn?"নমস্কার বলে কথা শুরু করুন।":"Say hello to start."}</div>`}</div>
-  <form id="chatForm" class="chatbar"><input id="chatInput" type="text" maxlength="4000" placeholder="${t("typeMsg")}" autocomplete="off">
+  <form id="chatForm" class="chatbar"><input id="chatInput" type="text" maxlength="4000" placeholder="${t("typeMsg")}" autocomplete="off" aria-label="${bn?'Message লিখুন':'Type a message'}">
    <button class="btn" type="submit">${t("send")} ➤</button></form>
  </div></section></div>`;
 }
@@ -3285,7 +3666,7 @@ function proposalSheet(jobId){
  <form id="proposalForm" data-job="${j.id}">
   <label class="fl">${t("coverLetter")} *</label><textarea name="cover" rows="4" placeholder="${S.lang==="bn"?"নমস্কার, এই কাজটা আমি করতে পারব কারণ…":"Hello, I can do this job because…"}" required></textarea><p class="hint">${S.lang==="bn"?"নিজের অভিজ্ঞতা সত্যি করে লিখুন।":"Write your real experience honestly."}</p>
   <div class="grid c2"><div><label class="fl">${t("yourBudget")} *</label><input name="budget" type="text" placeholder="৳3,000" required></div>
-  <div><label class="fl">${t("delivery")} *</label><input name="delivery" type="text" placeholder="3 days" required></div></div>
+  <div><label class="fl">${t("delivery")} *</label><input name="delivery" type="text" placeholder="${bn?"যেমন: ৩ দিন":"e.g. 3 days"}" required></div></div>
   <label class="fl">${t("exp")}</label><input name="exp" type="text">
   <label class="fl">${t("pfLink")}</label><input name="link" type="text" placeholder="https://">
   <div class="note warn">🛡️ ${t("safe1p")} ${t("safe2p")}</div>
@@ -3300,23 +3681,17 @@ async function handlePropStatus(id,st){
  }
  if(!SB.on||!SB.user){ toast(bn?"আগে Login করুন":"Login first","bad"); go("auth",{mode:"login"}); return; }
  try{
-   const upd=await SB.client.from("proposals").update({status:st}).eq("id",id).select().single();
-   if(upd.error) throw upd.error;
    if(st==="Accepted"){
-     const j=S.jobs.find(x=>x.id===p.jobId);
-     let proj=projectForProposal(id);
-     if(!proj){
-       const ins=await SB.client.from("projects").insert({
-         proposal_id:id, job_id:p.jobId, client_id:SB.user.id,
-         freelancer_id:p.freelancerId, title:j?j.title:"Project",
-         status:"In Progress", payment_state:"Not Paid"}).select().single();
-       if(ins.error) throw ins.error;
-     }
-     if(j) await SB.client.from("jobs").update({status:"In Progress"}).eq("id",j.id);
+     const rpc=await SB.client.rpc("accept_proposal",{p_proposal_id:id});
+     if(rpc.error)throw rpc.error;
      toast(bn?"Proposal Accept হয়েছে — Project শুরু হয়েছে ✓":"Proposal accepted — project started ✓","good");
-   } else toast(t("savedOk"),"good");
+   }else{
+     const upd=await SB.client.from("proposals").update({status:st}).eq("id",id).eq("status",p.status).select().single();
+     if(upd.error)throw upd.error;
+     toast(t("savedOk"),"good");
+   }
    await sbLoadData(); render();
- }catch(err){ toast(sbErr(err),"bad"); }
+ }catch(err){ toast(sbErr(err),"bad"); await sbLoadData(); }
 }
 async function handleProjectStatus(id,st){
  const x=(S.projects||[]).find(y=>y.id===id); if(!x) return;
@@ -3326,7 +3701,7 @@ async function handleProjectStatus(id,st){
  try{
    const upd=await SB.client.from("projects").update({status:st}).eq("id",id).select().single();
    if(upd.error) throw upd.error;
-   if(st==="Completed"&&x.jobId) await SB.client.from("jobs").update({status:"Completed"}).eq("id",x.jobId);
+   if(st==="Completed"&&x.jobId){ const jr=await SB.client.from("jobs").update({status:"Completed"}).eq("id",x.jobId); if(jr.error)throw jr.error; }
    await sbLoadData(); render();
    toast(st==="Completed"?(bn?"কাজ শেষ হয়েছে ✓ এখন Review দিতে পারবেন":"Completed ✓ You can now write a review"):(bn?"কাজ জমা দেওয়া হয়েছে ✓":"Marked delivered ✓"),"good");
    if(st==="Completed"&&viewerRole()==="client") reviewSheet(id);
@@ -3397,7 +3772,12 @@ function processImage(file,kind,cb){
    cx.fillStyle="#142B55"; cx.fillRect(0,0,W,H);
    const sc=Math.min(W/img.width,H/img.height), w=img.width*sc, h=img.height*sc;
    cx.drawImage(img,(W-w)/2,(H-h)/2,w,h);
-   URL.revokeObjectURL(url); cb(cv.toDataURL("image/jpeg",.85));
+   URL.revokeObjectURL(url);
+   const limit=kind==="banner"?850000:kind==="pf"?850000:450000;
+   let q=.85,out=cv.toDataURL("image/jpeg",q);
+   while(out.length>limit&&q>.3){ q-=.12; out=cv.toDataURL("image/jpeg",q); }
+   if(out.length>limit){ toast(t("imgTooBig"),"bad"); return; }
+   cb(out);
  }catch(e){ toast(t("imgTooBig"),"bad"); } };
  img.onerror=()=>toast(t("imgTooBig"),"bad");
  img.src=url;
@@ -3406,6 +3786,7 @@ function processImage(file,kind,cb){
 document.addEventListener("click",async e=>{
  const el=e.target.closest("[data-act]"); if(!el) return;
  const act=el.dataset.act, id=el.dataset.id;
+ if(SB.mfaPending&&act!=="mfaGateAgain"&&act!=="logout"){ toast(S.lang==="bn"?"আগে 2FA code দিয়ে যাচাই করুন":"Verify your 2FA code first","bad"); sbMfaGate(); return; }
  if(act==="go"){ const v=el.dataset.v;
    if(v==="dashboard") dashTab="overview";
    go(v, el.dataset.mode?{mode:el.dataset.mode}:{}); }
@@ -3425,7 +3806,19 @@ document.addEventListener("click",async e=>{
  else if(act==="catJobs"){ jobFilter.cat=jobFilter.cat===id?"":id; go("jobs"); }
  else if(act==="skillJobs"){ jobFilter.q=el.dataset.s; jobFilter.cat=""; go("jobs"); }
  else if(act==="skillFree"){ if(!canFindFreelancers()){ toast(S.lang==="bn"?"Freelancer খুঁজুন শুধু Client account থেকে":"Find Freelancers is for Client accounts","bad"); return; } freeFilter.q=el.dataset.s; freeFilter.cat=""; go("freelancers"); }
- else if(act==="clearFilters"){ jobFilter={q:"",cat:"",exp:"",type:"",budget:"",sort:"new"}; render(); }
+ else if(act==="clearFilters"){ jobFilter={q:"",cat:"",exp:"",type:"",budget:"",sort:"new"}; LIST_LIMITS.jobs=50; render(); }
+ else if(act==="clearGigFilters"){ gigFilter={q:"",cat:"",sort:"new",maxDays:""}; LIST_LIMITS.services=50; render(); }
+ else if(act==="clearFreeFilters"){ freeFilter={q:"",cat:"",avail:"",exp:"",sort:"new"}; LIST_LIMITS.freelancers=50; render(); }
+ else if(act==="loadMore"){ const k=el.dataset.kind; if(LIST_LIMITS[k])LIST_LIMITS[k]+=50; render(); }
+ else if(act==="shareItem"){ await shareItem(el.dataset.kind,id,el.dataset.title); }
+ else if(act==="retryData"){ sbLoadData(); }
+ else if(act==="chatOlder"){ await sbLoadOlderChat(); }
+ else if(act==="mfaGateAgain"){ sbMfaGate(); }
+ else if(act==="orderHireStatus"){ const st=el.dataset.st;
+   if(st==="Declined"||st==="Cancelled"){ confirmSheet(S.lang==="bn"?"সত্যিই "+(st==="Declined"?"Decline":"Cancel")+" করবেন?":"Really "+st.toLowerCase()+"?","orderHireStatusYes",`data-kind="${el.dataset.kind}" data-id="${id}" data-st="${st}"`); }
+   else await sbSetOrderHireStatus(el.dataset.kind,id,st); }
+ else if(act==="orderHireStatusYes"){ closeSheet(); await sbSetOrderHireStatus(el.dataset.kind,id,el.dataset.st); }
+ else if(act==="restoreYes"){ closeSheet(); applyRestore(); }
  else if(act==="catGigs"){ gigFilter.cat=gigFilter.cat===id?"":id; go("services"); }
  else if(act==="gigDetail"){ go("gig",{id}); }
  else if(act==="orderGig"||act==="contactSeller"||act==="hireGig"){ const g=(S.gigs||[]).find(x=>x.id===id); if(!g)return;
@@ -3435,16 +3828,23 @@ document.addEventListener("click",async e=>{
      if(act!=="contactSeller"&&!SB.user){ toast(S.lang==="bn"?"আগে Client account-এ Login করুন, তারপর Order/Hire করুন":"Login as a client first to order/hire","bad"); go("auth",{mode:"login"}); return; }
      if(act!=="contactSeller"&&(g.sample||!sbUuid(g.id)||!sbUuid(g.sellerId))){
        toast(S.lang==="bn"?"এটা নমুনা service — আসল service-এ Order/Hire হবে":"Sample service — order/hire works on real services","bad"); return; }
+     let firstText="";
      if(act==="orderGig"||act==="hireGig"){
-       const res=act==="orderGig"?await sbCreateOrder(g):await sbCreateHire(g.sellerId,g.title,g.id);
-       if(!res.ok){ toast(S.lang==="bn"?"Order/Hire server-এ যায়নি — আবার চেষ্টা করুন":"Order/hire did not reach the server — try again","bad"); return; }
-       toast(act==="orderGig"?(S.lang==="bn"?"Order পাঠানো হয়েছে ✓ Payment: Not Paid":"Order sent ✓ Payment: Not Paid")
-                              :(S.lang==="bn"?"Hire request পাঠানো হয়েছে ✓ Payment: Not Paid":"Hire request sent ✓ Payment: Not Paid"),"good");
-       sbLoadData();
+       if(el.dataset.busy==="1")return; el.dataset.busy="1"; el.disabled=true;
+       try{
+         const res=act==="orderGig"?await sbCreateOrder(g):await sbCreateHire(g.sellerId,g.title,g.id);
+         if(!res.ok){ toast(S.lang==="bn"?"Order/Hire server-এ যায়নি — আবার চেষ্টা করুন":"Order/hire did not reach the server — try again","bad"); return; }
+         if(res.existing)toast(S.lang==="bn"?"আগের Order/Hire-টাই আছে — নতুন করে পাঠানো হয়নি":"Your earlier order/hire is still active — not sent again","good");
+         else{
+           toast(act==="orderGig"?(S.lang==="bn"?"Order পাঠানো হয়েছে ✓ Payment: Not Paid":"Order sent ✓ Payment: Not Paid")
+                                  :(S.lang==="bn"?"Hire request পাঠানো হয়েছে ✓ Payment: Not Paid":"Hire request sent ✓ Payment: Not Paid"),"good");
+           firstText=act==="orderGig"?(S.lang==="bn"?"নমস্কার, আপনার এই service-টা Order করতে চাই: ":"Hello, I want to order this service: ")+g.title+" ("+gigPrice(g)+")"
+             :(S.lang==="bn"?"নমস্কার, আপনাকে Hire করে এই কাজটা করাতে চাই: ":"Hello, I want to hire you for: ")+g.title+" ("+gigPrice(g)+")";
+         }
+         sbLoadData();
+       }finally{ delete el.dataset.busy; el.disabled=false; }
      }
-     sbStartConversation(g.sellerId,g.seller,
-     act==="orderGig"?(S.lang==="bn"?"নমস্কার, আপনার এই service-টা Order করতে চাই: ":"Hello, I want to order this service: ")+g.title+" ("+gigPrice(g)+")"
-     :act==="hireGig"?(S.lang==="bn"?"নমস্কার, আপনাকে Hire করে এই কাজটা করাতে চাই: ":"Hello, I want to hire you for: ")+g.title+" ("+gigPrice(g)+")":""); return; }
+     sbStartConversation(g.sellerId,g.seller,firstText); return; }
    toast(S.lang==="bn"?"এটা নমুনা — আসল user হলে Order/Hire/Message যাবে":"Sample — order/hire/message works with real users","bad"); }
  else if(act==="jobDetail"){ go("job",{id}); }
  else if(act==="freeDetail"||act==="personDetail"){ go("person",{id}); }
@@ -3456,7 +3856,8 @@ document.addEventListener("click",async e=>{
  else if(act==="closeSheet"){ closeSheet(); }
  else if(act==="dashTab"){ dashTab=el.dataset.tab; render(); }
  else if(act==="adminRefresh"){ if(!isAdmin())return; sbLoadAdminStats(true); toast(S.lang==="bn"?"হিসাব আনা হচ্ছে…":"Loading stats…","good"); }
- else if(act==="adminTab"){ if(!isAdmin()){toast(S.lang==="bn"?"অনুমতি নেই — শুধু Admin":"Admin only","bad");return;} adminTab=el.dataset.tab; render(); }
+ else if(act==="adminTab"){ if(!isAdmin()){toast(S.lang==="bn"?"অনুমতি নেই — শুধু Admin":"Admin only","bad");return;} adminTab=el.dataset.tab; render();
+   if(adminTab==="audit")sbLoadAudit(); if(adminTab==="reports")sbLoadReports(); }
  else if(act==="adminUserProfile"){ if(!isAdmin()){toast(S.lang==="bn"?"অনুমতি নেই — শুধু Admin":"Admin only","bad");return;} go("adminUser",{id}); }
  else if(act==="adminBackUsers"){ if(!isAdmin())return; adminTab="users"; go("dashboard"); }
  else if(act==="adminUsersRefresh"){ if(!isAdmin())return; sbLoadAdminUsers(true); toast(S.lang==="bn"?"User তালিকা আনা হচ্ছে…":"Loading users…","good"); }
@@ -3471,11 +3872,12 @@ document.addEventListener("click",async e=>{
    const em=f?String(new FormData(f).get("email")||"").trim().toLowerCase():"";
    if(!em||!em.includes("@")){ toast(S.lang==="bn"?"আগে Email লিখুন":"Write your email first","bad"); return; }
    if(!(SB.on&&SB.client)){ toast(S.lang==="bn"?"Server-এ যুক্ত নেই":"Not connected to server","bad"); return; }
-   const r=await SB.client.auth.resend({type:"signup",email:em});
+   const r=await SB.client.auth.resend({type:"signup",email:em,options:{emailRedirectTo:location.origin+location.pathname}});
    if(r.error) toast(sbErr(r.error),"bad");
    else toast(S.lang==="bn"?"Confirm link আবার পাঠানো হয়েছে — Email দেখুন (spam folder-ও)":"Confirmation link resent — check your email (and spam)","good"); }
  else if(act==="togglePw"){ const i=document.getElementById("pwInput"); if(i){ i.type=i.type==="password"?"text":"password"; el.textContent=i.type==="password"?(S.lang==="bn"?"দেখুন":"Show"):(S.lang==="bn"?"লুকান":"Hide"); } }
  else if(act==="regRole"){ const f=document.getElementById("authForm"); if(f){ new FormData(f).forEach((v,k)=>{ if(k!=="password") regDraft[k]=String(v); }); } S.role=el.dataset.r==="client"?"client":"freelancer"; save(); render(); }
+ else if(act==="toggleLang"){ S.lang=S.lang==="bn"?"en":"bn"; save(); render(); }
  else if(act==="logout"){ await sbLogout(); clearLocalAccount(); toast(t("logout"),"good"); go("home"); }
  else if(act==="editJob"){ go("postjob",{editId:id}); }
  else if(act==="editGig"){ const g=(S.gigs||[]).find(x=>x.id===id); if(!canDelGig(g)){toast(S.lang==="bn"?"অনুমতি নেই — শুধু নিজের Service":"Own service only","bad");return;} go("creategig",{editId:id}); }
@@ -3523,11 +3925,17 @@ document.addEventListener("click",async e=>{
    S.gigs=S.gigs.filter(x=>x.id!==id); S.orders=(S.orders||[]).filter(x=>x.gigId!==id);
    if(isAdmin()) audit("Delete service", g.title); save(); closeSheet(); toast(S.lang==="bn"?"Service মোছা হয়েছে ✓":"Service deleted ✓","good"); go("services"); }
  else if(act==="pfDel"){ confirmSheet(t("confirmDel"),"pfDelYes",`data-i="${el.dataset.i}"`); }
- else if(act==="pfDelYes"){ const it=S.portfolio[Number(el.dataset.i)];
-   S.portfolio.splice(Number(el.dataset.i),1); save(); closeSheet(); render(); toast(t("deletedOk"),"good");
-   if(it&&SB.on&&SB.user&&sbUuid(it.id)){ SB.client.from("portfolio_items").delete().eq("id",it.id).eq("user_id",SB.user.id).then(()=>{}); } }
+ else if(act==="pfDelYes"){ const ix=Number(el.dataset.i), it=S.portfolio[ix];
+   if(it&&SB.on&&SB.user&&sbUuid(it.id)){
+     const r=await SB.client.from("portfolio_items").delete().eq("id",it.id).eq("user_id",SB.user.id);
+     if(r.error){ closeSheet(); toast(sbErr(r.error),"bad"); return; }
+   }
+   S.portfolio.splice(ix,1); save(); closeSheet(); render(); toast(t("deletedOk"),"good"); }
  else if(act==="pickImg"){ pickKind=el.dataset.kind; document.getElementById("filePick").click(); }
- else if(act==="removeImg"){ S.me[el.dataset.kind]=""; save(); render(); syncPhoto(); toast(t("deletedOk"),"good"); }
+ else if(act==="removeImg"){ const prev=S.me[el.dataset.kind]; S.me[el.dataset.kind]=""; save(); render();
+   const r=await syncImages();
+   if(!r.ok){ S.me[el.dataset.kind]=prev; save(); render(); toast(sbErr(r.error),"bad"); }
+   else toast(t("deletedOk"),"good"); }
  else if(act==="hireFree"||act==="orderFree"){ const f=S.freelancers.find(x=>x.id===id); if(!f)return;
    if(SB.user&&f.id===SB.user.id){ toast(S.lang==="bn"?"এটা আপনার নিজের Profile":"This is your own profile","bad"); return; }
    if(!canHire()){ toast(S.lang==="bn"?"Hire / Order শুধু Client account থেকে করা যায়":"Hire / Order needs a Client account","bad"); return; }
@@ -3537,11 +3945,15 @@ document.addEventListener("click",async e=>{
    if(SB.on){
      if(!SB.user){ toast(S.lang==="bn"?"আগে Client account-এ Login করুন, তারপর Hire করুন":"Login as a client first to hire","bad"); go("auth",{mode:"login"}); return; }
      if(f.sample||!sbUuid(f.id)){ toast(S.lang==="bn"?"এটা নমুনা profile — আসল freelancer-কে Hire করা যাবে":"Sample profile — hire works with real freelancers","bad"); return; }
-     const res=await sbCreateHire(f.id,(S.lang==="bn"?"Hire request — ":"Hire request — ")+f.name,fg?fg.id:"");
-     if(!res.ok){ toast(S.lang==="bn"?"Hire request server-এ যায়নি — আবার চেষ্টা করুন":"Hire request did not reach the server — try again","bad"); return; }
-     toast(S.lang==="bn"?"Hire request পাঠানো হয়েছে ✓ Payment: Not Paid":"Hire request sent ✓ Payment: Not Paid","good");
-     sbLoadData();
-     sbStartConversation(f.id,f.name,S.lang==="bn"?"নমস্কার, আপনাকে Hire করে কাজ করাতে চাই। কাজের বিবরণ বলছি:":"Hello, I want to hire you for a job. Here are the details:"); return; }
+     if(el.dataset.busy==="1")return; el.dataset.busy="1"; el.disabled=true;
+     try{
+       const res=await sbCreateHire(f.id,(S.lang==="bn"?"Hire request — ":"Hire request — ")+f.name,fg?fg.id:"");
+       if(!res.ok){ toast(S.lang==="bn"?"Hire request server-এ যায়নি — আবার চেষ্টা করুন":"Hire request did not reach the server — try again","bad"); return; }
+       toast(res.existing?(S.lang==="bn"?"আগের Hire request-টাই আছে — নতুন করে পাঠানো হয়নি":"Your earlier hire request is still active")
+         :(S.lang==="bn"?"Hire request পাঠানো হয়েছে ✓ Payment: Not Paid":"Hire request sent ✓ Payment: Not Paid"),"good");
+       sbLoadData();
+       sbStartConversation(f.id,f.name,res.created?(S.lang==="bn"?"নমস্কার, আপনাকে Hire করে কাজ করাতে চাই। কাজের বিবরণ বলছি:":"Hello, I want to hire you for a job. Here are the details:"):""); return;
+     }finally{ delete el.dataset.busy; el.disabled=false; } }
    toast(S.lang==="bn"?"এটা নমুনা — আসল freelancer হলে Hire হবে":"Sample — hire works with real freelancers","bad"); }
  else if(act==="msgPerson"){ const person=resolvePerson(id); if(!person)return;
    if(person.isSelf){ toast(S.lang==="bn"?"এটা আপনার নিজের Profile":"This is your own profile","bad"); return; }
@@ -3580,7 +3992,9 @@ document.addEventListener("click",async e=>{
  else if(act==="markRead"){ S.notifications.forEach(n=>n.read=true); (SB.notifs||[]).forEach(n=>n.read=true); save(); render();
    if(SB.on&&SB.user) SB.client.from("notifications").update({is_read:true}).eq("user_id",SB.user.id).eq("is_read",false).then(()=>{}); }
  else if(act==="notifRefresh"){ sbLoadNotifications(); sbLoadConversations(); toast(S.lang==="bn"?"দেখা হচ্ছে…":"Refreshing…","good"); }
- else if(act==="backup"){ const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+ else if(act==="backup"){ const safe=JSON.parse(JSON.stringify(S));
+   delete safe.loggedIn;
+   const blob=new Blob([JSON.stringify({app:"SkillSphere",version:25,exportedAt:new Date().toISOString(),data:safe},null,2)],{type:"application/json"});
    const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
    a.download="skillsphere-backup.json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
    toast(t("savedOk"),"good"); }
@@ -3599,22 +4013,25 @@ document.addEventListener("click",async e=>{
    else { const r=await SB.client.auth.mfa.enroll({factorType:"totp",friendlyName:"SkillSphere"});
      if(r.error){toast(sbErr(r.error),"bad");}
      else if(box){ box.innerHTML=`<div class="note">${L("Authenticator app দিয়ে QR scan করে ৬ সংখ্যার code দিন। Code কাউকে দেবেন না।","Scan the QR with an authenticator app and enter the 6-digit code. Never share it.")}</div>
-       ${r.data.totp&&r.data.totp.qr_code?`<img src="${r.data.totp.qr_code}" alt="2FA QR" style="width:190px;max-width:100%">`:""}
-       <form id="mfaVerifyForm" data-factor="${esc(r.data.id)}"><label class="fl">Code</label><input name="code" inputmode="numeric" maxlength="6" required>
+       ${r.data.totp&&r.data.totp.qr_code?`<img src="${esc(safeImgUrl(r.data.totp.qr_code))}" alt="2FA QR" style="width:190px;max-width:100%">`:""}
+       <form id="mfaVerifyForm" data-factor="${esc(r.data.id)}"><label class="fl">Code</label><input name="code" inputmode="numeric" maxlength="6" required autocomplete="one-time-code">
        <button class="btn" type="submit" style="margin-top:10px">${L("যাচাই করুন","Verify")}</button></form>`; } }
  }
  else if(act==="resetDemo"){ confirmSheet(t("confirmDel"),"resetYes"); }
  else if(act==="resetYes"){ const keep={lang:S.lang,theme:S.theme}; S=seed(); S.lang=keep.lang; S.theme=keep.theme;
    save(); closeSheet(); go("home"); toast(t("savedOk"),"good"); }
 });
-document.getElementById("sheet").addEventListener("click",e=>{ if(e.target.id==="sheet") closeSheet(); });
+document.getElementById("sheet").addEventListener("click",e=>{ if(e.target.id==="sheet"&&!SB.mfaPending) closeSheet(); });
 document.getElementById("filePick").addEventListener("change",e=>{
  const f=e.target.files[0]; e.target.value=""; if(!f) return;
- processImage(f,pickKind,data=>{
+ processImage(f,pickKind,async data=>{
    if(pickKind==="pf"){ pfImg=data; const pv=document.getElementById("pfPrev");
-     if(pv){ const img=document.createElement("img"); img.id="pfPrev"; img.src=data; pv.replaceWith(img); } }
-   else { S.me[pickKind]=data; save(); render(); if(pickKind==="photo") syncPhoto(); }
-   toast(t("savedOk"),"good"); });
+     if(pv){ const img=document.createElement("img"); img.id="pfPrev"; img.src=data; pv.replaceWith(img); }
+     toast(t("savedOk"),"good"); return; }
+   const prev=S.me[pickKind]; S.me[pickKind]=data; save(); render();
+   const r=await syncImages();
+   if(!r.ok&&!r.partial){ S.me[pickKind]=prev; save(); render(); toast(sbErr(r.error),"bad"); return; }
+   toast(r.partial?(S.lang==="bn"?"ছবি save হয়েছে, banner-এর জন্য SQL 019 লাগবে":"Photo saved; banner needs SQL 019"):t("savedOk"),r.partial?"bad":"good"); });
 });
 /* ============ Form handling (delegated) ============ */
 document.addEventListener("submit",async e=>{
@@ -3633,6 +4050,7 @@ document.addEventListener("submit",async e=>{
  try{ await handleSubmitForm(f,e); } finally{ unlockForm(); }
 });
 async function handleSubmitForm(f,e){
+ if(SB.mfaPending&&f.id!=="mfaLoginForm"){ toast(S.lang==="bn"?"আগে 2FA code দিয়ে যাচাই করুন":"Verify your 2FA code first","bad"); sbMfaGate(); return; }
  const fd=new FormData(f), g=(k,raw)=>raw?String(fd.get(k)||""):String(fd.get(k)||"").trim();
  if(SB.on && await sbHandleForm(f,g)) return;
  if(f.id==="heroSearch"){ const q=document.getElementById("heroQ").value; if(viewerRole()==="freelancer"){ jobFilter.q=q; jobFilter.cat=""; go("jobs"); } else { gigFilter.q=q; gigFilter.cat=""; go("services"); } }
@@ -3647,7 +4065,7 @@ async function handleSubmitForm(f,e){
      price:Number(g("price"))||0,currency:g("currency"),deliveryDays:Number(g("days"))||3,
      seller:S.me.name,sellerId:"me",country:S.me.country,at:Date.now()};
    S.gigs.unshift(gg); notify(S.lang==="bn"?"আপনার service publish হয়েছে: "+gg.title:"Your service is live: "+gg.title);
-   save(); toast(gg.localOnly?(S.lang==="bn"?"Service এই ফোনে save হয়েছে — server-এ যেতে migration লাগবে":"Saved on this phone — migration needed for server"):(S.lang==="bn"?"Service publish হয়েছে ✓":"Service published ✓"),"good"); go("gig",{id:gg.id});
+   save(); toast(gg.localOnly?(S.lang==="bn"?"Service এই ফোনে save হয়েছে — server-এ এখনো যায়নি":"Saved on this phone — not on the server yet"):(S.lang==="bn"?"Service publish হয়েছে ✓":"Service published ✓"),"good"); go("gig",{id:gg.id});
  }
  else if(f.id==="reviewForm"){ closeSheet(); toast(S.lang==="bn"?"নমুনা project-এ review হয় না — আসল শেষ হওয়া কাজে review যাবে":"Sample projects cannot be reviewed — reviews go to real completed work","bad"); }
  else if(f.id==="jobSearchForm"){ jobFilter.q=document.getElementById("jobQ").value; render(); }
@@ -3727,7 +4145,7 @@ async function handleSubmitForm(f,e){
    if(ch.error){toast(sbErr(ch.error),"bad");return;}
    const r=await SB.client.auth.mfa.verify({factorId:SB.mfaFactorId,challengeId:ch.data.id,code:g("code")});
    if(r.error){toast(sbErr(r.error),"bad");return;}
-   SB.mfaPending=false; closeSheet(); toast(L("2FA যাচাই হয়েছে ✓","2FA verified ✓"),"good"); go("dashboard");
+   SB.mfaPending=false; closeSheet(); toast(L("2FA যাচাই হয়েছে ✓","2FA verified ✓"),"good"); goAfterAuth();
  }
  else if(f.id==="mfaVerifyForm"){
    const ch=await SB.client.auth.mfa.challenge({factorId:f.dataset.factor});
@@ -3736,35 +4154,42 @@ async function handleSubmitForm(f,e){
    toast(r.error?sbErr(r.error):L("2FA চালু হয়েছে ✓","2FA enabled ✓"),r.error?"bad":"good"); if(!r.error)render();
  }
  else if(f.id==="setSupportForm"){
-   await sbReport(g("kind")==="feedback"?"Feedback":"Problem",g("text")); f.reset();
-   toast(L("পাঠানো হয়েছে ✓ ধন্যবাদ","Sent ✓ Thank you"),"good");
+   try{ await sbReport(g("kind")==="feedback"?"Feedback":"Problem",g("text")); f.reset();
+     toast(L("পাঠানো হয়েছে ✓ ধন্যবাদ","Sent ✓ Thank you"),"good");
+   }catch(err){ toast(sbErr(err),"bad"); }
  }
  else if(f.id==="setDangerForm"){
-   const a=g("action"); if(a==="deactivate")S.settings.deactivated=true;
-   await sbReport(a==="delete"?"Account deletion request":"Account deactivation request",g("reason")||"-");
-   save(); render(); toast(L("অনুরোধ পাঠানো হয়েছে ✓ Admin যাচাই করবেন","Request sent ✓ An admin will verify"),"good");
+   const a=g("action");
+   try{
+     await sbReport(a==="delete"?"Account deletion request":"Account deactivation request",g("reason")||"-");
+     if(a==="deactivate"){ S.settings.deactivated=true; await sbSaveSettings(); }
+     save(); render();
+     toast(L("অনুরোধ পাঠানো হয়েছে ✓ Admin যাচাই করে ব্যবস্থা নেবেন — account এখনো চালু আছে","Request sent ✓ Admin will verify — your account is still active for now"),"good");
+   }catch(err){ toast(sbErr(err),"bad"); }
  }
  else if(f.id==="pfForm"){
    const item={title:g("title"),cat:g("cat"),desc:g("desc"),
      skills:g("skills").split(",").map(s=>s.trim()).filter(Boolean),url:g("url"),
      img:pfImg,at:Date.now()};
    const oldItem=f.dataset.i!==""?S.portfolio[Number(f.dataset.i)]:null;
-   if(oldItem){ item.at=oldItem.at; item.id=oldItem.id; item.remote=oldItem.remote; S.portfolio[Number(f.dataset.i)]=item; }
-   else S.portfolio.unshift(item);
-   save(); closeSheet(); render();
    if(SB.on&&SB.user&&SB.client){
-     if(pfImg&&pfImg.length>900000){ toast(L("ছবিটা বড় — ছোট ছবি দিন, লেখা save হয়েছে","Image too large — text saved, use a smaller image"),"bad"); return; }
+     if(pfImg&&pfImg.length>900000){ toast(L("ছবিটা বড় — ছোট ছবি দিন","Image too large — use a smaller image"),"bad"); return; }
      const row={user_id:SB.user.id,title:item.title.slice(0,160),description:item.desc.slice(0,2000),
        category_id:item.cat,image_url:pfImg||null,project_url:item.url.slice(0,500),skills_used:item.skills};
      const r=(oldItem&&sbUuid(oldItem.id))
        ? await SB.client.from("portfolio_items").update(row).eq("id",oldItem.id).select("*").single()
        : await SB.client.from("portfolio_items").insert(row).select("*").single();
      if(r.error){ toast(sbErr(r.error),"bad"); return; }
-     if(r.data){ const mapped=sbMapPortfolio(r.data);
-       const ix=S.portfolio.findIndex(x=>x===item||x.id===mapped.id);
-       if(ix>=0)S.portfolio[ix]=mapped; save(); render(); }
+     const mapped=sbMapPortfolio(r.data);
+     if(oldItem){ const ix=S.portfolio.findIndex(x=>x.id===oldItem.id);
+       if(ix>=0)S.portfolio[ix]=mapped; else S.portfolio.unshift(mapped); }
+     else S.portfolio.unshift(mapped);
+     save(); closeSheet(); render();
      toast(L("Portfolio save হয়েছে — সবাই ছবিসহ দেখতে পাবে ✓","Portfolio saved — everyone can see it with the image ✓"),"good");
-   } else toast(t("savedOk"),"good");
+   } else {
+     if(oldItem){ item.at=oldItem.at; item.id=oldItem.id; S.portfolio[Number(f.dataset.i)]=item; }
+     else S.portfolio.unshift(item);
+     save(); closeSheet(); render(); toast(t("savedOk"),"good"); }
  }
  else if(f.id==="chatForm"){
    const inp=document.getElementById("chatInput"), txt=inp.value.trim(); if(!txt) return;
@@ -3786,16 +4211,82 @@ document.addEventListener("change",e=>{
  else if(id==="fBudget"){jobFilter.budget=e.target.value;render();}
  else if(id==="fSort"){jobFilter.sort=e.target.value;render();}
  else if(id==="freeCat"){freeFilter.cat=e.target.value;render();}
+ else if(id==="freeAvail"){freeFilter.avail=e.target.value;render();}
+ else if(id==="freeExp"){freeFilter.exp=e.target.value;render();}
+ else if(id==="freeSort"){freeFilter.sort=e.target.value;render();}
+ else if(id==="gSort"){gigFilter.sort=e.target.value;render();}
+ else if(id==="gDays"){gigFilter.maxDays=e.target.value;render();}
  else if(id==="restorePick"){ const file=e.target.files[0]; if(!file)return;
+   if(file.size>5*1024*1024){ toast(S.lang==="bn"?"File অনেক বড় (৫ MB-এর বেশি)":"File too large (over 5 MB)","bad"); return; }
    const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result);
-     if(d&&d.jobs&&d.me){ S=d; save(); render(); toast(t("savedOk"),"good"); }
-     else toast(t("noData"),"bad"); }catch(err){ toast(t("noData"),"bad"); } };
-   r.readAsText(file); }
+     const data=d&&d.app==="SkillSphere"&&d.data?d.data:d;
+     if(!data||typeof data!=="object"||!Array.isArray(data.jobs)||!data.me||typeof data.me!=="object")
+       throw new Error("bad backup");
+     pendingRestore=data;
+     const bn=S.lang==="bn";
+     openSheet(`${sheetHead(bn?"Backup ফিরিয়ে আনবেন?":"Restore this backup?")}
+       <p>${bn?"এই backup-এ আছে":"This backup contains"}: <b>${data.jobs.length}</b> ${bn?"কাজ":"jobs"}, <b>${(data.gigs||[]).length}</b> Service, <b>${(data.proposals||[]).length}</b> Proposal${d.exportedAt?` · ${fmtDate(new Date(d.exportedAt).getTime())}`:""}</p>
+       <div class="note warn">⚠ ${bn?"এই ফোনের এখনকার local তথ্য বদলে যাবে। Server-এর account, কাজ, message মুছবে না। Login অবস্থা আগেরটাই থাকবে।":"This phone's local data will be replaced. Server account, jobs and messages are not deleted. Your login stays as it is."}</div>
+       <button class="btn block" data-act="restoreYes">${bn?"হ্যাঁ, ফিরিয়ে আনুন":"Yes, restore"}</button>
+       <button class="btn ghost block" data-act="closeSheet" style="margin-top:8px">${t("close")}</button>`);
+     }catch(err){ toast(S.lang==="bn"?"এটা সঠিক SkillSphere backup file নয়":"This is not a valid SkillSphere backup file","bad"); } };
+   r.readAsText(file); e.target.value=""; }
 });
+function applyRestore(){
+  if(!pendingRestore)return;
+  const keep={loggedIn:S.loggedIn,role:S.role};
+  const base=seed(); const d=pendingRestore; pendingRestore=null;
+  S=Object.assign(base,d);
+  S.loggedIn=keep.loggedIn; S.role=keep.role;
+  if(!S.settings)S.settings=Object.assign({},SETDEF);
+  save(); render();
+  toast(S.lang==="bn"?"Backup ফিরিয়ে আনা হয়েছে ✓":"Backup restored ✓","good");
+  if(SB.on&&SB.user)sbLoadData();
+}
 /* ============ Render ============ */
+function draftRouteKey(){return [view.name,view.id||"",view.editId||"",view.mode||"",typeof dashTab!=="undefined"?dashTab:"",typeof adminTab!=="undefined"?adminTab:""].join("|");}
+function fieldKey(el,i){return el.id||((el.form&&el.form.id?el.form.id+":":"")+(el.name||"")+":"+i);}
+function captureDraft(){
+  const app=document.getElementById("app"); if(!app)return null;
+  const fields=[...app.querySelectorAll("input,textarea,select")];
+  const values={}; let focusKey="",start=null,end=null;
+  fields.forEach((el,i)=>{
+    if(el.type==="password"||el.type==="file"||el.type==="hidden"||el.type==="submit")return;
+    const key=fieldKey(el,i);
+    const dirty=(el.type==="checkbox"||el.type==="radio")?el.checked!==el.defaultChecked:String(el.value)!==String(el.defaultValue);
+    if(dirty)values[key]=(el.type==="checkbox"||el.type==="radio")?el.checked:el.value;
+    if(document.activeElement===el){focusKey=key;try{start=el.selectionStart;end=el.selectionEnd;}catch(e){}}
+  });
+  if(!Object.keys(values).length&&!focusKey)return null;
+  const cb=document.getElementById("chatbox");
+  return {route:draftRouteKey(),values,focusKey,start,end,scrollY:window.scrollY,
+    chatScroll:cb?cb.scrollTop:null,chatNearBottom:cb?(cb.scrollHeight-cb.scrollTop-cb.clientHeight<90):false};
+}
+function restoreActiveDraft(d){
+  if(!d||d.route!==draftRouteKey())return;
+  const fields=[...document.querySelectorAll("#app input,#app textarea,#app select")];
+  let focusEl=null;
+  fields.forEach((el,i)=>{const key=fieldKey(el,i);
+    if(Object.prototype.hasOwnProperty.call(d.values,key)){
+      if(el.type==="checkbox"||el.type==="radio")el.checked=!!d.values[key]; else el.value=d.values[key];
+    }
+    if(key===d.focusKey)focusEl=el;
+  });
+  if(focusEl){try{focusEl.focus({preventScroll:true});
+    if(d.start!=null&&focusEl.setSelectionRange)focusEl.setSelectionRange(d.start,d.end);}catch(e){}}
+  const cb=document.getElementById("chatbox");
+  if(cb&&d.chatScroll!=null)cb.scrollTop=d.chatNearBottom?cb.scrollHeight:d.chatScroll;
+  if(d.focusKey)window.scrollTo(0,d.scrollY||0);
+}
+function associateLabels(root){ (root||document).querySelectorAll("label.fl:not([for])").forEach(function(lab,i){ let el=lab.nextElementSibling; while(el&&!/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)){ el=el.querySelector?el.querySelector("input,select,textarea"):null; break; } if(!el)return; if(!el.id)el.id="fld-"+(el.name||"x")+"-"+i+"-"+Math.random().toString(36).slice(2,7); lab.setAttribute("for",el.id); }); }
 function render(){
+ const draft=captureDraft();
  renderChrome();
  const v=view.name; let html="";
+ if(SB.mfaPending&&v!=="auth"){
+   html=`<div class="wrap"><section class="blk"><div class="card empty"><span class="big">🔐</span><b>${S.lang==="bn"?"আগে 2FA code দিয়ে যাচাই করুন":"Verify your 2FA code first"}</b><br><button class="btn" data-act="mfaGateAgain">${S.lang==="bn"?"Code দিন":"Enter code"}</button></div></section></div>`;
+   document.getElementById("app").innerHTML=html; sbMfaGate(); return;
+ }
  if(v==="home")html=vHome();
  else if(v==="services")html=vServices();
  else if(v==="gig")html=vGigDetail();
@@ -3816,33 +4307,20 @@ function render(){
  else if(v==="notifications")html=vNotifications();
  else html=vPage();
  document.getElementById("app").innerHTML=html;
+ associateLabels(document.getElementById("app")); document.title="SkillSphere — "+(S.lang==="bn"?"কাজ খুঁজুন, মানুষ ভাড়া করুন":"Find work, hire talent");
+ restoreActiveDraft(draft);
 }
-(function(){const h=(location.hash||"").replace("#","");const m={"services":"services","creategig":"creategig","jobs":"jobs","freelancers":"freelancers","categories":"categories","postjob":"postjob","dashboard":"dashboard","account":"account","messages":"messages","notifications":"notifications","auth-login":"auth","auth-register":"auth","about":"about","help":"help","faq":"faq"};if(m[h]){view={name:m[h]};if(h==="auth-register")view.mode="register";if(h==="auth-login")view.mode="login";}})();
+(function(){const v=parseRouteHash(); if(v)view=v; try{history.replaceState({view},'',routeHash(view));}catch(e){}})();
 sbInit();
 render();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(swReloaded||sessionStorage.getItem("ss-sw-v23"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v23","1");location.reload();
+   if(swReloaded||sessionStorage.getItem("ss-sw-v25"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v25","1");location.reload();
  });
- navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.filter(r=>!r.active||!r.active.scriptURL.includes("v=24")).map(r=>r.unregister()))).then(()=>navigator.serviceWorker.register("sw.js?v=24",{updateViaCache:"none"})).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.register("sw.js?v=25",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
-</script>
-<div id="sbsetup" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,15,35,.92);padding:20px;overflow:auto">
-<div style="max-width:480px;margin:40px auto;background:#fff;color:#172033;border-radius:18px;padding:22px;font-family:sans-serif">
-<h2 style="margin:0 0 8px">SkillSphere Server Setup</h2>
-<p style="margin:0 0 14px;line-height:1.5">শোভন, Supabase API page থেকে <b>anon / publishable key</b> copy করে নিচে paste করো। service_role / secret key দেবে না। Key শুধু এই ফোনেই থাকবে।</p>
-<label style="font-weight:700">Project URL</label>
-<input id="sburl" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0 14px;border:1px solid #ccc;border-radius:10px" value="https://zsxmygkgrdzbzriznkkn.supabase.co">
-<label style="font-weight:700">Anon / Publishable Key</label>
-<textarea id="sbkey" rows="4" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0 14px;border:1px solid #ccc;border-radius:10px" placeholder="এখানে paste করো"></textarea>
-<button onclick="saveSbSetup()" style="width:100%;padding:14px;border:0;border-radius:12px;background:#7657E8;color:#fff;font-size:17px;font-weight:700">Server চালু করো</button>
-<button onclick="document.getElementById('sbsetup').style.display='none'" style="width:100%;padding:12px;margin-top:10px;border:1px solid #ccc;border-radius:12px;background:#fff">পরে করব</button>
-</div></div>
-<script>
-function saveSbSetup(){var k=document.getElementById('sbkey').value.trim();var u=document.getElementById('sburl').value.trim();if(!k){alert('Key paste করো');return;}localStorage.setItem('skillsphere_sb_anon',k);localStorage.setItem('skillsphere_sb_url',u);location.reload();}
-if(new URLSearchParams(location.search).get('setup')==='1'&&!SUPABASE_ANON_KEY){document.getElementById('sbsetup').style.display='block';}
 </script>
 </body>
 </html>
