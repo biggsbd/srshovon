@@ -477,7 +477,7 @@ nav.bottom button .bi{font-size:22px}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=12"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=13"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -507,6 +507,84 @@ function isLogged(){ return !!(S.loggedIn||SB.user); }
 function canHire(){ return !isLogged() || effRole()==="client" || effRole()==="admin"; }
 /* Freelancer (or guest) may send a proposal; a logged-in client may not. */
 function canPropose(){ return !isLogged() || effRole()==="freelancer" || effRole()==="admin"; }
+/* ===== Role visibility (professional marketplace split) =====
+   Freelancer খুঁজুন: Client/Admin only. Client job posts -> freelancers.
+   Freelancer services -> clients. Guests may browse jobs/services to join,
+   but never see the Find Freelancers button. Admin sees everything. */
+function viewerRole(){ return isLogged()?effRole():"guest"; }
+function canFindFreelancers(){ const r=viewerRole(); return r==="client"||r==="admin"; }
+function canBrowseServices(){ const r=viewerRole(); return r!=="freelancer"; }
+function canBrowseJobs(){ const r=viewerRole(); return r!=="client"; }
+function roleNotice(kind){
+ const bn=S.lang==="bn"; const r=viewerRole();
+ const title=kind==="freelancers"?(bn?"👥 Freelancer খুঁজুন শুধু Client-এর জন্য":"👥 Find Freelancers is for Clients")
+   :kind==="services"?(bn?"🛍️ Service কেনা Client-এর জন্য":"🛍️ Buying Services is for Clients")
+   :(bn?"💼 কাজে Proposal Freelancer-এর জন্য":"💼 Proposals are for Freelancers");
+ const text=kind==="freelancers"?(bn?"Freelancer account থেকে অন্য freelancer খোঁজা যায় না। আপনি Client-দের post করা কাজ দেখে Proposal পাঠাতে পারবেন, আর নিজের Service সাজিয়ে রাখতে পারবেন — Client-রা সেটা দেখে Hire করবেন।":"Freelancer accounts cannot browse other freelancers. You can send proposals to client jobs and list your own Service for clients to hire.")
+   :kind==="services"?(bn?"আপনার নিজের Service নিচে আছে। অন্য freelancer-এর Service কিনতে Client account লাগে।":"Your own Services are below. Buying another freelancer's Service needs a Client account.")
+   :(bn?"আপনার নিজের post করা কাজ নিচে আছে। অন্য Client-এর কাজে Proposal পাঠাতে Freelancer account লাগে।":"Your own posted jobs are below. Sending proposals to other clients' jobs needs a Freelancer account.");
+ const btns=r==="freelancer"?`<button class="btn" data-act="go" data-v="jobs">💼 ${bn?"কাজ খুঁজুন":"Find work"}</button><button class="btn ghost" data-act="go" data-v="creategig">＋ ${bn?"Service বিক্রি করুন":"Sell a Service"}</button>`
+   :r==="client"?`<button class="btn" data-act="go" data-v="freelancers">👥 ${bn?"Freelancer খুঁজুন":"Find freelancers"}</button><button class="btn ghost" data-act="go" data-v="postjob">＋ ${t("postJob")}</button>`
+   :`<button class="btn" data-act="go" data-v="auth" data-mode="register">👤 ${bn?"Client account খুলুন":"Create a Client account"}</button><button class="btn ghost" data-act="go" data-v="auth" data-mode="login">${t("login")}</button>`;
+ return `<div class="wrap"><section class="blk"><div class="card empty" style="text-align:left"><span class="big">${kind==="freelancers"?"👥":kind==="services"?"🛍️":"💼"}</span><b>${title}</b><p class="muted" style="margin:8px 0 14px">${text}</p><div style="display:flex;gap:8px;flex-wrap:wrap">${btns}</div></div></section></div>`;
+}
+/* ===== Real reviews / completed work only =====
+   Counts come from server projects(status=Completed) + reviews via
+   profile_work_stats / public_reviews (migration 009), with reviews-table
+   and freelancer_profiles.completed_projects fallbacks. Sample/local rows
+   are NEVER counted: no fake rating, review or completed number. */
+function emptyStats(){ return {completedJobs:0,completedHires:0,reviewCount:0,avgRating:null}; }
+function personStats(id,isSelf){
+ const key=isSelf&&SB.user?SB.user.id:id;
+ const st=(S.profileStats&&key&&S.profileStats[key])||null;
+ if(st) return {completedJobs:Number(st.completedJobs)||0,completedHires:Number(st.completedHires)||0,
+   reviewCount:Number(st.reviewCount)||0,avgRating:st.avgRating==null?null:Number(st.avgRating)};
+ const revs=(S.reviews||[]).filter(r=>!r.sample&&r.revieweeId===key);
+ const f=(S.freelancers||[]).find(x=>x.id===key);
+ return {completedJobs:Number(f&&f.completedProjects)||0,completedHires:0,
+   reviewCount:revs.length,avgRating:revs.length?revs.reduce((a,r)=>a+Number(r.rating||0),0)/revs.length:null};
+}
+function starsHtml(rating){
+ if(rating==null) return "☆☆☆☆☆";
+ const full=Math.round(Number(rating)); return "★".repeat(full)+"☆".repeat(Math.max(0,5-full));
+}
+function reviewSummary(id,isSelf){
+ const bn=S.lang==="bn", st=personStats(id,isSelf);
+ if(!st.reviewCount) return `⭐ ${bn?"এখনো review নেই":"No reviews yet"} · 0 review`;
+ return `⭐ ${st.avgRating.toFixed(1)} · ${st.reviewCount} review`;
+}
+function workStatsHtml(person){
+ const bn=S.lang==="bn", st=personStats(person.id,person.isSelf);
+ const done=person.role==="client"
+   ?`✅ <b>${st.completedHires}</b> ${bn?"কাজ শেষ করিয়েছেন":"jobs completed"}`
+   :`✅ <b>${st.completedJobs}</b> ${bn?"কাজ শেষ করেছেন":"jobs completed"}`;
+ return `<span>${done}</span><span>${reviewSummary(person.id,person.isSelf)}</span>`;
+}
+function reviewsSection(person){
+ const bn=S.lang==="bn", st=personStats(person.id,person.isSelf);
+ const key=person.isSelf&&SB.user?SB.user.id:person.id;
+ const revs=(S.reviews||[]).filter(r=>!r.sample&&r.revieweeId===key)
+   .slice().sort((a,b)=>b.at-a.at);
+ return `<section class="blk"><h2>⭐ ${t("reviews")} <span class="badge">${st.reviewCount}</span></h2>
+  <div class="card" style="margin-top:12px">
+   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <span class="stars" style="font-size:20px">${starsHtml(st.avgRating)}</span>
+    <b>${st.reviewCount?st.avgRating.toFixed(1)+" / 5":"—"}</b>
+    <span class="muted small">${st.reviewCount} review · ${person.role==="client"?st.completedHires:st.completedJobs} ${bn?"শেষ হওয়া কাজ":"completed jobs"}</span></div>
+   ${revs.length?revs.map(r=>`<div class="listrow" style="align-items:flex-start;margin-top:10px">
+     ${avatarHtml(r.reviewerName,r.reviewerPhoto,"width:42px;height:42px;font-size:15px")}
+     <div style="flex:1;min-width:0"><b>${esc(r.reviewerName||"Client")}</b>
+      <span class="stars">${starsHtml(r.rating)}</span> <b>${Number(r.rating).toFixed(1)}</b>
+      <div class="small muted">${r.projectTitle?esc(r.projectTitle)+" · ":""}${fmtDate(r.at)} · ✓ ${bn?"শেষ হওয়া কাজের review":"Review after completed work"}</div>
+      ${r.feedback?`<div class="small" style="margin-top:3px">${esc(r.feedback)}</div>`:""}</div></div>`).join("")
+    :`<p class="muted" style="margin:10px 0 0">${bn?"এখনো কোনো review নেই। কাজ শেষ হলে Client review দিতে পারবেন — ভুয়া review দেখানো হয় না।":"No reviews yet. Clients can review after completed work — fake reviews are never shown."}</p>`}
+  </div></section>`;
+}
+function projectForProposal(pid){ return (S.projects||[]).find(x=>x.proposalId===pid)||null; }
+function myReviewForProject(projectId){
+ const uid=SB.user?SB.user.id:null;
+ return (S.reviews||[]).find(r=>!r.sample&&r.projectId===projectId&&(!uid||r.reviewerId===uid))||null;
+}
 
 /* ===== Admin Stats: ONLY server role=admin (Shovon). Counts only, no message content. ===== */
 async function sbLoadAdminStats(force){
@@ -671,19 +749,86 @@ async function sbLoadData(){
         const fp = fps[p.id] || {};
         return { id:p.id, remote:1, name:p.full_name || "Freelancer", photo:p.avatar_url || "",
           title:fp.title || "", country:p.country || "", bio:p.bio || "",
+          completedProjects:Number(fp.completed_projects)||0,
           skills:[], cat:"digital", completion:50, portfolio:[] };
       });
     if (SB.user) {
+      const ownJobIds = S.jobs.filter(function(j){ return j.mine; }).map(function(j){ return j.id; });
+      let propRows = [];
       const pr2 = await SB.client.from("proposals").select("*")
         .eq("freelancer_id", SB.user.id).order("created_at", { ascending:false });
-      S.proposals = S.proposals.filter(function(p){ return !p.mine; }).concat(
-        (pr2.data || []).map(function(p){
-          return { id:p.id, remote:1, jobId:p.job_id, mine:1, from:S.me.name,
-            cover:p.cover_letter, budget:p.proposed_budget, delivery:p.delivery_time,
-            exp:p.relevant_experience, link:(p.portfolio_links || [])[0] || "",
-            status:p.status, at:new Date(p.created_at).getTime() };
-        }));
+      propRows = propRows.concat(pr2.data || []);
+      if (ownJobIds.length) {
+        const pr3 = await SB.client.from("proposals").select("*")
+          .in("job_id", ownJobIds).order("created_at", { ascending:false });
+        (pr3.data || []).forEach(function(p){
+          if (!propRows.some(function(x){ return x.id === p.id; })) propRows.push(p);
+        });
+      }
+      const pids = [...new Set(propRows.map(function(p){ return p.freelancer_id; }))];
+      let pnames = {};
+      if (pids.length) {
+        const pp = await SB.client.from("profiles").select("id,full_name,avatar_url").in("id", pids);
+        (pp.data || []).forEach(function(x){ pnames[x.id] = x; });
+      }
+      S.proposals = propRows.map(function(p){
+        const mine = p.freelancer_id === SB.user.id;
+        return { id:p.id, remote:1, jobId:p.job_id, mine:mine?1:0,
+          freelancerId:p.freelancer_id,
+          from:mine?S.me.name:((pnames[p.freelancer_id]||{}).full_name || "Freelancer"),
+          photo:mine?S.me.photo:((pnames[p.freelancer_id]||{}).avatar_url || ""),
+          cover:p.cover_letter, budget:p.proposed_budget, delivery:p.delivery_time,
+          exp:p.relevant_experience, link:(p.portfolio_links || [])[0] || "",
+          status:p.status, at:new Date(p.created_at).getTime() };
+      });
+      try {
+        const pj = await SB.client.from("projects").select("*")
+          .order("created_at", { ascending:false }).limit(100);
+        if (!pj.error) S.projects = (pj.data || []).map(function(x){
+          return { id:x.id, remote:1, proposalId:x.proposal_id || "", jobId:x.job_id || "",
+            clientId:x.client_id, freelancerId:x.freelancer_id, title:x.title || "",
+            status:x.status, paymentState:x.payment_state || "Not Paid",
+            at:new Date(x.created_at).getTime() };
+        });
+      } catch(e3) { /* projects stay empty until migration/RLS allows */ }
     }
+    try {
+      let revRows = null;
+      const rv = await SB.client.from("public_reviews").select("*")
+        .order("created_at", { ascending:false }).limit(200);
+      if (!rv.error && rv.data) revRows = rv.data;
+      else {
+        const rv2 = await SB.client.from("reviews").select("*")
+          .order("created_at", { ascending:false }).limit(200);
+        if (!rv2.error) revRows = rv2.data || [];
+      }
+      if (revRows) {
+        const rids = [...new Set(revRows.map(function(r){ return r.reviewer_id; }))];
+        let rnames = {};
+        if (rids.length) {
+          const rp = await SB.client.from("profiles").select("id,full_name,avatar_url").in("id", rids);
+          (rp.data || []).forEach(function(x){ rnames[x.id] = x; });
+        }
+        S.reviews = revRows.map(function(r){
+          return { id:r.id, remote:1, projectId:r.project_id, reviewerId:r.reviewer_id,
+            revieweeId:r.reviewee_id, rating:Number(r.rating), feedback:r.feedback || "",
+            projectTitle:r.project_title || "",
+            reviewerName:(rnames[r.reviewer_id]||{}).full_name || "Client",
+            reviewerPhoto:(rnames[r.reviewer_id]||{}).avatar_url || "",
+            at:new Date(r.created_at).getTime() };
+        });
+      }
+      const st = await SB.client.from("profile_work_stats").select("*").limit(500);
+      if (!st.error && st.data) {
+        S.profileStats = {};
+        st.data.forEach(function(x){
+          S.profileStats[x.user_id] = { completedJobs:Number(x.completed_jobs)||0,
+            completedHires:Number(x.completed_hires)||0,
+            reviewCount:Number(x.review_count)||0,
+            avgRating:x.avg_rating==null?null:Number(x.avg_rating) };
+        });
+      }
+    } catch(e4) { /* reviews/stats views not migrated yet: real empty state */ }
     try{
       const gr = await SB.client.from("gigs").select("*")
         .eq("status","Open").order("created_at",{ascending:false}).limit(50);
@@ -976,6 +1121,23 @@ async function sbHandleForm(f, g){
       toast(S.lang==="bn"?"Service publish হয়েছে ✓":"Service published ✓","good");
       go("gig",{id:res.data.id}); return true;
     }
+    if (f.id === "reviewForm") {
+      const projectId = f.dataset.project;
+      if (!SB.user) { closeSheet(); toast(S.lang==="bn" ? "আগে Client account-এ Login করুন" : "Login as a client first", "bad"); go("auth",{mode:"login"}); return true; }
+      const proj = (S.projects||[]).find(function(x){ return x.id===projectId; });
+      if (!proj || proj.sample || !sbUuid(projectId)) { closeSheet(); toast(S.lang==="bn" ? "নমুনা project-এ review হয় না — আসল শেষ হওয়া কাজে review যাবে" : "Sample projects cannot be reviewed — reviews go to real completed work", "bad"); return true; }
+      if (proj.status !== "Completed") { toast(S.lang==="bn" ? "আগে কাজ শেষ হয়েছে mark করুন, তারপর review" : "Mark the work completed first, then review", "bad"); return true; }
+      const rating = Number(g("rating")) || 0;
+      if (rating < 1 || rating > 5) { toast(S.lang==="bn" ? "১ থেকে ৫-এর মধ্যে rating দিন" : "Choose a rating from 1 to 5", "bad"); return true; }
+      const { error } = await SB.client.from("reviews").insert({
+        project_id: projectId, reviewer_id: SB.user.id,
+        reviewee_id: proj.freelancerId, rating: rating,
+        feedback: g("feedback").slice(0,2000) });
+      if (error) { toast(sbErr(error), "bad"); return true; }
+      closeSheet(); await sbLoadData();
+      toast(S.lang==="bn" ? "Review দেওয়া হয়েছে ✓" : "Review posted ✓", "good");
+      render(); return true;
+    }
     if (f.id === "chatForm") {
       if (!SB.user) { msgLoginFirst(); return true; }
       const inp = document.getElementById("chatInput");
@@ -1184,7 +1346,7 @@ function seed(){
    {id:"sg4",sample:1,title:"I will manage your Facebook page for 1 month",cat:"social",desc:"Sample service: 12 posts, comment reply, simple monthly report.",price:5000,currency:"BDT",deliveryDays:30,seller:"Sample — Maria Gomez",sellerId:"sf3",country:"Spain",at:now-4*d},
    {id:"sg5",sample:1,title:"আমি YouTube video-র title, tag, description লিখব (SEO)",cat:"seo",desc:"নমুনা service: ৪টি video-র SEO title, tag আর description।",price:800,currency:"BDT",deliveryDays:3,seller:"Sample — Rina Akter",sellerId:"sf1",country:"Bangladesh",at:now-5*d},
    {id:"sg6",sample:1,title:"I will design a clean modern logo for your brand",cat:"graphic",desc:"Sample service: 3 logo options, PNG + source file.",price:2500,currency:"BDT",deliveryDays:4,seller:"Sample — Arif Hossain",sellerId:"sf2",country:"Bangladesh",at:now-6*d}],
-  orders:[], proposals:[], portfolio:[], savedJobs:[], savedFree:[], blocked:[],
+  orders:[], proposals:[], projects:[], reviews:[], profileStats:{}, portfolio:[], savedJobs:[], savedFree:[], blocked:[],
   conversations:[
    {id:"sc1",sample:1,with:"Sample Client — Dhaka Fashion",msgs:[
      {from:"them",text:"নমস্কার, আপনার Canva কাজের নমুনা দেখতে পারি?",at:now-2*36e5},
@@ -1201,7 +1363,7 @@ let S;
 try{ S=JSON.parse(localStorage.getItem(KEY))||seed(); }catch(e){ S=seed(); }
 if(!S.jobs) S=seed();
 let view={name:"home"}, jobFilter={q:"",cat:"",exp:"",type:"",budget:"",sort:"new"}, freeFilter={q:"",cat:""}, gigFilter={q:"",cat:""};
-if(!S.gigs)S.gigs=seed().gigs; if(!S.orders)S.orders=[];
+if(!S.gigs)S.gigs=seed().gigs; if(!S.orders)S.orders=[]; if(!S.projects)S.projects=[]; if(!S.reviews)S.reviews=[]; if(!S.profileStats)S.profileStats={};
 let dashTab="overview", adminTab="overview", faqOpen=-1, setSec="account";
 const SETDEF={phone:"",experience:"",education:"",social:"",visibility:"public",country:"Bangladesh",timezone:"Asia/Dhaka",dateFormat:"dmy",themeMode:"system",notif:{messages:true,jobs:true,proposals:true,projects:true,reviews:true,email:false,push:false},privacy:{showEmail:false,showPhone:false,searchable:true},availability:"available",prefCats:"",workPrefs:"",companyInfo:"",hiringPrefs:"",clientCats:"",jobPostPrefs:"",blocked:[],deactivated:false,loginHistory:[]};
 S.settings=Object.assign({},SETDEF,S.settings||{}); S.settings.notif=Object.assign({},SETDEF.notif,(S.settings||{}).notif||{}); S.settings.privacy=Object.assign({},SETDEF.privacy,(S.settings||{}).privacy||{});
@@ -1248,19 +1410,26 @@ function renderChrome(){
  const setActive=view.name==="dashboard"&&(isAdmin()?adminTab==="settings":dashTab==="settings");
  document.getElementById("topbar").innerHTML=`
   <button class="logo" data-act="go" data-v="home">${logoSVG()}<span>SkillSphere<small>Your Skills. Your Global Future.</small></span></button>
-  <nav class="main">${navBtn("services",S.lang==="bn"?"Service":"Services")}${navBtn("jobs",t("findJobs"))}${navBtn("freelancers",t("findTalent"))}${navBtn("messages","💬 "+t("messages")+(SB.unread?" ("+SB.unread+")":""))}${isAdmin()?navBtn("dashboard","👑 Admin"):""}<button data-act="go" data-v="account" class="${view.name==="account"?"on":""}">👤 ${S.lang==="bn"?"Account":"Account"}</button></nav>
+  <nav class="main">${canBrowseServices()?navBtn("services",S.lang==="bn"?"Service":"Services"):""}${canBrowseJobs()?navBtn("jobs",t("findJobs")):""}${canFindFreelancers()?navBtn("freelancers",t("findTalent")):""}${navBtn("messages","💬 "+t("messages")+(SB.unread?" ("+SB.unread+")":""))}${isAdmin()?navBtn("dashboard","👑 Admin"):""}<button data-act="go" data-v="account" class="${view.name==="account"?"on":""}">👤 ${S.lang==="bn"?"Account":"Account"}</button></nav>
   <div class="topright">${S.loggedIn?`<button class="iconbtn" data-act="go" data-v="notifications" aria-label="Notification">🔔${unreadCount()?`<span class="dot">${unreadCount()}</span>`:""}</button>`:""}
    ${S.loggedIn?`<button class="userchip" data-act="go" data-v="account">${myAvatar()}<span>${esc(S.me.name||"")}</span></button><button class="btn ghost sm" data-act="logout">${t("logout")}</button>`
               :`<button class="btn ghost sm" data-act="go" data-v="auth" data-mode="login">${t("login")}</button><button class="btn sm" data-act="go" data-v="auth" data-mode="register">${t("register")}</button>`}
   </div>`;
  const bn=(v,icon,label)=>`<button data-act="go" data-v="${v}" class="${(view.name===v&&!(v==="dashboard"&&setActive))||(v==="messages"&&view.name==="chat")?"on":""}"><span class="bi">${icon}</span>${label}${v==="messages"&&SB.unread?`<span class="dot">${SB.unread}</span>`:""}${v==="notifications"&&unreadCount()?`<span class="dot">${unreadCount()}</span>`:""}</button>`;
- document.getElementById("bottomnav").innerHTML=
-  bn("home","🏠",t("home"))+bn("services","🛍️","Service")+bn("jobs","💼",t("jobs"))+bn("messages","💬","Message")+bn("dashboard","📊",t("dash"))+bn("account","👤",S.lang==="bn"?"Profile":"Profile");
+ const _vr=viewerRole();
+ const _bottom=_vr==="freelancer"
+   ? [bn("home","🏠",t("home")),bn("jobs","💼",t("jobs")),bn("messages","💬","Message"),bn("dashboard","📊",t("dash")),bn("account","👤","Profile")]
+   : _vr==="client"
+   ? [bn("home","🏠",t("home")),bn("services","🛍️","Service"),bn("freelancers","👥",S.lang==="bn"?"Freelancer":"Freelancers"),bn("messages","💬","Message"),bn("dashboard","📊",t("dash")),bn("account","👤","Profile")]
+   : [bn("home","🏠",t("home")),bn("services","🛍️","Service"),bn("jobs","💼",t("jobs")),bn("messages","💬","Message"),bn("dashboard","📊",t("dash")),bn("account","👤","Profile")];
+ const _bnEl=document.getElementById("bottomnav");
+ _bnEl.style.gridTemplateColumns=`repeat(${_bottom.length},minmax(0,1fr))`;
+ _bnEl.innerHTML=_bottom.join("");
  const fl=(v,label)=>`<div><button data-act="go" data-v="${v}">${label}</button></div>`;
  document.getElementById("foot").innerHTML=`<footer class="foot"><div class="wrap"><div class="footgrid">
   <div><div style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:18px">${logoSVG()} SkillSphere</div>
    <p class="small" style="opacity:.85">Your Skills. Your Global Future.<br>Empowering people worldwide to turn their skills into opportunities.</p></div>
-  <div><h4>SkillSphere</h4>${fl("services",S.lang==="bn"?"Service কিনুন":"Buy a Service")}${fl("jobs",t("findJobs"))}${fl("postjob",t("postJob"))}${fl("creategig",S.lang==="bn"?"Service বিক্রি করুন":"Sell a Service")}</div>
+  <div><h4>SkillSphere</h4>${canBrowseServices()?fl("services",S.lang==="bn"?"Service কিনুন":"Buy a Service"):""}${canBrowseJobs()?fl("jobs",t("findJobs")):""}${canFindFreelancers()?fl("freelancers",t("findTalent")):""}${viewerRole()==="client"||viewerRole()==="admin"||viewerRole()==="guest"?fl("postjob",t("postJob")):""}${viewerRole()==="freelancer"||viewerRole()==="admin"||viewerRole()==="guest"?fl("creategig",S.lang==="bn"?"Service বিক্রি করুন":"Sell a Service"):""}</div>
   <div><h4>${t("help")}</h4>${fl("about",t("about"))}${fl("contact",t("contact"))}${fl("help",t("help"))}${fl("faq",t("faq"))}</div>
   <div><h4>Legal</h4>${fl("terms",t("terms"))}${fl("privacy",t("privacy"))}${fl("guidelines",t("guidelines"))}</div>
  </div><p class="small" style="opacity:.7;margin-top:22px">© 2027 SkillSphere — Your Skills. Your Global Future.</p></div></footer>`;
@@ -1274,7 +1443,7 @@ function jobCard(j){ const st=jobStatus(j);
   <h3>${esc(j.title)}</h3><p>${esc(j.desc)}</p>
   <div class="chips">${(j.skills||[]).map(s=>`<button class="chip" data-act="skillJobs" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
   <div class="meta"><span>💰 <b>${money(j)}</b></span><span>📈 ${t(j.exp)||esc(j.exp)}</span><span>📅 ${esc(j.deadline||"")}</span>
-   <span style="display:inline-flex;align-items:center;gap:6px">${avatarHtml(j.by,j.byPhoto||(j.mine?S.me.photo:""),"width:24px;height:24px;font-size:10px")} ${esc(j.by)}</span><span>📝 ${proposalsFor(j.id).length} ${t("proposals")}</span></div>
+   <button class="chip" data-act="personDetail" data-id="${esc(j.mine?"me":(j.clientId||j.by))}" title="${S.lang==="bn"?"Client-এর Profile ও post করা কাজ দেখুন":"View client profile and posted jobs"}" style="display:inline-flex;align-items:center;gap:6px">${avatarHtml(j.by,j.byPhoto||(j.mine?S.me.photo:""),"width:24px;height:24px;font-size:10px")} ${esc(j.by)} ›</button><span>📝 ${proposalsFor(j.id).length} ${t("proposals")}</span></div>
   <div style="display:flex;gap:8px;margin-top:13px">
    <button class="btn sm" data-act="jobDetail" data-id="${j.id}">${t("jobDetail")}</button>
    <button class="btn ghost sm" data-act="saveJob" data-id="${j.id}">${S.savedJobs.includes(j.id)?"🔖 "+t("saved"):"🔖 "+t("save")}</button>
@@ -1285,8 +1454,8 @@ function freeCard(f){
   ${avatarHtml(f.name,f.photo)}
   <div class="grow"><b>${esc(f.name)}</b>${sampleBadge(f)}<div class="muted small">${esc(f.title)} · 🌍 ${esc(f.country)}</div>
    <div class="small" style="margin-top:4px">${esc(f.bio)}</div>
-   <div class="chips">${(f.skills||[]).map(s=>`<button class="chip" data-act="skillFree" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
-   <div class="meta"><span>${t("completion")}: <b>${f.completion||0}%</b></span><span>${t("reviews")}: ${t("noReviews")}</span></div>
+   <div class="chips">${(f.skills||[]).map(s=>`<button class="chip" data-act="${canFindFreelancers()?"skillFree":"skillJobs"}" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+   <div class="meta"><span>${t("completion")}: <b>${f.completion||0}%</b></span><span>✅ ${personStats(f.id).completedJobs} ${S.lang==="bn"?"কাজ শেষ":"completed"}</span><span>${reviewSummary(f.id)}</span></div>
   </div></div>
   <div style="display:flex;gap:8px;margin-top:13px;flex-wrap:wrap">
    <button class="btn sm" data-act="freeDetail" data-id="${f.id}">${t("viewProfile")}</button>
@@ -1296,84 +1465,115 @@ function freeCard(f){
 }
 /* ============ Home ============ */
 function vHome(){
+ const role=viewerRole(), bn=S.lang==="bn";
  const open=realOnly(S.jobs).filter(j=>jobStatus(j)==="Open");
  const gigs=(S.gigs||[]).slice(0,6);
- const bn=S.lang==="bn";
- const fg=gigs.find(g=>!g.sample), fj=open[0];
+ const frees=realOnly(S.freelancers).filter(f=>!S.suspended[f.id]).slice(0,4);
+ const fg=gigs.find(g=>!g.sample)||gigs[0], fj=open[0];
  const pop=[["Canva Design","canva"],["Facebook Marketing","facebook"],["Data Entry","data entry"],["YouTube SEO","youtube seo"]];
- return `
- <div class="hero"><div class="wrap"><div class="heroGrid">
-  <div class="heroMain">
-   <div class="logoBig">${logoSVG()}</div><div class="heroBrand">SkillSphere</div>
-   <span class="pill"><i></i> ${bn?"বাংলাদেশ থেকে সারা বিশ্বে কাজ":"From Bangladesh to the world"}</span>
-   <h1>${bn?`কাজ খুঁজুন, দক্ষ মানুষ <em>ভাড়া করুন</em> — এক জায়গায়`:`Find work, <em>hire talent</em> — in one place`}</h1>
-   <p class="lead">${bn?"Client কাজ post করবেন, freelancer proposal পাঠাবেন। আবার freelancer-এর তৈরি Service সরাসরি কিনতেও পারবেন।":"Clients post jobs, freelancers send proposals — or buy ready-made services directly."}</p>
-   <form id="heroSearch" class="searchbar">
-    <input id="heroQ" type="text" placeholder="${bn?"কী কাজ দরকার? যেমন: logo design":"What do you need? e.g. logo design"}">
-    <button class="btn sm" type="submit">🔎 ${t("search")}</button></form>
-   <div class="popular"><span>${bn?"জনপ্রিয়:":"Popular:"}</span>${pop.map(x=>`<button data-act="popSearch" data-q="${x[1]}">${x[0]}</button>`).join("")}</div>
-   <div class="choice2">
-    <button class="c1" data-act="go" data-v="services"><span class="bi">🛍️</span><span>${bn?"Service কিনুন":"Buy a Service"}<small>${bn?"তৈরি service দেখে order করুন":"Order ready-made services"}</small></span></button>
-    <button class="c2" data-act="go" data-v="postjob"><span class="bi">📣</span><span>${t("postJob")}<small>${bn?"কাজ দিয়ে proposal নিন":"Get proposals from freelancers"}</small></span></button>
-   </div>
-   <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
-    <button class="btn glass sm" data-act="go" data-v="jobs">💼 ${bn?"কাজ খুঁজুন":"Find work"}</button>
-    <button class="btn glass sm" data-act="go" data-v="creategig">＋ ${bn?"Service বিক্রি করুন":"Sell a Service"}</button>
-    ${S.loggedIn?"":`<button class="btn glass sm" data-act="go" data-v="auth" data-mode="register">👤 ${t("register")}</button>`}
-   </div>
-   <div class="hstats">
-    <div class="hstat"><b>${bn?"১২":"12"}</b><span>${bn?"কাজের Category":"Job categories"}</span></div>
-    <div class="hstat"><b>${bn?"২ ভাবে":"2 ways"}</b><span>${bn?"কাজ + Service":"Jobs + Services"}</span></div>
-    <div class="hstat"><b>বাংলা + EN</b><span>${bn?"সহজ ভাষা":"Easy language"}</span></div>
-    <div class="hstat"><b>${bn?"সরাসরি":"Direct"}</b><span>Message</span></div>
-   </div>
-  </div>
-  <div class="glassWrap">
-   ${fg?`<button class="glassCard" data-act="gigDetail" data-id="${fg.id}"><div style="display:flex;gap:13px;align-items:center">
+ const heroTitle=role==="freelancer"
+   ?(bn?`Client-দের কাজ খুঁজুন, <em>Proposal পাঠান</em>`:`Find client jobs, <em>send proposals</em>`)
+   :role==="client"
+   ?(bn?`দক্ষ Freelancer <em>ভাড়া করুন</em> — সহজে`:`Hire skilled freelancers — <em>easily</em>`)
+   :(bn?`কাজ খুঁজুন, দক্ষ মানুষ <em>ভাড়া করুন</em> — এক জায়গায়`:`Find work, <em>hire talent</em> — in one place`);
+ const heroLead=role==="freelancer"
+   ?(bn?"Client-রা কাজ post করেন — পছন্দের কাজে Proposal পাঠান। নিজের Service সাজিয়ে রাখুন, Client দেখে Hire করবেন।":"Clients post jobs — send proposals to work you like. List your Service so clients can hire you.")
+   :role==="client"
+   ?(bn?"Freelancer-এর Service দেখে Order করুন, অথবা কাজ post করে Proposal নিন। পছন্দের Freelancer-কে সরাসরি Message করুন।":"Order freelancer Services, or post a job and receive proposals. Message freelancers directly.")
+   :(bn?"Client কাজ post করবেন, freelancer proposal পাঠাবেন। আবার freelancer-এর তৈরি Service সরাসরি কিনতেও পারবেন।":"Clients post jobs, freelancers send proposals — or buy ready-made services directly.");
+ const rolePill=role==="freelancer"?(bn?"👤 Freelancer account":"👤 Freelancer account")
+   :role==="client"?(bn?"💼 Client account":"💼 Client account")
+   :role==="admin"?"👑 Admin":(bn?"বাংলাদেশ থেকে সারা বিশ্বে কাজ":"From Bangladesh to the world");
+ const choice=role==="freelancer"
+   ?`<button class="c1" data-act="go" data-v="jobs"><span class="bi">💼</span><span>${bn?"কাজ খুঁজুন":"Find work"}<small>${bn?"Client-দের post করা কাজে Proposal পাঠান":"Send proposals to client jobs"}</small></span></button>
+     <button class="c2" data-act="go" data-v="creategig"><span class="bi">🛍️</span><span>${bn?"Service বিক্রি করুন":"Sell a Service"}<small>${bn?"Client দেখে Order / Hire করবেন":"Clients will order / hire you"}</small></span></button>`
+   :`<button class="c1" data-act="go" data-v="services"><span class="bi">🛍️</span><span>${bn?"Service কিনুন":"Buy a Service"}<small>${bn?"তৈরি service দেখে order করুন":"Order ready-made services"}</small></span></button>
+     <button class="c2" data-act="go" data-v="postjob"><span class="bi">📣</span><span>${t("postJob")}<small>${bn?"কাজ দিয়ে proposal নিন":"Get proposals from freelancers"}</small></span></button>`;
+ const secondary=role==="freelancer"
+   ?`<button class="btn glass sm" data-act="go" data-v="dashboard">📝 ${bn?"আমার Proposal":"My proposals"}</button><button class="btn glass sm" data-act="go" data-v="messages">💬 Message</button>`
+   :role==="client"
+   ?`<button class="btn glass sm" data-act="go" data-v="freelancers">👥 ${bn?"Freelancer খুঁজুন":"Find freelancers"}</button><button class="btn glass sm" data-act="go" data-v="dashboard">📋 ${bn?"আমার কাজ ও Proposal":"My jobs & proposals"}</button>`
+   :role==="admin"
+   ?`<button class="btn glass sm" data-act="go" data-v="jobs">💼 ${bn?"কাজ খুঁজুন":"Find work"}</button><button class="btn glass sm" data-act="go" data-v="freelancers">👥 ${bn?"Freelancer খুঁজুন":"Find freelancers"}</button><button class="btn glass sm" data-act="go" data-v="creategig">＋ ${bn?"Service বিক্রি করুন":"Sell a Service"}</button>`
+   :`<button class="btn glass sm" data-act="go" data-v="jobs">💼 ${bn?"কাজ খুঁজুন":"Find work"}</button><button class="btn glass sm" data-act="go" data-v="creategig">＋ ${bn?"Service বিক্রি করুন":"Sell a Service"}</button><button class="btn glass sm" data-act="go" data-v="auth" data-mode="register">👤 ${t("register")}</button>`;
+ const serviceGlass=fg?`<button class="glassCard" data-act="gigDetail" data-id="${fg.id}"><div style="display:flex;gap:13px;align-items:center">
      ${avatarHtml(fg.seller,fg.sellerPhoto||(fg.mine?S.me.photo:""))}
      <span style="flex:1;min-width:0"><h3>${esc(fg.title)}</h3><small>${esc(fg.seller)} · ${esc(catName(fg.cat))}</small></span>
      <span style="text-align:right"><small>${bn?"দাম শুরু":"From"}</small><br><b style="font-size:20px">${gigPrice(fg)}</b></span></div>
-     <div class="gtags"><span class="gtag">⏱ ${fg.deliveryDays} ${bn?"দিনে delivery":"days delivery"}</span><span class="gtag">⭐ ${t("noReviews")}</span></div></button>`
-    :`<button class="glassCard" data-act="go" data-v="creategig"><h3>🛍️ ${bn?"প্রথম Service-টা আপনিই দিন":"Sell the first service"}</h3>
-     <small>${bn?"আপনি যা পারেন, সেটাই service হিসেবে সাজিয়ে রাখুন।":"Offer what you can do as a service."}</small>
-     <div class="gtags"><span class="gtag">＋ ${bn?"Service বিক্রি করুন":"Sell a Service"}</span></div></button>`}
-   ${fj?`<button class="glassCard" data-act="jobDetail" data-id="${fj.id}"><div style="display:flex;gap:13px;align-items:center">
+     <div class="gtags"><span class="gtag">⏱ ${fg.deliveryDays} ${bn?"দিনে delivery":"days delivery"}</span><span class="gtag">${reviewSummary(fg.sellerId)}</span></div></button>`
+    :`<button class="glassCard" data-act="go" data-v="services"><h3>🛍️ ${bn?"Freelancer Service দেখুন":"See freelancer Services"}</h3>
+     <small>${bn?"পছন্দ হলে Order করুন বা Hire করুন।":"Order or hire what you like."}</small></button>`;
+ const jobGlass=fj?`<button class="glassCard" data-act="jobDetail" data-id="${fj.id}"><div style="display:flex;gap:13px;align-items:center">
      ${avatarHtml(fj.by,fj.byPhoto||(fj.mine?S.me.photo:""))}
      <span style="flex:1;min-width:0"><h3>${esc(fj.title)}</h3><small>${esc(fj.by)} · ${esc(catName(fj.cat))}</small></span>
      <span style="text-align:right"><small>Budget</small><br><b style="font-size:20px">${money(fj)}</b></span></div>
      <div class="gtags"><span class="gtag">● Open</span><span class="gtag">📝 ${proposalsFor(fj.id).length} proposal</span></div></button>`
-    :`<button class="glassCard" data-act="go" data-v="postjob"><h3>💼 ${bn?"কাজ দরকার? Post করুন":"Need work done? Post a job"}</h3>
-     <small>${bn?"Freelancer-রা proposal পাঠাবেন, আপনি বেছে নেবেন।":"Freelancers will send proposals for you to choose."}</small>
-     <div class="gtags"><span class="gtag">＋ ${t("postJob")}</span></div></button>`}
+    :`<button class="glassCard" data-act="go" data-v="${role==="freelancer"?"jobs":"postjob"}"><h3>💼 ${role==="freelancer"?(bn?"নতুন কাজের জন্য অপেক্ষা করুন":"Wait for new jobs"):(bn?"কাজ দরকার? Post করুন":"Need work done? Post a job")}</h3>
+     <small>${role==="freelancer"?(bn?"Client কাজ post করলেই এখানে আসবে।":"Client jobs will appear here."):(bn?"Freelancer-রা proposal পাঠাবেন, আপনি বেছে নেবেন।":"Freelancers will send proposals for you to choose.")}</small></button>`;
+ const findGlass=`<button class="glassCard" data-act="go" data-v="freelancers"><h3>👥 ${bn?"Freelancer খুঁজুন":"Find freelancers"}</h3>
+     <small>${bn?"Profile, Service, শেষ হওয়া কাজ আর আসল review দেখে Hire করুন।":"Hire after seeing profiles, Services, completed jobs and real reviews."}</small>
+     <div class="gtags"><span class="gtag">⭐ ${bn?"আসল review-ই শুধু":"Real reviews only"}</span></div></button>`;
+ const glass=role==="freelancer"?jobGlass+`<button class="glassCard" data-act="go" data-v="creategig"><h3>🛍️ ${bn?"আপনার Service সাজিয়ে রাখুন":"List your Service"}</h3><small>${bn?"Client-রা Service দেখে Order / Hire করবেন।":"Clients will order / hire from your Service."}</small></button>`
+   :role==="client"?serviceGlass+findGlass
+   :serviceGlass+jobGlass;
+ const catCount=c=>role==="freelancer"?`${open.filter(j=>j.cat===c.id).length} ${t("catJobs")}`
+   :role==="client"?`${(S.gigs||[]).filter(g=>g.cat===c.id).length} service`
+   :`${(S.gigs||[]).filter(g=>g.cat===c.id).length} service · ${open.filter(j=>j.cat===c.id).length} ${t("catJobs")}`;
+ return `
+ <div class="hero"><div class="wrap"><div class="heroGrid">
+  <div class="heroMain">
+   <div class="logoBig">${logoSVG()}</div><div class="heroBrand">SkillSphere</div>
+   <span class="pill"><i></i> ${rolePill}</span>
+   <h1>${heroTitle}</h1>
+   <p class="lead">${heroLead}</p>
+   <form id="heroSearch" class="searchbar">
+    <input id="heroQ" type="text" placeholder="${role==="freelancer"?(bn?"কী কাজ খুঁজছেন? যেমন: Canva design":"What work are you looking for? e.g. Canva design"):(bn?"কী কাজ দরকার? যেমন: logo design":"What do you need? e.g. logo design")}">
+    <button class="btn sm" type="submit">🔎 ${t("search")}</button></form>
+   <div class="popular"><span>${bn?"জনপ্রিয়:":"Popular:"}</span>${pop.map(x=>`<button data-act="popSearch" data-q="${x[1]}">${x[0]}</button>`).join("")}</div>
+   <div class="choice2">${choice}</div>
+   <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">${secondary}</div>
+   <div class="hstats">
+    <div class="hstat"><b>${bn?"১২":"12"}</b><span>${bn?"কাজের Category":"Job categories"}</span></div>
+    <div class="hstat"><b>${role==="freelancer"?(bn?"Proposal":"Proposals"):role==="client"?(bn?"Hire":"Hire"):(bn?"২ ভাবে":"2 ways")}</b><span>${role==="freelancer"?(bn?"Client-এর কাজে":"To client jobs"):role==="client"?(bn?"Service + Freelancer":"Services + freelancers"):(bn?"কাজ + Service":"Jobs + Services")}</span></div>
+    <div class="hstat"><b>বাংলা + EN</b><span>${bn?"সহজ ভাষা":"Easy language"}</span></div>
+    <div class="hstat"><b>${bn?"সরাসরি":"Direct"}</b><span>Message</span></div>
+   </div>
   </div>
+  <div class="glassWrap">${glass}</div>
  </div></div></div>
  <div class="wrap">
  <section class="blk"><div class="sechead"><div><h2>${bn?"Category বেছে নিন":"Choose a category"}</h2>
-  <p class="sub">${bn?"আপনার দরকারি কাজটা এক tap-এই খুঁজুন":"Find what you need in one tap"}</p></div></div>
+  <p class="sub">${role==="freelancer"?(bn?"Category অনুযায়ী Client-এর কাজ খুঁজুন":"Find client jobs by category"):role==="client"?(bn?"Category অনুযায়ী Freelancer Service দেখুন":"See freelancer Services by category"):(bn?"আপনার দরকারি কাজটা এক tap-এই খুঁজুন":"Find what you need in one tap")}</p></div></div>
   <div class="grid cats" style="margin-top:16px">${CATS.map(c=>{
-    return `<button class="card catcard" data-act="catGigs" data-id="${c.id}"><span class="ic">${c.icon}</span>
-     <span><b>${bn?c.bn:c.en}</b><span>${(S.gigs||[]).filter(g=>g.cat===c.id).length} service · ${open.filter(j=>j.cat===c.id).length} ${t("catJobs")}</span></span></button>`;}).join("")}</div></section>
- ${gigs.length?`<section class="blk"><div class="sechead"><div><h2>${bn?"জনপ্রিয় Service":"Popular Services"}</h2>
+    return `<button class="card catcard" data-act="${role==="freelancer"?"catJobs":"catGigs"}" data-id="${c.id}"><span class="ic">${c.icon}</span>
+     <span><b>${bn?c.bn:c.en}</b><span>${catCount(c)}</span></span></button>`;}).join("")}</div></section>
+ ${canBrowseServices()&&gigs.length?`<section class="blk"><div class="sechead"><div><h2>${bn?"জনপ্রিয় Service":"Popular Services"}</h2>
   <p class="sub">${bn?"Freelancer-রা নিজের service সাজিয়ে রেখেছেন — পছন্দ হলেই order":"Ready-made services — order what you like"}</p></div>
   <button class="btn ghost sm" data-act="go" data-v="services">${t("viewAll")} →</button></div>
   <div class="grid c2" style="margin-top:16px">${gigs.map(gigCard).join("")}</div></section>`:""}
- <section class="blk"><div class="sechead"><div><h2>${bn?"নতুন কাজ":"Latest Jobs"}</h2>
+ ${canFindFreelancers()?`<section class="blk"><div class="sechead"><div><h2>👥 ${bn?"Freelancer খুঁজুন":"Find freelancers"}</h2>
+  <p class="sub">${bn?"Profile, শেষ হওয়া কাজ আর আসল review দেখে Hire করুন":"Hire after seeing profiles, completed jobs and real reviews"}</p></div>
+  <button class="btn ghost sm" data-act="go" data-v="freelancers">${t("viewAll")} →</button></div>
+  ${frees.length?`<div class="grid c2" style="margin-top:16px">${frees.map(freeCard).join("")}</div>`
+   :`<div class="card empty" style="margin-top:16px"><span class="big">👥</span><b>${bn?"এখনো Freelancer আসেনি":"No freelancers yet"}</b>${bn?"আসল Freelancer account খুললেই এখানে আসবে।":"Real freelancer accounts will appear here."}</div>`}
+ </section>`:""}
+ ${canBrowseJobs()?`<section class="blk"><div class="sechead"><div><h2>${bn?"নতুন কাজ":"Latest Jobs"}</h2>
   <p class="sub">${bn?"Client-দের post করা কাজে proposal পাঠান":"Send proposals to client jobs"}</p></div>
   <button class="btn ghost sm" data-act="go" data-v="jobs">${t("viewAll")} →</button></div>
   ${open.length?`<div class="grid c2" style="margin-top:16px">${open.slice(0,6).map(jobCard).join("")}</div>`
-   :`<div class="card empty" style="margin-top:16px"><span class="big">📣</span><b>${bn?"এখনো কাজ নেই":"No jobs yet"}</b>${bn?"প্রথম কাজ post করুন।":"Post the first job."}<br><button class="btn" data-act="go" data-v="postjob">＋ ${t("postJob")}</button></div>`}
- </section>
+   :`<div class="card empty" style="margin-top:16px"><span class="big">📣</span><b>${bn?"এখনো কাজ নেই":"No jobs yet"}</b>${role==="freelancer"?(bn?"Client কাজ post করলেই এখানে আসবে।":"Client jobs will appear here."):(bn?"প্রথম কাজ post করুন।":"Post the first job.")}${role==="freelancer"?"":`<br><button class="btn" data-act="go" data-v="postjob">＋ ${t("postJob")}</button>`}</div>`}
+ </section>`:""}
  <section class="blk"><h2>${bn?"কীভাবে কাজ করে?":"How it works"}</h2>
   <p class="sub">${bn?"মাত্র তিন ধাপে শুরু করুন":"Start in three steps"}</p>
   <div class="howGrid">
    <div class="stepCard"><div class="n">${bn?"১":"1"}</div><h3>${bn?"Account খুলুন":"Create an account"}</h3><p>${bn?"নাম, email আর password দিলেই account তৈরি। Freelancer নাকি Client — নিজে বেছে নিন।":"Name, email and password. Choose Freelancer or Client."}</p></div>
-   <div class="stepCard"><div class="n">${bn?"২":"2"}</div><h3>${bn?"কাজ বা Service দিন":"Post a job or service"}</h3><p>${bn?"Client কাজ post করবেন, freelancer proposal পাঠাবেন অথবা নিজের Service সাজিয়ে রাখবেন।":"Clients post jobs; freelancers propose or list services."}</p></div>
-   <div class="stepCard"><div class="n">${bn?"৩":"3"}</div><h3>${bn?"Message করে ঠিক করুন":"Agree by message"}</h3><p>${bn?"সরাসরি message-এ কথা বলে দাম, সময় আর কাজের বিবরণ ঠিক করে শুরু করুন।":"Agree price, time and details by direct message."}</p></div>
+   <div class="stepCard"><div class="n">${bn?"২":"2"}</div><h3>${role==="freelancer"?(bn?"কাজে Proposal পাঠান":"Send proposals"):role==="client"?(bn?"কাজ post করুন / Hire করুন":"Post a job / Hire"):(bn?"কাজ বা Service দিন":"Post a job or service")}</h3><p>${role==="freelancer"?(bn?"Client-এর কাজ পছন্দ হলে Proposal পাঠান, নিজের Service-ও সাজিয়ে রাখুন।":"Propose to client jobs and list your own Service."):role==="client"?(bn?"কাজ post করে Proposal নিন, অথবা Freelancer Service দেখে Hire করুন।":"Post a job for proposals, or hire from freelancer Services."):(bn?"Client কাজ post করবেন, freelancer proposal পাঠাবেন অথবা নিজের Service সাজিয়ে রাখবেন।":"Clients post jobs; freelancers propose or list services.")}</p></div>
+   <div class="stepCard"><div class="n">${bn?"৩":"3"}</div><h3>${bn?"কাজ শেষে আসল review":"Real review after work"}</h3><p>${bn?"কাজ শেষ হলে Client review দিতে পারবেন। শেষ হওয়া কাজ আর review সংখ্যা Profile-এ দেখাবে — ভুয়া কিছু নয়।":"After completed work, the client can review. Completed jobs and review count show on the profile — nothing fake."}</p></div>
   </div>
   <div class="trustband">
    <div class="tb"><div class="ti">🛡️</div><b>${bn?"নিরাপদ account":"Safe account"}</b><p>${bn?"Password server-এ সুরক্ষিত থাকে, কেউ দেখতে পায় না।":"Passwords stay protected on the server."}</p></div>
    <div class="tb"><div class="ti">💬</div><b>${bn?"সরাসরি message":"Direct message"}</b><p>${bn?"Client আর freelancer নিজেরা কথা বলতে পারেন।":"Clients and freelancers talk directly."}</p></div>
-   <div class="tb"><div class="ti">🗑️</div><b>${bn?"নিজের post, নিজের হাতে":"Your post, your control"}</b><p>${bn?"শুধু নিজের post-ই edit বা delete করা যায়।":"Only your own posts can be edited or deleted."}</p></div>
+   <div class="tb"><div class="ti">⭐</div><b>${bn?"আসল review-ই শুধু":"Real reviews only"}</b><p>${bn?"শেষ হওয়া কাজের পর Client-এর review-ই Profile-এ আসে।":"Only client reviews after completed work appear on profiles."}</p></div>
    <div class="tb"><div class="ti">🇧🇩</div><b>${bn?"বাংলায় সহজ":"Easy in Bengali"}</b><p>${bn?"পুরো website বাংলায়, চাইলে English-ও আছে।":"Full site in Bengali, English available."}</p></div>
   </div>
  </section>
@@ -1386,24 +1586,25 @@ function gigCard(g){ const bn=S.lang==="bn";
   <div class="gigcover"><span class="gi">${catIcon(g.cat)}</span><b>${esc(catName(g.cat))}</b></div>
   <div class="gigbody">
    <div class="seller">${avatarHtml(g.seller,g.sellerPhoto||(g.mine?S.me.photo:""))}
-    <span><b>${esc(g.seller)}</b>${sampleBadge(g)}${g.localOnly?` <span class="badge sample">${S.lang==="bn"?"এই ফোনে":"On this phone"}</span>`:""}<div class="muted small">🌍 ${esc(g.country||"")}</div></span></div>
+    <span><button data-act="personDetail" data-id="${esc(g.mine?"me":(g.sellerId||g.seller))}" title="${S.lang==="bn"?"Freelancer-এর Profile ও Service দেখুন":"View freelancer profile and services"}" style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left"><b>${esc(g.seller)} ›</b></button>${sampleBadge(g)}${g.localOnly?` <span class="badge sample">${S.lang==="bn"?"এই ফোনে":"On this phone"}</span>`:""}<div class="muted small">🌍 ${esc(g.country||"")}</div></span></div>
    <h3>${esc(g.title)}</h3>
-   <div class="meta"><span>⏱ ${g.deliveryDays} ${bn?"দিনে delivery":"days delivery"}</span><span>⭐ ${t("noReviews")}</span></div>
+   <div class="meta"><span>⏱ ${g.deliveryDays} ${bn?"দিনে delivery":"days delivery"}</span><span>✅ ${personStats(g.sellerId).completedJobs} ${bn?"কাজ শেষ":"completed"}</span><span>${reviewSummary(g.sellerId)}</span></div>
    <div class="gigfoot"><span class="price"><small class="muted">${bn?"শুরু":"From"}</small><br><b>${gigPrice(g)}</b></span>
     <button class="btn sm" data-act="gigDetail" data-id="${g.id}">${bn?"দেখুন":"View"} →</button></div>
   </div></div>`;
 }
 function filteredGigs(){
  let list=(S.gigs||[]).slice();
+ if(viewerRole()==="freelancer") list=list.filter(g=>g.mine||(SB.user&&g.sellerId===SB.user.id));
  const q=gigFilter.q.trim().toLowerCase();
  if(q) list=list.filter(g=>(g.title+" "+g.desc+" "+g.seller+" "+catName(g.cat)).toLowerCase().includes(q));
  if(gigFilter.cat) list=list.filter(g=>g.cat===gigFilter.cat);
  return list.sort((a,b)=>b.at-a.at);
 }
-function vServices(){ const bn=S.lang==="bn"; const list=filteredGigs();
+function vServices(){ const bn=S.lang==="bn"; const list=filteredGigs(); const mineOnly=viewerRole()==="freelancer";
  const hasSample=list.some(g=>g.sample);
- return `<div class="wrap"><section class="blk"><h2>🛍️ ${bn?"Service কিনুন":"Buy a Service"}</h2>
- <p class="sub">${bn?"পছন্দের service বেছে seller-কে message করুন। টাকা লেনদেন এখনো চালু হয়নি।":"Pick a service and message the seller. Payments are not active yet."}</p>
+ return `<div class="wrap"><section class="blk"><h2>🛍️ ${mineOnly?(bn?"আমার Service":"My Services"):(bn?"Service কিনুন":"Buy a Service")}</h2>
+ <p class="sub">${mineOnly?(bn?"এগুলো আপনার Service — Client-রা দেখে Order / Hire করবেন। অন্য freelancer-এর Service কেনা Client account থেকে হয়।":"These are your Services — clients will order / hire from them. Buying other freelancers' Services is for Client accounts."):(bn?"পছন্দের service বেছে seller-কে message করুন। টাকা লেনদেন এখনো চালু হয়নি।":"Pick a service and message the seller. Payments are not active yet.")}</p>
  <div class="filters"><form id="gigSearchForm" class="searchbar" style="border:1.5px solid var(--line)">
    <input id="gigQ" type="text" placeholder="${bn?"Service খুঁজুন… যেমন: logo, Canva":"Search services… e.g. logo, Canva"}" value="${esc(gigFilter.q)}">
    <button class="btn sm" type="submit">🔎 ${t("search")}</button></form></div>
@@ -1411,7 +1612,7 @@ function vServices(){ const bn=S.lang==="bn"; const list=filteredGigs();
   ${CATS.map(c=>`<button class="chip ${gigFilter.cat===c.id?"on":""}" data-act="catGigs" data-id="${c.id}">${c.icon} ${bn?c.bn:c.en}</button>`).join("")}</div>
  ${hasSample?`<div class="note warn">⚠ ${bn?"নিচের service-গুলো নমুনা — আসল seller service দিলে এখানে আসবে।":"Services below are samples — real seller services will appear here."}</div>`:""}
  <div class="grid c2">${list.map(gigCard).join("")||`<div class="card empty"><span class="big">🛍️</span><b>${bn?"এখনো service নেই":"No services yet"}</b><br><button class="btn" data-act="go" data-v="creategig">＋ ${bn?"আপনার service দিন":"Sell your service"}</button></div>`}</div>
- <div style="margin-top:16px"><button class="btn outline block" data-act="go" data-v="creategig">＋ ${bn?"আপনিও service বিক্রি করুন":"Sell your own service"}</button></div>
+ ${viewerRole()!=="client"?`<div style="margin-top:16px"><button class="btn outline block" data-act="go" data-v="creategig">＋ ${bn?"আপনিও service বিক্রি করুন":"Sell your own service"}</button></div>`:""}
  </section></div>`;
 }
 function vGigDetail(){ const bn=S.lang==="bn";
@@ -1430,7 +1631,7 @@ function vGigDetail(){ const bn=S.lang==="bn";
     <div class="kv"><span>${bn?"দাম শুরু":"Price from"}</span><b>${gigPrice(g)}</b></div>
     <div class="kv"><span>${bn?"Delivery সময়":"Delivery"}</span><b>${g.deliveryDays} ${bn?"দিন":"days"}</b></div>
     <div class="kv"><span>${t("paymentState")}</span><b>${t("notPaid")} <span class="muted small">(${bn?"payment পরে আসবে":"payments later"})</span></b></div>
-    <div class="kv"><span>${t("reviews")}</span><b>☆☆☆☆☆ ${t("noReviews")}</b></div>
+    <div class="kv"><span>${t("reviews")}</span><b>${starsHtml(personStats(g.sellerId).avgRating)} ${reviewSummary(g.sellerId)}</b></div><div class="kv"><span>${bn?"শেষ হওয়া কাজ":"Completed jobs"}</span><b>${personStats(g.sellerId).completedJobs}</b></div>
    </div>
    <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
     ${canDelGig(g)?`<span class="badge" style="padding:10px 14px">👑 ${bn?"এটা আপনার নিজের Service":"Your service"}</span><button class="btn ghost sm" data-act="editGig" data-id="${g.id}">✏️ ${bn?"Edit করুন":"Edit"}</button>${delBtn("delGig",g.id)}`
@@ -1474,6 +1675,7 @@ function vCreateGig(){ const bn=S.lang==="bn"; const eg=view.editId?(S.gigs||[])
 /* ============ Jobs ============ */
 function filteredJobs(){
  let list=realOnly(S.jobs).slice();
+ if(viewerRole()==="client") list=list.filter(j=>j.mine||(SB.user&&j.clientId===SB.user.id));
  const q=jobFilter.q.trim().toLowerCase();
  if(q) list=list.filter(j=>(j.title+" "+j.desc+" "+(j.skills||[]).join(" ")+" "+catName(j.cat)).toLowerCase().includes(q));
  if(jobFilter.cat) list=list.filter(j=>j.cat===jobFilter.cat);
@@ -1485,10 +1687,10 @@ function filteredJobs(){
  return list;
 }
 function vJobs(){
- const list=filteredJobs();
+ const list=filteredJobs(); const mineOnly=viewerRole()==="client"; const bn=S.lang==="bn";
  const opt=(v,label,cur)=>`<option value="${v}" ${cur===v?"selected":""}>${label}</option>`;
- return `<div class="wrap"><section class="blk"><h2>💼 ${t("findJobs")}</h2>
- <p class="sub">${list.length} ${t("catJobs")}</p>
+ return `<div class="wrap"><section class="blk"><h2>💼 ${mineOnly?(bn?"আমার post করা কাজ":"Jobs I posted"):t("findJobs")}</h2>
+ <p class="sub">${mineOnly?(bn?"Freelancer-রা এই কাজগুলো দেখে Proposal পাঠাবেন। ":"Freelancers will see these jobs and send proposals. "):""}${list.length} ${t("catJobs")}</p>
  <div class="filters">
   <form id="jobSearchForm" class="searchbar" style="border:1.5px solid var(--line)">
    <input id="jobQ" type="text" placeholder="${t("searchPh")}" value="${esc(jobFilter.q)}">
@@ -1496,7 +1698,7 @@ function vJobs(){
   <div class="row">
    <select id="fCat" style="flex:1;min-width:150px">${opt("",t("allCat"),jobFilter.cat)}${CATS.map(c=>opt(c.id,(S.lang==="bn"?c.bn:c.en),jobFilter.cat)).join("")}</select></div>
  </div>
- <div class="grid c2">${list.map(jobCard).join("")||`<div class="card empty"><span class="big">📣</span><b>${S.lang==="bn"?"এখনো কাজ নেই":"No jobs yet"}</b>${S.lang==="bn"?"প্রথম কাজ post করুন অথবা পরে আবার দেখুন।":"Post the first job or check back soon."}<br><button class="btn" data-act="go" data-v="postjob">＋ ${t("postJob")}</button></div>`}</div>
+ <div class="grid c2">${list.map(jobCard).join("")||`<div class="card empty"><span class="big">📣</span><b>${S.lang==="bn"?"এখনো কাজ নেই":"No jobs yet"}</b>${viewerRole()==="freelancer"?(S.lang==="bn"?"Client কাজ post করলেই এখানে আসবে।":"Client jobs will appear here."):(S.lang==="bn"?"প্রথম কাজ post করুন।":"Post the first job.")}${viewerRole()==="freelancer"?"":`<br><button class="btn" data-act="go" data-v="postjob">＋ ${t("postJob")}</button>`}</div>`}</div>
  </section></div>`;
 }
 function vJobDetail(){
@@ -1517,7 +1719,7 @@ function vJobDetail(){
    <div class="kv"><span>${t("duration")}</span><b>${esc(j.duration||"-")}</b></div>
    <div class="kv"><span>${t("deadline")}</span><b>${esc(j.deadline||"-")}</b></div>
    <div class="kv"><span>${t("needCount")}</span><b>${j.need||1}</b></div>
-   <div class="kv"><span>${t("postedBy")}</span><b>${esc(j.by)} · 🌍 ${esc(j.country||"")}</b></div>
+   <div class="kv"><span>${t("postedBy")}</span><b><button class="chip" data-act="personDetail" data-id="${esc(j.mine?"me":(j.clientId||j.by))}">👤 ${esc(j.by)} · ${S.lang==="bn"?"Profile ও তার কাজ দেখুন":"View profile & their jobs"} ›</button> 🌍 ${esc(j.country||"")}</b></div>
    <div class="kv"><span>${t("paymentState")}</span><b>${t("notPaid")} <span class="muted small">(preview)</span></b></div>
    <div class="kv"><span>${t("proposals")}</span><b>${props.length}</b></div>
   </div>
@@ -1536,10 +1738,24 @@ function vJobDetail(){
  </section></div>`;
 }
 function proposalRow(p,manage){
- const j=S.jobs.find(x=>x.id===p.jobId);
+ const j=S.jobs.find(x=>x.id===p.jobId); const bn=S.lang==="bn";
+ const proj=projectForProposal(p.id);
+ const reviewed=proj?myReviewForProject(proj.id):null;
+ const fid=p.freelancerId||(p.mine&&SB.user?SB.user.id:null);
+ const stats=fid?personStats(fid):emptyStats();
+ const projectBtns=proj?`
+   <span class="badge ${proj.status==="Completed"?"green":"blue"}" style="padding:8px 12px">${proj.status==="Completed"?"✅":proj.status==="Submitted"?"📤":"🚀"} ${esc(proj.status)}</span>
+   ${viewerRole()==="freelancer"&&proj.status==="In Progress"?`<button class="btn green sm" data-act="projectStatus" data-id="${proj.id}" data-st="Submitted">📤 ${bn?"কাজ জমা দিয়েছি":"Mark delivered"}</button>`:""}
+   ${viewerRole()==="client"&&proj.status!=="Completed"&&proj.status!=="Cancelled"?`<button class="btn green sm" data-act="projectStatus" data-id="${proj.id}" data-st="Completed">✅ ${bn?"কাজ শেষ হয়েছে":"Mark completed"}</button>`:""}
+   ${viewerRole()==="client"&&proj.status==="Completed"?(reviewed
+     ?`<span class="badge green" style="padding:8px 12px">⭐ ${bn?"Review দেওয়া হয়েছে":"Reviewed"} ${Number(reviewed.rating).toFixed(1)}</span>`
+     :`<button class="btn sm" data-act="reviewProject" data-id="${proj.id}">⭐ ${bn?"Review দিন":"Write a review"}</button>`):""}
+   ${viewerRole()==="freelancer"&&proj.status==="Completed"?`<span class="badge" style="padding:8px 12px">⭐ ${bn?"Client review দিতে পারবেন":"Client can now review"}</span>`:""}`
+  :(p.status==="Accepted"&&viewerRole()==="client"?`<span class="badge amber" style="padding:8px 12px">${bn?"Project তৈরি হচ্ছে…":"Project starting…"}</span>`:"");
  return `<div class="listrow" style="align-items:flex-start">${avatarHtml(p.from||S.me.name,p.photo||(p.mine?S.me.photo:""),"width:42px;height:42px;font-size:15px")}
  <div class="grow" style="flex:1;min-width:0"><b>${esc(p.from||S.me.name)}</b>${p.sample?` <span class="badge sample">${t("sample")}</span>`:""} ${statusBadge(p.status)}
   <div class="small muted">${j?esc(j.title)+" · ":""}💰 ${esc(p.budget)} · ⏱ ${esc(p.delivery)} · ${fmtTime(p.at)}</div>
+  <div class="small muted" style="margin-top:2px">✅ ${stats.completedJobs} ${bn?"কাজ শেষ":"completed"} · ${reviewSummary(fid)}</div>
   <div class="small" style="margin-top:3px">${esc(p.cover)}</div>
   ${p.exp?`<div class="small muted">${t("exp")}: ${esc(p.exp)}</div>`:""}
   ${p.link?`<div class="small">🔗 ${esc(p.link)}</div>`:""}
@@ -1548,11 +1764,13 @@ function proposalRow(p,manage){
      <button class="btn green sm" data-act="propStatus" data-id="${p.id}" data-st="Accepted">✓ ${t("accept")}</button>
      <button class="btn ghost sm" data-act="propStatus" data-id="${p.id}" data-st="Shortlisted">⭐ ${t("shortlistP")}</button>
      <button class="btn outline sm" data-act="propStatus" data-id="${p.id}" data-st="Rejected">${t("rejectP")}</button>`:""}
-   ${p.mine&&p.status!=="Withdrawn"?`<button class="btn outline sm" data-act="propStatus" data-id="${p.id}" data-st="Withdrawn">${t("withdraw")}</button>`:""}
+   ${projectBtns}
+   ${p.mine&&p.status!=="Withdrawn"&&p.status!=="Accepted"?`<button class="btn outline sm" data-act="propStatus" data-id="${p.id}" data-st="Withdrawn">${t("withdraw")}</button>`:""}
   </div></div></div>`;
 }
 /* ============ Freelancers ============ */
 function vFreelancers(){
+ if(!canFindFreelancers()) return roleNotice("freelancers");
  let list=realOnly(S.freelancers).filter(f=>!S.suspended[f.id]);
  const q=freeFilter.q.trim().toLowerCase();
  if(q) list=list.filter(f=>(f.name+" "+f.title+" "+(f.skills||[]).join(" ")).toLowerCase().includes(q));
@@ -1575,9 +1793,10 @@ function vFreeDetail(){
   <div class="pfhead">${avatarHtml(f.name,f.photo)}</div>
   <h2 style="margin:8px 0 2px">${esc(f.name)}${sampleBadge(f)}</h2>
   <div class="muted">${esc(f.title)} · 🌍 ${esc(f.country)}</div>
+  <div class="meta" style="margin-top:8px">${workStatsHtml({id:f.id,isSelf:!!(SB.user&&f.id===SB.user.id),role:"freelancer"})}</div>
   <p style="margin:10px 0">${esc(f.bio)}</p>
   <b class="small">${t("skills")}</b>
-  <div class="chips">${(f.skills||[]).map(s=>`<button class="chip" data-act="skillFree" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+  <div class="chips">${(f.skills||[]).map(s=>`<button class="chip" data-act="${canFindFreelancers()?"skillFree":"skillJobs"}" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
   <div style="margin-top:14px"><div class="small" style="display:flex;justify-content:space-between"><span>${t("completion")}</span><b>${f.completion||0}%</b></div>
    <div class="progress"><i style="width:${f.completion||0}%"></i></div></div>
   <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
@@ -1596,17 +1815,107 @@ function vFreeDetail(){
   ${(f.portfolio||[]).map(p=>`<div class="card pfitem"><div class="noimg">${catIcon(p.cat)}</div>
     <b style="display:block;margin-top:9px">${esc(p.title)}${sampleBadge(f)}</b><span class="muted small">${esc(p.desc||"")}</span></div>`).join("")
     ||`<div class="card empty">${t("noData")}</div>`}</div></section>
- <section class="blk"><h2>${t("reviews")}</h2><div class="card" style="margin-top:12px"><span class="stars">☆☆☆☆☆</span>
-  <p class="muted" style="margin:6px 0 0">${t("noReviews")}</p></div></section>
+ ${reviewsSection({id:f.id,isSelf:!!(SB.user&&f.id===SB.user.id),role:"freelancer",name:f.name})}
  </section></div>`;
 }
+/* ============ Person profile: posted jobs (client) + services (freelancer) ============ */
+function personJobs(pid,pname,isSelf){
+ return S.jobs.filter(j=> (pid&&j.clientId===pid) || (isSelf&&j.mine) || (!j.clientId&&pname&&j.by===pname) );
+}
+function personGigs(pid,pname,isSelf){
+ return (S.gigs||[]).filter(g=> (pid&&g.sellerId===pid) || (isSelf&&g.mine) || (!g.sellerId&&pname&&g.seller===pname) );
+}
+function resolvePerson(pid){
+ const bn=S.lang==="bn";
+ const selfId=(SB.user&&SB.user.id)||"me";
+ if(pid==="me"||(SB.user&&pid===SB.user.id)){
+   return {id:selfId,isSelf:true,role:effRole(),name:S.me.name||"",photo:S.me.photo||"",
+     title:S.me.title||"",country:S.me.country||"",bio:S.me.bio||"",skills:S.me.skills||[],
+     portfolio:S.portfolio||[],completion:completion()};
+ }
+ const f=S.freelancers.find(x=>x.id===pid);
+ if(f) return Object.assign({},f,{isSelf:false,role:"freelancer"});
+ const j=S.jobs.find(x=>x.clientId===pid||(!x.clientId&&x.by===pid));
+ if(j) return {id:j.clientId||j.by,isSelf:false,role:"client",name:j.by,photo:j.byPhoto||"",
+   title:bn?"Client — কাজ দেন":"Client — posts jobs",country:j.country||"",bio:"",skills:[],portfolio:[],sample:j.sample};
+ const g=(S.gigs||[]).find(x=>x.sellerId===pid||x.seller===pid);
+ if(g) return {id:g.sellerId||g.seller,isSelf:false,role:"freelancer",name:g.seller,photo:g.sellerPhoto||"",
+   title:bn?"Freelancer":"Freelancer",country:g.country||"",bio:"",skills:[],portfolio:[],sample:g.sample};
+ return null;
+}
+function vPersonProfile(){
+ const bn=S.lang==="bn";
+ const person=resolvePerson(view.id);
+ if(!person) return `<div class="wrap"><div class="empty">${t("noData")}</div></div>`;
+ const jobs=personJobs(person.id,person.name,person.isSelf);
+ const gigs=personGigs(person.id,person.name,person.isSelf);
+ const role=person.role;
+ /* Role-based sections: freelancer -> Services, client -> posted jobs, admin -> both.
+    If a person genuinely has the other kind of post too, show it as well. */
+ const showGigs = role==="freelancer"||role==="admin"||gigs.length>0;
+ const showJobs = role==="client"||role==="admin"||jobs.length>0;
+ const roleBadge = role==="admin"?"👑 Admin":role==="client"?(bn?"💼 Client":"💼 Client"):(bn?"👤 Freelancer":"👤 Freelancer");
+ const gigsSec = showGigs?`<section class="blk"><h2>🛍️ ${person.isSelf?(bn?"আমার Service":"My Services"):(bn?"তার Service":"Their Services")} <span class="badge">${gigs.length}</span></h2>
+   ${gigs.length?`<div class="grid c2" style="margin-top:12px">${gigs.map(gigCard).join("")}</div>`
+     :`<div class="card empty" style="margin-top:12px"><span class="big">🛍️</span><b>${person.isSelf?(bn?"এখনো কোনো Service দেননি":"You have not posted a Service yet"):(bn?"এখনো কোনো Service দেয়নি":"No Services posted yet")}</b>
+       ${person.isSelf?`<br><button class="btn sm" style="margin-top:10px" data-act="go" data-v="creategig">＋ ${bn?"Service বিক্রি করুন":"Sell a Service"}</button>`:""}</div>`}
+  </section>`:"";
+ const jobsSec = showJobs?`<section class="blk"><h2>💼 ${person.isSelf?(bn?"আমার post করা কাজ":"Jobs I posted"):(bn?"তার post করা কাজ":"Jobs they posted")} <span class="badge">${jobs.length}</span></h2>
+   ${jobs.length?`<div class="grid c2" style="margin-top:12px">${jobs.map(jobCard).join("")}</div>`
+     :`<div class="card empty" style="margin-top:12px"><span class="big">💼</span><b>${person.isSelf?(bn?"এখনো কোনো কাজ post করেননি":"You have not posted a job yet"):(bn?"এখনো কোনো কাজ post করেনি":"No jobs posted yet")}</b>
+       ${person.isSelf&&(role==="client"||role==="admin")?`<br><button class="btn sm" style="margin-top:10px" data-act="go" data-v="postjob">＋ ${t("postJob")}</button>`:""}</div>`}
+  </section>`:"";
+ const actions = person.isSelf
+   ? `<span class="badge" style="padding:10px 14px">👑 ${bn?"এটা আপনার নিজের Profile":"This is your own profile"}</span>
+      <button class="btn ghost" data-act="editMyProfile">✏️ ${bn?"Profile Edit করুন":"Edit profile"}</button>
+      ${role==="freelancer"||role==="admin"?`<button class="btn" data-act="go" data-v="creategig">＋ ${bn?"Service বিক্রি করুন":"Sell a Service"}</button>`:""}
+      ${role==="client"||role==="admin"?`<button class="btn" data-act="go" data-v="postjob">＋ ${t("postJob")}</button>`:""}`
+   : role==="freelancer"
+     ? (canHire()
+        ? `<button class="btn" style="background:linear-gradient(135deg,#16A34A,#3987FF)" data-act="hireFree" data-id="${person.id}">🤝 ${bn?"Hire করুন — কাজে নিন":"Hire freelancer"}</button>
+           <button class="btn" data-act="orderFree" data-id="${person.id}">🛒 ${bn?"তার Service Order করুন":"Order their Service"}</button>
+           <button class="btn ghost" data-act="msgPerson" data-id="${person.id}">💬 ${bn?"Freelancer-কে Message":"Message freelancer"}</button>`
+        : `<span class="badge" style="padding:10px 14px">ℹ️ ${bn?"Hire / Order শুধু Client account থেকে":"Hire / Order is for Client accounts"}</span>
+           <button class="btn ghost" data-act="msgPerson" data-id="${person.id}">💬 ${bn?"Freelancer-কে Message":"Message freelancer"}</button>`)
+     : `<button class="btn ghost" data-act="msgPerson" data-id="${person.id}">💬 ${bn?"Client-কে Message":"Message client"}</button>
+        ${canPropose()?`<span class="badge" style="padding:10px 14px">ℹ️ ${bn?"নিচের কাজে Proposal পাঠাতে কাজটা খুলুন":"Open a job below to send a proposal"}</span>`:""}`;
+ return `<div class="wrap"><section class="blk">
+  <button class="btn ghost sm" data-act="go" data-v="${person.isSelf?"account":role==="client"?"jobs":canFindFreelancers()?"freelancers":"home"}">${t("back")}</button>
+  <div class="card" style="margin-top:12px"><div class="banner"></div>
+   <div class="pfhead">${avatarHtml(person.name,person.photo)}</div>
+   <h2 style="margin:8px 0 2px">${esc(person.name)}${sampleBadge(person)} <span class="badge">${roleBadge}</span></h2>
+   <div class="muted">${esc(person.title||"")}${person.country?" · 🌍 "+esc(person.country):""}</div>
+   <div class="meta" style="margin-top:8px">
+     ${showGigs?`<span>🛍️ <b>${gigs.length}</b> Service</span>`:""}
+     ${showJobs?`<span>💼 <b>${jobs.length}</b> ${bn?"post করা কাজ":"posted jobs"}</span>`:""}
+     ${workStatsHtml(person)}
+   </div>
+   ${person.bio?`<p style="margin:10px 0">${esc(person.bio)}</p>`:""}
+   ${(person.skills||[]).length?`<b class="small">${t("skills")}</b>
+   <div class="chips">${person.skills.map(x=>`<button class="chip" data-act="${canFindFreelancers()?"skillFree":"skillJobs"}" data-s="${esc(x)}">${esc(x)}</button>`).join("")}</div>`:""}
+   <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">${actions}
+    ${!person.isSelf&&role==="freelancer"?`<button class="btn ghost" data-act="saveFree" data-id="${person.id}">${S.savedFree.includes(person.id)?"⭐ "+t("shortlisted"):"⭐ "+t("shortlist")}</button>`:""}
+    ${!person.isSelf?`<button class="btn outline" data-act="reportFree" data-id="${person.id}">🚩 ${t("report")}</button>`:""}
+   </div></div>
+  ${role==="client"||(role==="admin"&&jobs.length>=gigs.length)?jobsSec+gigsSec:gigsSec+jobsSec}
+  ${(person.portfolio||[]).length?`<section class="blk"><h2>${t("portfolio")}</h2><div class="pfgrid" style="margin-top:12px">
+   ${person.portfolio.map(x=>`<div class="card pfitem"><div class="noimg">${catIcon(x.cat)}</div>
+     <b style="display:block;margin-top:9px">${esc(x.title)}${sampleBadge(person)}</b><span class="muted small">${esc(x.desc||"")}</span></div>`).join("")}
+   </div></section>`:""}
+  ${reviewsSection(person)}
+  </section></div>`;
+}
 function vCategories(){
+ const role=viewerRole(), bn=S.lang==="bn";
  const open=realOnly(S.jobs).filter(j=>jobStatus(j)==="Open");
- return `<div class="wrap"><section class="blk"><h2>🗂️ ${t("categories")}</h2><p class="sub">${t("popCatSub")}</p>
+ return `<div class="wrap"><section class="blk"><h2>🗂️ ${t("categories")}</h2><p class="sub">${role==="freelancer"?(bn?"Category অনুযায়ী Client-এর কাজ খুঁজুন":"Find client jobs by category"):role==="client"?(bn?"Category অনুযায়ী Freelancer Service দেখুন":"See freelancer Services by category"):t("popCatSub")}</p>
  <div class="grid c3">${CATS.map(c=>`<div class="card"><div class="catcard"><span class="ic">${c.icon}</span>
-   <span><b>${S.lang==="bn"?c.bn:c.en}</b><span>${open.filter(j=>j.cat===c.id).length} ${t("catJobs")}</span></span></div>
-  <div class="chips">${c.skills.map(s=>`<button class="chip" data-act="skillJobs" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
-  <button class="btn ghost sm" style="margin-top:12px" data-act="catJobs" data-id="${c.id}">${t("seeJobs")} →</button></div>`).join("")}</div>
+   <span><b>${bn?c.bn:c.en}</b><span>${role==="freelancer"?`${open.filter(j=>j.cat===c.id).length} ${t("catJobs")}`:role==="client"?`${(S.gigs||[]).filter(g=>g.cat===c.id).length} service`:`${(S.gigs||[]).filter(g=>g.cat===c.id).length} service · ${open.filter(j=>j.cat===c.id).length} ${t("catJobs")}`}</span></span></div>
+  <div class="chips">${c.skills.map(s=>`<button class="chip" data-act="${role==="client"?"catGigs":"skillJobs"}" ${role==="client"?`data-id="${c.id}"`:`data-s="${esc(s)}"`}>${esc(s)}</button>`).join("")}</div>
+  ${role!=="client"?`<button class="btn ghost sm" style="margin-top:12px" data-act="catJobs" data-id="${c.id}">${t("seeJobs")} →</button>`:""}
+  ${role!=="freelancer"?`<button class="btn ghost sm" style="margin-top:12px" data-act="catGigs" data-id="${c.id}">${bn?"Service দেখুন":"See Services"} →</button>`:""}
+  ${canFindFreelancers()?`<button class="btn ghost sm" style="margin-top:12px" data-act="go" data-v="freelancers">👥 ${bn?"Freelancer খুঁজুন":"Find freelancers"}</button>`:""}
+  </div>`).join("")}</div>
  </section></div>`;
 }
 /* ============ Post Job ============ */
@@ -1684,7 +1993,7 @@ function vAccount(){
    ${role==="freelancer"||role==="admin"?row("🛡️","Membership","acctMembership"):""}
    ${role==="freelancer"?`<button class="acctrow" data-act="go" data-v="creategig"><span class="ai">🛍️</span><span class="grow">${bn?"আমার Service বিক্রি করুন":"Sell my Service"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="jobs"><span class="ai">💼</span><span class="grow">${bn?"কাজ খুঁজুন":"Find work"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="dashboard"><span class="ai">📝</span><span class="grow">${bn?"আমার Proposal ও Dashboard":"My proposals & dashboard"}</span><span class="chev">›</span></button>`:""}
    ${role==="client"?`<button class="acctrow" data-act="go" data-v="postjob"><span class="ai">📣</span><span class="grow">${bn?"কাজ post করুন":"Post a job"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="dashboard"><span class="ai">📋</span><span class="grow">${bn?"আমার কাজ ও Proposal":"My jobs & proposals"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="freelancers"><span class="ai">👥</span><span class="grow">${bn?"Freelancer খুঁজুন":"Find freelancers"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="services"><span class="ai">🛍️</span><span class="grow">${bn?"Service কিনুন":"Buy a Service"}</span><span class="chev">›</span></button>`:""}
-   ${role==="admin"?`<button class="acctrow" data-act="go" data-v="dashboard"><span class="ai">👑</span><span class="grow">Admin Dashboard</span><span class="chev">›</span></button>`:""}
+   ${role==="admin"?`<button class="acctrow" data-act="go" data-v="dashboard"><span class="ai">👑</span><span class="grow">Admin Dashboard</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="freelancers"><span class="ai">👥</span><span class="grow">${bn?"Freelancer খুঁজুন":"Find freelancers"}</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="services"><span class="ai">🛍️</span><span class="grow">Service</span><span class="chev">›</span></button><button class="acctrow" data-act="go" data-v="jobs"><span class="ai">💼</span><span class="grow">${bn?"কাজ খুঁজুন":"Find work"}</span><span class="chev">›</span></button>`:""}
    ${row("⚙️",bn?"Settings":"Settings","settings")}
    <div class="acctrow"><span class="ai">🎨</span><span class="grow">Theme: ${themeMode==="dark"?"Dark":themeMode==="light"?"Light":"System"}</span>
     <select id="acctTheme" aria-label="Theme"><option value="light" ${themeMode==="light"?"selected":""}>Light</option><option value="dark" ${themeMode==="dark"?"selected":""}>Dark</option><option value="system" ${themeMode==="system"?"selected":""}>System</option></select></div>
@@ -1711,6 +2020,20 @@ function vAccount(){
 /* ============ Dashboards ============ */
 function dashTabs(list){ return `<div class="tabs">${list.map(x=>`<button class="${dashTab===x[0]?"on":""}" data-act="dashTab" data-tab="${x[0]}">${x[1]}</button>`).join("")}</div>`; }
 function statCard(n,label,icon){ return `<div class="card stat"><span>${icon} ${label}</span><b>${n}</b></div>`; }
+function projectRow(x){
+ const bn=S.lang==="bn";
+ const p=(S.proposals||[]).find(y=>y.id===x.proposalId);
+ const reviewed=myReviewForProject(x.id);
+ return `<div class="listrow" style="align-items:flex-start"><div style="flex:1;min-width:0">
+  <b>${esc(x.title||"Project")}</b>${x.sample?` <span class="badge sample">${t("sample")}</span>`:""} ${statusBadge(x.status)}
+  <div class="small muted">${bn?"Payment":"Payment"}: ${esc(x.paymentState||"Not Paid")} · ${fmtTime(x.at)}</div>
+  <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+   ${viewerRole()==="freelancer"&&x.status==="In Progress"?`<button class="btn green sm" data-act="projectStatus" data-id="${x.id}" data-st="Submitted">📤 ${bn?"কাজ জমা দিয়েছি":"Mark delivered"}</button>`:""}
+   ${viewerRole()==="client"&&x.status!=="Completed"&&x.status!=="Cancelled"?`<button class="btn green sm" data-act="projectStatus" data-id="${x.id}" data-st="Completed">✅ ${bn?"কাজ শেষ হয়েছে":"Mark completed"}</button>`:""}
+   ${viewerRole()==="client"&&x.status==="Completed"?(reviewed?`<span class="badge green" style="padding:8px 12px">⭐ ${bn?"Review দেওয়া হয়েছে":"Reviewed"} ${Number(reviewed.rating).toFixed(1)}</span>`:`<button class="btn sm" data-act="reviewProject" data-id="${x.id}">⭐ ${bn?"Review দিন":"Write a review"}</button>`):""}
+   ${p?`<button class="btn ghost sm" data-act="jobDetail" data-id="${p.jobId}">${bn?"কাজটা দেখুন":"View job"}</button>`:""}
+  </div></div></div>`;
+}
 function vDashboard(){
  if(isAdmin()) return vAdmin();
  if(SB.on && !SB.user) return `<div class="wrap"><section class="blk"><div class="card empty"><span class="big">🔐</span><b>${S.lang==="bn"?"আগে Login করুন":"Please login first"}</b><br><button class="btn" style="margin-top:12px" data-act="go" data-v="auth" data-mode="login">${t("login")}</button></div></section></div>`;
@@ -1725,13 +2048,15 @@ function vFreeDash(){
  if(dashTab==="overview"){
   body=`<div class="statgrid">
    ${statCard(completion()+"%",t("completion"),"👤")}${statCard(mine.length,t("applicationsN"),"📝")}
-   ${statCard(pending,t("pending"),"⏳")}${statCard(active,t("activeN"),"🚀")}</div>
+   ${statCard(pending,t("pending"),"⏳")}${statCard(active,t("activeN"),"🚀")}
+   ${statCard(personStats(SB.user?SB.user.id:"me",true).completedJobs,S.lang==="bn"?"কাজ শেষ করেছেন":"Completed jobs","✅")}
+   ${statCard(personStats(SB.user?SB.user.id:"me",true).reviewCount,"Review","⭐")}</div>
   <div class="card" style="margin-top:14px"><div class="small" style="display:flex;justify-content:space-between">
    <span>${t("completion")}</span><b>${completion()}%</b></div><div class="progress"><i style="width:${completion()}%"></i></div>
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
    <button class="btn ghost sm" data-act="dashTab" data-tab="profile">${t("editProfile")}</button>
    <button class="btn sm" data-act="go" data-v="creategig">＋ ${S.lang==="bn"?"Service বিক্রি করুন":"Sell a Service"}</button>
-   <button class="btn ghost sm" data-act="go" data-v="services">🛍️ Service</button></div></div>
+   <button class="btn ghost sm" data-act="go" data-v="jobs">💼 ${S.lang==="bn"?"কাজ খুঁজুন":"Find work"}</button></div></div>
   ${(S.gigs||[]).filter(g=>g.mine).length?`<section class="blk"><h2>🛍️ ${S.lang==="bn"?"আমার Service":"My Services"}</h2>
    <div class="grid c2" style="margin-top:12px">${(S.gigs||[]).filter(g=>g.mine).map(gigCard).join("")}</div></section>`:""}
   <section class="blk"><h2>${t("recJobs")}</h2><div class="grid c2" style="margin-top:12px">
@@ -1740,9 +2065,11 @@ function vFreeDash(){
   body=`<div class="card">${mine.length?mine.slice().reverse().map(p=>proposalRow(p,false)).join("")
     :`<div class="empty"><span class="big">📝</span>${t("noData")}<br><button class="btn sm" style="margin-top:10px" data-act="go" data-v="jobs">${t("findJobs")}</button></div>`}</div>`;
  } else if(dashTab==="projects"){
-  const acc=mine.filter(p=>p.status==="Accepted");
-  body=`<div class="grid c2">${acc.map(p=>{const j=S.jobs.find(x=>x.id===p.jobId);return j?jobCard(j):"";}).join("")
-    ||`<div class="card empty"><span class="big">🚀</span>${t("activeProj")}: 0 · ${t("doneProj")}: 0</div>`}</div>
+  const projs=(S.projects||[]).slice();
+  const done=personStats(SB.user?SB.user.id:"me",true).completedJobs;
+  body=`<div class="statgrid">${statCard(projs.filter(x=>x.status!=="Completed").length,t("activeProj"),"🚀")}${statCard(done,t("doneProj"),"✅")}${statCard(personStats(SB.user?SB.user.id:"me",true).reviewCount,"Review","⭐")}</div>
+   <div class="card" style="margin-top:14px">${projs.length?projs.map(x=>projectRow(x)).join("")
+    :`<div class="empty"><span class="big">🚀</span>${S.lang==="bn"?"এখনো কোনো project নেই। Client Proposal Accept করলে project এখানে আসবে।":"No projects yet. A project appears here when a client accepts your proposal."}</div>`}</div>
    <div class="note">${t("paymentState")}: ${t("notPaid")} — ${S.lang==="bn"?"payment system পরে আসবে।":"payments come later."}</div>`;
  } else if(dashTab==="portfolio"){
   body=`<button class="btn" data-act="pfForm">＋ ${t("addWork")}</button>
@@ -1930,7 +2257,9 @@ function vClientDash(){
  if(dashTab==="overview"){
   body=`<div class="statgrid">${statCard(myJobs.length,t("postedN"),"💼")}
    ${statCard(myJobs.filter(j=>jobStatus(j)==="Open").length,t("openN"),"🟢")}
-   ${statCard(recv.length,t("recvN"),"📝")}${statCard(S.savedFree.length,t("shortlistedF"),"⭐")}</div>
+   ${statCard(recv.length,t("recvN"),"📝")}${statCard(S.savedFree.length,t("shortlistedF"),"⭐")}
+   ${statCard(personStats(SB.user?SB.user.id:"me",true).completedHires,S.lang==="bn"?"কাজ শেষ করিয়েছেন":"Jobs completed","✅")}
+   ${statCard((S.projects||[]).filter(x=>!x.sample&&x.status==="Completed"&&!myReviewForProject(x.id)).length,S.lang==="bn"?"Review বাকি":"Reviews pending","⭐")}</div>
   <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
    <button class="btn" data-act="go" data-v="postjob">＋ ${t("postJob")}</button>
    <button class="btn ghost" data-act="go" data-v="freelancers">${t("findFreelancers")}</button></div>`;
@@ -1946,6 +2275,11 @@ function vClientDash(){
  } else if(dashTab==="applications"){
   body=`<div class="card">${recv.length?recv.slice().reverse().map(p=>proposalRow(p,true)).join("")
    :`<div class="empty"><span class="big">📝</span>${t("noProposals")}</div>`}</div>`;
+ } else if(dashTab==="projects"){
+  const projs=(S.projects||[]).slice();
+  body=`<div class="card">${projs.length?projs.map(x=>projectRow(x)).join("")
+   :`<div class="empty"><span class="big">🚀</span>${S.lang==="bn"?"এখনো কোনো project নেই। Proposal Accept করলে project তৈরি হবে, কাজ শেষ হলে Review দিতে পারবেন।":"No projects yet. Accepting a proposal creates a project; after completion you can review."}</div>`}</div>
+   <div class="note">${t("paymentState")}: ${t("notPaid")} — ${S.lang==="bn"?"payment system পরে আসবে।":"payments come later."}</div>`;
  } else if(dashTab==="shortlisted"){
   const list=S.freelancers.filter(f=>S.savedFree.includes(f.id));
   body=`<div class="grid c2">${list.map(freeCard).join("")||`<div class="card empty"><span class="big">⭐</span>${t("noData")}</div>`}</div>`;
@@ -1953,7 +2287,7 @@ function vClientDash(){
  else if(dashTab==="settings"){ body=settingsCard(); }
  return `<div class="wrap"><section class="blk"><h2>📊 ${t("dashboard")} — ${t("client")}</h2>
  <p class="sub" style="display:flex;align-items:center;gap:9px">${myAvatar("width:38px;height:38px;font-size:14px")}<span>${t("welcome")}, ${esc(S.me.name)}</span></p>
- ${dashTabs([["overview",t("overview")],["myjobs",t("myJobs")],["applications",t("applications")],["shortlisted",t("shortlistedF")],["profile",t("profileSet")],["settings","⚙️ "+(S.lang==="bn"?"সেটিংস":"Settings")]])}
+ ${dashTabs([["overview",t("overview")],["myjobs",t("myJobs")],["applications",t("applications")],["projects",S.lang==="bn"?"Project ও Review":"Projects & Reviews"],["shortlisted",t("shortlistedF")],["profile",t("profileSet")],["settings","⚙️ "+(S.lang==="bn"?"সেটিংস":"Settings")]])}
  ${body}</section></div>`;
 }
 function adminStatCard(icon,label,val,sub,color,bg){
@@ -2030,7 +2364,9 @@ function vAdmin(){
    ${r.status==="Open"?`<button class="btn green sm" data-act="reportDone" data-id="${r.id}">✓ ${bn?"সমাধান":"Resolve"}</button>`:""}
    </div>`).join(""):`<div class="empty">${t("noData")}</div>`}</div>`;
  } else if(adminTab==="reviews"){
-  body=`<div class="card empty"><span class="big">⭐</span>${t("noReviews")}<br><span class="small">${bn?"আসল review শুধু শেষ হওয়া project-এর পর আসবে।":"Real reviews come only after completed projects."}</span></div>`;
+  const revs=(S.reviews||[]).filter(r=>!r.sample).slice().sort((a,b)=>b.at-a.at);
+  body=revs.length?`<div class="card">${revs.map(r=>`<div class="listrow" style="align-items:flex-start">${avatarHtml(r.reviewerName,r.reviewerPhoto,"width:42px;height:42px;font-size:15px")}<div style="flex:1;min-width:0"><b>${esc(r.reviewerName||"Client")}</b> <span class="stars">${starsHtml(r.rating)}</span> <b>${Number(r.rating).toFixed(1)}</b><div class="small muted">${r.projectTitle?esc(r.projectTitle)+" · ":""}${fmtDate(r.at)}</div>${r.feedback?`<div class="small">${esc(r.feedback)}</div>`:""}</div></div>`).join("")}</div>`
+   :`<div class="card empty"><span class="big">⭐</span>${t("noReviews")}<br><span class="small">${bn?"আসল review শুধু শেষ হওয়া project-এর পর আসবে।":"Real reviews come only after completed projects."}</span></div>`;
  } else if(adminTab==="settings"){ body=settingsCard(); }
  else if(adminTab==="audit"){
   body=`<div class="card">${S.audit.length?S.audit.slice().reverse().map(a=>`
@@ -2064,8 +2400,9 @@ function vMessages(){
     <span class="small muted">${c.lastAt?fmtTime(c.lastAt):""}</span></button>`;}).join("")
   :`<div class="empty"><span class="big">💬</span><b>${bn?"এখনো কোনো Message নেই":"No messages yet"}</b>
     ${bn?"Service বা কাজ পছন্দ করে seller/client-কে Message পাঠান।":"Pick a service or job and message the seller or client."}<br>
-    <button class="btn" data-act="go" data-v="services">🛍️ ${bn?"Service দেখুন":"See services"}</button>
-    <button class="btn ghost" data-act="go" data-v="jobs">💼 ${t("findJobs")}</button></div>`}</div></section></div>`;
+    ${canBrowseServices()?`<button class="btn" data-act="go" data-v="services">🛍️ ${bn?"Service দেখুন":"See services"}</button>`:""}
+    ${canBrowseJobs()?`<button class="btn ghost" data-act="go" data-v="jobs">💼 ${t("findJobs")}</button>`:""}
+    ${canFindFreelancers()?`<button class="btn ghost" data-act="go" data-v="freelancers">👥 ${bn?"Freelancer খুঁজুন":"Find freelancers"}</button>`:""}</div>`}</div></section></div>`;
 }
 function vChat(){
  const bn=S.lang==="bn";
@@ -2150,6 +2487,69 @@ function proposalSheet(jobId){
   <button class="btn block" type="submit">${t("sendProposal")}</button></form>`);
 }
 let pfImg="";
+async function handlePropStatus(id,st){
+ const p=S.proposals.find(x=>x.id===id); if(!p) return;
+ const bn=S.lang==="bn";
+ if(p.sample||!sbUuid(id)){
+   toast(bn?"এটা নমুনা Proposal — আসল Proposal-এ Accept করলে Project তৈরি হবে":"Sample proposal — accepting a real proposal creates a project","bad"); return;
+ }
+ if(!SB.on||!SB.user){ toast(bn?"আগে Login করুন":"Login first","bad"); go("auth",{mode:"login"}); return; }
+ try{
+   const upd=await SB.client.from("proposals").update({status:st}).eq("id",id).select().single();
+   if(upd.error) throw upd.error;
+   if(st==="Accepted"){
+     const j=S.jobs.find(x=>x.id===p.jobId);
+     let proj=projectForProposal(id);
+     if(!proj){
+       const ins=await SB.client.from("projects").insert({
+         proposal_id:id, job_id:p.jobId, client_id:SB.user.id,
+         freelancer_id:p.freelancerId, title:j?j.title:"Project",
+         status:"In Progress", payment_state:"Not Paid"}).select().single();
+       if(ins.error) throw ins.error;
+     }
+     if(j) await SB.client.from("jobs").update({status:"In Progress"}).eq("id",j.id);
+     toast(bn?"Proposal Accept হয়েছে — Project শুরু হয়েছে ✓":"Proposal accepted — project started ✓","good");
+   } else toast(t("savedOk"),"good");
+   await sbLoadData(); render();
+ }catch(err){ toast(sbErr(err),"bad"); }
+}
+async function handleProjectStatus(id,st){
+ const x=(S.projects||[]).find(y=>y.id===id); if(!x) return;
+ const bn=S.lang==="bn";
+ if(x.sample||!sbUuid(id)){ toast(bn?"নমুনা project বদলানো যায় না":"Sample projects cannot be changed","bad"); return; }
+ if(!SB.on||!SB.user){ toast(bn?"আগে Login করুন":"Login first","bad"); go("auth",{mode:"login"}); return; }
+ try{
+   const upd=await SB.client.from("projects").update({status:st}).eq("id",id).select().single();
+   if(upd.error) throw upd.error;
+   if(st==="Completed"&&x.jobId) await SB.client.from("jobs").update({status:"Completed"}).eq("id",x.jobId);
+   await sbLoadData(); render();
+   toast(st==="Completed"?(bn?"কাজ শেষ হয়েছে ✓ এখন Review দিতে পারবেন":"Completed ✓ You can now write a review"):(bn?"কাজ জমা দেওয়া হয়েছে ✓":"Marked delivered ✓"),"good");
+   if(st==="Completed"&&viewerRole()==="client") reviewSheet(id);
+ }catch(err){ toast(sbErr(err),"bad"); }
+}
+function reviewSheet(projectId){
+ const bn=S.lang==="bn";
+ const x=(S.projects||[]).find(y=>y.id===projectId);
+ if(!x) return;
+ if(myReviewForProject(projectId)){ toast(bn?"এই কাজে review দেওয়া হয়ে গেছে":"You already reviewed this job","bad"); return; }
+ openSheet(`${sheetHead(bn?"⭐ Review দিন":"⭐ Write a review")}
+  <p class="muted" style="margin-top:0">${esc(x.title||"Project")}${x.sample?` <span class="badge sample">${t("sample")}</span>`:""}<br>
+  ${bn?"শুধু শেষ হওয়া আসল কাজেই review যাবে। এক কাজে একবারই review দেওয়া যায়।":"Reviews go only to real completed work, once per job."}</p>
+  <form id="reviewForm" data-project="${esc(projectId)}">
+   <label class="fl">${bn?"Rating দিন *":"Rating *"}</label>
+   <select name="rating" required>
+    <option value="">${bn?"বেছে নিন":"Choose"}</option>
+    <option value="5">★★★★★ 5 — ${bn?"খুব ভালো":"Excellent"}</option>
+    <option value="4">★★★★☆ 4 — ${bn?"ভালো":"Good"}</option>
+    <option value="3">★★★☆☆ 3 — ${bn?"মোটামুটি":"Okay"}</option>
+    <option value="2">★★☆☆☆ 2 — ${bn?"ভালো নয়":"Poor"}</option>
+    <option value="1">★☆☆☆☆ 1 — ${bn?"খুব খারাপ":"Very poor"}</option>
+   </select>
+   <label class="fl">${bn?"কেমন কাজ করেছেন লিখুন":"How was the work?"}</label>
+   <textarea name="feedback" rows="4" maxlength="2000" placeholder="${bn?"যেমন: সময়মতো সুন্দর কাজ দিয়েছেন, কথা বলা সহজ ছিল।":"e.g. Delivered on time, easy to communicate with."}"></textarea>
+   <button class="btn block" type="submit" style="margin-top:12px">⭐ ${bn?"Review পাঠান":"Post review"}</button>
+  </form>`);
+}
 function pfSheet(i){
  const p=(i!=null&&i!=="")?S.portfolio[Number(i)]:null; pfImg=p?p.img||"":"";
  openSheet(`${sheetHead(p?t("edit"):t("addWork"))}
@@ -2204,7 +2604,8 @@ document.addEventListener("click",async e=>{
  if(act==="go"){ const v=el.dataset.v;
    if(v==="dashboard") dashTab="overview";
    go(v, el.dataset.mode?{mode:el.dataset.mode}:{}); }
- else if(act==="acctProfile"){ if(isAdmin()){adminTab="settings";} else dashTab="profile"; go("dashboard"); }
+ else if(act==="acctProfile"){ go("person",{id:"me"}); }
+ else if(act==="editMyProfile"){ if(isAdmin()){adminTab="settings";} else dashTab="profile"; go("dashboard"); }
  else if(act==="acctMembership"){ openSheet(`${sheetHead("Membership")}<p><b>Free Membership</b></p><p class="muted">${S.lang==="bn"?"এখন সবাই Free member। Paid membership এখনো চালু হয়নি, কোনো টাকা কাটবে না।":"Everyone is on Free membership now. Paid membership is not live yet and no money will be charged."}</p><button class="btn block" data-act="closeSheet">${t("close")||"Close"}</button>`); }
  else if(act==="payDisabled"){ toast(S.lang==="bn"?"Payment এখনো চালু হয়নি":"Payments are not live yet","bad"); }
  else if(act==="acctSupport"){ go("help"); }
@@ -2215,10 +2616,10 @@ document.addEventListener("click",async e=>{
  else if(act==="lang"){ S.lang=S.lang==="bn"?"en":"bn"; save(); render(); }
  else if(act==="theme"){ S.theme=S.theme==="dark"?"light":"dark"; save(); render(); }
  else if(act==="faq"){ const i=Number(el.dataset.i); faqOpen=faqOpen===i?-1:i; render(); }
- else if(act==="popSearch"){ gigFilter.q=el.dataset.q; gigFilter.cat=""; go("services"); }
+ else if(act==="popSearch"){ if(viewerRole()==="freelancer"){ jobFilter.q=el.dataset.q; jobFilter.cat=""; go("jobs"); } else { gigFilter.q=el.dataset.q; gigFilter.cat=""; go("services"); } }
  else if(act==="catJobs"){ jobFilter.cat=jobFilter.cat===id?"":id; go("jobs"); }
  else if(act==="skillJobs"){ jobFilter.q=el.dataset.s; jobFilter.cat=""; go("jobs"); }
- else if(act==="skillFree"){ freeFilter.q=el.dataset.s; freeFilter.cat=""; go("freelancers"); }
+ else if(act==="skillFree"){ if(!canFindFreelancers()){ toast(S.lang==="bn"?"Freelancer খুঁজুন শুধু Client account থেকে":"Find Freelancers is for Client accounts","bad"); return; } freeFilter.q=el.dataset.s; freeFilter.cat=""; go("freelancers"); }
  else if(act==="clearFilters"){ jobFilter={q:"",cat:"",exp:"",type:"",budget:"",sort:"new"}; render(); }
  else if(act==="catGigs"){ gigFilter.cat=gigFilter.cat===id?"":id; go("services"); }
  else if(act==="gigDetail"){ go("gig",{id}); }
@@ -2236,7 +2637,7 @@ document.addEventListener("click",async e=>{
    save(); toast(S.lang==="bn"?"Seller-কে message পাঠানো হয়েছে ✓ Payment: Not Paid":"Message sent to seller ✓ Payment: Not Paid","good");
    go("chat",{id:c.id}); }
  else if(act==="jobDetail"){ go("job",{id}); }
- else if(act==="freeDetail"){ go("freelancer",{id}); }
+ else if(act==="freeDetail"||act==="personDetail"){ go("person",{id}); }
  else if(act==="saveJob"){ const i=S.savedJobs.indexOf(id);
    if(i>=0)S.savedJobs.splice(i,1); else S.savedJobs.push(id); save(); render();
    toast(i>=0?t("deletedOk"):t("savedOk"),"good"); }
@@ -2263,9 +2664,9 @@ document.addEventListener("click",async e=>{
    save(); render(); toast(t("savedOk"),"good"); }
  else if(act==="reportDone"){ if(!isAdmin()){toast(S.lang==="bn"?"অনুমতি নেই — শুধু Admin":"Admin only","bad");return;} const r=S.reports.find(x=>x.id===id);
    if(r){r.status="Resolved"; audit("Resolve report",r.about);} save(); render(); toast(t("savedOk"),"good"); }
- else if(act==="propStatus"){ const p=S.proposals.find(x=>x.id===id);
-   if(p){ p.status=el.dataset.st; if(!p.mine) notify((S.lang==="bn"?"Proposal অবস্থা বদলেছে: ":"Proposal status: ")+p.status);
-     save(); render(); toast(t("savedOk"),"good"); } }
+ else if(act==="propStatus"){ await handlePropStatus(id,el.dataset.st); }
+ else if(act==="projectStatus"){ await handleProjectStatus(id,el.dataset.st); }
+ else if(act==="reviewProject"){ reviewSheet(id); }
  else if(act==="pfForm"){ pfSheet(el.dataset.i); }
  else if(act==="adminDelJob"||act==="adminDelGig"){ if(!isAdmin()){toast(S.lang==="bn"?"অনুমতি নেই — শুধু Admin":"Admin only","bad");return;}
    confirmSheet(S.lang==="bn"?"Admin হিসেবে সত্যিই মুছে ফেলবেন? মুছলে আর ফেরত আসবে না।":"Admin: really delete? This cannot be undone.",act==="adminDelJob"?"adminDelJobYes":"adminDelGigYes",`data-id="${id}"`); }
@@ -2303,6 +2704,13 @@ document.addEventListener("click",async e=>{
    if(!c){ c={id:"c"+Date.now(),with:f.name,msgs:[]}; S.conversations.unshift(c); }
    c.msgs.push({from:"me",text:S.lang==="bn"?"নমস্কার, আপনাকে Hire করে কাজ করাতে চাই। কাজের বিবরণ বলছি:":"Hello, I want to hire you for a job. Here are the details:",at:Date.now()});
    save(); go("chat",{id:c.id}); }
+ else if(act==="msgPerson"){ const person=resolvePerson(id); if(!person)return;
+   if(person.isSelf){ toast(S.lang==="bn"?"এটা আপনার নিজের Profile":"This is your own profile","bad"); return; }
+   if(SB.on&&sbUuid(person.id)){ sbStartConversation(person.id,person.name,""); return; }
+   if(SB.on){ toast(S.lang==="bn"?"আসল user হলে Message যাবে":"Messages go to real users","bad"); return; }
+   let c=S.conversations.find(x=>x.with===person.name);
+   if(!c){ c={id:"c"+Date.now(),with:person.name,msgs:[]}; S.conversations.unshift(c); save(); }
+   go("chat",{id:c.id}); }
  else if(act==="msgFree"){ const f=S.freelancers.find(x=>x.id===id); if(!f)return;
    if(SB.on){ sbStartConversation(f.id,f.name,""); return; }
    let c=S.conversations.find(x=>x.with===f.name);
@@ -2373,7 +2781,7 @@ document.addEventListener("submit",async e=>{
  const f=e.target; e.preventDefault();
  const fd=new FormData(f), g=(k,raw)=>raw?String(fd.get(k)||""):String(fd.get(k)||"").trim();
  if(SB.on && await sbHandleForm(f,g)) return;
- if(f.id==="heroSearch"){ gigFilter.q=document.getElementById("heroQ").value; gigFilter.cat=""; go("services"); }
+ if(f.id==="heroSearch"){ const q=document.getElementById("heroQ").value; if(viewerRole()==="freelancer"){ jobFilter.q=q; jobFilter.cat=""; go("jobs"); } else { gigFilter.q=q; gigFilter.cat=""; go("services"); } }
  else if(f.id==="gigSearchForm"){ gigFilter.q=document.getElementById("gigQ").value; render(); }
  else if(f.id==="gigForm"){
    const vErr=validGig(g("title"),g("desc"),g("price"),g("days")); if(vErr){ toast(vErr,"bad"); return; }
@@ -2387,6 +2795,7 @@ document.addEventListener("submit",async e=>{
    S.gigs.unshift(gg); notify(S.lang==="bn"?"আপনার service publish হয়েছে: "+gg.title:"Your service is live: "+gg.title);
    save(); toast(gg.localOnly?(S.lang==="bn"?"Service এই ফোনে save হয়েছে — server-এ যেতে migration লাগবে":"Saved on this phone — migration needed for server"):(S.lang==="bn"?"Service publish হয়েছে ✓":"Service published ✓"),"good"); go("gig",{id:gg.id});
  }
+ else if(f.id==="reviewForm"){ closeSheet(); toast(S.lang==="bn"?"নমুনা project-এ review হয় না — আসল শেষ হওয়া কাজে review যাবে":"Sample projects cannot be reviewed — reviews go to real completed work","bad"); }
  else if(f.id==="jobSearchForm"){ jobFilter.q=document.getElementById("jobQ").value; render(); }
  else if(f.id==="freeSearchForm"){ freeFilter.q=document.getElementById("freeQ").value; render(); }
  else if(f.id==="proposalForm"){
@@ -2514,7 +2923,8 @@ function render(){
  else if(v==="jobs")html=vJobs();
  else if(v==="job")html=vJobDetail();
  else if(v==="freelancers")html=vFreelancers();
- else if(v==="freelancer")html=vFreeDetail();
+ else if(v==="freelancer")html=vPersonProfile();
+ else if(v==="person")html=vPersonProfile();
  else if(v==="categories")html=vCategories();
  else if(v==="postjob")html=vPostJob();
  else if(v==="auth")html=vAuth();
@@ -2524,14 +2934,27 @@ function render(){
  else if(v==="chat")html=vChat();
  else if(v==="notifications")html=vNotifications();
  else html=vPage();
- document.getElementById("app").innerHTML=((location.hash||"").includes("preview-")?`<div style="background:linear-gradient(90deg,#7657E8,#3987FF);color:#fff;text-align:center;padding:9px 12px;font-weight:700;font-size:13px">PREVIEW — এখনো live নয় · Shovon-এর approval-এর পর live হবে</div>`:"")+html;
+ document.getElementById("app").innerHTML=html;
 }
 (function(){const h=(location.hash||"").replace("#",""); /* PREVIEW ONLY routes */
+ if(h==="preview-role-freelancer-home"){S.role="freelancer";S.loggedIn=true;S.me.name="Sample Freelancer";view={name:"home"};return;}
+ if(h==="preview-role-client-home"){S.role="client";S.loggedIn=true;S.me.name="Sample Client";view={name:"home"};return;}
+ if(h==="preview-role-guest-home"){S.loggedIn=false;view={name:"home"};return;}
+ if(h==="preview-role-freelancer-account"){S.role="freelancer";S.loggedIn=true;S.me.name="Sample Freelancer";view={name:"account"};return;}
+ if(h==="preview-role-client-account"){S.role="client";S.loggedIn=true;S.me.name="Sample Client";view={name:"account"};return;}
+ if(h==="preview-role-freelancer-blocked"){S.role="freelancer";S.loggedIn=true;S.me.name="Sample Freelancer";view={name:"freelancers"};return;}
+ if(h==="preview-role-client-freelancers"){S.role="client";S.loggedIn=true;S.me.name="Sample Client";view={name:"freelancers"};return;}
+ if(h==="preview-review-profile"){S.role="client";S.loggedIn=true;S.me.name="Sample Client";view={name:"person",id:"sf1"};return;}
+ if(h==="preview-review-client-projects"){S.role="client";S.loggedIn=true;S.me.name="Sample Client";S.jobs.unshift({id:"myj1",mine:1,sample:1,title:"Facebook page-এর জন্য Canva post design (নমুনা)",cat:"graphic",desc:"নমুনা কাজ — আসল কাজ শেষ হলে Client এখান থেকে Review দেবেন।",skills:["Canva"],exp:"beginner",budget:3000,currency:"BDT",type:"fixed",duration:"1 week",deadline:"2027-01-15",need:1,status:"Completed",by:"Sample Client",country:"Bangladesh",at:Date.now()-36e5});S.proposals.unshift({id:"sp1",sample:1,jobId:"myj1",freelancerId:"sf1",from:"Sample — Rina Akter",cover:"নমুনা Proposal — আসল Proposal Accept করলে Project তৈরি হবে।",budget:3000,delivery:"3 days",status:"Accepted",at:Date.now()-36e5});S.projects.unshift({id:"sproj1",sample:1,proposalId:"sp1",jobId:"myj1",clientId:"me",freelancerId:"sf1",title:"Facebook page-এর জন্য Canva post design (নমুনা)",status:"Completed",paymentState:"Not Paid",at:Date.now()-36e5});dashTab="projects";view={name:"dashboard"};return;}
  if(h==="preview-client-gig"){S.role="client";S.loggedIn=true;view={name:"gig",id:"sg1"};return;}
  if(h==="preview-client-profile"){S.role="client";S.loggedIn=true;view={name:"freelancer",id:"sf1"};return;}
  if(h==="preview-freelancer-job"){S.role="freelancer";S.loggedIn=true;view={name:"job",id:"sj1"};return;}
  if(h==="preview-freelancer-gig"){S.role="freelancer";S.loggedIn=true;view={name:"gig",id:"sg1"};return;}
- if(h==="preview-client-job"){S.role="client";S.loggedIn=true;view={name:"job",id:"sj1"};return;}const m={"services":"services","creategig":"creategig","jobs":"jobs","freelancers":"freelancers","categories":"categories","postjob":"postjob","dashboard":"dashboard","account":"account","messages":"messages","notifications":"notifications","auth-login":"auth","auth-register":"auth","about":"about","help":"help","faq":"faq"};if(m[h]){view={name:m[h]};if(h==="auth-register")view.mode="register";if(h==="auth-login")view.mode="login";}})();
+ if(h==="preview-client-job"){S.role="client";S.loggedIn=true;view={name:"job",id:"sj1"};return;}
+ if(h==="preview-client-posts"){S.role="freelancer";S.loggedIn=true;S.jobs.unshift({id:"sj1b",sample:1,title:"Eid offer-এর জন্য Facebook cover design",cat:"graphic",desc:"নমুনা কাজ: Eid offer cover, ২টি design লাগবে।",skills:["Canva"],exp:"beginner",budget:1200,currency:"BDT",type:"fixed",duration:"2 days",deadline:"2027-01-12",need:1,status:"Open",by:"Sample Client — Dhaka Fashion",country:"Bangladesh",at:Date.now()-36e5});view={name:"person",id:"Sample Client — Dhaka Fashion"};return;}
+ if(h==="preview-freelancer-posts"){S.role="client";S.loggedIn=true;view={name:"person",id:"sf1"};return;}
+ if(h==="preview-own-client-posts"){S.role="client";S.loggedIn=true;S.me.name="Shovon Roy";S.jobs.unshift({id:"myj1",mine:1,title:"seo work",cat:"seo",desc:"আমার post করা কাজের নমুনা — YouTube SEO title, tag, description লাগবে।",skills:["YouTube SEO"],exp:"beginner",budget:500,currency:"BDT",type:"fixed",duration:"1 week",deadline:"2027-01-09",need:1,status:"Open",by:"Shovon Roy",country:"Bangladesh",at:Date.now()-36e5});view={name:"person",id:"me"};return;}
+ if(h==="preview-own-freelancer-posts"){S.role="freelancer";S.loggedIn=true;S.me.name="Shovon Roy";S.gigs.unshift({id:"myg1",mine:1,title:"আমি Facebook page-এর জন্য Canva post design করব",cat:"graphic",desc:"আমার Service-এর নমুনা — ১০টি post design।",price:300,currency:"BDT",deliveryDays:2,seller:"Shovon Roy",sellerId:"me",country:"Bangladesh",at:Date.now()-36e5});view={name:"person",id:"me"};return;}const m={"services":"services","creategig":"creategig","jobs":"jobs","freelancers":"freelancers","categories":"categories","postjob":"postjob","dashboard":"dashboard","account":"account","messages":"messages","notifications":"notifications","auth-login":"auth","auth-register":"auth","about":"about","help":"help","faq":"faq"};if(m[h]){view={name:m[h]};if(h==="auth-register")view.mode="register";if(h==="auth-login")view.mode="login";}})();
 sbInit();
 render();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
@@ -2540,7 +2963,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
    if(swReloaded||sessionStorage.getItem("ss-sw-v5"))return;
    swReloaded=true;sessionStorage.setItem("ss-sw-v5","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=12",{updateViaCache:"none"})
+ navigator.serviceWorker.register("sw.js?v=13",{updateViaCache:"none"})
    .then(r=>r.update()).catch(()=>{});
 }
 </script>
