@@ -477,7 +477,7 @@ nav.bottom button .bi{font-size:22px}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=13"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=14"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -1458,6 +1458,7 @@ function freeCard(f){
    <div class="meta"><span>${t("completion")}: <b>${f.completion||0}%</b></span><span>✅ ${personStats(f.id).completedJobs} ${S.lang==="bn"?"কাজ শেষ":"completed"}</span><span>${reviewSummary(f.id)}</span></div>
   </div></div>
   <div style="display:flex;gap:8px;margin-top:13px;flex-wrap:wrap">
+   ${canHire()&&!(SB.user&&f.id===SB.user.id)?`<button class="btn sm" style="background:linear-gradient(135deg,#16A34A,#3987FF)" data-act="hireFree" data-id="${f.id}">🤝 ${S.lang==="bn"?"Hire করুন":"Hire"}</button>`:""}
    <button class="btn sm" data-act="freeDetail" data-id="${f.id}">${t("viewProfile")}</button>
    <button class="btn ghost sm" data-act="saveFree" data-id="${f.id}">${S.savedFree.includes(f.id)?"⭐ "+t("shortlisted"):"⭐ "+t("shortlist")}</button>
    <button class="btn outline sm" data-act="msgFree" data-id="${f.id}">💬 ${t("message")}</button>
@@ -1590,7 +1591,7 @@ function gigCard(g){ const bn=S.lang==="bn";
    <h3>${esc(g.title)}</h3>
    <div class="meta"><span>⏱ ${g.deliveryDays} ${bn?"দিনে delivery":"days delivery"}</span><span>✅ ${personStats(g.sellerId).completedJobs} ${bn?"কাজ শেষ":"completed"}</span><span>${reviewSummary(g.sellerId)}</span></div>
    <div class="gigfoot"><span class="price"><small class="muted">${bn?"শুরু":"From"}</small><br><b>${gigPrice(g)}</b></span>
-    <button class="btn sm" data-act="gigDetail" data-id="${g.id}">${bn?"দেখুন":"View"} →</button></div>
+    <span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${!canDelGig(g)&&canHire()?`<button class="btn sm" style="background:linear-gradient(135deg,#16A34A,#3987FF)" data-act="hireGig" data-id="${g.id}">🤝 ${bn?"Hire করুন":"Hire"}</button>`:""}<button class="btn sm" data-act="gigDetail" data-id="${g.id}">${bn?"দেখুন":"View"} →</button></span></div>
   </div></div>`;
 }
 function filteredGigs(){
@@ -1761,7 +1762,7 @@ function proposalRow(p,manage){
   ${p.link?`<div class="small">🔗 ${esc(p.link)}</div>`:""}
   <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
    ${manage&&p.status!=="Accepted"&&p.status!=="Rejected"&&p.status!=="Withdrawn"?`
-     <button class="btn green sm" data-act="propStatus" data-id="${p.id}" data-st="Accepted">✓ ${t("accept")}</button>
+     <button class="btn sm" style="background:linear-gradient(135deg,#16A34A,#3987FF)" data-act="propStatus" data-id="${p.id}" data-st="Accepted">🤝 ${bn?"Hire করুন — Accept":"Hire — Accept proposal"}</button>
      <button class="btn ghost sm" data-act="propStatus" data-id="${p.id}" data-st="Shortlisted">⭐ ${t("shortlistP")}</button>
      <button class="btn outline sm" data-act="propStatus" data-id="${p.id}" data-st="Rejected">${t("rejectP")}</button>`:""}
    ${projectBtns}
@@ -2946,12 +2947,8 @@ function render(){
  if(h==="preview-role-client-freelancers"){S.role="client";S.loggedIn=true;S.me.name="Sample Client";view={name:"freelancers"};return;}
  if(h==="preview-review-profile"){S.role="client";S.loggedIn=true;S.me.name="Sample Client";view={name:"person",id:"sf1"};return;}
  if(h==="preview-review-client-projects"){S.role="client";S.loggedIn=true;S.me.name="Sample Client";S.jobs.unshift({id:"myj1",mine:1,sample:1,title:"Facebook page-এর জন্য Canva post design (নমুনা)",cat:"graphic",desc:"নমুনা কাজ — আসল কাজ শেষ হলে Client এখান থেকে Review দেবেন।",skills:["Canva"],exp:"beginner",budget:3000,currency:"BDT",type:"fixed",duration:"1 week",deadline:"2027-01-15",need:1,status:"Completed",by:"Sample Client",country:"Bangladesh",at:Date.now()-36e5});S.proposals.unshift({id:"sp1",sample:1,jobId:"myj1",freelancerId:"sf1",from:"Sample — Rina Akter",cover:"নমুনা Proposal — আসল Proposal Accept করলে Project তৈরি হবে।",budget:3000,delivery:"3 days",status:"Accepted",at:Date.now()-36e5});S.projects.unshift({id:"sproj1",sample:1,proposalId:"sp1",jobId:"myj1",clientId:"me",freelancerId:"sf1",title:"Facebook page-এর জন্য Canva post design (নমুনা)",status:"Completed",paymentState:"Not Paid",at:Date.now()-36e5});dashTab="projects";view={name:"dashboard"};return;}
- if(h==="preview-client-gig"){S.role="client";S.loggedIn=true;view={name:"gig",id:"sg1"};return;}
- if(h==="preview-client-profile"){S.role="client";S.loggedIn=true;view={name:"freelancer",id:"sf1"};return;}
  if(h==="preview-freelancer-job"){S.role="freelancer";S.loggedIn=true;view={name:"job",id:"sj1"};return;}
  if(h==="preview-freelancer-gig"){S.role="freelancer";S.loggedIn=true;view={name:"gig",id:"sg1"};return;}
- if(h==="preview-client-job"){S.role="client";S.loggedIn=true;view={name:"job",id:"sj1"};return;}
- if(h==="preview-client-posts"){S.role="freelancer";S.loggedIn=true;S.jobs.unshift({id:"sj1b",sample:1,title:"Eid offer-এর জন্য Facebook cover design",cat:"graphic",desc:"নমুনা কাজ: Eid offer cover, ২টি design লাগবে।",skills:["Canva"],exp:"beginner",budget:1200,currency:"BDT",type:"fixed",duration:"2 days",deadline:"2027-01-12",need:1,status:"Open",by:"Sample Client — Dhaka Fashion",country:"Bangladesh",at:Date.now()-36e5});view={name:"person",id:"Sample Client — Dhaka Fashion"};return;}
  if(h==="preview-freelancer-posts"){S.role="client";S.loggedIn=true;view={name:"person",id:"sf1"};return;}
  if(h==="preview-own-client-posts"){S.role="client";S.loggedIn=true;S.me.name="Shovon Roy";S.jobs.unshift({id:"myj1",mine:1,title:"seo work",cat:"seo",desc:"আমার post করা কাজের নমুনা — YouTube SEO title, tag, description লাগবে।",skills:["YouTube SEO"],exp:"beginner",budget:500,currency:"BDT",type:"fixed",duration:"1 week",deadline:"2027-01-09",need:1,status:"Open",by:"Shovon Roy",country:"Bangladesh",at:Date.now()-36e5});view={name:"person",id:"me"};return;}
  if(h==="preview-own-freelancer-posts"){S.role="freelancer";S.loggedIn=true;S.me.name="Shovon Roy";S.gigs.unshift({id:"myg1",mine:1,title:"আমি Facebook page-এর জন্য Canva post design করব",cat:"graphic",desc:"আমার Service-এর নমুনা — ১০টি post design।",price:300,currency:"BDT",deliveryDays:2,seller:"Shovon Roy",sellerId:"me",country:"Bangladesh",at:Date.now()-36e5});view={name:"person",id:"me"};return;}const m={"services":"services","creategig":"creategig","jobs":"jobs","freelancers":"freelancers","categories":"categories","postjob":"postjob","dashboard":"dashboard","account":"account","messages":"messages","notifications":"notifications","auth-login":"auth","auth-register":"auth","about":"about","help":"help","faq":"faq"};if(m[h]){view={name:m[h]};if(h==="auth-register")view.mode="register";if(h==="auth-login")view.mode="login";}})();
@@ -2963,7 +2960,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
    if(swReloaded||sessionStorage.getItem("ss-sw-v5"))return;
    swReloaded=true;sessionStorage.setItem("ss-sw-v5","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=13",{updateViaCache:"none"})
+ navigator.serviceWorker.register("sw.js?v=14",{updateViaCache:"none"})
    .then(r=>r.update()).catch(()=>{});
 }
 </script>
