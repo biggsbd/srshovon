@@ -25,7 +25,7 @@
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=51","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=51","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v51">
+<meta name="app-version" content="skillsphere-market-v52">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <link rel="manifest" href="manifest.webmanifest?v=51">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1505,6 +1505,7 @@ function sbErr(e){
   if (/Invalid login credentials/i.test(m)) return S.lang==="bn" ? "Email বা password ঠিক হয়নি" : "Wrong email or password";
   if (/already registered/i.test(m)) return S.lang==="bn" ? "এই email-এ account আছে, Login করুন" : "Account exists, please login";
   const bn=S.lang==="bn";
+  if (/Profile must be your own/i.test(m)) return bn?"কাজ শেষের হিসাব server-এ আটকে গেছে — Admin-কে জানান, আবার চেষ্টা করুন":"Completion was blocked on the server — please tell Admin and try again";
   if (/jobs_description_check/i.test(m)) return bn?"কাজের বিবরণ কমপক্ষে ২০ অক্ষর লিখুন":"Job description must be at least 20 characters";
   if (/jobs_title_check/i.test(m)) return bn?"কাজের নাম কমপক্ষে ৫ অক্ষর লিখুন":"Job title must be at least 5 characters";
   if (/jobs_budget_check/i.test(m)) return bn?"Budget ০-এর বেশি টাকা দিন":"Budget must be more than 0";
@@ -4505,6 +4506,7 @@ function vAccount(){
 let escrowSettings=null, escrowSettingsBusy=false;
 let escrowMine=null, escrowWithdraws=null, escrowBalance=null, escrowMineBusy=false, escrowErr="";
 let escrowAdmin=null, escrowAdminWithdraws=null, escrowAdminBusy=false, escrowAdminErr="";
+let escrowMineAt=0; /* v52 preview: শেষ কখন server থেকে escrow status এসেছে */
 let escrowAdminQ="", escrowAdminFilter="all";
 const ESCROW_HELD_STATES=["held","delivered","completed","disputed","refund_pending"];
 function escrowPayNumber(){ return (escrowSettings&&escrowSettings.pay_number)||""; } /* v47: number শুধু server থেকে, শুধু Client form-এর জন্য */
@@ -4549,7 +4551,7 @@ async function sbLoadEscrowSettings(force){
  escrowSettingsBusy=false; render(); }
 async function sbLoadEscrowMine(force){
  if(!(SB.on&&SB.client&&SB.user)||escrowMineBusy||(escrowMine&&!force))return;
- escrowMineBusy=true; const uid=SB.user.id;
+ escrowMineBusy=true; if(force)escrowMineAt=Date.now(); const uid=SB.user.id;
  try{
   const [a,b,c]=await Promise.all([
    SB.client.from("escrow_payments").select("*").order("created_at",{ascending:false}).limit(100),
@@ -4559,7 +4561,7 @@ async function sbLoadEscrowMine(force){
   if(a.error)throw a.error; if(b.error)throw b.error; if(c.error)throw c.error;
   const names=await escrowNames(a.data,b.data.map(x=>x.user_id));
   if(!SB.user||SB.user.id!==uid){escrowMineBusy=false;return;}
-  escrowMine=escrowDecorate(a.data,names);
+  escrowMine=escrowDecorate(a.data,names); escrowMineAt=Date.now();
   escrowWithdraws=escrowDecorate(b.data,names);
   escrowBalance=Number(c.data||0); escrowErr="";
  }catch(e){ escrowErr=escrowErrMsg(e); if(!escrowMine)escrowMine=[]; if(!escrowWithdraws)escrowWithdraws=[]; }
@@ -4582,7 +4584,7 @@ async function sbLoadEscrowAdmin(force){
 function escrowEnsure(){
  if(!escrowSettings&&!escrowSettingsBusy)setTimeout(()=>sbLoadEscrowSettings(),0);
  else if(escrowSettings&&!escrowSettings.pay_number&&!escrowSettingsBusy&&SB.user&&(isAdmin()||effRole()==="client"))setTimeout(()=>sbLoadEscrowSettings(true),0);
- if(SB.on&&SB.user&&escrowMine===null&&!escrowMineBusy)setTimeout(()=>sbLoadEscrowMine(),0);
+ if(SB.on&&SB.user&&!escrowMineBusy&&(escrowMine===null||Date.now()-escrowMineAt>15000))setTimeout(()=>sbLoadEscrowMine(true),0);
  if(isAdmin()&&escrowAdmin===null&&!escrowAdminBusy)setTimeout(()=>sbLoadEscrowAdmin(),0); }
 async function escrowReloadAll(){
  escrowMine=null; escrowWithdraws=null; escrowBalance=null;
@@ -4918,7 +4920,7 @@ async function escrowRpc(el,name,params,okMsg){
  if(el){ if(el.dataset.busy==="1")return false; el.dataset.busy="1"; el.disabled=true; }
  try{ const r=await SB.client.rpc(name,params); if(r.error)throw r.error;
   await escrowReloadAll(); toast(okMsg,"good"); return true;
- }catch(e){ toast(escrowErrMsg(e),"bad"); if(el){delete el.dataset.busy;el.disabled=false;} return false; } }
+ }catch(e){ try{await escrowReloadAll();}catch(_e){} toast(escrowErrMsg(e),"bad"); if(el){delete el.dataset.busy;el.disabled=false;} return false; } }
 async function escrowHandle(act,el,id){
  const bn=S.lang==="bn";
  if(act==="escrowCopy"){ try{await navigator.clipboard.writeText(escrowPayNumber());
@@ -4964,6 +4966,23 @@ async function escrowHandle(act,el,id){
    bn?"✅ Withdraw request Admin-এর কাছে গেছে। Admin নিজে টাকা পাঠিয়ে Paid লিখলে notification পাবেন — automatic নয়।":"✅ Withdraw request sent. Admin sends money manually and marks Paid — not automatic.");
   return; }
  if(act==="escrowDelivered"){
+  /* v52 preview: পুরনো Held দেখিয়ে আটকে যাওয়া বন্ধ — আগে fresh status */
+  try{
+   const fr=await SB.client.from("escrow_payments").select("status").eq("id",id).maybeSingle();
+   const st=fr&&fr.data?fr.data.status:"";
+   if(st&&st!=="held"){
+    await escrowReloadAll();
+    const why={refunded:bn?"এই টাকা Refund হয়ে গেছে — কাজ জমা দেওয়া যাবে না। তালিকা নতুন করে দেখানো হয়েছে।":"This money was refunded — delivery is not possible. The list has been refreshed.",
+     disputed:bn?"এই কাজে Dispute চলছে — Admin সিদ্ধান্ত না দিলে কাজ জমা দেওয়া যাবে না।":"A dispute is open — delivery waits for Admin decision.",
+     delivered:bn?"কাজ আগেই জমা দেওয়া হয়েছে ✓":"Already marked delivered ✓",
+     pending_verification:bn?"টাকা এখনো Held হয়নি — Admin যাচাই করলে তারপর জমা দেবেন।":"Money is not Held yet — deliver after Admin verification.",
+     completed:bn?"Client আগেই Complete করেছেন ✓":"Client already completed ✓",
+     released:bn?"টাকা আগেই Balance-এ ছাড়া হয়েছে ✓":"Already released to balance ✓",
+     rejected:bn?"এই payment Reject হয়েছে — কাজ জমা দেওয়া যাবে না।":"This payment was rejected — delivery is not possible."}[st]
+     ||(bn?"অবস্থা বদলে গেছে — তালিকা নতুন করে দেখানো হয়েছে।":"Status changed — the list has been refreshed.");
+    toast(why,"bad"); return;
+   }
+  }catch(_e){ /* fresh check না হলে RPC-ই শেষ কথা বলবে */ }
   await escrowRpc(el,"escrow_mark_delivered",{p_escrow_id:id,p_note:escrowVal("escrowDeliverNote-"+id)},
    bn?"📤 কাজ জমা দেওয়া হয়েছে — Client দেখে Complete করলে notification পাবেন।":"📤 Marked delivered — the client will review and complete."); return; }
  if(act==="escrowComplete"){
@@ -6789,8 +6808,8 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v51"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v51","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v52"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v52","1");location.reload();
  });
  navigator.serviceWorker.register("sw.js?v=51",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
