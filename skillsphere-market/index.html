@@ -778,6 +778,7 @@ function validGig(title,desc,price,days){ const bn=S.lang==="bn";
   if(!(Number(days)>=1&&Number(days)<=90)) return bn?"Delivery ১ থেকে ৯০ দিনের মধ্যে দিন":"Delivery must be 1 to 90 days";
   return ""; }
 function sbInit(){
+  if ((location.hash||"").includes("preview-")) return; /* PREVIEW ONLY */
   if ((location.hash||"").includes("error=") && (location.hash||"").includes("otp_expired")) {
     setTimeout(function(){ toast(S.lang==="bn" ? "Reset link-এর সময় শেষ — আবার Password ভুলে গেছেন থেকে নতুন link নিন" : "Reset link expired — request a new one from Forgot Password", "bad"); }, 600);
   }
@@ -1258,8 +1259,8 @@ async function sbHandleForm(f, g){
   try {
     if (f.id === "authForm") {
       const mode = view.mode || "login", email = g("email").toLowerCase(), pw = g("password", true);
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        document.getElementById("emailErr").style.display = "block"; return true;
+      if (mode !== "recovery" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        const ee=document.getElementById("emailErr"); if(ee) ee.style.display = "block"; return true;
       }
       if (mode === "forgot") {
         const { error } = await SB.client.auth.resetPasswordForEmail(email,
@@ -1271,7 +1272,7 @@ async function sbHandleForm(f, g){
       }
       if (mode === "recovery") {
         const pw2 = g("password2", true);
-        if (pw.length < 6) { document.getElementById("pwErr").style.display = "block"; return true; }
+        if (pw.length < 6) { {const pe=document.getElementById("pwErr"); if(pe) pe.style.display="block"; return true;} }
         if (pw !== pw2) { toast(S.lang==="bn" ? "দুই জায়গায় একই password দিন" : "Passwords do not match", "bad"); return true; }
         const { error } = await SB.client.auth.updateUser({ password: pw });
         if (error) { toast(sbErr(error), "bad"); return true; }
@@ -1281,7 +1282,7 @@ async function sbHandleForm(f, g){
         return true;
       }
       if (pw.length < 6) {
-        document.getElementById("pwErr").style.display = "block"; return true;
+        {const pe=document.getElementById("pwErr"); if(pe) pe.style.display="block"; return true;}
       }
       if (mode === "register") {
         const role = S.role === "client" ? "client" : "freelancer";
@@ -3356,10 +3357,10 @@ async function handleSubmitForm(f,e){
  else if(f.id==="reportForm"){ await sbSendReport(g("cat"),g("details")); }
  else if(f.id==="authForm"){
    const email=g("email"), mode=view.mode||"login";
-   const emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-   document.getElementById("emailErr").style.display=emailOk?"none":"block";
+   const emailOk=mode==="recovery"||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+   const ee=document.getElementById("emailErr"); if(ee) ee.style.display=emailOk?"none":"block";
    if(!emailOk) return;
-   if(mode!=="forgot"&&g("password").length<6){ document.getElementById("pwErr").style.display="block"; return; }
+   if(mode!=="forgot"&&g("password").length<6){ const pe=document.getElementById("pwErr"); if(pe) pe.style.display="block"; return; }
    if(mode==="forgot"){ toast(t("resetSent")); return; }
    if(mode==="recovery"){ if(g("password")!==g("password2")){ toast(S.lang==="bn"?"দুই জায়গায় একই password দিন":"Passwords do not match","bad"); return; } toast(S.lang==="bn"?"Password বদলে গেছে ✓":"Password changed ✓","good"); go("auth",{mode:"login"}); return; }
    if(mode==="register"&&g("name")) S.me.name=g("name");
@@ -3487,7 +3488,55 @@ function render(){
  else html=vPage();
  document.getElementById("app").innerHTML=html;
 }
-(function(){const h=(location.hash||"").replace("#","");const m={"services":"services","creategig":"creategig","jobs":"jobs","freelancers":"freelancers","categories":"categories","postjob":"postjob","dashboard":"dashboard","account":"account","messages":"messages","notifications":"notifications","auth-login":"auth","auth-register":"auth","about":"about","help":"help","faq":"faq"};if(m[h]){view={name:m[h]};if(h==="auth-register")view.mode="register";if(h==="auth-login")view.mode="login";}})();
+(function(){const h=(location.hash||"").replace("#",""); /* PREVIEW ONLY routes */
+ if(h==="preview-role-freelancer-home"){S.role="freelancer";S.loggedIn=true;S.me.name="Sample Freelancer";view={name:"home"};return;}
+ if(h==="preview-role-client-home"){S.role="client";S.loggedIn=true;S.me.name="Sample Client";view={name:"home"};return;}
+ if(h==="preview-role-guest-home"){S.loggedIn=false;view={name:"home"};return;}
+ if(h==="preview-role-freelancer-account"){S.role="freelancer";S.loggedIn=true;S.me.name="Sample Freelancer";view={name:"account"};return;}
+ if(h==="preview-role-client-account"){S.role="client";S.loggedIn=true;S.me.name="Sample Client";view={name:"account"};return;}
+ if(h==="preview-role-freelancer-blocked"){S.role="freelancer";S.loggedIn=true;S.me.name="Sample Freelancer";view={name:"freelancers"};return;}
+ if(h==="preview-role-client-freelancers"){S.role="client";S.loggedIn=true;S.me.name="Sample Client";view={name:"freelancers"};return;}
+ if(h==="preview-review-profile"){S.role="client";S.loggedIn=true;S.me.name="Sample Client";view={name:"person",id:"sf1"};return;}
+ if(h==="preview-review-client-projects"){S.role="client";S.loggedIn=true;S.me.name="Sample Client";S.jobs.unshift({id:"myj1",mine:1,sample:1,title:"Facebook page-এর জন্য Canva post design (নমুনা)",cat:"graphic",desc:"নমুনা কাজ — আসল কাজ শেষ হলে Client এখান থেকে Review দেবেন।",skills:["Canva"],exp:"beginner",budget:3000,currency:"BDT",type:"fixed",duration:"1 week",deadline:"2027-01-15",need:1,status:"Completed",by:"Sample Client",country:"Bangladesh",at:Date.now()-36e5});S.proposals.unshift({id:"sp1",sample:1,jobId:"myj1",freelancerId:"sf1",from:"Sample — Rina Akter",cover:"নমুনা Proposal — আসল Proposal Accept করলে Project তৈরি হবে।",budget:3000,delivery:"3 days",status:"Accepted",at:Date.now()-36e5});S.projects.unshift({id:"sproj1",sample:1,proposalId:"sp1",jobId:"myj1",clientId:"me",freelancerId:"sf1",title:"Facebook page-এর জন্য Canva post design (নমুনা)",status:"Completed",paymentState:"Not Paid",at:Date.now()-36e5});dashTab="projects";view={name:"dashboard"};return;}
+ if(h==="preview-freelancer-job"){S.role="freelancer";S.loggedIn=true;view={name:"job",id:"sj1"};return;}
+ if(h==="preview-freelancer-gig"){S.role="freelancer";S.loggedIn=true;view={name:"gig",id:"sg1"};return;}
+ if(h==="preview-freelancer-posts"){S.role="client";S.loggedIn=true;view={name:"person",id:"sf1"};return;}
+ if(h==="preview-own-client-posts"){S.role="client";S.loggedIn=true;S.me.name="Shovon Roy";S.jobs.unshift({id:"myj1",mine:1,title:"seo work",cat:"seo",desc:"আমার post করা কাজের নমুনা — YouTube SEO title, tag, description লাগবে।",skills:["YouTube SEO"],exp:"beginner",budget:500,currency:"BDT",type:"fixed",duration:"1 week",deadline:"2027-01-09",need:1,status:"Open",by:"Shovon Roy",country:"Bangladesh",at:Date.now()-36e5});view={name:"person",id:"me"};return;}
+ if(h==="preview-report"){S.role="client";S.loggedIn=true;S.me.name="Sample Client";view={name:"gig",id:"sg1"};setTimeout(()=>openReportSheet("gig","sg1","Service: I will design a professional logo — Sample — Rina Akter","sf1",null,"sg1",null),300);return;}
+if(h==="preview-block"){S.role="client";S.loggedIn=true;S.me.name="Sample Client";view={name:"person",id:"sf1"};setTimeout(()=>openBlockSheet("sf1","Sample — Rina Akter",""),300);return;}
+if(h==="preview-forgot"){S.loggedIn=false;view={name:"auth",mode:"forgot"};return;}
+if(h==="preview-recovery"){S.loggedIn=false;view={name:"auth",mode:"recovery"};return;}
+if(h==="preview-admin-total-messages"){SB.on=true;SB.user={id:"00000000-0000-0000-0000-000000000001",email:"admin@preview"};SB.profile={role:"admin"};S.role="admin";S.loggedIn=true;S.me.name="Shovon Roy";adminTab="overview";SB.adminStats={total_users:12,freelancers:8,clients:4,new_users_today:2,total_jobs:5,open_jobs:3,new_jobs_today:1,total_services:4,new_services_today:1,total_proposals:6,total_orders:2,total_messages:128,messages_today:17,total_reviews:1,total_reports:0,open_reports:0};view={name:"dashboard"};setTimeout(()=>{const d=document.createElement("div");d.textContent="PREVIEW — নমুনা সংখ্যা, live নয়";d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:9999;background:#F59E0B;color:#111;font-weight:800;text-align:center;padding:8px;font-size:14px";document.body.appendChild(d);document.body.style.paddingTop="36px";},50);return;}
+if(h==="preview-admin-users"||h==="preview-admin-user-profile"){SB.on=true;SB.user={id:"00000000-0000-0000-0000-000000000001",email:"admin@preview"};SB.profile={role:"admin"};S.role="admin";S.loggedIn=true;S.me.name="Shovon Roy";adminTab="users";
+ const now=Date.now(), iso=t=>new Date(t).toISOString();
+ const pic=(bg,txt)=>"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="'+bg+'"/><circle cx="100" cy="78" r="38" fill="#fff" opacity="0.95"/><path d="M28 200c8-46 38-68 72-68s64 22 72 68z" fill="#fff" opacity="0.95"/><text x="100" y="192" font-size="26" font-family="sans-serif" font-weight="bold" fill="'+bg+'" text-anchor="middle">'+txt+'</text></svg>');
+ SB.adminUsers=[
+  {id:"00000000-0000-0000-0000-000000000001",full_name:"Shovon Roy",role:"admin",avatar_url:pic("#142B55","SR"),banner_url:"",country:"Bangladesh",bio:"SkillSphere-এর Founder ও Admin (নমুনা preview)।",is_suspended:false,created_at:iso(now-864e5),last_seen_at:iso(now-6e4),last_sign_in_at:iso(now-36e5),title:"Founder",company_name:"",jobs_count:1,services_count:1,proposals_count:0,reviews_count:0,avg_rating:null},
+  {id:"00000000-0000-0000-0000-000000000002",full_name:"নমুনা — Rina Akter",role:"freelancer",avatar_url:pic("#7657E8","RA"),banner_url:"",country:"Bangladesh",bio:"Canva দিয়ে Facebook post design করি (নমুনা user)।",is_suspended:false,created_at:iso(now-72e5),last_seen_at:iso(now-12e4),last_sign_in_at:iso(now-54e5),title:"Graphic Designer (Canva)",company_name:"",jobs_count:0,services_count:2,proposals_count:3,reviews_count:1,avg_rating:5},
+  {id:"00000000-0000-0000-0000-000000000003",full_name:"নমুনা — mala",role:"client",avatar_url:"",banner_url:"",country:"Bangladesh",bio:"",is_suspended:false,created_at:iso(now-36e5),last_seen_at:iso(now-25*6e4),last_sign_in_at:iso(now-72e5),title:"",company_name:"",jobs_count:2,services_count:0,proposals_count:0,reviews_count:0,avg_rating:null},
+  {id:"00000000-0000-0000-0000-000000000004",full_name:"নমুনা — Tanvir Hasan",role:"freelancer",avatar_url:pic("#16A34A","TH"),banner_url:"",country:"Bangladesh",bio:"Data Entry ও Excel-এর কাজ করি (নমুনা user)।",is_suspended:false,created_at:iso(now-18e5),last_seen_at:iso(now-26*36e5),last_sign_in_at:iso(now-30*36e5),title:"Data Entry Specialist",company_name:"",jobs_count:0,services_count:1,proposals_count:1,reviews_count:0,avg_rating:null}];
+ SB.adminUsersNeedsSql=false;
+ S.gigs.unshift({id:"pag1",sample:1,title:"Facebook page-এর জন্য Canva post design (নমুনা)",cat:"graphic",desc:"নমুনা Service — Admin profile preview-এর জন্য।",price:300,currency:"BDT",deliveryDays:2,seller:"নমুনা — Rina Akter",sellerId:"00000000-0000-0000-0000-000000000002",country:"Bangladesh",at:now-36e5});
+ view=h==="preview-admin-user-profile"?{name:"adminUser",id:"00000000-0000-0000-0000-000000000002"}:{name:"dashboard"};
+ setTimeout(()=>{const d=document.createElement("div");d.textContent="PREVIEW — নমুনা user, live নয়";d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:9999;background:#F59E0B;color:#111;font-weight:800;text-align:center;padding:8px;font-size:14px";document.body.appendChild(d);document.body.style.paddingTop="36px";},50);return;}
+if(h==="preview-admin-reports"){SB.on=true;SB.user={id:"00000000-0000-0000-0000-000000000001",email:"admin@preview"};SB.profile={role:"admin"};S.role="admin";S.loggedIn=true;S.me.name="Shovon Roy";adminTab="reports";S.reports.unshift({id:"pr1",about:"gig",reason:"[advance] Service: logo design — আগাম টাকা চাইছে (নমুনা)",at:Date.now()-36e5,status:"Open"});view={name:"dashboard"};return;}
+if(h==="preview-order-hire-notify"){S.role="freelancer";S.loggedIn=true;S.me.name="Shovon Roy";
+ S.notifications=[{id:"pn1",text:"🛒 নতুন order এসেছে: mala — \"data entre\" (Not Paid)",at:Date.now()-6e5,read:false},
+  {id:"pn2",text:"🤝 নতুন Hire request এসেছে: mala আপনাকে Hire করতে চান — \"data entre\"",at:Date.now()-3e5,read:false}];
+ S.orders=[{id:"po1",title:"data entre",buyerName:"mala",sellerId:"me",status:"Requested",paymentState:"Not Paid",at:Date.now()-6e5}];
+ S.hireRequests=[{id:"ph1",title:"data entre",clientName:"mala",freelancerId:"me",status:"Requested",paymentState:"Not Paid",at:Date.now()-3e5}];
+ view={name:"dashboard"};dashTab="overview";return;}
+
+if(h==="preview-saved-jobs"){S.role="freelancer";S.loggedIn=true;S.me.name="Sample Freelancer";
+ S.savedJobs=["sj1","sj2"];dashTab="saved";view={name:"dashboard"};return;}
+if(h==="preview-shortlist-online"){S.role="client";S.loggedIn=true;S.me.name="Sample Client";
+ S.freelancers[0].lastSeen=new Date().toISOString();S.freelancers[1].lastSeen=new Date(Date.now()-25*60000).toISOString();
+ S.savedFree=["sf1"];dashTab="shortlisted";view={name:"dashboard"};return;}
+if(h==="preview-portfolio-online"){S.role="client";S.loggedIn=true;S.me.name="Sample Client";
+ S.freelancers[0].lastSeen=new Date().toISOString();
+ S.freelancers[0].portfolio=[{title:"Facebook post design (নমুনা)",desc:"Canva দিয়ে করা নমুনা কাজের ছবি",cat:"graphic",img:"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7657E8"/><stop offset="1" stop-color="#3987FF"/></linearGradient></defs><rect width="800" height="560" fill="url(#g)"/><circle cx="400" cy="230" r="105" fill="#ffffff" opacity="0.92"/><text x="400" y="262" font-size="92" text-anchor="middle">🎨</text><text x="400" y="430" font-size="44" font-family="sans-serif" font-weight="bold" fill="#ffffff" text-anchor="middle">Canva Post Design</text></svg>')}];
+ view={name:"person",id:"sf1"};return;}
+if(h==="preview-own-freelancer-posts"){S.role="freelancer";S.loggedIn=true;S.me.name="Shovon Roy";S.gigs.unshift({id:"myg1",mine:1,title:"আমি Facebook page-এর জন্য Canva post design করব",cat:"graphic",desc:"আমার Service-এর নমুনা — ১০টি post design।",price:300,currency:"BDT",deliveryDays:2,seller:"Shovon Roy",sellerId:"me",country:"Bangladesh",at:Date.now()-36e5});view={name:"person",id:"me"};return;}const m={"services":"services","creategig":"creategig","jobs":"jobs","freelancers":"freelancers","categories":"categories","postjob":"postjob","dashboard":"dashboard","account":"account","messages":"messages","notifications":"notifications","auth-login":"auth","auth-register":"auth","about":"about","help":"help","faq":"faq"};if(m[h]){view={name:m[h]};if(h==="auth-register")view.mode="register";if(h==="auth-login")view.mode="login";}})();
 sbInit();
 render();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
