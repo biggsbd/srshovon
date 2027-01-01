@@ -25,7 +25,7 @@
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=48","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=48","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v48">
+<meta name="app-version" content="skillsphere-market-v49">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <link rel="manifest" href="manifest.webmanifest?v=48">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1164,13 +1164,28 @@ function reviewsSection(person){
       <span class="stars">${starsHtml(r.rating)}</span> <b>${Number(r.rating).toFixed(1)}</b>
       <div class="small muted">${r.projectTitle?esc(r.projectTitle)+" · ":""}${fmtDate(r.at)} · ✓ ${bn?"শেষ হওয়া কাজের review":"Review after completed work"}</div>
       ${r.feedback?`<div class="small" style="margin-top:3px">${esc(r.feedback)}</div>`:""}</div></div>`).join("")
-    :`<p class="muted" style="margin:10px 0 0">${bn?(person.role==="client"?"এখনো কোনো review নেই। কাজ শেষ হলে Freelancer-রা এই Client সম্পর্কে review দিতে পারবেন — ভুয়া review দেখানো হয় না।":"এখনো কোনো review নেই। কাজ শেষ হলে Client review দিতে পারবেন — ভুয়া review দেখানো হয় না।"):(person.role==="client"?"No reviews yet. Freelancers can review this client after completed work — fake reviews are never shown.":"No reviews yet. Clients can review after completed work — fake reviews are never shown.")}</p>`}
+    :`<p class="muted" style="margin:10px 0 0">${bn?(person.role==="client"?"এখনো কোনো review নেই। এখন Review শুধু Client-রা Freelancer-কে দিতে পারেন, শেষ হওয়া কাজের পর — ভুয়া review দেখানো হয় না।":"এখনো কোনো review নেই। কাজ শেষ হলে Client review দিতে পারবেন — ভুয়া review দেখানো হয় না।"):(person.role==="client"?"No reviews yet. For now only clients can review freelancers, after completed work — fake reviews are never shown.":"No reviews yet. Clients can review after completed work — fake reviews are never shown.")}</p>`}
   </div></section>`;
 }
 function projectForProposal(pid){ return (S.projects||[]).find(x=>x.proposalId===pid)||null; }
 function myReviewForProject(projectId){
  const uid=SB.user?SB.user.id:null;
  return (S.reviews||[]).find(r=>!r.sample&&r.projectId===projectId&&(!uid||r.reviewerId===uid))||null;
+}
+/* Review fix preview: Order/Hire/Escrow শেষ হলেও পরে Review বাটন থাকবে।
+   Review শুধু Completed project-এই যায় (server নিয়ম একই), তাই
+   order/hire/escrow থেকে linked Completed project খুঁজে বাটন দেখাই। */
+function projectForOrderHire(kind,id){
+ return (S.projects||[]).find(x=>!x.sample&&(kind==="order"?x.orderId===id:x.hireId===id))||null;
+}
+function reviewActionHtml(proj){
+ const bn=S.lang==="bn";
+ if(!proj||proj.status!=="Completed")
+  return `<span class="badge amber" style="padding:8px 12px">⭐ ${bn?"Review-এর জন্য Dashboard-এ কাজটা Completed করুন":"Complete the work in Dashboard to review"}</span>`;
+ const reviewed=myReviewForProject(proj.id);
+ return reviewed
+  ?`<span class="badge green" style="padding:8px 12px">⭐ ${bn?"Review দেওয়া হয়েছে":"Reviewed"} ${Number(reviewed.rating).toFixed(1)}</span>`
+  :`<button class="btn sm" data-act="reviewProject" data-id="${proj.id}">⭐ ${bn?"Review দিন":"Write a review"}</button>`;
 }
 
 /* ===== Admin Stats: ONLY server role=admin (Shovon). Counts only, no message content. ===== */
@@ -2074,7 +2089,7 @@ async function sbLoadDataInner(startedAt){
           .order("created_at", { ascending:false }).limit(301);
         SB.truncated.projects=((pj.data||[]).length>300);
         if (!pj.error) S.projects = (pj.data || []).slice(0,300).map(function(x){
-          return { id:x.id, remote:1, proposalId:x.proposal_id || "", jobId:x.job_id || "",
+          return { id:x.id, remote:1, proposalId:x.proposal_id || "", jobId:x.job_id || "", orderId:x.order_id || "", hireId:x.hire_id || "",
             clientId:x.client_id, freelancerId:x.freelancer_id, title:x.title || "",
             contractPrice:x.contract_price, contractCurrency:x.contract_currency || "BDT",
             status:x.status, paymentState:x.payment_state || "Not Paid",
@@ -4637,6 +4652,11 @@ function escrowMineRowHtml(r){
  if(asFree&&r.status==="held")acts+=escrowInput("escrowDeliverNote-"+r.id,bn?"কাজের link / note (chat-এও পাঠান)":"Work link / note (also send in chat)",bn?"যেমন: Drive link, file নাম":"e.g. Drive link, file name")
   +`<button class="btn green sm" type="button" data-act="escrowDelivered" data-id="${r.id}" style="margin-top:10px">📤 ${bn?"কাজ জমা দিয়েছি":"Mark delivered"}</button>`;
  if(asClient&&r.status==="delivered")acts+=`<button class="btn green sm" type="button" data-act="escrowComplete" data-id="${r.id}" style="margin-top:10px">✅ ${bn?"কাজ শেষ হয়েছে — Complete করুন":"Work received — Complete"}</button>`;
+ if(asClient&&["completed","released"].includes(r.status)){
+   const _proj=r.source_type==="project"?(S.projects||[]).find(x=>x.id===r.source_id)
+     :projectForOrderHire(r.source_type,r.source_id);
+   acts+=`<div style="margin-top:10px">${reviewActionHtml(_proj)}</div>`;
+ }
  if((asClient||asFree)&&["held","delivered","completed"].includes(r.status))
   acts+=escrowInput("escrowDispute-"+r.id,bn?"সমস্যা থাকলে কারণ লিখে Dispute জানান":"If there is a problem, write it and open a dispute",bn?"কী সমস্যা হয়েছে লিখুন":"Describe the problem")
    +`<button class="btn outline sm" type="button" data-act="escrowDispute" data-id="${r.id}" style="margin-top:10px">⚠️ ${bn?"সমস্যা / Dispute জানাই":"Report problem / dispute"}</button>`;
@@ -4662,6 +4682,36 @@ function escrowClientSources(){
  (S.hireRequests||[]).filter(o=>!o.sample&&o.clientId===uid&&["Requested","Accepted","In Progress"].includes(o.status))
   .forEach(o=>out.push({type:"hire",id:o.id,title:o.title||"Hire request",amount:Number(o.agreedPrice||0),currency:o.currency||"BDT",who:o.freelancerName||""}));
  return out.filter(x=>sbUuid(x.id)&&!live.has(x.type+":"+x.id)); }
+function escrowPriceBreakdown(amount,bn){
+ const rate=escrowRate(), amt=Number(amount||0);
+ if(!(amt>0))return bn?"দাম লিখলেই হিসাব এখানে দেখা যাবে।":"Enter the amount to see the breakdown.";
+ const comm=Math.round(amt*rate)/100, free=Math.round((amt-comm)*100)/100;
+ return (bn?"💰 মোট পাঠাবেন ":"💰 You send ")+"<b>"+escrowMoney(amt)+"</b> · Commission "+rate+"% = <b>"+escrowMoney(comm)+"</b> · Freelancer "+(bn?"পাবেন":"gets")+" <b>"+escrowMoney(free)+"</b>"; }
+function escrowPriceSync(fromSource){
+ const bn=S.lang==="bn";
+ const src=document.getElementById("escrowSource"), amtEl=document.getElementById("escrowAmount"),
+  custom=document.getElementById("escrowCustom"), hint=document.getElementById("escrowAmountHint"),
+  box=document.getElementById("escrowBreakdown"), err=document.getElementById("escrowAmountErr");
+ if(!src||!amtEl)return;
+ const opt=src.options[src.selectedIndex], base=Number(opt&&opt.dataset?opt.dataset.amount||0:0),
+  kind=opt&&opt.dataset?opt.dataset.kind||"":"";
+ if(fromSource){ if(custom)custom.checked=false; amtEl.value=base>0?base:""; }
+ const isCustom=!!(custom&&custom.checked), missing=!(base>0), editable=isCustom||missing;
+ amtEl.readOnly=!editable;
+ amtEl.style.background=editable?"var(--card,#fff)":"var(--surface2,#eef2ff)";
+ amtEl.style.fontWeight="800"; amtEl.style.fontSize="20px";
+ if(custom)custom.disabled=missing;
+ if(hint)hint.innerHTML=missing
+  ?(bn?"⚠️ এই কাজের দাম record-এ নেই। <b>chat-এ freelancer-এর সঙ্গে ঠিক করা দামটাই</b> এখানে লিখুন। দাম ঠিক না হলে টাকা পাঠাবেন না।":"⚠️ No price is on record for this job. Enter the <b>price agreed in chat</b> with the freelancer. Do not send money before agreeing.")
+  :isCustom
+  ?(bn?"✏️ <b>chat-এ ঠিক করা দাম</b> লিখুন। Freelancer Held টাকার পরিমাণ দেখতে পাবেন — মিল না হলে তিনি কাজ শুরু করবেন না, Admin-কে জানাবেন।":"✏️ Enter the <b>price agreed in chat</b>. The freelancer will see the Held amount and must not start if it does not match.")
+  :(bn?("✅ দামটা <b>"+esc(kind)+"</b> থেকে নিজে এসেছে — chat-এ দাম লিখতে হবে না। ঠিক এই পরিমাণ Send Money করুন।"):("✅ This price came automatically from the <b>"+esc(kind)+"</b> — you do not write a price in chat. Send Money of exactly this amount."));
+ const amt=Number(amtEl.value||0);
+ if(box)box.innerHTML=escrowPriceBreakdown(amt,bn);
+ if(err){ let msg="";
+  if(amtEl.value!==""&&!(amt>=100))msg=bn?"দাম কমপক্ষে ৳100 হতে হবে।":"Amount must be at least ৳100.";
+  else if(amt>1000000)msg=bn?"দাম ৳10,00,000-এর বেশি হতে পারবে না।":"Amount cannot exceed ৳1,000,000.";
+  err.textContent=msg; err.style.display=msg?"block":"none"; } }
 function escrowClientHtml(){
  const bn=S.lang==="bn"; escrowEnsure();
  if(!(SB.on&&SB.user))return "";
@@ -4673,14 +4723,22 @@ function escrowClientHtml(){
  else if(escrowMine===null)form=`<div class="note">⏳ ${bn?"আপনার কাজের তালিকা লোড হচ্ছে…":"Loading your jobs…"}</div>`;
  else if(!sources.length)form=`<div class="note">${bn?"এখন Escrow করার মতো খোলা Order/Project/Hire নেই। আগে Service Order, Hire বা Proposal Accept করে কাজ ও দাম chat-এ ঠিক করুন — তারপর সেই কাজ এখানে আসবে। আগেই করা Escrow নিচে দেখুন।":"No open Order/Project/Hire is ready for escrow. First order/hire a service or accept a proposal and agree the price in chat — that job will appear here. Existing escrows are below."}</div>`;
  else if(!escrowPayNumber())form=`<div class="note">⏳ ${bn?"Payment-এর তথ্য লোড হচ্ছে… একটু পরে আবার দেখুন।":"Loading payment details… please check again shortly."}</div>`;
- else form=`<div class="note warn">⚠️ ${bn?"আগে কাজ, দাম আর সময় chat-এ ঠিক করুন। তারপর ঠিক সেই পরিমাণ Admin-এর এই number-এ Send Money করুন:":"Agree work, price and time in chat first. Then Send Money of exactly that amount to this Admin number:"}
+ else form=`<div class="note warn">⚠️ ${bn?"নিচে কাজ বেছে নিন — দাম নিজে এসে যাবে। তারপর ঠিক সেই পরিমাণ Admin-এর এই number-এ Send Money করুন:":"Choose the job below — the price fills in automatically. Then Send Money of exactly that amount to this Admin number:"}
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><b style="font-size:21px;letter-spacing:.5px">${esc(escrowPayNumber())}</b>
   <button class="btn ghost sm" type="button" data-act="escrowCopy">📋 ${bn?"Number copy করুন":"Copy number"}</button><span class="badge">bKash / Nagad</span></div>
   <div class="small" style="margin-top:6px">${bn?("Commission "+rate+"% — কাজ Complete হলে Admin commission রেখে বাকিটা freelancer-কে দেবেন। Screenshot প্রমাণ নয়; Admin আসল টাকা যাচাই করে Held করলেই কাজ শুরু। PIN/OTP কাউকে দেবেন না।"):("Commission "+rate+"% — on completion Admin keeps the commission and pays the rest to the freelancer. A screenshot is not proof; work starts only after Admin verifies real money and marks Held. Never share PIN/OTP.")}</div></div>
   <label class="fl">${bn?"কোন কাজের টাকা?":"Which job is this payment for?"}</label>
   <select id="escrowSource" style="width:100%;padding:11px;border:1px solid var(--line,#e5e7eb);border-radius:12px;background:var(--card,#fff);color:inherit">
-  ${sources.map(x=>`<option value="${x.type}:${x.id}">${esc(x.title)}${x.who?" — "+esc(x.who):""} · ${x.amount>0?escrowMoney(x.amount):(bn?"দাম ঠিক করা নেই":"no price set")}${x.currency&&x.currency!=="BDT"?" "+esc(x.currency):""}</option>`).join("")}</select>
-  <p class="muted small">${bn?"পরিমাণ server-এর record (Order price / Project contract / Hire agreed price) থেকে আসবে — নিজে দাম লিখতে হবে না। দাম ঠিক করা না থাকলে আগে chat-এ দাম ঠিক করুন, টাকা পাঠাবেন না।":"The amount comes from the server record (order price / project contract / hire agreed price) — you do not type a price. If no price is set, agree it in chat first and do not send money."}</p>
+  ${sources.map(x=>`<option value="${x.type}:${x.id}" data-amount="${x.amount>0?x.amount:0}" data-kind="${x.type==="order"?(bn?"Service Order-এর দাম":"Service order price"):x.type==="project"?(bn?"Project contract-এর দাম":"Project contract price"):(bn?"Hire-এর ঠিক করা দাম":"Hire agreed price")}">${esc(x.title)}${x.who?" — "+esc(x.who):""} · ${x.amount>0?escrowMoney(x.amount):(bn?"দাম ঠিক করা নেই":"no price set")}${x.currency&&x.currency!=="BDT"?" "+esc(x.currency):""}</option>`).join("")}</select>
+  <label class="fl">💰 ${bn?"এই কাজের ঠিক করা দাম (টাকা) *":"Agreed price for this job (BDT) *"}</label>
+  <input id="escrowAmount" type="number" inputmode="numeric" min="100" max="1000000" step="1" readonly
+   value="${sources[0]&&sources[0].amount>0?sources[0].amount:""}" placeholder="${bn?"যেমন: 300":"e.g. 300"}"
+   style="width:100%;padding:13px;border:2px solid var(--brand,#7657e8);border-radius:12px;background:var(--surface2,#eef2ff);color:inherit;box-sizing:border-box;font-size:20px;font-weight:800">
+  <p id="escrowAmountHint" class="small" style="margin:8px 0 0"></p>
+  <p id="escrowAmountErr" class="small" style="display:none;color:#dc2626;font-weight:700;margin:6px 0 0"></p>
+  <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="escrowCustom">
+   <span class="small">${bn?"chat-এ অন্য দাম ঠিক হয়েছে — আমি নিজে দাম বদলাব":"A different price was agreed in chat — let me change the amount"}</span></label>
+  <div id="escrowBreakdown" class="note" style="margin-top:12px;font-size:15px"></div>
   <label class="fl">${bn?"কীভাবে পাঠিয়েছেন?":"Payment method"}</label>
   <select id="escrowMethod" style="width:100%;padding:11px;border:1px solid var(--line,#e5e7eb);border-radius:12px;background:var(--card,#fff);color:inherit"><option value="bkash">bKash</option><option value="nagad">Nagad</option></select>
   ${escrowInput("escrowSender",bn?"আপনার sender number *":"Your sender number *","01XXXXXXXXX","tel")}
@@ -4688,6 +4746,7 @@ function escrowClientHtml(){
   <label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px"><input type="checkbox" id="escrowOk">
    <span class="small">${bn?"বুঝেছি: Admin আসল টাকা যাচাই করে Held করার আগে কাজ শুরু হবে না, screenshot প্রমাণ নয়, PIN/OTP দেব না।":"I understand: work starts only after Admin verifies real money and marks Held, a screenshot is not proof, and I will never share PIN/OTP."}</span></label>
   <button class="btn block" type="button" data-act="escrowSubmit" style="margin-top:14px">🔐 ${bn?"Payment তথ্য জমা দিন":"Submit payment details"}</button>`;
+ if(sources.length)setTimeout(()=>escrowPriceSync(false),0);
  return `<div class="card" style="margin-top:14px"><h3 style="margin:0">💼 ${bn?"Client: কাজের টাকা Escrow-তে পাঠান":"Client: pay for the job into escrow"}</h3>
  ${escrowErr?`<div class="note warn" style="margin-top:10px">⚠ ${esc(escrowErr)}</div>`:""}
  <div style="margin-top:10px">${form}</div>
@@ -4832,10 +4891,13 @@ function escrowAdminHtml(){
  <div class="card" style="margin-top:12px"><h3 style="margin:0 0 8px">🏧 Withdraw request (${wds.length})</h3>
   <div id="escrowAdminWithdrawList">${escrowAdminWithdrawListHtml()}</div></div>`; }
 document.addEventListener("input",e=>{
+ if(e.target&&e.target.id==="escrowAmount")escrowPriceSync(false);
  if(e.target&&e.target.id==="escrowAdminSearch"){ escrowAdminQ=e.target.value;
   const a=document.getElementById("escrowAdminList"); if(a)a.innerHTML=escrowAdminListHtml();
   const b=document.getElementById("escrowAdminWithdrawList"); if(b)b.innerHTML=escrowAdminWithdrawListHtml(); } });
 document.addEventListener("change",e=>{
+ if(e.target&&e.target.id==="escrowSource")escrowPriceSync(true);
+ if(e.target&&e.target.id==="escrowCustom")escrowPriceSync(false);
  if(e.target&&e.target.id==="escrowAdminFilter"){ escrowAdminFilter=e.target.value;
   const a=document.getElementById("escrowAdminList"); if(a)a.innerHTML=escrowAdminListHtml(); } });
 function escrowVal(id){ const el=document.getElementById(id); return el?String(el.value||"").trim():""; }
@@ -4860,12 +4922,23 @@ async function escrowHandle(act,el,id){
   const sender=escrowVal("escrowSender").replace(/[\s-]/g,"");
   const txn=escrowVal("escrowTxn").toUpperCase();
   const okEl=document.getElementById("escrowOk");
+  const srcEl=document.getElementById("escrowSource");
+  const opt=srcEl?srcEl.options[srcEl.selectedIndex]:null;
+  const base=Number(opt&&opt.dataset?opt.dataset.amount||0:0);
+  const customEl=document.getElementById("escrowCustom");
+  const isCustom=!!(customEl&&customEl.checked)||!(base>0);
+  const amount=Number(escrowVal("escrowAmount"));
   if(!type||!sbUuid(sid)){toast(bn?"কোন কাজের টাকা বেছে নিন":"Choose which job this payment is for","bad");return;}
+  if(!(amount>=100)){toast(bn?"দাম লিখুন — কমপক্ষে ৳100 হতে হবে। chat-এ দাম ঠিক না হলে টাকা পাঠাবেন না।":"Enter the price — at least ৳100. Do not send money before agreeing the price in chat.","bad");return;}
+  if(amount>1000000){toast(bn?"দাম ৳10,00,000-এর বেশি হতে পারবে না।":"Amount cannot exceed ৳1,000,000.","bad");return;}
+  if(!isCustom&&amount!==base){toast(bn?"দামটা কাজের record-এর সঙ্গে মিলছে না। chat-এ অন্য দাম ঠিক হলে উপরের ঘরে টিক দিয়ে দাম বদলান।":"The amount does not match the job record. If a different price was agreed in chat, tick the box above and change it.","bad");return;}
   if(!/^01[3-9]\d{8}$/.test(sender)){toast(bn?"আপনার sender number ঠিক করে লিখুন (01 দিয়ে ১১ সংখ্যা)":"Enter your sender number correctly (11 digits, starts 01)","bad");return;}
   if(txn.length<6){toast(bn?"Transaction ID ঠিক করে লিখুন":"Enter the Transaction ID correctly","bad");return;}
   if(!okEl||!okEl.checked){toast(bn?"আগে বুঝেছি ঘরে টিক দিন":"Please tick the I-understand box first","bad");return;}
+  if(!window.confirm((bn?"আপনি ":"You sent ")+escrowMoney(amount)+(bn?" পাঠিয়েছেন — ঠিক আছে? Commission ":" — correct? Commission ")+escrowRate()+"%, freelancer "+(bn?"পাবেন ":"gets ")+escrowMoney(Math.round((amount-Math.round(amount*escrowRate())/100)*100)/100)+"."))return;
   await escrowRpc(el,"escrow_submit_payment",
-   {p_source_type:type,p_source_id:sid,p_method:method,p_sender_number:sender,p_transaction_id:txn},
+   {p_source_type:type,p_source_id:sid,p_method:method,p_sender_number:sender,p_transaction_id:txn,
+    p_custom_amount:isCustom?amount:null},
    bn?"✅ Payment তথ্য Admin-এর কাছে গেছে — যাচাই বাকি। Admin আসল টাকা যাচাই করে Held করলে notification পাবেন।":"✅ Payment details sent to Admin — pending verification. You will be notified when Held.");
   return; }
  if(act==="escrowWithdraw"){
@@ -4993,7 +5066,9 @@ function orderHireSection(){
      else if(st==="Accepted")b=[btn(kind,o,"In Progress","🚀 "+(bn?"কাজ শুরু করুন":"Start work"),"green"),btn(kind,o,"Cancelled",bn?"Cancel করুন":"Cancel","outline")];
      else if(st==="In Progress")b=[btn(kind,o,"Submitted","📤 "+(bn?"কাজ জমা দিয়েছি":"Mark delivered"),"green"),btn(kind,o,"Cancelled",bn?"Cancel করুন":"Cancel","outline")];
      else if(st==="Submitted")b=[`<span class="badge amber" style="padding:8px 12px">⏳ ${bn?"Client শেষ হয়েছে বললে Complete হবে":"Waiting for client to confirm"}</span>`];
+     else if(st==="Completed")b=[`<span class="badge" style="padding:8px 12px">⭐ ${bn?"Client এখন Review দিতে পারবেন":"Client can now review"}</span>`];
    }else{
+     if(st==="Completed")return `<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${reviewActionHtml(projectForOrderHire(kind,o.id))}</div>`;
      if(st==="Requested"||st==="Accepted")b=[btn(kind,o,"Cancelled",bn?"Cancel করুন":"Cancel","outline")];
      else if(st==="Submitted")b=[btn(kind,o,"Completed","✅ "+(bn?"কাজ শেষ হয়েছে":"Confirm completed"),"green"),btn(kind,o,"In Progress","↩ "+(bn?"Revision চাই":"Request revision"),"outline"),btn(kind,o,"Cancelled",bn?"Cancel / সমস্যা জানাই":"Cancel / report problem","outline")];
      else if(st==="In Progress")b=[`<span class="badge blue" style="padding:8px 12px">🚀 ${bn?"কাজ চলছে":"Work in progress"}</span>`];
@@ -5839,6 +5914,7 @@ function reviewSheet(projectId){
  const bn=S.lang==="bn";
  const x=(S.projects||[]).find(y=>y.id===projectId);
  if(!x) return;
+ if(x.status!=="Completed"){ toast(bn?"আগে কাজটা Completed করুন, তারপর Review দেওয়া যাবে":"Complete the work first, then you can review","bad"); return; }
  if(myReviewForProject(projectId)){ toast(bn?"এই কাজে review দেওয়া হয়ে গেছে":"You already reviewed this job","bad"); return; }
  openSheet(`${sheetHead(bn?"⭐ Review দিন":"⭐ Write a review")}
   <p class="muted" style="margin-top:0">${esc(x.title||"Project")}${x.sample?` <span class="badge sample">${t("sample")}</span>`:""}<br>
@@ -6702,8 +6778,8 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v48"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v48","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v49"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v49","1");location.reload();
  });
  navigator.serviceWorker.register("sw.js?v=48",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
