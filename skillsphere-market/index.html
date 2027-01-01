@@ -14,22 +14,22 @@
 <meta property="og:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta property="og:description" content="Freelancing marketplace: client কাজ post করবেন, freelancer proposal পাঠাবেন, Service-এ অনুরোধ পাঠাতে পারবেন।">
 <meta property="og:url" content="https://srshovon.bond/skillsphere-market/">
-<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=34">
+<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=35">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:description" content="Find work. Hire talent. Build your future. Freelancing marketplace by Shovon Roy.">
-<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=34">
+<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=35">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=34","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=34","slogan":"Your Skills. Your Global Future."}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=35","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=35","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v34">
+<meta name="app-version" content="skillsphere-market-v35">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="manifest" href="manifest.webmanifest?v=34">
+<link rel="manifest" href="manifest.webmanifest?v=35">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="icon.svg?v=34" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=34">
+<link rel="icon" href="icon.svg?v=35" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg?v=35">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SkillSphere"><meta name="color-scheme" content="light dark">
 <script>try{var _s=JSON.parse(localStorage.getItem("skillsphere-mp-v1")||"{}");var _m=(_s.settings&&_s.settings.themeMode)||"system";var _t=_m==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):_m;document.documentElement.dataset.theme=_t;if(_s.lang)document.documentElement.lang=_s.lang;}catch(e){}</script>
 <style>
@@ -543,7 +543,7 @@ img{max-width:100%}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=34"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=35"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -580,7 +580,7 @@ function sessionPending(){
   if(!SB.user)return (SB.authState==="restoring"||SB.authState==="error")&&hasStoredSession();
   return SB.profileState==="loading"||SB.profileState==="error";
 }
-/* v34-B: cached/local data থাকলে refresh-এ সঙ্গে সঙ্গে banner নয়।
+/* v35-B: cached/local data থাকলে refresh-এ সঙ্গে সঙ্গে banner নয়।
    Banner শুধু offline/error, অথবা load 1.5s-এর বেশি চললে। */
 function hasCachedData(){
   if(SB.dataLoadedAt)return true;
@@ -667,7 +667,7 @@ function restoreFormDrafts(root){
       if(el.type==="checkbox"||el.type==="radio")el.checked=!!d.values[el.name];
       else el.value=d.values[el.name];
     });
-    /* v34-B: draft থেকে category ফিরলে উদাহরণও সেই category-র হবে */
+    /* v35-B: draft থেকে category ফিরলে উদাহরণও সেই category-র হবে */
     if(f.id==="gigForm"&&typeof updateScopeHelp==="function"){
       const gc=f.querySelector("#gigCat"); if(gc)updateScopeHelp(gc.value);
     }
@@ -747,7 +747,7 @@ function isLogged(){ return !!(S.loggedIn||SB.user); }
 function canHire(){ if(isSuspended())return false; return !isLogged() || effRole()==="client" || effRole()==="admin"; }
 /* Freelancer (or guest) may send a proposal; a logged-in client may not. */
 function canPropose(){ if(isSuspended())return false; return !isLogged() || effRole()==="freelancer" || effRole()==="admin"; }
-/* ===== Free bid credits (v34 preview): 20 proposals / freelancer / calendar
+/* ===== Free bid credits (v35 preview): 20 proposals / freelancer / calendar
    month (Asia/Dhaka month boundary, same as SQL 025). Existing proposals
    sent this month count. Admin is NOT charged (operator/seller testing);
    Client needs no bids. Bonus bids granted by Admin add to that month only
@@ -793,7 +793,7 @@ async function sbLoadBidStatus(force){
   }catch(e){ /* SQL 025 not run yet: local count fallback stays */ }
   SB.bidStatusBusy=false; return SB.bidStatus||null; }
 
-/* ===== Bid packages (v34 preview, prices set by Shovon) =====
+/* ===== Bid packages (v35 preview, prices set by Shovon) =====
    Payment number below is ONLY for buying bids/packages - never for
    job/order payment, contact or footer. Job/order payment stays
    Not Paid. Preview only: submit is a local demo, writes NO DB row;
@@ -1051,7 +1051,7 @@ async function sbLoadAdminUsers(force){
 function adminUserById(id){ return (SB.adminUsers||[]).find(u=>u.id===id)||null; }
 function adminRoleBadge(role){
   const bn=S.lang==="bn";
-  /* v34-B: Admin badge শুধু Admin-এর নিজের admin-only view-তে; public-এ কখনো নয় */
+  /* v35-B: Admin badge শুধু Admin-এর নিজের admin-only view-তে; public-এ কখনো নয় */
   if(role==="admin"&&typeof isAdmin==="function"&&isAdmin()) return `<span class="badge" style="background:#142B55;color:#fff">👑 Admin</span>`;
   if(role==="admin") return `<span class="badge blue">👤 Freelancer</span>`;
   if(role==="client") return `<span class="badge green">💼 Client</span>`;
@@ -1523,7 +1523,7 @@ async function sbLoadPortfolio(){
 }
 async function sbLoadMe(){
   if (!SB.on || !SB.user) return;
-  /* v34-B: profile load 10s-এ না এলে একই page-এ error/retry skeleton।
+  /* v35-B: profile load 10s-এ না এলে একই page-এ error/retry skeleton।
      দেরিতে সফল হলে inner নিজেই ready করে render করবে। */
   const _uidAtStart=SB.user.id;
   SB.profileState="loading";
@@ -1628,7 +1628,7 @@ async function sbNames(ids, cols){
   if (r.error) r = await SB.client.from("profiles").select(cols.replace(/,?(role_public|is_online|bio|username|profile_visible)/g,"")).in("id", ids);
   return (r && !r.error && r.data) ? r.data : [];
 }
-/* v34-B: in-flight dedupe — init (guest) + login-এর পর sbLoadMe একই সময়ে
+/* v35-B: in-flight dedupe — init (guest) + login-এর পর sbLoadMe একই সময়ে
    দুইবার পুরো load চালাবে না। একই user হলে একই promise; user বদলালে
    চলমান load শেষে একবার follow-up (user-এর নিজের তথ্যের জন্য)।
    Mutation-এর পরের await caller-রা {force:true} দিয়ে fresh load নেয়। */
@@ -2868,7 +2868,7 @@ function searchTermMatch(term,hayNorm,hayWords){
 function matchSearch(haystack,q){ const query=normSearch(q); if(!query)return true;
  const hayNorm=normSearch(haystack), hayWords=hayNorm?hayNorm.split(" "):[];
  return query.split(" ").every(term=>searchTermMatch(term,hayNorm,hayWords)); }
-/* v34-B: @ দিয়ে খুঁজলে exact username-ই মিলবে (@shovonroy826 দিলে
+/* v35-B: @ দিয়ে খুঁজলে exact username-ই মিলবে (@shovonroy826 দিলে
    @shovonroy723 আসবে না)। @ ছাড়া নাম/skill খোঁজা আগের মতোই।
    @username-এর পর বাড়তি শব্দ থাকলে সেগুলোও মিলতে হবে। */
 function matchUsernameSearch(username,haystack,q){
@@ -3035,7 +3035,7 @@ function freelancerList(){
   });
   return out;
 }
-/* v34-B: পুরনো cached title/rolePublic-ও public-এ ঠিকভাবে দেখাবে */
+/* v35-B: পুরনো cached title/rolePublic-ও public-এ ঠিকভাবে দেখাবে */
 function publicTitle(f){
   const t=(f&&f.title)||"";
   if(t==="Service seller"||t==="Service দেন"||t==="Offers a Service")
@@ -3561,7 +3561,7 @@ function vGigDetail(){ const bn=S.lang==="bn";
  </section></div>`;
 }
 function vCreateGig(){ const bn=S.lang==="bn"; const eg=view.editId?(S.gigs||[]).find(x=>x.id===view.editId):null;
- /* v34-B: refresh-এর পর draft-এর category অনুযায়ী উদাহরণ (Graphic-এ আটকে নয়) */
+ /* v35-B: refresh-এর পর draft-এর category অনুযায়ী উদাহরণ (Graphic-এ আটকে নয়) */
  const _draftCat=(()=>{ try{ const d=readFormDrafts()["gigForm|"+(view.editId||"new")];
    return d&&d.values&&d.values.cat?d.values.cat:""; }catch(e){ return ""; } })();
  const sh=scopeHelp(_draftCat||(eg?eg.cat:"graphic"));
@@ -3810,7 +3810,7 @@ function resolvePerson(pid){
  }
  const f=S.freelancers.find(x=>x.id===pid)||freelancerList().find(x=>x.id===pid); /* private check আগে, তারপর seller */
  if(f) return Object.assign({},f,{isSelf:false,
-   /* v34-B: অন্যের public profile-এ Admin role/badge নয় — freelancer হিসেবেই দেখাবে */
+   /* v35-B: অন্যের public profile-এ Admin role/badge নয় — freelancer হিসেবেই দেখাবে */
    role:f.rolePublic==="client"?"client":"freelancer",
    title:f.rolePublic==="client"&&!f.title?(bn?"Client — কাজ দেন":"Client — posts jobs"):publicTitle(f)});
  const j=S.jobs.find(x=>x.clientId===pid||(!x.clientId&&x.by===pid));
@@ -3828,7 +3828,7 @@ function vPersonProfile(){
  if(!person.isSelf&&isBlockedId(person.id)) return `<div class="wrap"><div class="empty">🚫 ${bn?"আপনি এই user-কে Block করেছেন — তার Profile দেখানো হচ্ছে না।":"You blocked this user — their profile is hidden."}<br><button class="btn ghost" data-act="go" data-v="home">${t("back")}</button></div></div>`;
  const jobs=personJobs(person.id,person.name,person.isSelf);
  const gigs=personGigs(person.id,person.name,person.isSelf);
- /* v34-B: নিজের logged-in Admin ছাড়া কারো public badge-এ Admin নয় */
+ /* v35-B: নিজের logged-in Admin ছাড়া কারো public badge-এ Admin নয় */
  const role=person.isSelf?person.role:(person.role==="admin"?"freelancer":person.role);
  /* Role-based sections: freelancer -> Services, client -> posted jobs, admin -> both.
     If a person genuinely has the other kind of post too, show it as well. */
@@ -3861,8 +3861,8 @@ function vPersonProfile(){
         ${canPropose()?`<span class="badge" style="padding:10px 14px">ℹ️ ${bn?"নিচের কাজে Proposal পাঠাতে কাজটা খুলুন":"Open a job below to send a proposal"}</span>`:""}`;
  return `<div class="wrap"><section class="blk">
   <button class="btn ghost sm" data-act="go" data-v="${person.isSelf?"account":role==="client"?"jobs":canFindFreelancers()?"freelancers":"home"}">${t("back")}</button>
-  <div class="card" style="margin-top:12px"><div class="banner" ${safeImgUrl(person.banner)?`style="background-image:url(&quot;${esc(safeImgUrl(person.banner))}&quot;);background-size:cover;background-position:center"`:""}></div>
-   <div class="pfhead">${avatarHtml(person.name,person.photo)}</div>
+  <div class="card" style="margin-top:12px"><div class="banner" ${person.isSelf?`data-act="editMyProfile" role="button" aria-label="${bn?"Banner বদলাতে Profile Edit খুলুন":"Tap to edit banner"}" style="cursor:pointer;${safeImgUrl(person.banner)?`background-image:url(&quot;${esc(safeImgUrl(person.banner))}&quot;);background-size:cover;background-position:center`:""}"`:safeImgUrl(person.banner)?`style="background-image:url(&quot;${esc(safeImgUrl(person.banner))}&quot;);background-size:cover;background-position:center"`:""}>${person.isSelf?`<span class="badge" style="position:absolute;right:10px;bottom:10px">🖼️ ${bn?"Banner বদলান":"Change banner"}</span>`:""}</div>
+   <div class="pfhead" ${person.isSelf?`data-act="editMyProfile" role="button" aria-label="${bn?"ছবি বদলাতে Profile Edit খুলুন":"Tap to edit photo"}" style="cursor:pointer"`:""}>${avatarHtml(person.name,person.photo)}</div>
    <h2 style="margin:8px 0 2px">${esc(person.name)}${usernameHtml(person.username)}${sampleBadge(person)} <span class="badge">${roleBadge}</span></h2>
    <div class="muted">${esc(person.title||"")}${person.country?" · 🌍 "+esc(person.country):""}</div><div style="margin-top:4px">${presenceHtml(person.lastSeen,person.isSelf)}</div>
    <div class="meta" style="margin-top:8px">
@@ -4295,8 +4295,8 @@ function vFreeDash(){
 function profileForm(){
  const m=S.me;
  return `<form id="profileForm" class="card">
-  <div class="banner">${safeImgUrl(m.banner)?`<img src="${esc(safeImgUrl(m.banner))}" alt="" loading="lazy" decoding="async">`:""}</div>
-  <div class="pfhead">${avatarHtml(m.name,m.photo)}</div>
+  <div class="banner" data-act="pickImg" data-kind="banner" role="button" style="cursor:pointer">${safeImgUrl(m.banner)?`<img src="${esc(safeImgUrl(m.banner))}" alt="" loading="lazy" decoding="async">`:""}</div>
+  <div class="pfhead" data-act="pickImg" data-kind="photo" role="button" style="cursor:pointer">${avatarHtml(m.name,m.photo)}</div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
    <button type="button" class="btn ghost sm" data-act="pickImg" data-kind="photo">📷 ${t("photo")}</button>
    ${m.photo?`<button type="button" class="btn outline sm" data-act="removeImg" data-kind="photo">${t("remove")}</button>`:""}
@@ -4533,9 +4533,15 @@ function settingsCard(){
  ["payment","💳",L("Payment ও Billing","Payment & Billing")],["help","🆘",L("Help ও Support","Help & Support")],["legal","📜",L("Legal","Legal")],["manage","⚙️",L("Account Management","Account Management")]];
  const sec={};
  sec.account=setSection("account","👤",L("Account Settings","Account Settings"),`
-  <div class="pfhead" style="margin:8px 0">${myAvatar()}</div>
+  <div class="banner" data-act="pickImg" data-kind="banner" role="button" aria-label="${L("Banner ছবি বদলান","Change banner")}" style="cursor:pointer">${safeImgUrl(S.me.banner)?`<img src="${esc(safeImgUrl(S.me.banner))}" alt="">`:""}</div>
+  <div class="pfhead" style="margin:8px 0" data-act="pickImg" data-kind="photo" role="button" aria-label="${L("Profile ছবি বদলান","Change profile photo")}" >${myAvatar()}</div>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-act="pickImg" data-kind="photo">📷 ${L("Profile ছবি বদলান","Change profile photo")}</button>
-  ${S.me.photo?`<button class="btn outline sm" data-act="removeImg" data-kind="photo">${L("ছবি মুছুন","Remove photo")}</button>`:""}</div>
+  ${S.me.photo?`<button class="btn outline sm" data-act="removeImg" data-kind="photo">${L("ছবি মুছুন","Remove photo")}</button>`:""}
+  <button class="btn ghost sm" data-act="pickImg" data-kind="banner">🖼️ ${L("Banner ছবি বদলান","Change banner")}</button>
+  ${S.me.banner?`<button class="btn outline sm" data-act="removeImg" data-kind="banner">${L("Banner মুছুন","Remove banner")}</button>`:""}</div>
+  <p class="hint">${L("ছবি বা banner-এ চাপ দিলেই gallery থেকে নতুন ছবি বেছে নেওয়া যাবে। ছবি নিজে থেকেই ছোট করে save হবে।","Tap the photo or banner to pick a new image; it is resized automatically.")}</p>
+  <div class="setgrid"><div><label class="fl">${L("Profile ছবির https link (ঐচ্ছিক)","Profile photo https link (optional)")}</label><input id="photoLink" type="url" placeholder="https://..." value="${/^https:/.test(S.me.photo||"")?esc(S.me.photo):""}"><button class="btn ghost sm" style="margin-top:6px" data-act="imgLink" data-kind="photo">${L("Link-এর ছবি বসান","Use link photo")}</button></div>
+  <div><label class="fl">${L("Banner ছবির https link (ঐচ্ছিক)","Banner https link (optional)")}</label><input id="bannerLink" type="url" placeholder="https://..." value="${/^https:/.test(S.me.banner||"")?esc(S.me.banner):""}"><button class="btn ghost sm" style="margin-top:6px" data-act="imgLink" data-kind="banner">${L("Link-এর banner বসান","Use link banner")}</button></div></div>
   <form id="setAccountForm"><div class="setgrid">
    ${setInput("name",L("নাম","Name"),S.me.name)}${setInput("phone",L("Phone নম্বর","Phone number"),st.phone,"tel","+8801...")}
    ${setInput("email",L("Email","Email"),email,"email")}${setInput("country",L("দেশ","Country"),S.me.country||st.country)}
@@ -5299,6 +5305,12 @@ document.addEventListener("click",async e=>{
    const r=await syncImages();
    if(!r.ok){ S.me[el.dataset.kind]=prev; save(); render(); toast(sbErr(r.error),"bad"); }
    else toast(t("deletedOk"),"good"); }
+ else if(act==="imgLink"){ const kind=el.dataset.kind; const inp=document.getElementById(kind+"Link"); const url=inp?inp.value.trim():"";
+   if(!/^https:\/\/[^\s"'<>]+$/i.test(url)){ toast(S.lang==="bn"?"সঠিক https ছবির link দিন":"Enter a valid https image link","bad"); return; }
+   const prev=S.me[kind]; S.me[kind]=url; save(); render();
+   const r=await syncImages();
+   if(!r.ok&&!r.partial){ S.me[kind]=prev; save(); render(); toast(sbErr(r.error),"bad"); }
+   else toast(t("savedOk"),"good"); }
  else if(act==="hireFree"||act==="orderFree"){ const f=freelancerList().find(x=>x.id===id)||S.freelancers.find(x=>x.id===id); if(!f)return;
    if(SB.user&&f.id===SB.user.id){ toast(S.lang==="bn"?"এটা আপনার নিজের Profile":"This is your own profile","bad"); return; }
    if(!canHire()){ toast(S.lang==="bn"?"Hire / Order শুধু Client account থেকে করা যায়":"Hire / Order needs a Client account","bad"); return; }
@@ -5843,15 +5855,15 @@ function render(){ if(typeof updateNetBanner==="function")updateNetBanner();
 sbInit();
 render();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
- /* Fix8-A: page/SW/manifest সব v34। প্রথম install-এ reload নয়;
+ /* Fix8-A: page/SW/manifest সব v35। প্রথম install-এ reload নয়;
     পুরনো SW বদলে নতুন এলে একবার reload, যাতে পুরনো page আটকে না থাকে। */
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v34"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v34","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v35"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v35","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=34",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.register("sw.js?v=35",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 
