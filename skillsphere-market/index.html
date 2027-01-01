@@ -477,7 +477,7 @@ nav.bottom button .bi{font-size:22px}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=14"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=15"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -727,6 +727,18 @@ async function sbLoadData(){
         if (!rows.some(function(x){ return x.id === j.id; })) rows.unshift(j);
       });
     }
+    /* Duplicate guard: same client + same title/description/budget within 10 minutes = one post.
+       Keeps the newest row; the extra row stays in the database until Admin deletes it. */
+    (function(){
+      const seen={}; const kept=[];
+      rows.slice().sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at);}).forEach(function(j){
+        const k=[j.client_id,String(j.title||"").trim().toLowerCase(),String(j.description||"").trim(),j.budget,j.currency].join("|");
+        const prev=seen[k];
+        if(prev && Math.abs(new Date(prev.created_at)-new Date(j.created_at))<10*60*1000) return;
+        seen[k]=j; kept.push(j);
+      });
+      rows=kept;
+    })();
     const ids = [...new Set(rows.map(function(j){ return j.client_id; }))];
     let names = {};
     if (ids.length) {
@@ -1436,10 +1448,24 @@ function renderChrome(){
 
 }
 /* ============ Cards ============ */
+
+/* Clear separation: Client job posts vs Freelancer service posts */
+function postTypeTabs(active){ const bn=S.lang==="bn";
+ const tab=(v,label,on)=>`<button class="chip ${on?"on":""}" data-act="go" data-v="${v}" style="flex:1;padding:12px 10px;font-size:15px;font-weight:700;border-radius:14px">${label}</button>`;
+ return `<div style="display:flex;gap:8px;margin:12px 0">
+  ${tab("jobs","📣 "+(bn?"Client-এর কাজ (Job Post)":"Client Jobs"),active==="jobs")}
+  ${tab("services","🛍️ "+(bn?"Freelancer-এর Service":"Freelancer Services"),active==="services")}
+ </div>
+ <p class="sub" style="margin-top:0">${active==="jobs"
+   ?(bn?"এখানে শুধু Client-দের post করা কাজ — Freelancer Proposal পাঠাবেন।":"Only jobs posted by Clients — freelancers send proposals.")
+   :(bn?"এখানে শুধু Freelancer-দের Service — Client Order / Hire করবেন।":"Only Services offered by Freelancers — clients order / hire.")}</p>`;
+}
+function jobPostBadge(){ return `<span class="badge" style="background:#FFF3E0;color:#9A4B00">📣 ${S.lang==="bn"?"Client-এর কাজ":"Client Job"}</span>`; }
+function gigPostBadge(){ return `<span class="badge" style="background:#E8F5E9;color:#14632D">🛍️ ${S.lang==="bn"?"Freelancer Service":"Freelancer Service"}</span>`; }
 function jobCard(j){ const st=jobStatus(j);
  return `<div class="card jobcard">
   <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
-   <span class="badge">${catIcon(j.cat)} ${esc(catName(j.cat))}</span><span>${statusBadge(st)}${sampleBadge(j)}</span></div>
+   <span>${jobPostBadge()} <span class="badge">${catIcon(j.cat)} ${esc(catName(j.cat))}</span></span><span>${statusBadge(st)}${sampleBadge(j)}</span></div>
   <h3>${esc(j.title)}</h3><p>${esc(j.desc)}</p>
   <div class="chips">${(j.skills||[]).map(s=>`<button class="chip" data-act="skillJobs" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
   <div class="meta"><span>💰 <b>${money(j)}</b></span><span>📈 ${t(j.exp)||esc(j.exp)}</span><span>📅 ${esc(j.deadline||"")}</span>
@@ -1585,6 +1611,7 @@ function gigPrice(g){ return (g.currency==="BDT"?"৳":g.currency+" ")+Number(g.
 function gigCard(g){ const bn=S.lang==="bn";
  return `<div class="card gigcard">
   <div class="gigcover"><span class="gi">${catIcon(g.cat)}</span><b>${esc(catName(g.cat))}</b></div>
+  <div style="padding:10px 14px 0">${gigPostBadge()}</div>
   <div class="gigbody">
    <div class="seller">${avatarHtml(g.seller,g.sellerPhoto||(g.mine?S.me.photo:""))}
     <span><button data-act="personDetail" data-id="${esc(g.mine?"me":(g.sellerId||g.seller))}" title="${S.lang==="bn"?"Freelancer-এর Profile ও Service দেখুন":"View freelancer profile and services"}" style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left"><b>${esc(g.seller)} ›</b></button>${sampleBadge(g)}${g.localOnly?` <span class="badge sample">${S.lang==="bn"?"এই ফোনে":"On this phone"}</span>`:""}<div class="muted small">🌍 ${esc(g.country||"")}</div></span></div>
@@ -1604,7 +1631,7 @@ function filteredGigs(){
 }
 function vServices(){ const bn=S.lang==="bn"; const list=filteredGigs(); const mineOnly=viewerRole()==="freelancer";
  const hasSample=list.some(g=>g.sample);
- return `<div class="wrap"><section class="blk"><h2>🛍️ ${mineOnly?(bn?"আমার Service":"My Services"):(bn?"Service কিনুন":"Buy a Service")}</h2>
+ return `<div class="wrap"><section class="blk"><h2>🛍️ ${mineOnly?(bn?"আমার Service":"My Services"):(bn?"Service কিনুন":"Buy a Service")}</h2>${postTypeTabs("services")}
  <p class="sub">${mineOnly?(bn?"এগুলো আপনার Service — Client-রা দেখে Order / Hire করবেন। অন্য freelancer-এর Service কেনা Client account থেকে হয়।":"These are your Services — clients will order / hire from them. Buying other freelancers' Services is for Client accounts."):(bn?"পছন্দের service বেছে seller-কে message করুন। টাকা লেনদেন এখনো চালু হয়নি।":"Pick a service and message the seller. Payments are not active yet.")}</p>
  <div class="filters"><form id="gigSearchForm" class="searchbar" style="border:1.5px solid var(--line)">
    <input id="gigQ" type="text" placeholder="${bn?"Service খুঁজুন… যেমন: logo, Canva":"Search services… e.g. logo, Canva"}" value="${esc(gigFilter.q)}">
@@ -1625,7 +1652,7 @@ function vGigDetail(){ const bn=S.lang==="bn";
  <div class="card gigcard" style="margin-top:12px">
   <div class="gigcover" style="height:170px"><span class="gi" style="font-size:58px">${catIcon(g.cat)}</span><b>${esc(catName(g.cat))}</b></div>
   <div class="gigbody">
-   <span class="badge">${catIcon(g.cat)} ${esc(catName(g.cat))}</span>${sampleBadge(g)}
+   ${gigPostBadge()} <span class="badge">${catIcon(g.cat)} ${esc(catName(g.cat))}</span>${sampleBadge(g)}
    <h2 style="margin:10px 0 6px;font-size:22px;line-height:1.3">${esc(g.title)}</h2>
    <p class="muted" style="margin:0">${esc(g.desc)}</p>
    <div style="margin-top:14px">
@@ -1690,7 +1717,7 @@ function filteredJobs(){
 function vJobs(){
  const list=filteredJobs(); const mineOnly=viewerRole()==="client"; const bn=S.lang==="bn";
  const opt=(v,label,cur)=>`<option value="${v}" ${cur===v?"selected":""}>${label}</option>`;
- return `<div class="wrap"><section class="blk"><h2>💼 ${mineOnly?(bn?"আমার post করা কাজ":"Jobs I posted"):t("findJobs")}</h2>
+ return `<div class="wrap"><section class="blk"><h2>💼 ${mineOnly?(bn?"আমার post করা কাজ":"Jobs I posted"):t("findJobs")}</h2>${postTypeTabs("jobs")}
  <p class="sub">${mineOnly?(bn?"Freelancer-রা এই কাজগুলো দেখে Proposal পাঠাবেন। ":"Freelancers will see these jobs and send proposals. "):""}${list.length} ${t("catJobs")}</p>
  <div class="filters">
   <form id="jobSearchForm" class="searchbar" style="border:1.5px solid var(--line)">
@@ -1710,7 +1737,7 @@ function vJobDetail(){
  return `<div class="wrap"><section class="blk">
  <button class="btn ghost sm" data-act="go" data-v="jobs">${t("back")}</button>
  <div class="card" style="margin-top:12px">
-  <span class="badge">${catIcon(j.cat)} ${esc(catName(j.cat))}</span> ${statusBadge(st)}${sampleBadge(j)}
+  ${jobPostBadge()} <span class="badge">${catIcon(j.cat)} ${esc(catName(j.cat))}</span> ${statusBadge(st)}${sampleBadge(j)}
   <h2 style="margin:10px 0 6px;font-size:22px">${esc(j.title)}</h2>
   <p class="muted" style="margin:0">${esc(j.desc)}</p>
   <div class="chips">${(j.skills||[]).map(s=>`<button class="chip" data-act="skillJobs" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
@@ -2780,6 +2807,20 @@ document.getElementById("filePick").addEventListener("change",e=>{
 /* ============ Form handling (delegated) ============ */
 document.addEventListener("submit",async e=>{
  const f=e.target; e.preventDefault();
+ /* Double-submit guard: a second click/Enter while saving is ignored,
+    and the submit button stays disabled until the save finishes. */
+ if(f.dataset.submitting==="1") return;
+ f.dataset.submitting="1";
+ const submitBtns=[...f.querySelectorAll('button[type="submit"],button:not([type])')];
+ const btnLabels=submitBtns.map(b=>b.innerHTML);
+ submitBtns.forEach(b=>{ b.disabled=true; b.style.opacity=".65"; });
+ if(submitBtns[0] && /postJobForm|gigForm|proposalForm/.test(f.id))
+   submitBtns[0].innerHTML=(S.lang==="bn"?"অপেক্ষা করুন… save হচ্ছে":"Please wait… saving");
+ const unlockForm=()=>{ delete f.dataset.submitting;
+   submitBtns.forEach((b,i)=>{ b.disabled=false; b.style.opacity=""; b.innerHTML=btnLabels[i]; }); };
+ try{ await handleSubmitForm(f,e); } finally{ unlockForm(); }
+});
+async function handleSubmitForm(f,e){
  const fd=new FormData(f), g=(k,raw)=>raw?String(fd.get(k)||""):String(fd.get(k)||"").trim();
  if(SB.on && await sbHandleForm(f,g)) return;
  if(f.id==="heroSearch"){ const q=document.getElementById("heroQ").value; if(viewerRole()==="freelancer"){ jobFilter.q=q; jobFilter.cat=""; go("jobs"); } else { gigFilter.q=q; gigFilter.cat=""; go("services"); } }
@@ -2893,7 +2934,7 @@ document.addEventListener("submit",async e=>{
    c.msgs.push({from:"me",text:txt,at:Date.now()}); save(); render(); toast(t("msgSent"),"good");
    const cb=document.getElementById("chatbox"); if(cb) cb.scrollTop=cb.scrollHeight;
  }
-});
+}
 document.addEventListener("change",e=>{
  if(e.target.dataset&&e.target.dataset.setkey){ const gr=e.target.dataset.setgroup,k=e.target.dataset.setkey;
    if(gr)S.settings[gr][k]=e.target.checked; else S.settings[k]=e.target.checked; save();
@@ -2960,7 +3001,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
    if(swReloaded||sessionStorage.getItem("ss-sw-v5"))return;
    swReloaded=true;sessionStorage.setItem("ss-sw-v5","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=14",{updateViaCache:"none"})
+ navigator.serviceWorker.register("sw.js?v=15",{updateViaCache:"none"})
    .then(r=>r.update()).catch(()=>{});
 }
 </script>
