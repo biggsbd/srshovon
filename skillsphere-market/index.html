@@ -14,22 +14,22 @@
 <meta property="og:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta property="og:description" content="Freelancing marketplace: client কাজ post করবেন, freelancer proposal পাঠাবেন, Service কিনতে পারবেন।">
 <meta property="og:url" content="https://srshovon.bond/skillsphere-market/">
-<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=8">
+<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=16">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:description" content="Find work. Hire talent. Build your future. Freelancing marketplace by Shovon Roy.">
-<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=8">
+<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=16">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=8","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=8","slogan":"Your Skills. Your Global Future."}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=16","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=16","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
 <meta name="app-version" content="skillsphere-market-v5">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="manifest" href="manifest.webmanifest?v=8">
+<link rel="manifest" href="manifest.webmanifest?v=16">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="icon.svg?v=8" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=8">
+<link rel="icon" href="icon.svg?v=16" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg?v=16">
 <style>
 :root{
   --navy:#142B55; --purple:#7657E8; --blue:#3987FF; --bg:#F5F7FC; --card:#FFFFFF;
@@ -466,6 +466,16 @@ nav.bottom button .bi{font-size:22px}
 .acctbal{font-weight:800}
 .acctsec{height:10px;background:var(--bg)}
 @media(max-width:480px){.acctrow{padding:15px 14px}.acctrow select{min-width:128px}.accthead .avatar{width:62px;height:62px}}
+
+/* Category fix preview 2027-01-01: all 12 visible, no cut-off */
+.chiprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:10px;overflow:visible;padding:6px 0 16px}
+.chiprow .chip{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-width:0;min-height:48px;padding:10px 12px;font-size:14px;line-height:1.25;text-align:center;white-space:normal;overflow-wrap:break-word;border-radius:14px;background:var(--card);box-shadow:0 2px 8px rgba(20,43,85,.05)}
+.chiprow .chip.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(118,87,232,.28)}
+.grid.cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:640px){.grid.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.grid.cats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.catcard{min-width:0}.catcard b,.catcard span{overflow-wrap:break-word}
+@media(max-width:640px){.chiprow{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.chiprow .chip{font-size:13px;padding:9px 8px;min-height:52px}}
 </style>
 </head>
 <body>
@@ -630,6 +640,59 @@ async function sbLoadNotifications(){
     }
   }catch(e){}
 }
+/* ===== Order / Hire server record -> freelancer bell notification =====
+   Order inserts into gig_orders (trigger 008/010 notifies seller).
+   Hire inserts into hire_requests (migration 010 trigger notifies freelancer).
+   If the table/trigger is not run yet, the message still goes; no fake success. */
+async function sbCreateOrder(g){
+  if(!SB.on||!SB.user||!sbUuid(g.id)||!sbUuid(g.sellerId)) return {ok:false,skipped:true};
+  try{
+    const ex=await SB.client.from("gig_orders").select("id,status,created_at")
+      .eq("gig_id",g.id).eq("buyer_id",SB.user.id)
+      .in("status",["Requested","Accepted","In Progress"])
+      .order("created_at",{ascending:false}).limit(1);
+    if(!ex.error&&ex.data&&ex.data.length) return {ok:true,existing:true};
+    const ins=await SB.client.from("gig_orders").insert({
+      gig_id:g.id, buyer_id:SB.user.id, seller_id:g.sellerId,
+      price:Number(g.price)>0?Number(g.price):1, currency:g.currency||"BDT",
+      status:"Requested", payment_state:"Not Paid"}).select().single();
+    if(ins.error) throw ins.error;
+    return {ok:true};
+  }catch(e){ return {ok:false,error:e}; }
+}
+async function sbCreateHire(freelancerId,title,gigId){
+  if(!SB.on||!SB.user||!sbUuid(freelancerId)||freelancerId===SB.user.id) return {ok:false,skipped:true};
+  try{
+    const ex=await SB.client.from("hire_requests").select("id,status,created_at")
+      .eq("client_id",SB.user.id).eq("freelancer_id",freelancerId)
+      .in("status",["Requested","Accepted"])
+      .order("created_at",{ascending:false}).limit(1);
+    if(!ex.error&&ex.data&&ex.data.length &&
+       Date.now()-new Date(ex.data[0].created_at).getTime()<24*3600*1000)
+      return {ok:true,existing:true};
+    const ins=await SB.client.from("hire_requests").insert({
+      client_id:SB.user.id, freelancer_id:freelancerId,
+      gig_id:sbUuid(gigId)?gigId:null, title:String(title||"Hire request").slice(0,200),
+      status:"Requested", payment_state:"Not Paid"}).select().single();
+    if(ins.error) throw ins.error;
+    return {ok:true};
+  }catch(e){ return {ok:false,error:e,needsSql:true}; }
+}
+function sbSubscribeNotifications(){
+  if(!SB.on||!SB.user||SB.notifChannel||!SB.client.channel) return;
+  try{
+    SB.notifChannel=SB.client.channel("skillsphere-notifs-"+SB.user.id)
+      .on("postgres_changes",{event:"INSERT",schema:"public",table:"notifications",
+        filter:"user_id=eq."+SB.user.id},
+        function(payload){ const n=payload.new||{}; if(!n.id) return;
+          if(!(SB.notifs||[]).some(x=>x.id===n.id))
+            SB.notifs.unshift({id:n.id,remote:1,text:n.text,
+              at:new Date(n.created_at).getTime(),read:!!n.is_read});
+          toast(n.text||(S.lang==="bn"?"নতুন notification এসেছে 🔔":"New notification 🔔"),"good");
+          render(); })
+      .subscribe();
+  }catch(e){ SB.notifChannel=null; }
+}
 function sbUuid(x){ return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(x||"")); }
 function sbErr(e){
   const m = (e && (e.message || e.error_description)) || String(e || "");
@@ -702,7 +765,7 @@ async function sbLoadMe(){
     const r = await SB.client.from("client_profiles").select("*").eq("user_id", SB.user.id).single();
     if (r.data && r.data.company_name) S.me.company = r.data.company_name;
   }
-  save(); sbLoadData(); sbLoadConversations(); sbLoadNotifications(); if(isAdmin()) sbLoadAdminStats(); render();
+  save(); sbLoadData(); sbLoadConversations(); sbLoadNotifications(); sbSubscribeNotifications(); if(isAdmin()) sbLoadAdminStats(); render();
 }
 function sbMapJob(j, names){
   return { id:j.id, remote:1, mine: SB.user && j.client_id === SB.user.id ? 1 : 0,
@@ -803,6 +866,41 @@ async function sbLoadData(){
             at:new Date(x.created_at).getTime() };
         });
       } catch(e3) { /* projects stay empty until migration/RLS allows */ }
+      /* Order / Hire requests: freelancer sees incoming, client sees sent.
+         gig_orders exists since 004; hire_requests needs migration 010
+         (missing table = empty list, message flow still works). */
+      try {
+        const go2 = await SB.client.from("gig_orders").select("*")
+          .order("created_at", { ascending:false }).limit(100);
+        if (!go2.error && go2.data) {
+          const gmap={}; (S.gigs||[]).forEach(g=>{gmap[g.id]=g;});
+          const uids=[...new Set(go2.data.flatMap(o=>[o.buyer_id,o.seller_id]))];
+          let un={};
+          if(uids.length){ const up=await SB.client.from("profiles").select("id,full_name").in("id",uids);
+            (up.data||[]).forEach(x=>{un[x.id]=x.full_name;}); }
+          S.orders = go2.data.map(o=>({ id:o.id, remote:1, gigId:o.gig_id,
+            title:(gmap[o.gig_id]||{}).title||"Service",
+            buyerId:o.buyer_id, sellerId:o.seller_id,
+            buyerName:un[o.buyer_id]||"Client", sellerName:un[o.seller_id]||"Freelancer",
+            price:o.price, currency:o.currency||"BDT", status:o.status||"Requested",
+            paymentState:o.payment_state||"Not Paid", at:new Date(o.created_at).getTime() }));
+        }
+      } catch(e4) { /* orders stay as-is */ }
+      try {
+        const hr = await SB.client.from("hire_requests").select("*")
+          .order("created_at", { ascending:false }).limit(100);
+        if (!hr.error && hr.data) {
+          const uids=[...new Set(hr.data.flatMap(o=>[o.client_id,o.freelancer_id]))];
+          let un={};
+          if(uids.length){ const up=await SB.client.from("profiles").select("id,full_name").in("id",uids);
+            (up.data||[]).forEach(x=>{un[x.id]=x.full_name;}); }
+          S.hireRequests = hr.data.map(o=>({ id:o.id, remote:1, gigId:o.gig_id||"",
+            title:o.title||"Hire request", clientId:o.client_id, freelancerId:o.freelancer_id,
+            clientName:un[o.client_id]||"Client", freelancerName:un[o.freelancer_id]||"Freelancer",
+            status:o.status||"Requested", paymentState:o.payment_state||"Not Paid",
+            at:new Date(o.created_at).getTime() }));
+        }
+      } catch(e5) { /* hire_requests table pending migration 010 */ }
     }
     try {
       let revRows = null;
@@ -1322,16 +1420,16 @@ yourProfile:"Your profile",editProfile:"Edit Profile",works:"works",seeJobs:"See
 const CATS=[
  {id:"graphic",icon:"🎨",bn:"Graphic Design",en:"Graphic Design",skills:["Logo","Canva","Banner","Poster"]},
  {id:"digital",icon:"📣",bn:"Digital Marketing",en:"Digital Marketing",skills:["Facebook Ads","SEO","Content"]},
+ {id:"social",icon:"👥",bn:"Social Media Management",en:"Social Media Management",skills:["Posting","Moderator","Page"]},
  {id:"video",icon:"🎬",bn:"Video Editing",en:"Video Editing",skills:["CapCut","Reels","YouTube"]},
+ {id:"seo",icon:"📈",bn:"SEO Services",en:"SEO Services",skills:["Keyword","Backlink","YouTube SEO"]},
+ {id:"writing",icon:"✍️",bn:"Content Writing",en:"Content Writing",skills:["Blog","Caption","Copywriting"]},
  {id:"web",icon:"💻",bn:"Web Development",en:"Web Development",skills:["HTML","WordPress","React"]},
  {id:"app",icon:"📱",bn:"App Development",en:"App Development",skills:["Android","Flutter","PWA"]},
  {id:"data",icon:"⌨️",bn:"Data Entry",en:"Data Entry",skills:["Excel","Google Sheets","Typing"]},
  {id:"ai",icon:"🤖",bn:"AI & Automation",en:"AI & Automation",skills:["Chatbot","Automation","AI Tools"]},
- {id:"writing",icon:"✍️",bn:"Content Writing",en:"Content Writing",skills:["Blog","Caption","Copywriting"]},
- {id:"seo",icon:"🔎",bn:"SEO Services",en:"SEO Services",skills:["Keyword","Backlink","YouTube SEO"]},
- {id:"social",icon:"📲",bn:"Social Media Management",en:"Social Media Management",skills:["Posting","Moderator","Page"]},
  {id:"va",icon:"🧑‍💼",bn:"Virtual Assistance",en:"Virtual Assistance",skills:["Inbox","Research","Support"]},
- {id:"translation",icon:"🌐",bn:"Translation Services",en:"Translation Services",skills:["Bangla-English","Subtitles"]}];
+ {id:"translation",icon:"🌍",bn:"Translation Services",en:"Translation Services",skills:["Bangla-English","Subtitles"]}];
 function seed(){
  const now=Date.now(), d=864e5;
  return {
@@ -1375,7 +1473,7 @@ let S;
 try{ S=JSON.parse(localStorage.getItem(KEY))||seed(); }catch(e){ S=seed(); }
 if(!S.jobs) S=seed();
 let view={name:"home"}, jobFilter={q:"",cat:"",exp:"",type:"",budget:"",sort:"new"}, freeFilter={q:"",cat:""}, gigFilter={q:"",cat:""};
-if(!S.gigs)S.gigs=seed().gigs; if(!S.orders)S.orders=[]; if(!S.projects)S.projects=[]; if(!S.reviews)S.reviews=[]; if(!S.profileStats)S.profileStats={};
+if(!S.gigs)S.gigs=seed().gigs; if(!S.orders)S.orders=[]; if(!S.hireRequests)S.hireRequests=[]; if(!S.projects)S.projects=[]; if(!S.reviews)S.reviews=[]; if(!S.profileStats)S.profileStats={};
 let dashTab="overview", adminTab="overview", faqOpen=-1, setSec="account";
 const SETDEF={phone:"",experience:"",education:"",social:"",visibility:"public",country:"Bangladesh",timezone:"Asia/Dhaka",dateFormat:"dmy",themeMode:"system",notif:{messages:true,jobs:true,proposals:true,projects:true,reviews:true,email:false,push:false},privacy:{showEmail:false,showPhone:false,searchable:true},availability:"available",prefCats:"",workPrefs:"",companyInfo:"",hiringPrefs:"",clientCats:"",jobPostPrefs:"",blocked:[],deactivated:false,loginHistory:[]};
 S.settings=Object.assign({},SETDEF,S.settings||{}); S.settings.notif=Object.assign({},SETDEF.notif,(S.settings||{}).notif||{}); S.settings.privacy=Object.assign({},SETDEF.privacy,(S.settings||{}).privacy||{});
@@ -2062,6 +2160,23 @@ function projectRow(x){
    ${p?`<button class="btn ghost sm" data-act="jobDetail" data-id="${p.jobId}">${bn?"কাজটা দেখুন":"View job"}</button>`:""}
   </div></div></div>`;
 }
+function orderHireSection(){
+ const bn=S.lang==="bn", uid=SB.user?SB.user.id:null;
+ const orders=(S.orders||[]).filter(o=>!o.sample);
+ const hires=(S.hireRequests||[]).filter(o=>!o.sample);
+ const inO=orders.filter(o=>(uid&&o.sellerId===uid)||(!uid&&o.sellerId==="me")), outO=orders.filter(o=>uid?o.buyerId===uid:!o.sellerId);
+ const inH=hires.filter(o=>(uid&&o.freelancerId===uid)||(!uid&&o.freelancerId==="me")), outH=hires.filter(o=>uid?o.clientId===uid:!o.freelancerId);
+ const row=(icon,title,who,st,at)=>`<div class="listrow"><div style="flex:1;min-width:0">
+   <b>${icon} ${esc(title||"")}</b> ${statusBadge(st||"Requested")}
+   <div class="small muted">${esc(who||"")} · Payment: Not Paid · ${fmtTime(at)}</div></div></div>`;
+ const parts=[];
+ if(inO.length) parts.push(`<h3>🛒 ${bn?"আসা Order":"Incoming orders"} (${inO.length})</h3>`+inO.map(o=>row("🛒",o.title,(bn?"Client: ":"Client: ")+(o.buyerName||""),o.status,o.at)).join(""));
+ if(inH.length) parts.push(`<h3>🤝 ${bn?"আসা Hire request":"Incoming hire requests"} (${inH.length})</h3>`+inH.map(o=>row("🤝",o.title,(bn?"Client: ":"Client: ")+(o.clientName||""),o.status,o.at)).join(""));
+ if(outO.length) parts.push(`<h3>🛒 ${bn?"আমার Order":"My orders"} (${outO.length})</h3>`+outO.map(o=>row("🛒",o.title,o.sellerName?(bn?"Freelancer: ":"Freelancer: ")+o.sellerName:"",o.status,o.at)).join(""));
+ if(outH.length) parts.push(`<h3>🤝 ${bn?"আমার Hire request":"My hire requests"} (${outH.length})</h3>`+outH.map(o=>row("🤝",o.title,o.freelancerName?(bn?"Freelancer: ":"Freelancer: ")+o.freelancerName:"",o.status,o.at)).join(""));
+ return `<section class="blk"><h2>🛒🤝 ${bn?"Order ও Hire":"Orders & Hire requests"}</h2>
+  <div class="card">${parts.length?parts.join(""):`<div class="empty"><span class="big">🛒</span>${bn?"এখনো কোনো Order/Hire নেই। Client Order/Hire করলে এখানে আর উপরে 🔔 notification-এ আসবে।":"No orders/hire requests yet. They will appear here and in the 🔔 bell."}</div>`}</div></section>`;
+}
 function vDashboard(){
  if(isAdmin()) return vAdmin();
  if(SB.on && !SB.user) return `<div class="wrap"><section class="blk"><div class="card empty"><span class="big">🔐</span><b>${S.lang==="bn"?"আগে Login করুন":"Please login first"}</b><br><button class="btn" style="margin-top:12px" data-act="go" data-v="auth" data-mode="login">${t("login")}</button></div></section></div>`;
@@ -2088,7 +2203,7 @@ function vFreeDash(){
   ${(S.gigs||[]).filter(g=>g.mine).length?`<section class="blk"><h2>🛍️ ${S.lang==="bn"?"আমার Service":"My Services"}</h2>
    <div class="grid c2" style="margin-top:12px">${(S.gigs||[]).filter(g=>g.mine).map(gigCard).join("")}</div></section>`:""}
   <section class="blk"><h2>${t("recJobs")}</h2><div class="grid c2" style="margin-top:12px">
-   ${realOnly(S.jobs).filter(j=>jobStatus(j)==="Open").slice(0,2).map(jobCard).join("")||`<div class="card empty"><span class="big">💼</span><b>${S.lang==="bn"?"এখনো কাজ নেই":"No jobs yet"}</b><br><button class="btn" data-act="go" data-v="jobs">${t("findJobs")}</button></div>`}</div></section>`;
+   ${realOnly(S.jobs).filter(j=>jobStatus(j)==="Open").slice(0,2).map(jobCard).join("")||`<div class="card empty"><span class="big">💼</span><b>${S.lang==="bn"?"এখনো কাজ নেই":"No jobs yet"}</b><br><button class="btn" data-act="go" data-v="jobs">${t("findJobs")}</button></div>`}</div></section>${orderHireSection()}`;
  } else if(dashTab==="proposals"){
   body=`<div class="card">${mine.length?mine.slice().reverse().map(p=>proposalRow(p,false)).join("")
     :`<div class="empty"><span class="big">📝</span>${t("noData")}<br><button class="btn sm" style="margin-top:10px" data-act="go" data-v="jobs">${t("findJobs")}</button></div>`}</div>`;
@@ -2290,7 +2405,7 @@ function vClientDash(){
    ${statCard((S.projects||[]).filter(x=>!x.sample&&x.status==="Completed"&&!myReviewForProject(x.id)).length,S.lang==="bn"?"Review বাকি":"Reviews pending","⭐")}</div>
   <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
    <button class="btn" data-act="go" data-v="postjob">＋ ${t("postJob")}</button>
-   <button class="btn ghost" data-act="go" data-v="freelancers">${t("findFreelancers")}</button></div>`;
+   <button class="btn ghost" data-act="go" data-v="freelancers">${t("findFreelancers")}</button></div>${orderHireSection()}`;
  } else if(dashTab==="myjobs"){
   body=`<button class="btn" data-act="go" data-v="postjob">＋ ${t("postJob")}</button>
   <div class="grid c2" style="margin-top:14px">${myJobs.map(j=>`
@@ -2655,8 +2770,12 @@ document.addEventListener("click",async e=>{
    if(act!=="contactSeller"&&!canHire()){ toast(S.lang==="bn"?"Order / Hire শুধু Client account থেকে করা যায়":"Order / Hire needs a Client account","bad"); return; }
    if(g.mine||(SB.on&&SB.user&&g.sellerId===SB.user.id)){ toast(S.lang==="bn"?"এটা আপনার নিজের service":"This is your own service","bad"); return; }
    if(act==="orderGig"&&!(S.orders||[]).some(o=>o.gigId===id)){
-     S.orders.push({id:"o"+Date.now(),gigId:id,paymentState:"Not Paid",at:Date.now()}); save(); }
-   if(SB.on){ sbStartConversation(g.sellerId,g.seller,
+     S.orders.push({id:"o"+Date.now(),gigId:id,title:g.title,status:"Requested",paymentState:"Not Paid",at:Date.now()}); save(); }
+   if(act==="hireGig"&&!(S.hireRequests||[]).some(o=>o.gigId===id)){
+     S.hireRequests.unshift({id:"h"+Date.now(),gigId:id,title:g.title,status:"Requested",paymentState:"Not Paid",at:Date.now()}); save(); }
+   if(SB.on){ if(act==="orderGig") await sbCreateOrder(g);
+     if(act==="hireGig") await sbCreateHire(g.sellerId,g.title,g.id);
+     sbStartConversation(g.sellerId,g.seller,
      act==="orderGig"?(S.lang==="bn"?"নমস্কার, আপনার এই service-টা Order করতে চাই: ":"Hello, I want to order this service: ")+g.title+" ("+gigPrice(g)+")"
      :act==="hireGig"?(S.lang==="bn"?"নমস্কার, আপনাকে Hire করে এই কাজটা করাতে চাই: ":"Hello, I want to hire you for: ")+g.title+" ("+gigPrice(g)+")":""); return; }
    let c=S.conversations.find(x=>x.with===g.seller);
@@ -2727,7 +2846,8 @@ document.addEventListener("click",async e=>{
    const fg=(S.gigs||[]).find(g=>g.sellerId===f.id);
    if(act==="orderFree"&&fg){ go("gig",{id:fg.id}); return; }
    if(act==="orderFree"){ go("services"); return; }
-   if(SB.on){ sbStartConversation(f.id,f.name,S.lang==="bn"?"নমস্কার, আপনাকে Hire করে কাজ করাতে চাই। কাজের বিবরণ বলছি:":"Hello, I want to hire you for a job. Here are the details:"); return; }
+   if(SB.on){ await sbCreateHire(f.id,(S.lang==="bn"?"Hire request — ":"Hire request — ")+f.name,fg?fg.id:"");
+     sbStartConversation(f.id,f.name,S.lang==="bn"?"নমস্কার, আপনাকে Hire করে কাজ করাতে চাই। কাজের বিবরণ বলছি:":"Hello, I want to hire you for a job. Here are the details:"); return; }
    let c=S.conversations.find(x=>x.with===f.name);
    if(!c){ c={id:"c"+Date.now(),with:f.name,msgs:[]}; S.conversations.unshift(c); }
    c.msgs.push({from:"me",text:S.lang==="bn"?"নমস্কার, আপনাকে Hire করে কাজ করাতে চাই। কাজের বিবরণ বলছি:":"Hello, I want to hire you for a job. Here are the details:",at:Date.now()});
@@ -3001,7 +3121,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
    if(swReloaded||sessionStorage.getItem("ss-sw-v5"))return;
    swReloaded=true;sessionStorage.setItem("ss-sw-v5","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=15",{updateViaCache:"none"})
+ navigator.serviceWorker.register("sw.js?v=16",{updateViaCache:"none"})
    .then(r=>r.update()).catch(()=>{});
 }
 </script>
