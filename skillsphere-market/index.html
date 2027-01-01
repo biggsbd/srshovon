@@ -14,24 +14,24 @@
 <meta property="og:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta property="og:description" content="Freelancing marketplace: client কাজ post করবেন, freelancer proposal পাঠাবেন, Service-এ অনুরোধ পাঠাতে পারবেন।">
 <meta property="og:url" content="https://srshovon.bond/skillsphere-market/">
-<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=42">
+<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=43">
 <meta property="og:image:type" content="image/svg+xml">
 <meta property="og:image:alt" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:description" content="Find work. Hire talent. Build your future. Freelancing marketplace by Shovon Roy.">
-<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=42">
+<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=43">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=42","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=42","slogan":"Your Skills. Your Global Future."}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=43","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=43","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v42">
+<meta name="app-version" content="skillsphere-market-v43">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="manifest" href="manifest.webmanifest?v=42">
+<link rel="manifest" href="manifest.webmanifest?v=43">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="icon.svg?v=42" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=42">
+<link rel="icon" href="icon.svg?v=43" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg?v=43">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SkillSphere"><meta name="color-scheme" content="light dark">
 <script>try{var _s=JSON.parse(localStorage.getItem("skillsphere-mp-v1")||"{}");var _m=(_s.settings&&_s.settings.themeMode)||"system";var _t=_m==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):_m;document.documentElement.dataset.theme=_t;if(_s.lang)document.documentElement.lang=_s.lang;}catch(e){}</script>
 <style>
@@ -545,7 +545,7 @@ img{max-width:100%}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=42"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=43"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -815,6 +815,15 @@ function bidLimitMsg(){ const bn=S.lang==="bn", b=bidStatus();
   return bn
   ? "এই মাসের "+FREE_BIDS_PER_MONTH+"টা free bid শেষ। পরের মাসের ১ তারিখে আবার নতুন "+FREE_BIDS_PER_MONTH+"টা free bid পাবেন, অথবা bid package কিনতে পারেন (Approve-এর দিন থেকে 30 দিন চলবে)।"
   : "Your "+FREE_BIDS_PER_MONTH+" free bids for this month are used up. You get a fresh "+FREE_BIDS_PER_MONTH+" on the 1st of next month, or buy a bid package (runs 30 days from approval)."; }
+let bidExpiryTimer=null;
+function scheduleBidExpiryRefresh(){
+  if(bidExpiryTimer){clearTimeout(bidExpiryTimer);bidExpiryTimer=null;}
+  const b=SB.bidStatus, exp=b&&(b.expiresAt||b.resetsAt);
+  if(!b||!b.packageId||b.packageId==="free"||!exp)return;
+  const ms=new Date(exp).getTime()-Date.now();
+  if(ms<=0){ SB.bidStatus=null; sbLoadBidStatus(true).then(()=>render()); return; }
+  if(ms<2147483647)bidExpiryTimer=setTimeout(()=>{SB.bidStatus=null;sbLoadBidStatus(true).then(()=>render());},ms+600);
+}
 async function sbLoadBidStatus(force){
   if(!(SB.on&&SB.client&&SB.user)||isAdmin()||effRole()!=="freelancer") return null;
   if(SB.bidStatusBusy&&!force) return SB.bidStatus||null;
@@ -834,6 +843,7 @@ async function sbLoadBidStatus(force){
         monthKey:bidMonthKey(Date.now()),source:"server"}; } }
   }catch(e){ /* SQL 025 not run yet: local count fallback stays */ }
   SB.bidStatusBusy=false;
+  scheduleBidExpiryRefresh();
   /* Membership label sync: Account/Profile/Dashboard must show the
      purchased package name, so repaint once server package is known. */
   if(SB.bidStatus&&SB.bidStatus.packageId!==_prevPkg&&typeof render==="function") render();
@@ -896,11 +906,13 @@ function bidPackagesHtml(){
      <div class="small">${bidsTxt}</div>
      ${pk.dailyCap?`<div class="muted small" style="margin-top:4px">${bn?("Fair-use: দিনে সর্বোচ্চ "+pk.dailyCap+"টা Proposal (spam আটকাতে)। 30 দিনে মোট সীমা নেই, কিন্তু দিনের সীমা আছে।"):("Fair use: max "+pk.dailyCap+" proposals/day (anti-spam). No total cap in the 30 days, daily cap applies.")}</div>`:""}
      ${cur?`<button class="btn ghost sm" type="button" disabled aria-disabled="true" style="margin-top:8px">✓ ${bn?"চালু আছে":"Active"}</button>`
+          :(pk.id==="free"&&bidStatus().packageId&&bidStatus().packageId!=="free")?`<div class="muted small" style="margin-top:8px">${bn?"Paid package শেষ হলে আবার Free (মাসে 15টা)":"Back to Free (15/month) after paid package ends"}</div>`
           :`<button class="btn ${sel?"":"ghost"} sm" type="button" data-act="bidPkg" data-id="${pk.id}" style="margin-top:8px">${sel?"✓ ":""}${bn?"এই package বেছে নিন":"Choose this package"}</button>`}
     </div>`; }).join("");
   const pk=bidPkgById(bidPkgSel);
   return `<div style="border-top:1px solid var(--line,#e5e7eb);margin-top:12px;padding-top:12px">
    <b>🎟️ ${bn?"Bid Package (30 দিন)":"Bid Packages (30 days)"}</b>
+   <p class="small" style="margin:6px 0"><b>${bn?"দুটি আলাদা payment:":"Two separate payments:"}</b> ${bn?"① Bid কেনা — এখন চালু, bKash/Nagad-এ শুধু bid/package-এর টাকা। ② কাজের (job/order) payment — এখনো চালু হয়নি, Not Paid, আগাম টাকা পাঠাবেন না।":"① Buying bids — live now, bKash/Nagad for bids/packages only. ② Job/order payment — not live yet, Not Paid, do not pay in advance."}</p>
    <p class="muted small" style="margin:6px 0">${bn?"সবার জন্য Free: প্রতি মাসে 15টা free bid, মাসের ১ তারিখে নতুন 15টা। কেনা package চলবে Admin Approve করার দিন থেকে ঠিক 30 দিন — মাসের শেষে শেষ হবে না। মেয়াদ শেষ হলে আবার Free (মাসে 15টা)।":"Free for everyone: 15 free bids per calendar month, fresh 15 on the 1st. A bought package runs exactly 30 days from Admin approval — it does not end at month-end. After expiry you return to Free (15/month)."}</p>
    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0">${cards}</div>
    <div class="note" style="margin:10px 0">
@@ -1187,8 +1199,9 @@ async function sbLoadAdminUsers(force){
   try{
     const rpc = await SB.client.rpc("admin_users");
     if(!rpc.error && Array.isArray(rpc.data)){
-      SB.adminUsers = rpc.data; SB.adminUsersNeedsSql = false;
+      SB.adminUsers = rpc.data; SB.adminUsersNeedsSql = false; SB.adminUsersError=false;
     } else {
+      SB.adminUsersError=true;
       const pr = { data: await sbNames([], "id,full_name,avatar_url,country,bio,created_at") };
       const rows = (pr && !pr.error && pr.data) ? pr.data : [];
       const ids = rows.map(x=>x.id);
@@ -1205,7 +1218,7 @@ async function sbLoadAdminUsers(force){
         proposals_count:null, reviews_count:null, avg_rating:null }));
       SB.adminUsersNeedsSql = true;
     }
-  }catch(e){ if(!SB.adminUsers) SB.adminUsers = []; SB.adminUsersNeedsSql = true; }
+  }catch(e){ SB.adminUsersError=true; if(!SB.adminUsers) SB.adminUsers = []; SB.adminUsersNeedsSql = true; }
   SB.adminUsersBusy = false; render();
 }
 function adminUserById(id){ return (SB.adminUsers||[]).find(u=>u.id===id)||null; }
@@ -1701,8 +1714,15 @@ function readPendingReg(){
     if(!x||Date.now()-(x.at||0)>14*24*3600*1000)return null; return x; }catch(e){ return null; }
 }
 async function applyPendingReg(){
+  /* v43: pending registration applies ONCE only, then is deleted.
+     It only fills EMPTY fields of a brand-new profile and never
+     overwrites later title/skills/phone/username/visibility. */
+  if(!SB.user)return;
+  const appliedKey="skillsphere_pending_reg_applied_"+SB.user.id;
+  let already=false; try{already=!!localStorage.getItem(appliedKey);}catch(e){}
+  if(already){ try{localStorage.removeItem(PENDING_REG_KEY);}catch(e){} return; }
   let p=readPendingReg();
-  if(!p&&SB.user&&SB.user.user_metadata&&SB.user.user_metadata.full_name){
+  if(!p&&SB.user.user_metadata&&SB.user.user_metadata.full_name){
     const m=SB.user.user_metadata;
     const split=v=>String(v||"").split(",").map(x=>x.trim()).filter(Boolean);
     p={email:String(SB.user.email||"").toLowerCase(),role:m.role==="client"?"client":"freelancer",
@@ -1713,26 +1733,56 @@ async function applyPendingReg(){
           hourly:m.hourly_rate||null,availability:m.availability||"available",
           portfolio:m.portfolio||"",company:m.company||"",companyInfo:m.company_info||"",website:m.website||""}};
   }
-  if(!p||!SB.user)return;
+  if(!p)return;
   if(String(SB.user.email||"").toLowerCase()!==p.email)return;
   const d=p.d||{}, role=p.role==="client"?"client":"freelancer";
+  const done=()=>{ try{localStorage.setItem(appliedKey,"1");localStorage.removeItem(PENDING_REG_KEY);}catch(e){} regDraft={}; };
   try{
-    await SB.client.from("profiles").upsert({id:SB.user.id,role:role,username:p.username||undefined,
-      full_name:p.name||undefined,country:d.country||undefined,bio:d.bio||undefined});
-    if(role==="freelancer"){
-      await SB.client.from("freelancer_profiles").upsert({user_id:SB.user.id,title:d.title||"",
-        skills:d.skills||[],category_id:d.category||null,experience:d.experience||"",
-        education:d.education||"",languages:d.languages||[],hourly_rate:d.hourly||null,
-        availability:d.availability||"available",visibility:"public",searchable:true});
-    }else{
-      await SB.client.from("client_profiles").upsert({user_id:SB.user.id,company_name:d.company||"",
-        business_description:d.companyInfo||"",website:d.website||d.portfolio||"",visibility:"public"});
+    const pr=await SB.client.from("profiles").select("*").eq("id",SB.user.id).maybeSingle();
+    const prof=pr&&pr.data;
+    const subTable=role==="freelancer"?"freelancer_profiles":"client_profiles";
+    const sr=await SB.client.from(subTable).select("*").eq("user_id",SB.user.id).maybeSingle();
+    const sub=sr&&sr.data;
+    /* Existing complete profile: never touch it again. */
+    if(prof&&(prof.username||prof.full_name)&&sub){ done(); return; }
+    const empty=v=>v==null||v===""||(Array.isArray(v)&&!v.length);
+    if(!prof||empty(prof.username)||empty(prof.full_name)||empty(prof.country)||empty(prof.bio)){
+      const row={id:SB.user.id};
+      if(!prof||empty(prof.role))row.role=role;
+      if((!prof||empty(prof.username))&&p.username)row.username=p.username;
+      if((!prof||empty(prof.full_name))&&p.name)row.full_name=p.name;
+      if((!prof||empty(prof.country))&&d.country)row.country=d.country;
+      if((!prof||empty(prof.bio))&&d.bio)row.bio=d.bio;
+      if(Object.keys(row).length>1)await SB.client.from("profiles").upsert(row);
     }
-    await SB.client.from("user_settings").upsert({user_id:SB.user.id,phone:d.phone||"",
-      settings:Object.assign({},JSON.parse(JSON.stringify(SETDEF)),{lang:S.lang,city:d.city||"",
-        prefCats:role==="freelancer"?d.category:"",clientCats:role==="client"?d.category:""}),
-      updated_at:new Date().toISOString()});
-    localStorage.removeItem(PENDING_REG_KEY); regDraft={};
+    if(role==="freelancer"){
+      const row={user_id:SB.user.id};
+      if(!sub||empty(sub.title))row.title=d.title||"";
+      if(!sub||empty(sub.skills))row.skills=d.skills||[];
+      if(!sub||empty(sub.category_id))row.category_id=d.category||null;
+      if(!sub||empty(sub.experience))row.experience=d.experience||"";
+      if(!sub||empty(sub.education))row.education=d.education||"";
+      if(!sub||empty(sub.languages))row.languages=d.languages||[];
+      if(!sub||empty(sub.hourly_rate))row.hourly_rate=d.hourly||null;
+      if(!sub)row.availability=d.availability||"available";
+      if(!sub){row.visibility="public";row.searchable=true;}
+      if(Object.keys(row).length>1)await SB.client.from("freelancer_profiles").upsert(row);
+    }else{
+      const row={user_id:SB.user.id};
+      if(!sub||empty(sub.company_name))row.company_name=d.company||"";
+      if(!sub||empty(sub.business_description))row.business_description=d.companyInfo||"";
+      if(!sub||empty(sub.website))row.website=d.website||d.portfolio||"";
+      if(!sub)row.visibility="public";
+      if(Object.keys(row).length>1)await SB.client.from("client_profiles").upsert(row);
+    }
+    const ur=await SB.client.from("user_settings").select("user_id").eq("user_id",SB.user.id).maybeSingle();
+    if(!(ur&&ur.data)){
+      await SB.client.from("user_settings").upsert({user_id:SB.user.id,phone:d.phone||"",
+        settings:Object.assign({},JSON.parse(JSON.stringify(SETDEF)),{lang:S.lang,city:d.city||"",
+          prefCats:role==="freelancer"?d.category:"",clientCats:role==="client"?d.category:""}),
+        updated_at:new Date().toISOString()});
+    }
+    done();
   }catch(e){ /* draft থাকে, পরের login-এ আবার চেষ্টা হবে */ }
 }
 async function sbLoadMe(){
@@ -4978,6 +5028,7 @@ function vAdmin(){
     <span class="badge green">💼 ${all.filter(u=>u.role==="client").length} Client</span>
     <span class="badge">🟢 ${onlineN} Online</span>
     <button class="btn sm" data-act="adminUsersRefresh">↻ ${bn?"নতুন তালিকা দেখুন":"Refresh list"}</button></div></div>
+  ${SB.adminUsersError&&!all.length?`<div class="note warn">⚠ ${bn?"User তালিকা server থেকে আসেনি — তালিকা খালি নয়, লোড ব্যর্থ হয়েছে।":"Users could not be loaded from the server — the list is not empty, loading failed."} <button class="btn sm" data-act="adminUsersRefresh">↻ ${bn?"আবার চেষ্টা করুন":"Retry"}</button></div>`:""}
   ${SB.adminUsersNeedsSql?`<div class="note warn">⚠ ${bn?"আসল শেষ Login সময় দেখতে Supabase SQL Editor-এ 014-admin-users file-টা একবার Run করুন। এখন ছবি, নাম আর শেষ Online সময় দেখাচ্ছে।":"Run SQL file 014 once for true last-login times. Photo, name and last-online show now."}</div>`:""}
   <div class="filters" style="margin-top:12px"><form id="adminUserSearchForm" class="searchbar" style="border:1.5px solid var(--line)">
     <input id="adminUserQ" type="text" placeholder="${bn?"নাম দিয়ে খুঁজুন…":"Search by name…"}" value="${esc(adminUserQ)}">
@@ -5440,6 +5491,9 @@ document.addEventListener("click",async e=>{
    if(!(SB.on&&SB.client&&SB.user)){ toast(bn?"আগে Login করুন":"Login first","bad"); go("auth",{mode:"login"}); return; }
    if(isAdmin()){ toast(bn?"আপনি Admin — আপনার bid লাগে না":"You are Admin — no bids needed","bad"); return; }
    if(effRole()!=="freelancer"){ toast(bn?"Bid package শুধু Freelancer account-এর জন্য":"Bid packages are for Freelancer accounts","bad"); return; }
+   const curBid=bidStatus();
+   if(pk.id==="free"){ toast(bn?"Free package কিনতে হয় না — মাসে 15টা free bid এমনিতেই পাবেন":"Free needs no purchase — you already get 15 free bids a month","bad"); return; }
+   if(curBid.packageId&&curBid.packageId!=="free"&&pk.price===0){ toast(bn?"Paid package চালু থাকতে Free request জমা দেওয়া যাবে না":"Cannot submit a Free request while a paid package is active","bad"); return; }
    const method=(document.getElementById("bidPayMethod")||{}).value||"bkash";
    const sender=((document.getElementById("bidPaySender")||{}).value||"").replace(/[\s-]/g,"");
    const txn=((document.getElementById("bidPayTxn")||{}).value||"").trim().toUpperCase();
@@ -6118,10 +6172,10 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v42"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v42","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v43"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v43","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=42",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.register("sw.js?v=43",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 
