@@ -1,6 +1,6 @@
-/* SkillSphere Marketplace — service worker v17 (strong cache bust, network-first) */
-const CACHE = "skillsphere-market-v17";
-const FILES = ["./?v=17", "./index.html?v=17", "./manifest.webmanifest?v=17", "./icon.svg?v=17"];
+/* SkillSphere Marketplace — service worker v18 (strong cache bust, network-first) */
+const CACHE = "skillsphere-market-v18";
+const FILES = ["./?v=18", "./index.html?v=18", "./manifest.webmanifest?v=18", "./icon.svg?v=18"];
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
@@ -32,7 +32,7 @@ self.addEventListener("fetch", e => {
       const hit = await caches.match(e.request, {ignoreSearch:true});
       if (hit) return hit;
       if (isHTML) {
-        const shell = await caches.match("./index.html?v=17") || await caches.match("./?v=17");
+        const shell = await caches.match("./index.html?v=18") || await caches.match("./?v=18");
         if (shell) return shell;
       }
       throw err;

@@ -476,6 +476,7 @@ nav.bottom button .bi{font-size:22px}
 @media(min-width:1000px){.grid.cats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .catcard{min-width:0}.catcard b,.catcard span{overflow-wrap:break-word}
 @media(max-width:640px){.chiprow{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.chiprow .chip{font-size:13px;padding:9px 8px;min-height:52px}}
+.presence{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700}.presence i{width:9px;height:9px;border-radius:50%;background:#9AA3B2;display:inline-block}.presence.on{color:#12805C}.presence.on i{background:#16A34A;box-shadow:0 0 0 3px #D9F5E5}.presence.off{color:#7A8499}
 </style>
 </head>
 <body>
@@ -487,7 +488,7 @@ nav.bottom button .bi{font-size:22px}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=17"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=18"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -753,6 +754,79 @@ function sbInit(){
   });
   sbLoadData();
 }
+
+/* ===== Saved / Shortlist / Portfolio images / Online status ===== */
+function presenceHtml(lastSeen,isSelf){
+  const bn=S.lang==="bn";
+  if(isSelf) return `<span class="presence on"><i></i>${bn?"আপনি Online":"You are online"}</span>`;
+  const t=lastSeen?new Date(lastSeen).getTime():0;
+  if(!t) return `<span class="presence off"><i></i>${bn?"Offline":"Offline"}</span>`;
+  const mins=Math.floor((Date.now()-t)/60000);
+  if(mins<3) return `<span class="presence on"><i></i>Online</span>`;
+  if(mins<60) return `<span class="presence off"><i></i>${bn?mins+" মিনিট আগে Online ছিলেন":"Online "+mins+"m ago"}</span>`;
+  const hrs=Math.floor(mins/60);
+  if(hrs<24) return `<span class="presence off"><i></i>${bn?hrs+" ঘণ্টা আগে Online ছিলেন":"Online "+hrs+"h ago"}</span>`;
+  return `<span class="presence off"><i></i>Offline</span>`;
+}
+let sbPresenceTimer=null;
+async function sbTouchPresence(){
+  if(!SB.on||!SB.user||!SB.client||document.hidden) return;
+  try{ await SB.client.from("profiles").update({last_seen_at:new Date().toISOString()}).eq("id",SB.user.id); }catch(e){}
+}
+function sbStartPresence(){
+  sbTouchPresence();
+  if(sbPresenceTimer) clearInterval(sbPresenceTimer);
+  sbPresenceTimer=setInterval(sbTouchPresence,60000);
+}
+async function sbLoadSaved(){
+  if(!SB.on||!SB.user||!SB.client) return;
+  try{
+    const a=await SB.client.from("saved_jobs").select("job_id").eq("user_id",SB.user.id);
+    if(!a.error&&a.data) S.savedJobs=[...new Set([...(S.savedJobs||[]).filter(x=>!sbUuid(x)),...a.data.map(x=>x.job_id)])];
+    const b=await SB.client.from("saved_freelancers").select("freelancer_id").eq("user_id",SB.user.id);
+    if(!b.error&&b.data) S.savedFree=[...new Set([...(S.savedFree||[]).filter(x=>!sbUuid(x)),...b.data.map(x=>x.freelancer_id)])];
+    save(); render();
+  }catch(e){}
+}
+async function sbToggleSaved(kind,id){
+  const bn=S.lang==="bn";
+  const list=kind==="job"?S.savedJobs:S.savedFree;
+  const i=list.indexOf(id), adding=i<0;
+  if(adding)list.push(id); else list.splice(i,1);
+  save(); render();
+  if(SB.on&&sbUuid(id)&&!SB.user){
+    toast(bn?"Login করলে Save আপনার account-এ থাকবে":"Login to keep this saved on your account","bad"); return;
+  }
+  if(SB.on&&SB.user&&sbUuid(id)){
+    const table=kind==="job"?"saved_jobs":"saved_freelancers";
+    const row=kind==="job"?{user_id:SB.user.id,job_id:id}:{user_id:SB.user.id,freelancer_id:id};
+    const q=SB.client.from(table);
+    const r=adding?await q.insert(row):await q.delete().match(row);
+    if(r.error&&!/duplicate/i.test(r.error.message||"")){
+      const j=list.indexOf(id); if(adding&&j>=0)list.splice(j,1); if(!adding&&j<0)list.push(id);
+      save(); render(); toast(sbErr(r.error),"bad"); return;
+    }
+  }
+  toast(adding?(kind==="job"?(bn?"কাজ Save হয়েছে 🔖":"Job saved 🔖"):(bn?"Shortlist-এ যোগ হয়েছে ⭐":"Added to shortlist ⭐"))
+               :(kind==="job"?(bn?"Save সরানো হয়েছে":"Removed from saved"):(bn?"Shortlist থেকে সরানো হয়েছে":"Removed from shortlist")),"good");
+}
+function sbMapPortfolio(x){
+  return {id:x.id,remote:1,userId:x.user_id,title:x.title,cat:x.category_id||"graphic",
+    desc:x.description||"",url:x.project_url||"",skills:x.skills_used||[],
+    img:x.image_url||"",at:new Date(x.created_at).getTime()};
+}
+async function sbLoadPortfolio(){
+  if(!SB.on||!SB.client) return;
+  try{
+    const r=await SB.client.from("portfolio_items").select("*").order("created_at",{ascending:false}).limit(200);
+    if(r.error||!r.data) return;
+    const byUser={};
+    r.data.forEach(x=>{ (byUser[x.user_id]=byUser[x.user_id]||[]).push(sbMapPortfolio(x)); });
+    (S.freelancers||[]).forEach(f=>{ if(byUser[f.id]) f.portfolio=byUser[f.id]; });
+    if(SB.user&&byUser[SB.user.id]) S.portfolio=byUser[SB.user.id];
+    save(); render();
+  }catch(e){}
+}
 async function sbLoadMe(){
   if (!SB.on || !SB.user) return;
   const { data, error } = await SB.client.from("profiles").select("*").eq("id", SB.user.id).single();
@@ -774,7 +848,7 @@ async function sbLoadMe(){
     const r = await SB.client.from("client_profiles").select("*").eq("user_id", SB.user.id).single();
     if (r.data && r.data.company_name) S.me.company = r.data.company_name;
   }
-  save(); sbLoadData(); sbLoadConversations(); sbLoadNotifications(); sbSubscribeNotifications(); sbLoadBlocked(); if(isAdmin()){ sbLoadAdminStats(); sbLoadReports(); } render();
+  save(); sbStartPresence(); sbLoadData(); sbLoadSaved(); sbLoadConversations(); sbLoadNotifications(); sbSubscribeNotifications(); sbLoadBlocked(); if(isAdmin()){ sbLoadAdminStats(); sbLoadReports(); } render();
 }
 function sbMapJob(j, names){
   return { id:j.id, remote:1, mine: SB.user && j.client_id === SB.user.id ? 1 : 0,
@@ -831,7 +905,7 @@ async function sbLoadData(){
       .filter(function(p){ return !SB.user || p.id !== SB.user.id; })
       .map(function(p){
         const fp = fps[p.id] || {};
-        return { id:p.id, remote:1, name:p.full_name || "Freelancer", photo:p.avatar_url || "",
+        return { id:p.id, remote:1, name:p.full_name || "Freelancer", photo:p.avatar_url || "", lastSeen:p.last_seen_at || "",
           title:fp.title || "", country:p.country || "", bio:p.bio || "",
           completedProjects:Number(fp.completed_projects)||0,
           skills:[], cat:"digital", completion:50, portfolio:[] };
@@ -967,7 +1041,7 @@ async function sbLoadData(){
         if(remote.length) S.gigs=S.gigs.filter(function(x){return !x.sample;});
       }
     }catch(e2){ /* gigs table not migrated yet: keep labelled sample gigs */ }
-    save(); render();
+    save(); render(); sbLoadPortfolio();
   } catch(e){ /* keep local data if server unreachable */ }
 }
 
@@ -1597,7 +1671,7 @@ function jobCard(j){ const st=jobStatus(j);
 function freeCard(f){
  return `<div class="card"><div class="frow">
   ${avatarHtml(f.name,f.photo)}
-  <div class="grow"><b>${esc(f.name)}</b>${sampleBadge(f)}<div class="muted small">${esc(f.title)} · 🌍 ${esc(f.country)}</div>
+  <div class="grow"><b>${esc(f.name)}</b>${sampleBadge(f)} <div>${presenceHtml(f.lastSeen,SB.user&&f.id===SB.user.id)}</div><div class="muted small">${esc(f.title)} · 🌍 ${esc(f.country)}</div>
    <div class="small" style="margin-top:4px">${esc(f.bio)}</div>
    <div class="chips">${(f.skills||[]).map(s=>`<button class="chip" data-act="${canFindFreelancers()?"skillFree":"skillJobs"}" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
    <div class="meta"><span>${t("completion")}: <b>${f.completion||0}%</b></span><span>✅ ${personStats(f.id).completedJobs} ${S.lang==="bn"?"কাজ শেষ":"completed"}</span><span>${reviewSummary(f.id)}</span></div>
@@ -1961,7 +2035,7 @@ function vFreeDetail(){
  ${(S.gigs||[]).filter(g=>g.sellerId===f.id).length?`<section class="blk"><h2>🛍️ ${S.lang==="bn"?"তার Service":"Their Services"}</h2>
   <div class="grid c2" style="margin-top:12px">${(S.gigs||[]).filter(g=>g.sellerId===f.id).map(gigCard).join("")}</div></section>`:""}
  <section class="blk"><h2>${t("portfolio")}</h2><div class="pfgrid" style="margin-top:12px">
-  ${(f.portfolio||[]).map(p=>`<div class="card pfitem"><div class="noimg">${catIcon(p.cat)}</div>
+  ${(f.portfolio||[]).map(p=>`<div class="card pfitem">${p.img?`<img src="${p.img}" alt="">`:`<div class="noimg">${catIcon(p.cat)}</div>`}
     <b style="display:block;margin-top:9px">${esc(p.title)}${sampleBadge(f)}</b><span class="muted small">${esc(p.desc||"")}</span></div>`).join("")
     ||`<div class="card empty">${t("noData")}</div>`}</div></section>
  ${reviewsSection({id:f.id,isSelf:!!(SB.user&&f.id===SB.user.id),role:"freelancer",name:f.name})}
@@ -1980,7 +2054,7 @@ function resolvePerson(pid){
  if(pid==="me"||(SB.user&&pid===SB.user.id)){
    return {id:selfId,isSelf:true,role:effRole(),name:S.me.name||"",photo:S.me.photo||"",
      title:S.me.title||"",country:S.me.country||"",bio:S.me.bio||"",skills:S.me.skills||[],
-     portfolio:S.portfolio||[],completion:completion()};
+     portfolio:S.portfolio||[],completion:completion(),lastSeen:new Date().toISOString()};
  }
  const f=S.freelancers.find(x=>x.id===pid);
  if(f) return Object.assign({},f,{isSelf:false,role:"freelancer"});
@@ -2033,7 +2107,7 @@ function vPersonProfile(){
   <div class="card" style="margin-top:12px"><div class="banner"></div>
    <div class="pfhead">${avatarHtml(person.name,person.photo)}</div>
    <h2 style="margin:8px 0 2px">${esc(person.name)}${sampleBadge(person)} <span class="badge">${roleBadge}</span></h2>
-   <div class="muted">${esc(person.title||"")}${person.country?" · 🌍 "+esc(person.country):""}</div>
+   <div class="muted">${esc(person.title||"")}${person.country?" · 🌍 "+esc(person.country):""}</div><div style="margin-top:4px">${presenceHtml(person.lastSeen,person.isSelf)}</div>
    <div class="meta" style="margin-top:8px">
      ${showGigs?`<span>🛍️ <b>${gigs.length}</b> Service</span>`:""}
      ${showJobs?`<span>💼 <b>${jobs.length}</b> ${bn?"post করা কাজ":"posted jobs"}</span>`:""}
@@ -2048,7 +2122,7 @@ function vPersonProfile(){
    </div></div>
   ${role==="client"||(role==="admin"&&jobs.length>=gigs.length)?jobsSec+gigsSec:gigsSec+jobsSec}
   ${(person.portfolio||[]).length?`<section class="blk"><h2>${t("portfolio")}</h2><div class="pfgrid" style="margin-top:12px">
-   ${person.portfolio.map(x=>`<div class="card pfitem"><div class="noimg">${catIcon(x.cat)}</div>
+   ${person.portfolio.map(x=>`<div class="card pfitem">${x.img?`<img src="${x.img}" alt="">`:`<div class="noimg">${catIcon(x.cat)}</div>`}
      <b style="display:block;margin-top:9px">${esc(x.title)}${sampleBadge(person)}</b><span class="muted small">${esc(x.desc||"")}</span></div>`).join("")}
    </div></section>`:""}
   ${reviewsSection(person)}
@@ -2237,6 +2311,10 @@ function vFreeDash(){
    <div class="grid c2" style="margin-top:12px">${(S.gigs||[]).filter(g=>g.mine).map(gigCard).join("")}</div></section>`:""}
   <section class="blk"><h2>${t("recJobs")}</h2><div class="grid c2" style="margin-top:12px">
    ${realOnly(S.jobs).filter(j=>jobStatus(j)==="Open").slice(0,2).map(jobCard).join("")||`<div class="card empty"><span class="big">💼</span><b>${S.lang==="bn"?"এখনো কাজ নেই":"No jobs yet"}</b><br><button class="btn" data-act="go" data-v="jobs">${t("findJobs")}</button></div>`}</div></section>${orderHireSection()}`;
+ } else if(dashTab==="saved"){
+  const saved=S.jobs.filter(j=>S.savedJobs.includes(j.id));
+  body=`<p class="sub">🔖 ${S.lang==="bn"?"পছন্দের কাজ এখানে থাকবে — অন্য ফোনে Login করলেও পাবেন।":"Your saved jobs stay on your account, on any phone."}</p>
+  <div class="grid c2" style="margin-top:12px">${saved.map(jobCard).join("")||`<div class="card empty"><span class="big">🔖</span><b>${S.lang==="bn"?"এখনো কোনো কাজ Save করেননি":"No saved jobs yet"}</b><br><button class="btn sm" style="margin-top:10px" data-act="go" data-v="jobs">${t("findJobs")}</button></div>`}</div>`;
  } else if(dashTab==="proposals"){
   body=`<div class="card">${mine.length?mine.slice().reverse().map(p=>proposalRow(p,false)).join("")
     :`<div class="empty"><span class="big">📝</span>${t("noData")}<br><button class="btn sm" style="margin-top:10px" data-act="go" data-v="jobs">${t("findJobs")}</button></div>`}</div>`;
@@ -2264,7 +2342,7 @@ function vFreeDash(){
  else if(dashTab==="settings"){ body=settingsCard(); }
  return `<div class="wrap"><section class="blk"><h2>📊 ${t("dashboard")} — ${t("freelancer")}</h2>
  <p class="sub" style="display:flex;align-items:center;gap:9px">${myAvatar("width:38px;height:38px;font-size:14px")}<span>${t("welcome")}, ${esc(S.me.name)}</span></p>
- ${dashTabs([["overview",t("overview")],["proposals",t("myProposals")],["projects",t("activeProj")],["portfolio",t("portfolio")],["profile",t("profileSet")],["settings","⚙️ "+(S.lang==="bn"?"সেটিংস":"Settings")]])}
+ ${dashTabs([["overview",t("overview")],["saved","🔖 "+(S.lang==="bn"?"Save করা কাজ":"Saved Jobs")+" ("+S.savedJobs.length+")"],["proposals",t("myProposals")],["projects",t("activeProj")],["portfolio",t("portfolio")],["profile",t("profileSet")],["settings","⚙️ "+(S.lang==="bn"?"সেটিংস":"Settings")]])}
  ${body}</section></div>`;
 }
 function profileForm(){
@@ -2930,12 +3008,8 @@ document.addEventListener("click",async e=>{
    go("chat",{id:c.id}); }
  else if(act==="jobDetail"){ go("job",{id}); }
  else if(act==="freeDetail"||act==="personDetail"){ go("person",{id}); }
- else if(act==="saveJob"){ const i=S.savedJobs.indexOf(id);
-   if(i>=0)S.savedJobs.splice(i,1); else S.savedJobs.push(id); save(); render();
-   toast(i>=0?t("deletedOk"):t("savedOk"),"good"); }
- else if(act==="saveFree"){ const i=S.savedFree.indexOf(id);
-   if(i>=0)S.savedFree.splice(i,1); else S.savedFree.push(id); save(); render();
-   toast(i>=0?t("deletedOk"):t("savedOk"),"good"); }
+ else if(act==="saveJob"){ sbToggleSaved("job",id); }
+ else if(act==="saveFree"){ sbToggleSaved("free",id); }
  else if(act==="proposalForm"){ if(!canPropose()){ toast(S.lang==="bn"?"Proposal শুধু Freelancer account থেকে পাঠানো যায়":"Proposals need a Freelancer account","bad"); return; } proposalSheet(id); }
  else if(act==="closeSheet"){ closeSheet(); }
  else if(act==="dashTab"){ dashTab=el.dataset.tab; render(); }
@@ -2984,7 +3058,9 @@ document.addEventListener("click",async e=>{
    S.gigs=S.gigs.filter(x=>x.id!==id); S.orders=(S.orders||[]).filter(x=>x.gigId!==id);
    if(isAdmin()) audit("Delete service", g.title); save(); closeSheet(); toast(S.lang==="bn"?"Service মোছা হয়েছে ✓":"Service deleted ✓","good"); go("services"); }
  else if(act==="pfDel"){ confirmSheet(t("confirmDel"),"pfDelYes",`data-i="${el.dataset.i}"`); }
- else if(act==="pfDelYes"){ S.portfolio.splice(Number(el.dataset.i),1); save(); closeSheet(); render(); toast(t("deletedOk"),"good"); }
+ else if(act==="pfDelYes"){ const it=S.portfolio[Number(el.dataset.i)];
+   S.portfolio.splice(Number(el.dataset.i),1); save(); closeSheet(); render(); toast(t("deletedOk"),"good");
+   if(it&&SB.on&&SB.user&&sbUuid(it.id)){ SB.client.from("portfolio_items").delete().eq("id",it.id).eq("user_id",SB.user.id).then(()=>{}); } }
  else if(act==="pickImg"){ pickKind=el.dataset.kind; document.getElementById("filePick").click(); }
  else if(act==="removeImg"){ S.me[el.dataset.kind]=""; save(); render(); syncPhoto(); toast(t("deletedOk"),"good"); }
  else if(act==="hireFree"||act==="orderFree"){ const f=S.freelancers.find(x=>x.id===id); if(!f)return;
@@ -3194,9 +3270,23 @@ async function handleSubmitForm(f,e){
    const item={title:g("title"),cat:g("cat"),desc:g("desc"),
      skills:g("skills").split(",").map(s=>s.trim()).filter(Boolean),url:g("url"),
      img:pfImg,at:Date.now()};
-   if(f.dataset.i!==""){ item.at=S.portfolio[Number(f.dataset.i)].at; S.portfolio[Number(f.dataset.i)]=item; }
+   const oldItem=f.dataset.i!==""?S.portfolio[Number(f.dataset.i)]:null;
+   if(oldItem){ item.at=oldItem.at; item.id=oldItem.id; item.remote=oldItem.remote; S.portfolio[Number(f.dataset.i)]=item; }
    else S.portfolio.unshift(item);
-   save(); closeSheet(); render(); toast(t("savedOk"),"good");
+   save(); closeSheet(); render();
+   if(SB.on&&SB.user&&SB.client){
+     if(pfImg&&pfImg.length>900000){ toast(L("ছবিটা বড় — ছোট ছবি দিন, লেখা save হয়েছে","Image too large — text saved, use a smaller image"),"bad"); return; }
+     const row={user_id:SB.user.id,title:item.title.slice(0,160),description:item.desc.slice(0,2000),
+       category_id:item.cat,image_url:pfImg||null,project_url:item.url.slice(0,500),skills_used:item.skills};
+     const r=(oldItem&&sbUuid(oldItem.id))
+       ? await SB.client.from("portfolio_items").update(row).eq("id",oldItem.id).select("*").single()
+       : await SB.client.from("portfolio_items").insert(row).select("*").single();
+     if(r.error){ toast(sbErr(r.error),"bad"); return; }
+     if(r.data){ const mapped=sbMapPortfolio(r.data);
+       const ix=S.portfolio.findIndex(x=>x===item||x.id===mapped.id);
+       if(ix>=0)S.portfolio[ix]=mapped; save(); render(); }
+     toast(L("Portfolio save হয়েছে — সবাই ছবিসহ দেখতে পাবে ✓","Portfolio saved — everyone can see it with the image ✓"),"good");
+   } else toast(t("savedOk"),"good");
  }
  else if(f.id==="chatForm"){
    const inp=document.getElementById("chatInput"), txt=inp.value.trim(); if(!txt) return;
@@ -3254,10 +3344,10 @@ render();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(swReloaded||sessionStorage.getItem("ss-sw-v17"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v17","1");location.reload();
+   if(swReloaded||sessionStorage.getItem("ss-sw-v18"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v18","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=17",{updateViaCache:"none"})
+ navigator.serviceWorker.register("sw.js?v=18",{updateViaCache:"none"})
    .then(r=>r.update()).catch(()=>{});
 }
 </script>
