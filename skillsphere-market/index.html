@@ -445,8 +445,27 @@ nav.bottom button{min-width:0;white-space:nowrap}
 nav.bottom{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
 nav.bottom button{min-width:0;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:7px 1px;font-size:10.5px;cursor:pointer;touch-action:manipulation}
 nav.bottom button .bi{font-size:22px}
-@media(max-width:380px){nav.bottom button{font-size:9.5px}nav.bottom button .bi{font-size:20px}}
+@media(max-width:480px){nav.bottom button{font-size:9.5px}nav.bottom button .bi{font-size:20px}}@media(max-width:380px){nav.bottom button{font-size:9px}nav.bottom button .bi{font-size:20px}}
 @media(min-width:900px){nav.bottom{display:none}}
+
+/* Account/Profile page like Freelancer screenshot */
+.acctwrap{max-width:760px;margin:0 auto}
+.accthead{display:flex;align-items:center;gap:16px;padding:20px 4px 16px}
+.accthead .avatar{width:72px;height:72px;font-size:26px;flex:0 0 auto}
+.accthead h2{margin:0;font-size:26px}
+.acctuser{color:var(--muted);font-weight:600;margin-top:2px}
+.acctlist{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.acctrow{display:flex;align-items:center;gap:14px;width:100%;padding:17px 18px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--text);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.acctrow:last-child{border-bottom:0}
+.acctrow .ai{font-size:22px;width:28px;text-align:center;flex:0 0 auto}
+.acctrow .grow{flex:1;min-width:0}
+.acctrow .chev{color:var(--muted);font-size:20px}
+.acctrow select{width:auto;min-width:150px;padding:9px 12px;border-radius:10px}
+.acctrow.disabled{opacity:.62;cursor:not-allowed}
+.acctnote{font-size:12.5px;color:var(--muted);font-weight:500;margin-top:2px}
+.acctbal{font-weight:800}
+.acctsec{height:10px;background:var(--bg)}
+@media(max-width:480px){.acctrow{padding:15px 14px}.acctrow select{min-width:128px}.accthead .avatar{width:62px;height:62px}}
 </style>
 </head>
 <body>
@@ -458,7 +477,7 @@ nav.bottom button .bi{font-size:22px}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=9"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=10"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -1216,14 +1235,14 @@ function renderChrome(){
  const setActive=view.name==="dashboard"&&(isAdmin()?adminTab==="settings":dashTab==="settings");
  document.getElementById("topbar").innerHTML=`
   <button class="logo" data-act="go" data-v="home">${logoSVG()}<span>SkillSphere<small>Your Skills. Your Global Future.</small></span></button>
-  <nav class="main">${navBtn("services",S.lang==="bn"?"Service":"Services")}${navBtn("jobs",t("findJobs"))}${navBtn("freelancers",t("findTalent"))}${navBtn("messages","💬 "+t("messages")+(SB.unread?" ("+SB.unread+")":""))}${isAdmin()?navBtn("dashboard","👑 Admin"):""}<button data-act="settings" class="${setActive?"on":""}">⚙️ ${setLabel}</button></nav>
+  <nav class="main">${navBtn("services",S.lang==="bn"?"Service":"Services")}${navBtn("jobs",t("findJobs"))}${navBtn("freelancers",t("findTalent"))}${navBtn("messages","💬 "+t("messages")+(SB.unread?" ("+SB.unread+")":""))}${isAdmin()?navBtn("dashboard","👑 Admin"):""}<button data-act="go" data-v="account" class="${view.name==="account"?"on":""}">👤 ${S.lang==="bn"?"Account":"Account"}</button></nav>
   <div class="topright">${S.loggedIn?`<button class="iconbtn" data-act="go" data-v="notifications" aria-label="Notification">🔔${unreadCount()?`<span class="dot">${unreadCount()}</span>`:""}</button>`:""}
-   ${S.loggedIn?`<button class="userchip" data-act="go" data-v="dashboard"><span class="avatar">${initials(S.me.name||"S")}</span><span>${esc(S.me.name||"")}</span></button><button class="btn ghost sm" data-act="logout">${t("logout")}</button>`
+   ${S.loggedIn?`<button class="userchip" data-act="go" data-v="account"><span class="avatar">${initials(S.me.name||"S")}</span><span>${esc(S.me.name||"")}</span></button><button class="btn ghost sm" data-act="logout">${t("logout")}</button>`
               :`<button class="btn ghost sm" data-act="go" data-v="auth" data-mode="login">${t("login")}</button><button class="btn sm" data-act="go" data-v="auth" data-mode="register">${t("register")}</button>`}
   </div>`;
  const bn=(v,icon,label)=>`<button data-act="go" data-v="${v}" class="${(view.name===v&&!(v==="dashboard"&&setActive))||(v==="messages"&&view.name==="chat")?"on":""}"><span class="bi">${icon}</span>${label}${v==="messages"&&SB.unread?`<span class="dot">${SB.unread}</span>`:""}${v==="notifications"&&unreadCount()?`<span class="dot">${unreadCount()}</span>`:""}</button>`;
  document.getElementById("bottomnav").innerHTML=
-  bn("home","🏠",t("home"))+bn("services","🛍️","Service")+bn("jobs","💼",t("jobs"))+bn("messages","💬","Message")+bn("dashboard","📊",t("dash"))+`<button data-act="settings" class="${setActive?"on":""}"><span class="bi">⚙️</span>${setLabel}</button>`;
+  bn("home","🏠",t("home"))+bn("services","🛍️","Service")+bn("jobs","💼",t("jobs"))+bn("messages","💬","Message")+bn("dashboard","📊",t("dash"))+bn("account","👤",S.lang==="bn"?"Profile":"Profile");
  const fl=(v,label)=>`<div><button data-act="go" data-v="${v}">${label}</button></div>`;
  document.getElementById("foot").innerHTML=`<footer class="foot"><div class="wrap"><div class="footgrid">
   <div><div style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:18px">${logoSVG()} SkillSphere</div>
@@ -1616,6 +1635,52 @@ function vAuth(){
   <button class="btn block" type="submit" style="margin-top:18px">${mode==="login"?t("login"):mode==="register"?t("register"):t("sendReset")}</button>
   <div class="note">${t("authNote")}</div>
  </form></section></div>`;
+}
+
+/* ============ Account / Profile (Freelancer-style) ============ */
+function acctUsername(){
+ const em=(SB.user&&SB.user.email)||S.me.email||"";
+ if(em&&em.includes("@"))return em.split("@")[0].replace(/[^a-zA-Z0-9._-]/g,"");
+ return (S.me.name||"skillsphere").toLowerCase().replace(/[^a-z0-9]+/g,"");
+}
+function vAccount(){
+ const bn=S.lang==="bn";
+ if(!(S.loggedIn||SB.user)) return `<div class="wrap"><section class="blk"><div class="card empty"><span class="big">👤</span><b>${bn?"Account দেখতে আগে Login করুন":"Login to see your account"}</b><br><button class="btn" style="margin-top:12px" data-act="go" data-v="auth" data-mode="login">${t("login")}</button></div></section></div>`;
+ const role=effRole();
+ const roleLabel=role==="admin"?"👑 Admin":role==="client"?(bn?"Client":"Client"):(bn?"Freelancer":"Freelancer");
+ const themeMode=(S.settings&&S.settings.themeMode)||"system";
+ const row=(icon,label,act,extra)=>`<button class="acctrow" data-act="${act}" ${extra||""}><span class="ai">${icon}</span><span class="grow">${label}</span><span class="chev">›</span></button>`;
+ const drow=(icon,label)=>`<button class="acctrow disabled" data-act="payDisabled"><span class="ai">${icon}</span><span class="grow">${label}<div class="acctnote">${bn?"Payment এখনো চালু হয়নি":"Payments not live yet"}</div></span><span class="chev">›</span></button>`;
+ return `<div class="wrap"><section class="blk"><div class="acctwrap">
+  <h2 style="margin:0 0 4px">Account</h2>
+  <div class="accthead"><div class="avatar">${S.me.photo?`<img src="${S.me.photo}" alt="">`:initials(S.me.name||"S")}</div>
+   <div><h2>${esc(S.me.name||"")}</h2><div class="acctuser">@${esc(acctUsername())}</div>
+   <div style="margin-top:6px"><span class="badge">${roleLabel}</span> <span class="badge green">${bn?"Free Membership":"Free Membership"}</span></div></div></div>
+  <div class="acctlist">
+   ${row("👤",bn?"View profile":"View profile","acctProfile")}
+   ${row("🛡️","Membership","acctMembership")}
+   ${row("⚙️",bn?"Settings":"Settings","settings")}
+   <div class="acctrow"><span class="ai">🎨</span><span class="grow">Theme: ${themeMode==="dark"?"Dark":themeMode==="light"?"Light":"System"}</span>
+    <select id="acctTheme" aria-label="Theme"><option value="light" ${themeMode==="light"?"selected":""}>Light</option><option value="dark" ${themeMode==="dark"?"selected":""}>Dark</option><option value="system" ${themeMode==="system"?"selected":""}>System</option></select></div>
+  </div>
+  <div class="acctsec"></div>
+  <div class="acctlist">
+   <div class="acctrow"><span class="ai">💲</span><span class="grow">Balance<div class="acctnote">${bn?"Payment এখনো চালু হয়নি":"Payments not live yet"}</div></span><span class="acctbal">$0.00 USD</span></div>
+   ${drow("💳",bn?"Add funds":"Add funds")}
+   ${drow("🏧",bn?"Withdraw funds":"Withdraw funds")}
+   ${drow("🏛️",bn?"Transaction history":"Transaction history")}
+   ${drow("🔁",bn?"Payment sharing":"Payment sharing")}
+  </div>
+  <div class="acctsec"></div>
+  <div class="acctlist">
+   ${row("❓","Support","acctSupport")}
+   <div class="acctrow"><span class="ai">🌐</span><span class="grow">Language</span>
+    <select id="acctLang" aria-label="Language"><option value="en" ${S.lang==="en"?"selected":""}>English</option><option value="bn" ${S.lang==="bn"?"selected":""}>বাংলা</option></select></div>
+   ${row("📄",bn?"Terms and conditions":"Terms and conditions","acctTerms")}
+   ${row("↩️",t("logout"),"logout")}
+  </div>
+  <p class="hint" style="text-align:center;margin-top:14px">SkillSphere · Your Skills. Your Global Future.</p>
+ </div></section></div>`;
 }
 /* ============ Dashboards ============ */
 function dashTabs(list){ return `<div class="tabs">${list.map(x=>`<button class="${dashTab===x[0]?"on":""}" data-act="dashTab" data-tab="${x[0]}">${x[1]}</button>`).join("")}</div>`; }
@@ -2113,6 +2178,11 @@ document.addEventListener("click",async e=>{
  if(act==="go"){ const v=el.dataset.v;
    if(v==="dashboard") dashTab="overview";
    go(v, el.dataset.mode?{mode:el.dataset.mode}:{}); }
+ else if(act==="acctProfile"){ if(isAdmin()){adminTab="settings";} else dashTab="profile"; go("dashboard"); }
+ else if(act==="acctMembership"){ openSheet(`${sheetHead("Membership")}<p><b>Free Membership</b></p><p class="muted">${S.lang==="bn"?"এখন সবাই Free member। Paid membership এখনো চালু হয়নি, কোনো টাকা কাটবে না।":"Everyone is on Free membership now. Paid membership is not live yet and no money will be charged."}</p><button class="btn block" data-act="closeSheet">${t("close")||"Close"}</button>`); }
+ else if(act==="payDisabled"){ toast(S.lang==="bn"?"Payment এখনো চালু হয়নি":"Payments are not live yet","bad"); }
+ else if(act==="acctSupport"){ go("help"); }
+ else if(act==="acctTerms"){ go("terms"); }
  else if(act==="settings"){
    if(!(S.loggedIn||SB.user)){ toast(S.lang==="bn"?"Settings দেখতে আগে Login করুন":"Login first to open Settings","bad"); go("auth",{mode:"login"}); }
    else { if(isAdmin()) adminTab="settings"; else dashTab="settings"; go("dashboard"); } }
@@ -2379,6 +2449,8 @@ document.addEventListener("change",e=>{
  if(e.target.dataset&&e.target.dataset.setkey){ const gr=e.target.dataset.setgroup,k=e.target.dataset.setkey;
    if(gr)S.settings[gr][k]=e.target.checked; else S.settings[k]=e.target.checked; save();
    toast(L("Save হয়েছে ✓","Saved ✓"),"good"); return; }
+ if(e.target.id==="acctTheme"){ S.settings.themeMode=e.target.value; save(); render(); toast(L("Save হয়েছে ✓","Saved ✓"),"good"); return; }
+ if(e.target.id==="acctLang"){ S.lang=e.target.value; save(); render(); return; }
  const id=e.target.id;
  if(id==="fCat"){jobFilter.cat=e.target.value;render();}
  else if(id==="fExp"){jobFilter.exp=e.target.value;render();}
@@ -2408,13 +2480,14 @@ function render(){
  else if(v==="postjob")html=vPostJob();
  else if(v==="auth")html=vAuth();
  else if(v==="dashboard")html=vDashboard();
+ else if(v==="account")html=vAccount();
  else if(v==="messages")html=vMessages();
  else if(v==="chat")html=vChat();
  else if(v==="notifications")html=vNotifications();
  else html=vPage();
  document.getElementById("app").innerHTML=html;
 }
-(function(){const h=(location.hash||"").replace("#","");const m={"services":"services","creategig":"creategig","jobs":"jobs","freelancers":"freelancers","categories":"categories","postjob":"postjob","dashboard":"dashboard","messages":"messages","notifications":"notifications","auth-login":"auth","auth-register":"auth","about":"about","help":"help","faq":"faq"};if(m[h]){view={name:m[h]};if(h==="auth-register")view.mode="register";if(h==="auth-login")view.mode="login";}})();
+(function(){const h=(location.hash||"").replace("#","");const m={"services":"services","creategig":"creategig","jobs":"jobs","freelancers":"freelancers","categories":"categories","postjob":"postjob","dashboard":"dashboard","account":"account","messages":"messages","notifications":"notifications","auth-login":"auth","auth-register":"auth","about":"about","help":"help","faq":"faq"};if(m[h]){view={name:m[h]};if(h==="auth-register")view.mode="register";if(h==="auth-login")view.mode="login";}})();
 sbInit();
 render();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
@@ -2423,7 +2496,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
    if(swReloaded||sessionStorage.getItem("ss-sw-v5"))return;
    swReloaded=true;sessionStorage.setItem("ss-sw-v5","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=9",{updateViaCache:"none"})
+ navigator.serviceWorker.register("sw.js?v=10",{updateViaCache:"none"})
    .then(r=>r.update()).catch(()=>{});
 }
 </script>
