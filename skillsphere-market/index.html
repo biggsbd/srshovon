@@ -23,7 +23,7 @@
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=35","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=35","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v35">
+<meta name="app-version" content="skillsphere-market-v36">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <link rel="manifest" href="manifest.webmanifest?v=35">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -580,7 +580,7 @@ function sessionPending(){
   if(!SB.user)return (SB.authState==="restoring"||SB.authState==="error")&&hasStoredSession();
   return SB.profileState==="loading"||SB.profileState==="error";
 }
-/* v35-B: cached/local data থাকলে refresh-এ সঙ্গে সঙ্গে banner নয়।
+/* v36-B: cached/local data থাকলে refresh-এ সঙ্গে সঙ্গে banner নয়।
    Banner শুধু offline/error, অথবা load 1.5s-এর বেশি চললে। */
 function hasCachedData(){
   if(SB.dataLoadedAt)return true;
@@ -667,7 +667,7 @@ function restoreFormDrafts(root){
       if(el.type==="checkbox"||el.type==="radio")el.checked=!!d.values[el.name];
       else el.value=d.values[el.name];
     });
-    /* v35-B: draft থেকে category ফিরলে উদাহরণও সেই category-র হবে */
+    /* v36-B: draft থেকে category ফিরলে উদাহরণও সেই category-র হবে */
     if(f.id==="gigForm"&&typeof updateScopeHelp==="function"){
       const gc=f.querySelector("#gigCat"); if(gc)updateScopeHelp(gc.value);
     }
@@ -747,7 +747,7 @@ function isLogged(){ return !!(S.loggedIn||SB.user); }
 function canHire(){ if(isSuspended())return false; return !isLogged() || effRole()==="client" || effRole()==="admin"; }
 /* Freelancer (or guest) may send a proposal; a logged-in client may not. */
 function canPropose(){ if(isSuspended())return false; return !isLogged() || effRole()==="freelancer" || effRole()==="admin"; }
-/* ===== Free bid credits (v35 preview): 20 proposals / freelancer / calendar
+/* ===== Free bid credits (v36 preview): 20 proposals / freelancer / calendar
    month (Asia/Dhaka month boundary, same as SQL 025). Existing proposals
    sent this month count. Admin is NOT charged (operator/seller testing);
    Client needs no bids. Bonus bids granted by Admin add to that month only
@@ -793,7 +793,7 @@ async function sbLoadBidStatus(force){
   }catch(e){ /* SQL 025 not run yet: local count fallback stays */ }
   SB.bidStatusBusy=false; return SB.bidStatus||null; }
 
-/* ===== Bid packages (v35 preview, prices set by Shovon) =====
+/* ===== Bid packages (v36 preview, prices set by Shovon) =====
    Payment number below is ONLY for buying bids/packages - never for
    job/order payment, contact or footer. Job/order payment stays
    Not Paid. Preview only: submit is a local demo, writes NO DB row;
@@ -823,11 +823,10 @@ function bidPackagesHtml(){
   const pk=bidPkgById(bidPkgSel);
   return `<div style="border-top:1px solid var(--line,#e5e7eb);margin-top:12px;padding-top:12px">
    <b>🎟️ ${bn?"মাসিক Bid Package":"Monthly Bid Packages"}</b>
-   <span class="badge amber">${bn?"শীঘ্রই আসছে — Preview":"Coming soon — Preview"}</span>
-   <p class="muted small" style="margin:6px 0">${bn?"এখন সবার জন্য Free package (মাসে ২০টা bid) চালু। নিচের package গুলো preview — live হলে কেনা যাবে। এখন টাকা পাঠাবেন না।":"Everyone is on Free (20 bids/month) now. Packages below are a preview — buying opens when live. Do not send money yet."}</p>
+   <p class="muted small" style="margin:6px 0">${bn?"সবার জন্য Free package (মাসে ২০টা bid) চালু। বেশি bid চাইলে নিচের package কিনতে পারবেন — Admin টাকা যাচাই করে Approve করলে bid যোগ হবে।":"Everyone gets Free (20 bids/month). Buy a package below for more bids — added after Admin verifies payment and approves."}</p>
    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0">${cards}</div>
    <div class="note" style="margin:10px 0">
-    <b>${bn?"কীভাবে কিনবেন (live হলে)":"How buying will work (when live)"}</b>
+    <b>${bn?"কীভাবে কিনবেন":"How to buy"}</b>
     <ol class="small" style="margin:6px 0 6px 18px;padding:0">
      <li>${bn?"উপরে package বেছে নিন।":"Choose a package above."}</li>
      <li>${bn?("bKash বা Nagad-এ <b>Send Money</b> করুন এই number-এ:"):("Send Money via bKash or Nagad to:")} <b style="font-size:17px;letter-spacing:.5px">${BID_PAY_NUMBER}</b>
@@ -841,7 +840,7 @@ function bidPackagesHtml(){
     <p class="small" style="margin:6px 0">🔒 ${bn?"আপনার bKash/Nagad <b>PIN বা OTP কাউকে দেবেন না</b> — SkillSphere কখনো PIN/OTP চাইবে না।":"Never share your bKash/Nagad <b>PIN or OTP</b> — SkillSphere will never ask for them."}</p>
    </div>
    <div>
-    <b class="small">${bn?"Payment-এর তথ্য দিন (Preview demo)":"Submit payment details (Preview demo)"}</b>
+    <b class="small">${bn?"Payment-এর তথ্য দিন":"Submit payment details"}</b>
     <label class="fl">${bn?"কোন মাধ্যমে পাঠিয়েছেন":"Payment method"}</label>
     <select id="bidPayMethod" style="width:100%;padding:11px;border:1px solid var(--line,#e5e7eb);border-radius:12px;background:var(--card,#fff);color:inherit">
      <option value="bkash">bKash</option><option value="nagad">Nagad</option></select>
@@ -849,10 +848,88 @@ function bidPackagesHtml(){
     <input id="bidPaySender" type="tel" inputmode="numeric" maxlength="20" placeholder="01XXXXXXXXX" style="width:100%;padding:11px;border:1px solid var(--line,#e5e7eb);border-radius:12px;background:var(--card,#fff);color:inherit;box-sizing:border-box">
     <label class="fl">Transaction ID</label>
     <input id="bidPayTxn" type="text" maxlength="40" placeholder="${bn?"যেমন: 9HX7K2ABCD":"e.g. 9HX7K2ABCD"}" style="width:100%;padding:11px;border:1px solid var(--line,#e5e7eb);border-radius:12px;background:var(--card,#fff);color:inherit;box-sizing:border-box">
-    <button class="btn block" type="button" data-act="bidPaySubmit" style="margin-top:12px">${bn?("জমা দিন — ৳"+pk.price+" ("+pk.nameBn+") · Preview"):("Submit — ৳"+pk.price+" ("+pk.nameEn+") · Preview")}</button>
-    <p class="muted small" style="margin:6px 0 0">${bn?"এটি preview: এখন জমা দিলে কোনো তথ্য server-এ যাবে না, bid-ও যোগ হবে না। Live হলে আর SQL চালু হলে আসল submit চালু হবে।":"Preview only: submitting now sends nothing to the server and adds no bids. Real submit activates when live + SQL is run."}</p>
-    ${bidPayDemo?`<div class="note warn" role="status" style="margin-top:10px">🕐 <b>Status: Pending (Preview demo)</b><br><span class="small">${esc(bidPayDemo)}</span></div>`:""}
+    <button class="btn block" type="button" data-act="bidPaySubmit" style="margin-top:12px">${bn?("জমা দিন — ৳"+pk.price+" ("+pk.nameBn+")"):("Submit — ৳"+pk.price+" ("+pk.nameEn+")")}</button>
+    <p class="muted small" style="margin:6px 0 0">${bn?"জমা দিলে request Admin-এর কাছে যাবে (Status: Pending)। Admin আসল টাকা যাচাই করে Approve করলেই bid যোগ হবে।":"Submitting sends the request to Admin (Status: Pending). Bids are added only after Admin verifies and approves."}</p>
+    ${bidPayMineHtml()}
    </div></div>`; }
+
+let bidPayMine=null, bidPayMineBusy=false;
+async function sbLoadBidPayMine(force){
+  if(!(SB.on&&SB.client&&SB.user)||isAdmin()) return;
+  if(bidPayMineBusy||(bidPayMine&&!force)) return;
+  bidPayMineBusy=true;
+  try{ const r=await SB.client.from("bid_payment_requests")
+      .select("id,package_id,amount_bdt,method,sender_number,transaction_id,status,note,created_at,reviewed_at")
+      .eq("user_id",SB.user.id).order("created_at",{ascending:false}).limit(10);
+    if(!r.error) bidPayMine=r.data||[];
+  }catch(e){}
+  bidPayMineBusy=false; render(); }
+function bidPayStatusBadge(st,bn){
+  if(st==="approved") return `<span class="badge green">✅ ${bn?"Approve হয়েছে":"Approved"}</span>`;
+  if(st==="rejected") return `<span class="badge red">✕ ${bn?"Reject হয়েছে":"Rejected"}</span>`;
+  return `<span class="badge amber">🕐 Pending</span>`; }
+function bidPayMineHtml(){
+  const bn=S.lang==="bn";
+  if(isAdmin()||!(SB.on&&SB.user)) return "";
+  if(bidPayMine===null){ setTimeout(()=>sbLoadBidPayMine(),0);
+    return `<div class="note" style="margin-top:10px">⏳ ${bn?"আপনার payment request লোড হচ্ছে…":"Loading your payment requests…"}</div>`; }
+  if(!bidPayMine.length) return "";
+  return `<div style="margin-top:12px"><b class="small">🎟️ ${bn?"আমার Bid Payment request":"My bid payment requests"}</b>`+
+   bidPayMine.map(r=>{const pk=bidPkgById(r.package_id);
+    return `<div class="listrow" style="align-items:flex-start;flex-wrap:wrap;margin-top:8px"><div style="flex:1;min-width:200px">
+     <b>${esc(pk.nameEn)} — ৳${r.amount_bdt}</b> ${bidPayStatusBadge(r.status,bn)}
+     <div class="small muted">${r.method==="nagad"?"Nagad":"bKash"} · sender ${esc(r.sender_number)} · Txn ${esc(r.transaction_id)}<br>${adminWhen(r.created_at)}${r.status==="pending"?(bn?" · Admin যাচাই করছেন, Approve হলে notification পাবেন":" · Admin is verifying; you will be notified on approval"):""}${r.note?`<br>${bn?"Admin-এর কথা":"Admin note"}: ${esc(r.note)}`:""}</div>
+    </div></div>`;}).join("")+`</div>`; }
+let bidPayAdmin=null, bidPayAdminBusy=false, bidPayAdminErr="";
+async function sbLoadBidPayAdmin(force){
+  if(!(SB.on&&SB.client&&SB.user)||!isAdmin()) return;
+  if(bidPayAdminBusy||(bidPayAdmin&&!force)) return;
+  bidPayAdminBusy=true; bidPayAdminErr="";
+  try{ const r=await SB.client.from("bid_payment_requests")
+      .select("id,user_id,package_id,amount_bdt,method,sender_number,transaction_id,status,note,created_at,reviewed_at")
+      .order("created_at",{ascending:false}).limit(100);
+    if(r.error) throw r.error;
+    const rows=r.data||[];
+    const ids=[...new Set(rows.map(x=>x.user_id).filter(Boolean))];
+    const names={}; if(ids.length)(await sbNames(ids)).forEach(x=>names[x.id]=x);
+    bidPayAdmin=rows.map(x=>Object.assign({},x,{_name:(names[x.user_id]||{}).full_name||"SkillSphere User",
+      _username:(names[x.user_id]||{}).username||"",_avatar:(names[x.user_id]||{}).avatar_url||""}));
+  }catch(e){ bidPayAdminErr=sbErr(e); if(!bidPayAdmin) bidPayAdmin=[]; }
+  bidPayAdminBusy=false; render(); }
+function bidPayAdminHtml(){
+  const bn=S.lang==="bn";
+  if(bidPayAdmin===null){ setTimeout(()=>sbLoadBidPayAdmin(),0);
+    return `<div class="card empty"><span class="big">🎟️</span><b>${bn?"Bid Payment request লোড হচ্ছে…":"Loading bid payment requests…"}</b></div>`; }
+  const pend=bidPayAdmin.filter(r=>r.status==="pending");
+  const done=bidPayAdmin.filter(r=>r.status!=="pending");
+  const row=r=>{const pk=bidPkgById(r.package_id);
+    return `<div class="listrow" style="align-items:flex-start;flex-wrap:wrap">
+     ${avatarHtml(r._name,r._avatar,"width:48px;height:48px;font-size:17px")}
+     <div style="flex:1;min-width:210px">
+      <b>${esc(r._name)}${r._username?" @"+esc(r._username):""}</b> ${bidPayStatusBadge(r.status,bn)}
+      <div class="small" style="margin-top:3px">🎟️ <b>${esc(pk.nameEn)} package — ৳${r.amount_bdt}</b> (${pk.bids===null?"Unlimited":pk.bids+" bid"})</div>
+      <div class="small muted">${r.method==="nagad"?"Nagad":"bKash"} · sender <b>${esc(r.sender_number)}</b> · Transaction ID <b>${esc(r.transaction_id)}</b><br>🕐 ${adminWhen(r.created_at)}${r.note?`<br>${bn?"কথা":"Note"}: ${esc(r.note)}`:""}</div>
+      ${r.status==="pending"?`<div class="note warn small" style="margin-top:8px">⚠️ ${bn?"Approve করার আগে নিজের bKash/Nagad-এ আসল ৳"+r.amount_bdt+" এসেছে কিনা আর Transaction ID মিলেছে কিনা দেখে নিন। Screenshot একা প্রমাণ নয়।":"Before approving, check the real ৳"+r.amount_bdt+" arrived and the Transaction ID matches. A screenshot alone is not proof."}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+       <button class="btn green sm" data-act="bidPayApprove" data-id="${r.id}">✅ ${bn?"টাকা যাচাই হয়েছে — Approve করুন":"Verified — Approve"}</button>
+       <button class="btn red sm" data-act="bidPayReject" data-id="${r.id}">✕ Reject</button>
+      </div>
+      <label class="fl">${bn?"Reject করলে কারণ লিখুন (freelancer দেখতে পাবেন)":"Reject reason (freelancer will see it)"}</label>
+      <input id="bidPayNote-${r.id}" type="text" maxlength="300" placeholder="${bn?"যেমন: টাকা আসেনি / Transaction ID মেলেনি":"e.g. money not received / ID mismatch"}" style="width:100%;padding:11px;border:1px solid var(--line,#e5e7eb);border-radius:12px;background:var(--card,#fff);color:inherit;box-sizing:border-box">`:""}
+     </div></div>`; };
+  return `<div class="adminhero"><h2>🎟️ Bid Payment</h2>
+   <p>${bn?"Freelancer bid package কিনলে তার request এখানে আসবে। আসল টাকা যাচাই করে Approve করলেই bid যোগ হবে।":"Bid package payment requests arrive here. Bids are added only after you verify the money and approve."}</p>
+   <span class="locknote">🔒 ${bn?"শুধু আপনি (Admin) দেখতে পাবেন":"Only you (Admin) can see this"}</span>
+   <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+    <span class="badge amber">🕐 ${pend.length} Pending</span>
+    <span class="badge green">✅ ${done.filter(r=>r.status==="approved").length} Approved</span>
+    <span class="badge red">✕ ${done.filter(r=>r.status==="rejected").length} Rejected</span>
+    <button class="btn sm" data-act="bidPayAdminRefresh">↻ ${bn?"নতুন তালিকা দেখুন":"Refresh list"}</button></div></div>
+  ${bidPayAdminErr?`<div class="note warn">⚠ ${esc(bidPayAdminErr)}</div>`:""}
+  <div class="card" style="margin-top:12px"><h3 style="margin:0 0 8px">🕐 Pending (${pend.length})</h3>
+   ${pend.length?pend.map(row).join(""):`<div class="empty"><span class="big">🎟️</span>${bn?"এখন কোনো Pending request নেই। কেউ bid কিনলে এখানে আসবে, notification-ও পাবেন।":"No pending requests. New bid purchases will appear here with a notification."}</div>`}</div>
+  ${done.length?`<div class="card" style="margin-top:12px"><h3 style="margin:0 0 8px">${bn?"আগের সিদ্ধান্ত":"Past decisions"} (${done.length})</h3>${done.map(row).join("")}</div>`:""}`; }
+
 function bidCardHtml(){
   const bn=S.lang==="bn"; const b=bidStatus();
   if(b.isAdmin) return `<div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">🎟️ ${bn?"Bid":"Bids"}</h3>
@@ -1051,7 +1128,7 @@ async function sbLoadAdminUsers(force){
 function adminUserById(id){ return (SB.adminUsers||[]).find(u=>u.id===id)||null; }
 function adminRoleBadge(role){
   const bn=S.lang==="bn";
-  /* v35-B: Admin badge শুধু Admin-এর নিজের admin-only view-তে; public-এ কখনো নয় */
+  /* v36-B: Admin badge শুধু Admin-এর নিজের admin-only view-তে; public-এ কখনো নয় */
   if(role==="admin"&&typeof isAdmin==="function"&&isAdmin()) return `<span class="badge" style="background:#142B55;color:#fff">👑 Admin</span>`;
   if(role==="admin") return `<span class="badge blue">👤 Freelancer</span>`;
   if(role==="client") return `<span class="badge green">💼 Client</span>`;
@@ -1523,7 +1600,7 @@ async function sbLoadPortfolio(){
 }
 async function sbLoadMe(){
   if (!SB.on || !SB.user) return;
-  /* v35-B: profile load 10s-এ না এলে একই page-এ error/retry skeleton।
+  /* v36-B: profile load 10s-এ না এলে একই page-এ error/retry skeleton।
      দেরিতে সফল হলে inner নিজেই ready করে render করবে। */
   const _uidAtStart=SB.user.id;
   SB.profileState="loading";
@@ -1628,7 +1705,7 @@ async function sbNames(ids, cols){
   if (r.error) r = await SB.client.from("profiles").select(cols.replace(/,?(role_public|is_online|bio|username|profile_visible)/g,"")).in("id", ids);
   return (r && !r.error && r.data) ? r.data : [];
 }
-/* v35-B: in-flight dedupe — init (guest) + login-এর পর sbLoadMe একই সময়ে
+/* v36-B: in-flight dedupe — init (guest) + login-এর পর sbLoadMe একই সময়ে
    দুইবার পুরো load চালাবে না। একই user হলে একই promise; user বদলালে
    চলমান load শেষে একবার follow-up (user-এর নিজের তথ্যের জন্য)।
    Mutation-এর পরের await caller-রা {force:true} দিয়ে fresh load নেয়। */
@@ -2868,7 +2945,7 @@ function searchTermMatch(term,hayNorm,hayWords){
 function matchSearch(haystack,q){ const query=normSearch(q); if(!query)return true;
  const hayNorm=normSearch(haystack), hayWords=hayNorm?hayNorm.split(" "):[];
  return query.split(" ").every(term=>searchTermMatch(term,hayNorm,hayWords)); }
-/* v35-B: @ দিয়ে খুঁজলে exact username-ই মিলবে (@shovonroy826 দিলে
+/* v36-B: @ দিয়ে খুঁজলে exact username-ই মিলবে (@shovonroy826 দিলে
    @shovonroy723 আসবে না)। @ ছাড়া নাম/skill খোঁজা আগের মতোই।
    @username-এর পর বাড়তি শব্দ থাকলে সেগুলোও মিলতে হবে। */
 function matchUsernameSearch(username,haystack,q){
@@ -3035,7 +3112,7 @@ function freelancerList(){
   });
   return out;
 }
-/* v35-B: পুরনো cached title/rolePublic-ও public-এ ঠিকভাবে দেখাবে */
+/* v36-B: পুরনো cached title/rolePublic-ও public-এ ঠিকভাবে দেখাবে */
 function publicTitle(f){
   const t=(f&&f.title)||"";
   if(t==="Service seller"||t==="Service দেন"||t==="Offers a Service")
@@ -3561,7 +3638,7 @@ function vGigDetail(){ const bn=S.lang==="bn";
  </section></div>`;
 }
 function vCreateGig(){ const bn=S.lang==="bn"; const eg=view.editId?(S.gigs||[]).find(x=>x.id===view.editId):null;
- /* v35-B: refresh-এর পর draft-এর category অনুযায়ী উদাহরণ (Graphic-এ আটকে নয়) */
+ /* v36-B: refresh-এর পর draft-এর category অনুযায়ী উদাহরণ (Graphic-এ আটকে নয়) */
  const _draftCat=(()=>{ try{ const d=readFormDrafts()["gigForm|"+(view.editId||"new")];
    return d&&d.values&&d.values.cat?d.values.cat:""; }catch(e){ return ""; } })();
  const sh=scopeHelp(_draftCat||(eg?eg.cat:"graphic"));
@@ -3810,7 +3887,7 @@ function resolvePerson(pid){
  }
  const f=S.freelancers.find(x=>x.id===pid)||freelancerList().find(x=>x.id===pid); /* private check আগে, তারপর seller */
  if(f) return Object.assign({},f,{isSelf:false,
-   /* v35-B: অন্যের public profile-এ Admin role/badge নয় — freelancer হিসেবেই দেখাবে */
+   /* v36-B: অন্যের public profile-এ Admin role/badge নয় — freelancer হিসেবেই দেখাবে */
    role:f.rolePublic==="client"?"client":"freelancer",
    title:f.rolePublic==="client"&&!f.title?(bn?"Client — কাজ দেন":"Client — posts jobs"):publicTitle(f)});
  const j=S.jobs.find(x=>x.clientId===pid||(!x.clientId&&x.by===pid));
@@ -3828,7 +3905,7 @@ function vPersonProfile(){
  if(!person.isSelf&&isBlockedId(person.id)) return `<div class="wrap"><div class="empty">🚫 ${bn?"আপনি এই user-কে Block করেছেন — তার Profile দেখানো হচ্ছে না।":"You blocked this user — their profile is hidden."}<br><button class="btn ghost" data-act="go" data-v="home">${t("back")}</button></div></div>`;
  const jobs=personJobs(person.id,person.name,person.isSelf);
  const gigs=personGigs(person.id,person.name,person.isSelf);
- /* v35-B: নিজের logged-in Admin ছাড়া কারো public badge-এ Admin নয় */
+ /* v36-B: নিজের logged-in Admin ছাড়া কারো public badge-এ Admin নয় */
  const role=person.isSelf?person.role:(person.role==="admin"?"freelancer":person.role);
  /* Role-based sections: freelancer -> Services, client -> posted jobs, admin -> both.
     If a person genuinely has the other kind of post too, show it as well. */
@@ -4820,14 +4897,15 @@ function vAdmin(){
    <div class="card">${(S.projects||[]).length?(S.projects||[]).map(x=>projectRow(x)).join(""):`<div class="empty"><span class="big">🚀</span>${bn?"এখনো কোনো project নেই":"No projects yet"}</div>`}</div></section>
   <section class="blk"><h2>🔖 ${bn?"Save করা কাজ":"Saved jobs"} (${S.savedJobs.length})</h2>
    <div class="grid c2">${S.jobs.filter(j=>S.savedJobs.includes(j.id)).map(jobCard).join("")||`<div class="card empty"><span class="big">🔖</span>${bn?"এখনো কোনো কাজ Save করেননি":"No saved jobs yet"}</div>`}</div></section>`;
- } else if(adminTab==="settings"){ body=settingsCard(); }
+ } else if(adminTab==="bidpay"){ body=bidPayAdminHtml(); }
+ else if(adminTab==="settings"){ body=settingsCard(); }
  else if(adminTab==="audit"){
   const auditList=(SB.auditRows&&SB.auditRows.length)?SB.auditRows:S.audit.slice().reverse();
   body=`<div class="card">${auditList.length?auditList.map(a=>`
    <div class="listrow"><div style="flex:1"><b>${esc(a.action)}</b><div class="small muted">${esc(a.detail)} · ${fmtTime(a.at)}</div></div></div>`).join("")
    :`<div class="empty"><span class="big">🧾</span>${t("noData")}</div>`}</div>`;
  }
- const tabs=[["overview","📊 "+(bn?"হিসাব":"Stats")],["users",t("users")],["jobs",t("jobs")],["services",bn?"Service":"Services"],["reports",t("reports")],["reviews",t("reviews")],["mywork","🛒 "+(bn?"আমার Order/Hire":"My Orders")],["settings","⚙️ Settings"],["audit",t("audit")]];
+ const tabs=[["overview","📊 "+(bn?"হিসাব":"Stats")],["users",t("users")],["jobs",t("jobs")],["services",bn?"Service":"Services"],["reports",t("reports")],["reviews",t("reviews")],["mywork","🛒 "+(bn?"আমার Order/Hire":"My Orders")],["bidpay","🎟️ Bid Payment"+((bidPayAdmin||[]).filter(r=>r.status==="pending").length?" ("+(bidPayAdmin||[]).filter(r=>r.status==="pending").length+")":"")],["settings","⚙️ Settings"],["audit",t("audit")]];
  return `<div class="wrap"><section class="blk"><h2>👑 ${t("admin")} ${t("dashboard")}</h2>
  <p class="sub" style="display:flex;align-items:center;gap:9px">${myAvatar("width:38px;height:38px;font-size:14px")}<span>${t("welcome")}, ${esc(S.me.name)} · ${t("adminNote")}</span></p>
  <div class="tabs">${tabs.map(x=>`<button class="${adminTab===x[0]?"on":""}" data-act="adminTab" data-tab="${x[0]}">${x[1]}</button>`).join("")}</div>
@@ -5209,21 +5287,50 @@ document.addEventListener("click",async e=>{
  else if(act==="bidPkg"){ bidPkgSel=id; bidPayDemo=null; render(); }
  else if(act==="copyBidPayNumber"){ try{ await navigator.clipboard.writeText(BID_PAY_NUMBER); toast(S.lang==="bn"?"bKash/Nagad number copy হয়েছে ✓":"bKash/Nagad number copied ✓","good"); }catch(e){ toast(BID_PAY_NUMBER,"good"); } }
  else if(act==="bidPaySubmit"){ const bn=S.lang==="bn"; const pk=bidPkgById(bidPkgSel);
+   if(!(SB.on&&SB.client&&SB.user)){ toast(bn?"আগে Login করুন":"Login first","bad"); go("auth",{mode:"login"}); return; }
+   if(isAdmin()){ toast(bn?"আপনি Admin — আপনার bid লাগে না":"You are Admin — no bids needed","bad"); return; }
+   if(effRole()!=="freelancer"){ toast(bn?"Bid package শুধু Freelancer account-এর জন্য":"Bid packages are for Freelancer accounts","bad"); return; }
    const method=(document.getElementById("bidPayMethod")||{}).value||"bkash";
    const sender=((document.getElementById("bidPaySender")||{}).value||"").replace(/[\s-]/g,"");
    const txn=((document.getElementById("bidPayTxn")||{}).value||"").trim().toUpperCase();
    if(!/^01[3-9]\d{8}$/.test(sender)){ toast(bn?"আপনার sender number ঠিক করে লিখুন (01 দিয়ে ১১ সংখ্যা)":"Enter your sender number correctly (11 digits, starts 01)","bad"); return; }
    if(txn.length<6){ toast(bn?"Transaction ID ঠিক করে লিখুন":"Enter the Transaction ID correctly","bad"); return; }
-   /* Preview demo only: local state, NO server/DB write, no bids added. */
-   bidPayDemo=(bn?"Preview demo — server-এ পাঠানো হয়নি। Live হলে: ":"Preview demo — not sent to server. When live: ")+pk.nameEn+" ৳"+pk.price+" · "+method+" · sender "+sender+" · Txn "+txn+(bn?" → Admin আসল টাকা যাচাই করে Approve করলে bid যোগ হবে।":" → bids added only after Admin verifies and approves.");
-   render(); toast(bn?"Preview demo: Status Pending (server-এ যায়নি)":"Preview demo: Pending (not sent)","good"); }
+   el.disabled=true;
+   try{
+     const r=await SB.client.from("bid_payment_requests").insert({
+       user_id:SB.user.id, package_id:pk.id, amount_bdt:pk.price,
+       method:method, sender_number:sender, transaction_id:txn});
+     if(r.error){
+       const msg=String(r.error.message||"");
+       if(/duplicate|unique|23505/i.test(msg)) toast(bn?"এই Transaction ID আগেই জমা হয়েছে — একই ID দুইবার ব্যবহার করা যাবে না":"This Transaction ID was already submitted — it cannot be used twice","bad");
+       else toast(sbErr(r.error),"bad");
+       el.disabled=false; return; }
+     bidPayMine=null; await sbLoadBidPayMine(true); render();
+     toast(bn?"✅ Request Admin-এর কাছে গেছে — Status: Pending। Approve হলে notification পাবেন।":"✅ Request sent to Admin — Status: Pending. You will be notified on approval.","good");
+   }catch(e){ el.disabled=false; toast(sbErr(e),"bad"); } }
+ else if(act==="bidPayAdminRefresh"){ if(!isAdmin())return; sbLoadBidPayAdmin(true); }
+ else if(act==="bidPayApprove"||act==="bidPayReject"){
+   if(!isAdmin()){ toast(S.lang==="bn"?"অনুমতি নেই — শুধু Admin":"Admin only","bad"); return; }
+   const bn=S.lang==="bn"; const approve=act==="bidPayApprove";
+   const noteEl=document.getElementById("bidPayNote-"+id);
+   const note=noteEl?String(noteEl.value||"").trim():"";
+   if(!approve&&note.length<3){ toast(bn?"Reject-এর কারণ লিখুন — freelancer সেটা দেখতে পাবেন":"Write the reject reason — the freelancer will see it","bad"); if(noteEl)noteEl.focus(); return; }
+   el.disabled=true;
+   try{
+     const r=await SB.client.rpc("admin_review_bid_payment",
+       {p_request_id:id,p_approve:approve,p_note:note});
+     if(r.error) throw r.error;
+     bidPayAdmin=null; await sbLoadBidPayAdmin(true); render();
+     toast(approve?(bn?"✅ Approve হয়েছে — freelancer-এর bid যোগ হয়েছে, notification গেছে।":"✅ Approved — bids added, freelancer notified.")
+                  :(bn?"✕ Reject হয়েছে — freelancer notification পেয়েছেন।":"✕ Rejected — freelancer notified."),"good");
+   }catch(e){ el.disabled=false; toast(sbErr(e),"bad"); } }
  else if(act==="copySiteLink"){ const clean=location.origin+location.pathname; try{ await navigator.clipboard.writeText(clean); toast(S.lang==="bn"?"Link copy হয়েছে ✓":"Link copied ✓","good"); }catch(e){ toast(clean,"good"); } }
  else if(act==="fbBannerOff"){ sessionStorage.setItem("ss_fb_banner_off","1"); render(); }
  else if(act==="closeSheet"){ closeSheet(); }
  else if(act==="dashTab"){ dashTab=el.dataset.tab; render(); }
  else if(act==="adminRefresh"){ if(!isAdmin())return; sbLoadAdminStats(true); toast(S.lang==="bn"?"হিসাব আনা হচ্ছে…":"Loading stats…","good"); }
  else if(act==="adminTab"){ if(!isAdmin()){toast(S.lang==="bn"?"অনুমতি নেই — শুধু Admin":"Admin only","bad");return;} adminTab=el.dataset.tab; render();
-   if(adminTab==="audit")sbLoadAudit(); if(adminTab==="reports")sbLoadReports(); }
+   if(adminTab==="audit")sbLoadAudit(); if(adminTab==="reports")sbLoadReports(); if(adminTab==="bidpay")sbLoadBidPayAdmin(true); }
  else if(act==="adminUserProfile"){ if(!isAdmin()){toast(S.lang==="bn"?"অনুমতি নেই — শুধু Admin":"Admin only","bad");return;} go("adminUser",{id}); }
  else if(act==="adminBackUsers"){ if(!isAdmin())return; adminTab="users"; go("dashboard"); }
  else if(act==="adminUsersRefresh"){ if(!isAdmin())return; sbLoadAdminUsers(true); toast(S.lang==="bn"?"User তালিকা আনা হচ্ছে…":"Loading users…","good"); }
@@ -5384,6 +5491,7 @@ document.addEventListener("click",async e=>{
      let targetId=m[2]; try{targetId=decodeURIComponent(targetId);}catch(e){}
      go(kind,{id:targetId}); return; }
    if(n.type==="message"||link==="#messages"){ go("messages"); return; }
+   if(link==="#bidpay"&&isAdmin()){ adminTab="bidpay"; go("dashboard"); sbLoadBidPayAdmin(true); return; }
    if(isAdmin()){ adminTab=n.type==="security"?"reports":"mywork"; go("dashboard"); return; }
    if(effRole()==="client")dashTab=n.type==="project"?"projects":"applications";
    else dashTab=n.type==="project"?"projects":"proposals";
@@ -5855,13 +5963,13 @@ function render(){ if(typeof updateNetBanner==="function")updateNetBanner();
 sbInit();
 render();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
- /* Fix8-A: page/SW/manifest সব v35। প্রথম install-এ reload নয়;
+ /* Fix8-A: page/SW/manifest সব v36। প্রথম install-এ reload নয়;
     পুরনো SW বদলে নতুন এলে একবার reload, যাতে পুরনো page আটকে না থাকে। */
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v35"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v35","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v36"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v36","1");location.reload();
  });
  navigator.serviceWorker.register("sw.js?v=35",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
