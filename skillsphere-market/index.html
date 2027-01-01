@@ -14,24 +14,24 @@
 <meta property="og:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta property="og:description" content="Freelancing marketplace: client কাজ post করবেন, freelancer proposal পাঠাবেন, Service-এ অনুরোধ পাঠাতে পারবেন।">
 <meta property="og:url" content="https://srshovon.bond/skillsphere-market/">
-<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=51">
+<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=53">
 <meta property="og:image:type" content="image/svg+xml">
 <meta property="og:image:alt" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:description" content="Find work. Hire talent. Build your future. Freelancing marketplace by Shovon Roy.">
-<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=51">
+<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=53">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=51","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=51","slogan":"Your Skills. Your Global Future."}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=53","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=53","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v52">
+<meta name="app-version" content="skillsphere-market-v53">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="manifest" href="manifest.webmanifest?v=51">
+<link rel="manifest" href="manifest.webmanifest?v=53">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="icon.svg?v=51" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=51">
+<link rel="icon" href="icon.svg?v=53" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg?v=53">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SkillSphere"><meta name="color-scheme" content="light dark">
 <script>try{var _s=JSON.parse(localStorage.getItem("skillsphere-mp-v1")||"{}");var _m=(_s.settings&&_s.settings.themeMode)||"system";var _t=_m==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):_m;document.documentElement.dataset.theme=_t;if(_s.lang)document.documentElement.lang=_s.lang;}catch(e){}</script>
 <style>
@@ -545,7 +545,7 @@ img{max-width:100%}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=51"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=53"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -4869,6 +4869,8 @@ function escrowAdminHtml(){
  const wdPaidTotal=sum(wdPaid,w=>w.amount_bdt);
  const wdPendTotal=sum(wdPend,w=>w.amount_bdt);
  const owedTotal=Math.max(0,releasedTotal-wdPaidTotal);
+ const releasePendRows=rows.filter(r=>r.status==="completed");
+ const releasePendTotal=sum(releasePendRows,r=>r.freelancer_bdt);
  const moneyCard=(icon,label,amt,count,sub)=>`<div style="flex:1 1 150px;background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);border-radius:16px;padding:14px"><div class="small muted">${icon} ${label}</div><div style="font-size:24px;font-weight:800;margin:4px 0">${escrowMoney(amt)}</div><div class="small muted">${count} ${bn?"টা":"items"}${sub?" · "+sub:""}</div></div>`;
  const moneyDash=`<div class="card" style="margin-top:12px"><h3 style="margin:0 0 4px">💰 ${bn?"আমার টাকার হিসাব":"My money dashboard"}</h3>
  <p class="small muted" style="margin:0 0 12px">${bn?"সব হিসাব আসল Escrow Payment আর Withdraw request থেকে automatic যোগ হয়।":"All totals are calculated automatically from real escrow payments and withdraw requests."}</p>
@@ -4876,6 +4878,7 @@ function escrowAdminHtml(){
  ${moneyCard("🔐",bn?"মোট Held (আমার কাছে আছে)":"Total Held (with me)",heldTotal,heldRows.length)}
  ${moneyCard("🕐",bn?"যাচাই বাকি (Client পাঠিয়েছে)":"Pending verification (client sent)",pendTotal,pend.length)}
  ${moneyCard("👨‍💻",bn?"Freelancer-দের পাওনা Balance":"Balance owed to freelancers",owedTotal,releasedRows.length,bn?"Release হয়েছে, এখনো Paid হয়নি":"released, not yet paid")}
+ ${moneyCard("💸",bn?"Release বাকি (Complete হয়েছে)":"Release pending (completed)",releasePendTotal,releasePendRows.length,bn?"নিচের তালিকা থেকে Release চাপুন":"press Release in the list below")}
  ${moneyCard("🏧",bn?"Withdraw বাকি":"Withdraw pending",wdPendTotal,wdPend.length)}
  ${moneyCard("✅",bn?"Withdraw Paid হয়েছে":"Withdraw paid",wdPaidTotal,wdPaid.length)}
  ${moneyCard("⭐",bn?"আমার Commission আয়":"My commission earned",commissionTotal,releasedRows.length)}
@@ -6117,7 +6120,7 @@ document.addEventListener("click",async e=>{
  else if(act==="proposalForm"){ if(!canPropose()){ toast(S.lang==="bn"?"Proposal শুধু Freelancer account থেকে পাঠানো যায়":"Proposals need a Freelancer account","bad"); return; }
    const pj=S.jobs.find(x=>x.id===id); if(pj&&jobStatus(pj)!=="Open"){ toast(S.lang==="bn"?"এই কাজ এখন Open নেই — Proposal পাঠানো যাবে না":"This job is not open — proposals are closed","bad"); return; }
    proposalSheet(id); }
- else if(act==="shareHome"){ const u="https://srshovon.bond/skillsphere-market/?v=51"; if(navigator.share)navigator.share({title:"SkillSphere",url:u}).catch(()=>{}); else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast(S.lang==="bn"?"Link copy হয়েছে":"Link copied","good")); }
+ else if(act==="shareHome"){ const u="https://srshovon.bond/skillsphere-market/?v=53"; if(navigator.share)navigator.share({title:"SkillSphere",url:u}).catch(()=>{}); else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast(S.lang==="bn"?"Link copy হয়েছে":"Link copied","good")); }
  else if(act==="bidStatusRetry"){ SB.bidStatus=null; sbLoadBidStatus(true).then(()=>render()); }
  else if(act==="bidPkg"){ if(bidPkgBlocked(bidPkgById(id))){ toast(S.lang==="bn"?"আপনার বড় package চালু আছে — একই/ছোট package এখন কেনা যাবে না":"Your bigger package is active — same/smaller package cannot be bought now","bad"); return; } bidPkgSel=id; bidPayDemo=null; render(); }
  else if(act==="copyBidPayNumber"){ toast(S.lang==="bn"?"Package কিনতে Admin-এর সঙ্গে WhatsApp-এ যোগাযোগ করুন":"Contact Admin on WhatsApp to buy a package","good"); }
@@ -6808,10 +6811,10 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v52"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v52","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v53"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v53","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=51",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.register("sw.js?v=53",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 
