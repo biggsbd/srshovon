@@ -1,7 +1,7 @@
-/* SkillSphere Marketplace — service worker v25 (network-first, own cache only) */
-const CACHE = "skillsphere-market-v25";
+/* SkillSphere Marketplace — service worker v26 (network-first, own cache only) */
+const CACHE = "skillsphere-market-v26";
 const PREFIX = "skillsphere-market-";
-const FILES = ["./?v=25", "./index.html?v=25", "./manifest.webmanifest?v=25", "./icon.svg?v=25", "./supabase.js?v=25"];
+const FILES = ["./?v=26", "./index.html?v=26", "./manifest.webmanifest?v=26", "./icon.svg?v=26", "./supabase.js?v=26"];
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
@@ -36,7 +36,7 @@ self.addEventListener("fetch", e => {
       const hit = await caches.match(e.request, {ignoreSearch:true});
       if (hit) return hit;
       if (isHTML) {
-        const shell = await caches.match("./index.html?v=25") || await caches.match("./?v=25");
+        const shell = await caches.match("./index.html?v=26") || await caches.match("./?v=26");
         if (shell) return shell;
       }
       throw err;
