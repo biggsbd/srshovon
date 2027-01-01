@@ -25,7 +25,7 @@
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=43","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=43","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v43">
+<meta name="app-version" content="skillsphere-market-v44">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <link rel="manifest" href="manifest.webmanifest?v=43">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -863,6 +863,10 @@ const BID_PACKAGES=[
  {id:"unlimited",nameBn:"Unlimited",nameEn:"Unlimited",bids:null,price:1000,dailyCap:30}];
 let bidPkgSel="basic", bidPayDemo=null;
 function bidPkgById(id){ return BID_PACKAGES.find(x=>x.id===id)||BID_PACKAGES[0]; }
+function bidPkgRank(id){ return Math.max(0,BID_PACKAGES.findIndex(x=>x.id===id)); }
+/* v44: বড় package চালু থাকলে একই/ছোট package কেনা যাবে না */
+function bidPkgBlocked(pk){ const cur=bidStatus().packageId||"free";
+  return cur!=="free"&&bidPkgRank(pk.id)<=bidPkgRank(cur); }
 /* Membership = the package the user actually holds (server
    my_bid_status.package_id). Paid package: 30 days from Admin
    Approve (package_expires_at, exact date + time Asia/Dhaka).
@@ -897,7 +901,7 @@ function membershipBadgeHtml(){
 function bidPackagesHtml(){
   const bn=S.lang==="bn";
   const cards=BID_PACKAGES.map(pk=>{
-    const cur=pk.id===(bidStatus().packageId||"free"), sel=bidPkgSel===pk.id;
+    const cur=pk.id===(bidStatus().packageId||"free"), sel=bidPkgSel===pk.id, blocked=bidPkgBlocked(pk)&&!cur;
     const bidsTxt=pk.id==="free"?(bn?"প্রতি মাসে 15টা free bid":"15 free bids per calendar month")
       :pk.bids===null?(bn?"30 দিন Unlimited bid":"Unlimited bids for 30 days"):(bn?("30 দিনে "+pk.bids+"টা bid"):(pk.bids+" bids for 30 days"));
     return `<div style="border:${sel?"2px solid var(--purple,#6d28d9)":"1px solid var(--line,#e5e7eb)"};border-radius:14px;padding:12px;min-width:0">
@@ -906,10 +910,13 @@ function bidPackagesHtml(){
      <div class="small">${bidsTxt}</div>
      ${pk.dailyCap?`<div class="muted small" style="margin-top:4px">${bn?("Fair-use: দিনে সর্বোচ্চ "+pk.dailyCap+"টা Proposal (spam আটকাতে)। 30 দিনে মোট সীমা নেই, কিন্তু দিনের সীমা আছে।"):("Fair use: max "+pk.dailyCap+" proposals/day (anti-spam). No total cap in the 30 days, daily cap applies.")}</div>`:""}
      ${cur?`<button class="btn ghost sm" type="button" disabled aria-disabled="true" style="margin-top:8px">✓ ${bn?"চালু আছে":"Active"}</button>`
+          :blocked?`<div class="muted small" style="margin-top:8px">🔒 ${bn?"আপনার বড় package চালু আছে — এটি এখন কেনা যাবে না":"Your bigger package is active — this cannot be bought now"}</div>`
           :(pk.id==="free"&&bidStatus().packageId&&bidStatus().packageId!=="free")?`<div class="muted small" style="margin-top:8px">${bn?"Paid package শেষ হলে আবার Free (মাসে 15টা)":"Back to Free (15/month) after paid package ends"}</div>`
           :`<button class="btn ${sel?"":"ghost"} sm" type="button" data-act="bidPkg" data-id="${pk.id}" style="margin-top:8px">${sel?"✓ ":""}${bn?"এই package বেছে নিন":"Choose this package"}</button>`}
     </div>`; }).join("");
-  const pk=bidPkgById(bidPkgSel);
+  let pk=bidPkgById(bidPkgSel);
+  if(bidPkgBlocked(pk)){ const bigger=BID_PACKAGES.find(x=>!bidPkgBlocked(x)&&x.id!==(bidStatus().packageId||"free")); if(bigger){bidPkgSel=bigger.id;pk=bigger;} }
+  const noBuy=bidPkgBlocked(pk)||pk.id===(bidStatus().packageId||"free");
   return `<div style="border-top:1px solid var(--line,#e5e7eb);margin-top:12px;padding-top:12px">
    <b>🎟️ ${bn?"Bid Package (30 দিন)":"Bid Packages (30 days)"}</b>
    <p class="small" style="margin:6px 0"><b>${bn?"দুটি আলাদা payment:":"Two separate payments:"}</b> ${bn?"① Bid কেনা — এখন চালু, bKash/Nagad-এ শুধু bid/package-এর টাকা। ② কাজের (job/order) payment — এখনো চালু হয়নি, Not Paid, আগাম টাকা পাঠাবেন না।":"① Buying bids — live now, bKash/Nagad for bids/packages only. ② Job/order payment — not live yet, Not Paid, do not pay in advance."}</p>
@@ -930,7 +937,7 @@ function bidPackagesHtml(){
     <p class="small" style="margin:6px 0">🔒 ${bn?"আপনার bKash/Nagad <b>PIN বা OTP কাউকে দেবেন না</b> — SkillSphere কখনো PIN/OTP চাইবে না।":"Never share your bKash/Nagad <b>PIN or OTP</b> — SkillSphere will never ask for them."}</p>
     <p class="small" style="margin:6px 0">↩️ <b>${bn?"টাকা ফেরতের নিয়ম:":"Refund rule:"}</b> ${bn?"টাকা না এলে বা Transaction ID না মিললে request Reject হবে, bid যোগ হবে না, ফেরতের প্রশ্ন নেই। আসল টাকা এসেছে কিন্তু package দেওয়া যাচ্ছে না (আগেই Unlimited বা বড় package চালু আছে) — তাহলে পুরো টাকা sender number-এ bKash/Nagad-এ ফেরত দেওয়া হবে। Approve হয়ে package চালু হলে সেই টাকা ফেরত হবে না।":"If money did not arrive or the Transaction ID does not match, the request is rejected, no bids are added and no refund is due. If real money arrived but the package cannot be given (Unlimited or a bigger package is already active), the full amount is refunded to the sender number via bKash/Nagad. Once approved and active, the payment is not refundable."}</p>
    </div>
-   <div>
+   ${noBuy?`<div class="note" style="margin:10px 0">✅ ${bn?"আপনার সবচেয়ে বড় package-টাই চালু আছে — এখন আর package কেনার দরকার নেই। মেয়াদ শেষ হলে আবার কিনতে পারবেন।":"Your biggest package is already active — no need to buy another now. You can buy again after it ends."}</div>`:`<div>
     <b class="small">${bn?"Payment-এর তথ্য দিন":"Submit payment details"}</b>
     <label class="fl">${bn?"কোন মাধ্যমে পাঠিয়েছেন":"Payment method"}</label>
     <select id="bidPayMethod" style="width:100%;padding:11px;border:1px solid var(--line,#e5e7eb);border-radius:12px;background:var(--card,#fff);color:inherit">
@@ -942,7 +949,7 @@ function bidPackagesHtml(){
     <button class="btn block" type="button" data-act="bidPaySubmit" style="margin-top:12px">${bn?("জমা দিন — ৳"+pk.price+" ("+pk.nameBn+")"):("Submit — ৳"+pk.price+" ("+pk.nameEn+")")}</button>
     <p class="muted small" style="margin:6px 0 0">${bn?"জমা দিলে request Admin-এর কাছে যাবে (Status: Pending)। Admin আসল টাকা যাচাই করে Approve করলেই package চালু হবে, সেই দিন থেকে 30 দিন।":"Submitting sends the request to Admin (Status: Pending). The package starts on Admin approval and runs 30 days from that day."}</p>
     ${bidPayMineHtml()}
-   </div></div>`; }
+   </div>`}</div>`; }
 
 let bidPayMine=null, bidPayMineBusy=false;
 async function sbLoadBidPayMine(force){
@@ -1739,9 +1746,11 @@ async function applyPendingReg(){
   const done=()=>{ try{localStorage.setItem(appliedKey,"1");localStorage.removeItem(PENDING_REG_KEY);}catch(e){} regDraft={}; };
   try{
     const pr=await SB.client.from("profiles").select("*").eq("id",SB.user.id).maybeSingle();
+    if(pr.error)throw pr.error;
     const prof=pr&&pr.data;
     const subTable=role==="freelancer"?"freelancer_profiles":"client_profiles";
     const sr=await SB.client.from(subTable).select("*").eq("user_id",SB.user.id).maybeSingle();
+    if(sr.error)throw sr.error;
     const sub=sr&&sr.data;
     /* Existing complete profile: never touch it again. */
     if(prof&&(prof.username||prof.full_name)&&sub){ done(); return; }
@@ -1753,7 +1762,7 @@ async function applyPendingReg(){
       if((!prof||empty(prof.full_name))&&p.name)row.full_name=p.name;
       if((!prof||empty(prof.country))&&d.country)row.country=d.country;
       if((!prof||empty(prof.bio))&&d.bio)row.bio=d.bio;
-      if(Object.keys(row).length>1)await SB.client.from("profiles").upsert(row);
+      if(Object.keys(row).length>1){const r=await SB.client.from("profiles").upsert(row);if(r.error)throw r.error;}
     }
     if(role==="freelancer"){
       const row={user_id:SB.user.id};
@@ -1766,24 +1775,27 @@ async function applyPendingReg(){
       if(!sub||empty(sub.hourly_rate))row.hourly_rate=d.hourly||null;
       if(!sub)row.availability=d.availability||"available";
       if(!sub){row.visibility="public";row.searchable=true;}
-      if(Object.keys(row).length>1)await SB.client.from("freelancer_profiles").upsert(row);
+      if(Object.keys(row).length>1){const r=await SB.client.from("freelancer_profiles").upsert(row);if(r.error)throw r.error;}
     }else{
       const row={user_id:SB.user.id};
       if(!sub||empty(sub.company_name))row.company_name=d.company||"";
       if(!sub||empty(sub.business_description))row.business_description=d.companyInfo||"";
       if(!sub||empty(sub.website))row.website=d.website||d.portfolio||"";
       if(!sub)row.visibility="public";
-      if(Object.keys(row).length>1)await SB.client.from("client_profiles").upsert(row);
+      if(Object.keys(row).length>1){const r=await SB.client.from("client_profiles").upsert(row);if(r.error)throw r.error;}
     }
     const ur=await SB.client.from("user_settings").select("user_id").eq("user_id",SB.user.id).maybeSingle();
+    if(ur.error)throw ur.error;
     if(!(ur&&ur.data)){
-      await SB.client.from("user_settings").upsert({user_id:SB.user.id,phone:d.phone||"",
+      const _usr=await SB.client.from("user_settings").upsert({user_id:SB.user.id,phone:d.phone||"",
         settings:Object.assign({},JSON.parse(JSON.stringify(SETDEF)),{lang:S.lang,city:d.city||"",
           prefCats:role==="freelancer"?d.category:"",clientCats:role==="client"?d.category:""}),
         updated_at:new Date().toISOString()});
+      if(_usr.error)throw _usr.error;
     }
     done();
-  }catch(e){ /* draft থাকে, পরের login-এ আবার চেষ্টা হবে */ }
+  }catch(e){ /* v44: server error হলে draft মুছবে না — পরের login-এ আবার চেষ্টা হবে */
+    try{ if(typeof toast==="function")setTimeout(()=>toast(S.lang==="bn"?"Profile-এর তথ্য server-এ বসাতে সমস্যা হয়েছে — তথ্য হারায়নি, পরের login-এ আবার চেষ্টা হবে":"Could not save your profile details — nothing is lost, we will retry on next login","bad"),600); }catch(_){} }
 }
 async function sbLoadMe(){
   if (!SB.on || !SB.user) return;
@@ -2158,6 +2170,13 @@ async function sbLoadDataInner(startedAt){
           seenG[k]=g; return true; });
         const mineLocal=(S.gigs||[]).filter(function(x){return x.mine&&!x.remote;});
         S.gigs=remoteDedup.concat(mineLocal).filter(function(x){return !x.sample;});
+        /* v44: Service seller (Admin seller-সহ) directory তালিকাতেও থাকবে,
+           যাতে count, card, search, detail — সব জায়গায় একই সংখ্যা। */
+        (function(){ const have={}; (S.freelancers||[]).forEach(f=>{have[f.id]=1;});
+          S.gigs.forEach(g=>{ if(g.sellerId&&!have[g.sellerId]&&g.sellerVisible!==false&&(!g.status||g.status==="Open"||g.mine)){
+            have[g.sellerId]=1;
+            S.freelancers.push({id:g.sellerId,remote:1,name:g.seller,username:g.sellerUsername||"",photo:g.sellerPhoto||"",banner:g.sellerBanner||"",title:"Service seller",country:g.country||"",bio:g.sellerBio||"",skills:[],cat:g.cat,completion:0,portfolio:[],rolePublic:"freelancer",serviceSeller:1,lastSeen:g.sellerOnline?new Date().toISOString():"",completedProjects:0});
+          }}); })();
         /* Fix8-A: freelancer_directory শুধু role=freelancer দেয়, তাই Admin seller
            (Service আছে) তালিকা থেকে বাদ পড়ত। Public Open Service-এর seller-কে
            একই S.freelancers source-এ মেশানো হলো — count/list/detail সব এক জায়গা থেকে।
@@ -2894,7 +2913,7 @@ shortlistBtn:"Shortlist করুন",accept:"Accept",shortlistP:"Shortlist",rej
 totalUsers:"মোট user",totalJobs:"মোট কাজ",totalProposals:"মোট proposal",totalReports:"মোট report",
 settings:"Settings",language:"ভাষা",theme:"Dark mode",dark:"Dark",light:"Light",
 catJobs:"টি কাজ",joined:"যোগ দিয়েছেন",company:"Company",website:"Website",
-faq1q:"SkillSphere-এ কাজ পেতে টাকা লাগবে?",faq1a:"না। Account খোলা আর proposal পাঠানো free। কেউ joining fee চাইলে দেবেন না, report করুন।",
+faq1q:"SkillSphere-এ কাজ পেতে টাকা লাগবে?",faq1a:"Account খোলা free, প্রতি মাসে 15টা free bid-এ proposal পাঠানো free। 15টা শেষ হলে পরের মাস পর্যন্ত অপেক্ষা, অথবা চাইলে bid package কিনতে পারবেন। কেউ joining fee চাইলে দেবেন না, report করুন।",
 faq2q:"টাকা কীভাবে পাবো?",faq2a:"এখন payment system চালু হয়নি। নিরাপদ payment পরে আসবে, তখন নিয়ম জানানো হবে। এর আগে অচেনা কাউকে টাকা পাঠাবেন না।",
 faq3q:"আমি কি বাংলায় ব্যবহার করতে পারব?",faq3a:"হ্যাঁ, উপরের বাংলা/EN বাটনে ভাষা বদলানো যায়। Login করার পর Account/Settings থেকেও বদলাতে পারবেন।",
 faq4q:"ভুয়া কাজ বুঝব কীভাবে?",faq4a:"আগে টাকা, ID ছবি বা password চাইলে সেটা ভুয়া। Report করুন।",
@@ -2955,7 +2974,7 @@ shortlistBtn:"Shortlist",accept:"Accept",shortlistP:"Shortlist",rejectP:"Reject"
 totalUsers:"Total users",totalJobs:"Total jobs",totalProposals:"Total proposals",totalReports:"Total reports",
 settings:"Settings",language:"Language",theme:"Dark mode",dark:"Dark",light:"Light",
 catJobs:"jobs",joined:"Joined",company:"Company",website:"Website",
-faq1q:"Does it cost money to get work on SkillSphere?",faq1a:"No. Accounts and proposals are free. Never pay a joining fee — report anyone who asks.",
+faq1q:"Does it cost money to get work on SkillSphere?",faq1a:"Accounts are free, with 15 free bids every month for proposals. After 15, wait for next month or optionally buy a bid package. Never pay a joining fee — report anyone who asks.",
 faq2q:"How will I get paid?",faq2a:"Payments are not active yet. A safe payment system comes later. Never send money to strangers before that.",
 faq3q:"Can I use it in Bengali?",faq3a:"Yes — switch language with the বাংলা/EN button at the top.",
 faq4q:"How do I spot a fake job?",faq4a:"If they ask for advance money, ID photos or passwords, it is fake. Report it.",
@@ -3889,7 +3908,9 @@ function filteredJobs(){
  return list;
 }
 function vJobs(){
- const list=filteredJobs(); const mineOnly=viewerRole()==="client"; const bn=S.lang==="bn";
+ const mineOnly=viewerRole()==="client"; const bn=S.lang==="bn";
+ /* v44: Client-এর "আমার post করা কাজ" তালিকায় শুধু নিজের কাজ */
+ const list=filteredJobs().filter(j=>!mineOnly||j.mine||(SB.user&&j.clientId===SB.user.id));
  const shown=list.slice(0,LIST_LIMITS.jobs);
  const searching=!!(jobFilter.q||jobFilter.cat||jobFilter.exp||jobFilter.type||jobFilter.budget);
  const opt=(v,label,cur)=>`<option value="${v}" ${cur===v?"selected":""}>${label}</option>`;
@@ -4891,8 +4912,8 @@ function settingsCard(){
   <div class="disabledbox"><span class="setpill">${L("এখনো চালু হয়নি","Not available yet")}</span>
   <p>${L("আইনি, বয়স, business ও payment-provider-এর সব শর্ত পূরণ হলে payment চালু হবে। এখন কোনো card/bank তথ্য নেওয়া হয় না।","Payments will launch only after legal, age, business and provider requirements are met. No card or bank details are collected now.")}</p>
   <div class="kv"><span>${L("Payment তথ্য","Payment information")}</span><b>${L("বন্ধ","Disabled")}</b></div>
-  <div class="kv"><span>${L("Billing history","Billing history")}</span><b>${L("কোনো লেনদেন নেই","No transactions")}</b></div>
-  <div class="kv"><span>${L("Transaction history","Transaction history")}</span><b>${L("কোনো লেনদেন নেই","No transactions")}</b></div>
+  <div class="kv"><span>${L("কাজের payment","Job payments")}</span><b>${L("চালু হয়নি — Not Paid","Not live — Not Paid")}</b></div>
+  <div class="kv"><span>${L("Bid কেনার request","Bid purchase requests")}</span><b>${L("Dashboard-এ দেখুন","See in Dashboard")}</b></div>
   <div class="kv"><span>${L("Payout পছন্দ","Payout preferences")}</span><b>${L("বন্ধ","Disabled")}</b></div>
   <button class="btn" disabled>${L("Payment যোগ করুন — এখন বন্ধ","Add payment — disabled")}</button></div>`);
  sec.help=setSection("help","🆘",L("Help ও Support","Help & Support"),`
@@ -5485,7 +5506,7 @@ document.addEventListener("click",async e=>{
  else if(act==="proposalForm"){ if(!canPropose()){ toast(S.lang==="bn"?"Proposal শুধু Freelancer account থেকে পাঠানো যায়":"Proposals need a Freelancer account","bad"); return; }
    const pj=S.jobs.find(x=>x.id===id); if(pj&&jobStatus(pj)!=="Open"){ toast(S.lang==="bn"?"এই কাজ এখন Open নেই — Proposal পাঠানো যাবে না":"This job is not open — proposals are closed","bad"); return; }
    proposalSheet(id); }
- else if(act==="bidPkg"){ bidPkgSel=id; bidPayDemo=null; render(); }
+ else if(act==="bidPkg"){ if(bidPkgBlocked(bidPkgById(id))){ toast(S.lang==="bn"?"আপনার বড় package চালু আছে — একই/ছোট package এখন কেনা যাবে না":"Your bigger package is active — same/smaller package cannot be bought now","bad"); return; } bidPkgSel=id; bidPayDemo=null; render(); }
  else if(act==="copyBidPayNumber"){ try{ await navigator.clipboard.writeText(BID_PAY_NUMBER); toast(S.lang==="bn"?"bKash/Nagad number copy হয়েছে ✓":"bKash/Nagad number copied ✓","good"); }catch(e){ toast(BID_PAY_NUMBER,"good"); } }
  else if(act==="bidPaySubmit"){ const bn=S.lang==="bn"; const pk=bidPkgById(bidPkgSel);
    if(!(SB.on&&SB.client&&SB.user)){ toast(bn?"আগে Login করুন":"Login first","bad"); go("auth",{mode:"login"}); return; }
@@ -5494,6 +5515,7 @@ document.addEventListener("click",async e=>{
    const curBid=bidStatus();
    if(pk.id==="free"){ toast(bn?"Free package কিনতে হয় না — মাসে 15টা free bid এমনিতেই পাবেন":"Free needs no purchase — you already get 15 free bids a month","bad"); return; }
    if(curBid.packageId&&curBid.packageId!=="free"&&pk.price===0){ toast(bn?"Paid package চালু থাকতে Free request জমা দেওয়া যাবে না":"Cannot submit a Free request while a paid package is active","bad"); return; }
+   if(bidPkgBlocked(pk)){ toast(bn?"আপনার বড় package চালু আছে — একই/ছোট package-এর টাকা পাঠাবেন না":"Your bigger package is active — do not pay for a same/smaller package","bad"); return; }
    const method=(document.getElementById("bidPayMethod")||{}).value||"bkash";
    const sender=((document.getElementById("bidPaySender")||{}).value||"").replace(/[\s-]/g,"");
    const txn=((document.getElementById("bidPayTxn")||{}).value||"").trim().toUpperCase();
@@ -6172,10 +6194,10 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v43"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v43","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v44"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v44","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=43",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.register("sw.js?v=44",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 
@@ -6189,16 +6211,21 @@ document.addEventListener("click",function(e){
  if(["orderGig","hireGig","hireFree"].includes(act)){
    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
    const bn=S.lang==="bn"; const isOrder=act==="orderGig";
+   /* v44: brief লেখার আগেই role যাচাই — Freelancer লিখে পরে বাধা পাবে না */
+   if(typeof SB!=="undefined"&&SB.on&&SB.user&&typeof canHire==="function"&&!canHire()){
+     toast(bn?"Order / Hire শুধু Client account থেকে করা যায় — বিবরণ লেখার দরকার নেই":"Order / Hire needs a Client account — no need to write a brief","bad"); return; }
    if(typeof SB!=="undefined"&&SB.on&&!SB.user){
      try{ pendingRoute={name:view.name,params:Object.assign(view.id?{id:view.id}:{},view.editId?{editId:view.editId}:{})}; }catch(err){}
      toast(bn?"আগে Client account-এ Login করুন — তারপর বিবরণ লিখবেন, লেখা হারাবে না":"Login as a client first — then write the brief, nothing will be lost","bad");
      go("auth",{mode:"login"}); return;
    }
    _b2Pending={el:el,act:act,id:el.dataset.id};
+   const _draftKey="ss_brief_draft_"+act+"_"+el.dataset.id;
+   let _draft=""; try{_draft=localStorage.getItem(_draftKey)||"";}catch(err){}
    openSheet(sheetHead(isOrder?(bn?"Order অনুরোধ নিশ্চিত করুন":"Confirm order request"):(bn?"Hire নিশ্চিত করুন":"Confirm hire"))+
    `<div class="note">${bn?"📩 Order অনুরোধ = তৈরি Service-এর শুরুর দামে কাজ চাওয়া; freelancer রাজি হলে তবেই এগোবে, এটি কেনা নয়। 🤝 Hire = এই মানুষটাকে আপনার কাজের জন্য ডাকা; দাম/সময় chat-এ লিখিতভাবে ঠিক হবে।":"Order request = ask for the ready Service at its starting price; it only proceeds if the freelancer agrees — this is not a purchase. Hire = invite this person; agree price/time in writing in chat."}</div>`+
    payWarnHtml()+
-   `<form id="orderHireConfirmForm"><label>${bn?"কী কাজ, কী কী পেতে চান, কবে লাগবে — পরিষ্কার করে লিখুন * (কমপক্ষে ২০ অক্ষর)":"Describe the work, deliverables and deadline * (min 20 characters)"}<textarea name="brief" required minlength="20" maxlength="2000" rows="4"></textarea></label>
+   `<form id="orderHireConfirmForm"><label>${bn?"কী কাজ, কী কী পেতে চান, কবে লাগবে — পরিষ্কার করে লিখুন * (কমপক্ষে ২০ অক্ষর)":"Describe the work, deliverables and deadline * (min 20 characters)"}<textarea name="brief" required minlength="20" maxlength="2000" rows="4" oninput="try{localStorage.setItem('${_draftKey}',this.value)}catch(e){}">${_draft.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</textarea></label>
    <label>${bn?"প্রথম message (বদলাতে পারবেন)":"First message (editable)"}<textarea name="firstMsg" rows="2">${bn?"হ্যালো, কাজটা নিয়ে কথা বলতে চাই। বিবরণ নিচে দিলাম।":"Hello, I would like to discuss this work. Details below."}</textarea></label>
    <label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" name="payOk" required> <span>${bn?"বুঝেছি: Payment চালু হয়নি (Not Paid), আগাম টাকা পাঠাব না।":"I understand: payments are not live (Not Paid), no advance payment."}</span></label>
    <button class="btn block" type="submit">${isOrder?(bn?"হ্যাঁ, Order অনুরোধ পাঠান":"Yes, send order request"):(bn?"হ্যাঁ, Hire request পাঠান":"Yes, send hire request")}</button>
@@ -6223,6 +6250,7 @@ document.addEventListener("submit",function(e){
    const brief=f.brief.value.trim(), msg=f.firstMsg.value.trim();
    if(brief.length<20||!f.payOk.checked){toast(S.lang==="bn"?"বিবরণ ও সম্মতি দরকার":"Brief and confirmation required","bad");return;}
    const pend=_b2Pending; closeSheet(); if(!pend)return;
+   try{localStorage.removeItem("ss_brief_draft_"+pend.act+"_"+pend.id);}catch(err){}
    /* Fix5: বিবরণ pending রেখে মূল handler-ই একবারে forced message পাঠাবে */
    try{
      let otherId="";
