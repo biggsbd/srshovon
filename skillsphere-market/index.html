@@ -14,22 +14,22 @@
 <meta property="og:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta property="og:description" content="Freelancing marketplace: client কাজ post করবেন, freelancer proposal পাঠাবেন, Service কিনতে পারবেন।">
 <meta property="og:url" content="https://srshovon.bond/skillsphere-market/">
-<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=7">
+<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=8">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:description" content="Find work. Hire talent. Build your future. Freelancing marketplace by Shovon Roy.">
-<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=7">
+<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=8">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=7","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=7","slogan":"Your Skills. Your Global Future."}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=8","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=8","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
 <meta name="app-version" content="skillsphere-market-v5">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="manifest" href="manifest.webmanifest?v=7">
+<link rel="manifest" href="manifest.webmanifest?v=8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="icon.svg?v=7" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=7">
+<link rel="icon" href="icon.svg?v=8" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg?v=8">
 <style>
 :root{
   --navy:#142B55; --purple:#7657E8; --blue:#3987FF; --bg:#F5F7FC; --card:#FFFFFF;
@@ -438,6 +438,9 @@ table.tbl{display:block;overflow-x:auto}
 @media(min-width:1000px){.grid.cats{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:1020px){.glassWrap{display:none}.heroGrid{padding:40px 0 38px}}
 @media(max-width:640px){.heroBrand{font-size:34px}.hero .logoBig svg{width:68px;height:68px}}
+/* Bottom nav: 6 items incl. Settings */
+nav.bottom button{min-width:0;white-space:nowrap}
+@media(max-width:480px){nav.bottom button{font-size:10.5px;letter-spacing:-.2px;padding:7px 0}nav.bottom button .bi{font-size:23px}}
 </style>
 </head>
 <body>
@@ -449,7 +452,7 @@ table.tbl{display:block;overflow-x:auto}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=7"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=8"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -1203,18 +1206,21 @@ function renderChrome(){
  document.documentElement.lang=S.lang; const _tm=(S.settings&&S.settings.themeMode)||"system"; document.documentElement.dataset.theme=_tm==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):_tm; S.theme=document.documentElement.dataset.theme;
  const pb=document.getElementById("previewbar"); if(pb){pb.style.display="none";pb.textContent="";}
  const navBtn=(v,label)=>`<button data-act="go" data-v="${v}" class="${view.name===v?"on":""}">${label}</button>`;
+ const setLabel=S.lang==="bn"?"সেটিংস":"Settings";
+ const setActive=view.name==="dashboard"&&(isAdmin()?adminTab==="settings":dashTab==="settings");
  document.getElementById("topbar").innerHTML=`
   <button class="logo" data-act="go" data-v="home">${logoSVG()}<span>SkillSphere<small>Your Skills. Your Global Future.</small></span></button>
-  <nav class="main">${navBtn("services",S.lang==="bn"?"Service":"Services")}${navBtn("jobs",t("findJobs"))}${navBtn("freelancers",t("findTalent"))}${navBtn("messages","💬 "+t("messages")+(SB.unread?" ("+SB.unread+")":""))}${isAdmin()?navBtn("dashboard","👑 Admin"):""}</nav>
+  <nav class="main">${navBtn("services",S.lang==="bn"?"Service":"Services")}${navBtn("jobs",t("findJobs"))}${navBtn("freelancers",t("findTalent"))}${navBtn("messages","💬 "+t("messages")+(SB.unread?" ("+SB.unread+")":""))}${isAdmin()?navBtn("dashboard","👑 Admin"):""}<button data-act="settings" class="${setActive?"on":""}">⚙️ ${setLabel}</button></nav>
   <div class="topright">${S.loggedIn?`<button class="iconbtn" data-act="go" data-v="notifications" aria-label="Notification">🔔${unreadCount()?`<span class="dot">${unreadCount()}</span>`:""}</button>`:""}
+   <button class="iconbtn" data-act="settings" aria-label="Settings" title="Settings">⚙️</button>
    <button class="iconbtn" data-act="lang" aria-label="Language">${S.lang==="bn"?"EN":"বাং"}</button>
    <button class="iconbtn" data-act="theme" aria-label="Theme">${S.theme==="dark"?"☀️":"🌙"}</button>
    ${S.loggedIn?`<button class="userchip" data-act="go" data-v="dashboard"><span class="avatar">${initials(S.me.name||"S")}</span><span>${esc(S.me.name||"")}</span></button><button class="btn ghost sm" data-act="logout">${t("logout")}</button>`
               :`<button class="btn ghost sm" data-act="go" data-v="auth" data-mode="login">${t("login")}</button><button class="btn sm" data-act="go" data-v="auth" data-mode="register">${t("register")}</button>`}
   </div>`;
- const bn=(v,icon,label)=>`<button data-act="go" data-v="${v}" class="${view.name===v||(v==="messages"&&view.name==="chat")?"on":""}"><span class="bi">${icon}</span>${label}${v==="messages"&&SB.unread?`<span class="dot">${SB.unread}</span>`:""}${v==="notifications"&&unreadCount()?`<span class="dot">${unreadCount()}</span>`:""}</button>`;
+ const bn=(v,icon,label)=>`<button data-act="go" data-v="${v}" class="${(view.name===v&&!(v==="dashboard"&&setActive))||(v==="messages"&&view.name==="chat")?"on":""}"><span class="bi">${icon}</span>${label}${v==="messages"&&SB.unread?`<span class="dot">${SB.unread}</span>`:""}${v==="notifications"&&unreadCount()?`<span class="dot">${unreadCount()}</span>`:""}</button>`;
  document.getElementById("bottomnav").innerHTML=
-  bn("home","🏠",t("home"))+bn("services","🛍️","Service")+bn("jobs","💼",t("jobs"))+bn("messages","💬","Message")+bn("dashboard","📊",t("dash"));
+  bn("home","🏠",t("home"))+bn("services","🛍️","Service")+bn("jobs","💼",t("jobs"))+bn("messages","💬","Message")+bn("dashboard","📊",t("dash"))+`<button data-act="settings" class="${setActive?"on":""}"><span class="bi">⚙️</span>${setLabel}</button>`;
  const fl=(v,label)=>`<div><button data-act="go" data-v="${v}">${label}</button></div>`;
  document.getElementById("foot").innerHTML=`<footer class="foot"><div class="wrap"><div class="footgrid">
   <div><div style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:18px">${logoSVG()} SkillSphere</div>
@@ -1661,7 +1667,7 @@ function vFreeDash(){
  else if(dashTab==="settings"){ body=settingsCard(); }
  return `<div class="wrap"><section class="blk"><h2>📊 ${t("dashboard")} — ${t("freelancer")}</h2>
  <p class="sub">${t("welcome")}, ${esc(S.me.name)}</p>
- ${dashTabs([["overview",t("overview")],["proposals",t("myProposals")],["projects",t("activeProj")],["portfolio",t("portfolio")],["profile",t("profileSet")],["settings",t("accountSet")]])}
+ ${dashTabs([["overview",t("overview")],["proposals",t("myProposals")],["projects",t("activeProj")],["portfolio",t("portfolio")],["profile",t("profileSet")],["settings","⚙️ "+(S.lang==="bn"?"সেটিংস":"Settings")]])}
  ${body}</section></div>`;
 }
 function profileForm(){
@@ -1853,7 +1859,7 @@ function vClientDash(){
  else if(dashTab==="settings"){ body=settingsCard(); }
  return `<div class="wrap"><section class="blk"><h2>📊 ${t("dashboard")} — ${t("client")}</h2>
  <p class="sub">${t("welcome")}, ${esc(S.me.name)}</p>
- ${dashTabs([["overview",t("overview")],["myjobs",t("myJobs")],["applications",t("applications")],["shortlisted",t("shortlistedF")],["profile",t("profileSet")],["settings",t("accountSet")]])}
+ ${dashTabs([["overview",t("overview")],["myjobs",t("myJobs")],["applications",t("applications")],["shortlisted",t("shortlistedF")],["profile",t("profileSet")],["settings","⚙️ "+(S.lang==="bn"?"সেটিংস":"Settings")]])}
  ${body}</section></div>`;
 }
 function adminStatCard(icon,label,val,sub,color,bg){
@@ -1937,7 +1943,7 @@ function vAdmin(){
    <div class="listrow"><div style="flex:1"><b>${esc(a.action)}</b><div class="small muted">${esc(a.detail)} · ${fmtTime(a.at)}</div></div></div>`).join("")
    :`<div class="empty"><span class="big">🧾</span>${t("noData")}</div>`}</div>`;
  }
- const tabs=[["overview","📊 "+(bn?"হিসাব":"Stats")],["users",t("users")],["jobs",t("jobs")],["services",bn?"Service":"Services"],["reports",t("reports")],["reviews",t("reviews")],["settings",L("Settings","Settings")],["audit",t("audit")]];
+ const tabs=[["overview","📊 "+(bn?"হিসাব":"Stats")],["users",t("users")],["jobs",t("jobs")],["services",bn?"Service":"Services"],["reports",t("reports")],["reviews",t("reviews")],["settings","⚙️ Settings"],["audit",t("audit")]];
  return `<div class="wrap"><section class="blk"><h2>👑 ${t("admin")} ${t("dashboard")}</h2>
  <p class="sub">${t("welcome")}, ${esc(S.me.name)} · ${t("adminNote")}</p>
  <div class="tabs">${tabs.map(x=>`<button class="${adminTab===x[0]?"on":""}" data-act="adminTab" data-tab="${x[0]}">${x[1]}</button>`).join("")}</div>
@@ -2104,6 +2110,9 @@ document.addEventListener("click",async e=>{
  if(act==="go"){ const v=el.dataset.v;
    if(v==="dashboard") dashTab="overview";
    go(v, el.dataset.mode?{mode:el.dataset.mode}:{}); }
+ else if(act==="settings"){
+   if(!(S.loggedIn||SB.user)){ toast(S.lang==="bn"?"Settings দেখতে আগে Login করুন":"Login first to open Settings","bad"); go("auth",{mode:"login"}); }
+   else { if(isAdmin()) adminTab="settings"; else dashTab="settings"; go("dashboard"); } }
  else if(act==="lang"){ S.lang=S.lang==="bn"?"en":"bn"; save(); render(); }
  else if(act==="theme"){ S.theme=S.theme==="dark"?"light":"dark"; save(); render(); }
  else if(act==="faq"){ const i=Number(el.dataset.i); faqOpen=faqOpen===i?-1:i; render(); }
@@ -2411,7 +2420,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
    if(swReloaded||sessionStorage.getItem("ss-sw-v5"))return;
    swReloaded=true;sessionStorage.setItem("ss-sw-v5","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=7",{updateViaCache:"none"})
+ navigator.serviceWorker.register("sw.js?v=8",{updateViaCache:"none"})
    .then(r=>r.update()).catch(()=>{});
 }
 </script>
