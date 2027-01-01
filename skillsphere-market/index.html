@@ -14,24 +14,24 @@
 <meta property="og:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta property="og:description" content="Freelancing marketplace: client কাজ post করবেন, freelancer proposal পাঠাবেন, Service-এ অনুরোধ পাঠাতে পারবেন।">
 <meta property="og:url" content="https://srshovon.bond/skillsphere-market/">
-<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=46">
+<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=47">
 <meta property="og:image:type" content="image/svg+xml">
 <meta property="og:image:alt" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:description" content="Find work. Hire talent. Build your future. Freelancing marketplace by Shovon Roy.">
-<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=46">
+<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=47">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=46","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=46","slogan":"Your Skills. Your Global Future."}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=47","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=47","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v46">
+<meta name="app-version" content="skillsphere-market-v47">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="manifest" href="manifest.webmanifest?v=46">
+<link rel="manifest" href="manifest.webmanifest?v=47">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="icon.svg?v=46" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=46">
+<link rel="icon" href="icon.svg?v=47" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg?v=47">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SkillSphere"><meta name="color-scheme" content="light dark">
 <script>try{var _s=JSON.parse(localStorage.getItem("skillsphere-mp-v1")||"{}");var _m=(_s.settings&&_s.settings.themeMode)||"system";var _t=_m==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):_m;document.documentElement.dataset.theme=_t;if(_s.lang)document.documentElement.lang=_s.lang;}catch(e){}</script>
 <style>
@@ -545,7 +545,7 @@ img{max-width:100%}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=46"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=47"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -855,7 +855,7 @@ async function sbLoadBidStatus(force){
    job/order payment, contact or footer. Job/order payment stays
    Not Paid. Preview only: submit is a local demo, writes NO DB row;
    real submit activates only when live + SQL 027 is run. */
-const BID_PAY_NUMBER="01703955895"; /* bKash + Nagad, same number, public for bid/package payment only */
+/* v47: payment number freelancer-কে দেখানো হয় না — শুধু Client-এর Escrow Payment form-এ। */
 const BID_PACKAGES=[
  {id:"free",nameBn:"Free",nameEn:"Free",bids:15,price:0},
  {id:"basic",nameBn:"Basic",nameEn:"Basic",bids:40,price:100},
@@ -932,14 +932,14 @@ function bidPackagesHtml(){
     <b>${bn?"কীভাবে কিনবেন":"How to buy"}</b>
     <ol class="small" style="margin:6px 0 6px 18px;padding:0">
      <li>${bn?"উপরে package বেছে নিন।":"Choose a package above."}</li>
-     <li>${bn?("bKash বা Nagad-এ <b>Send Money</b> করুন এই number-এ:"):("Send Money via bKash or Nagad to:")} <b style="font-size:17px;letter-spacing:.5px">${BID_PAY_NUMBER}</b>
-       <button class="btn ghost sm" type="button" data-act="copyBidPayNumber">📋 ${bn?"Number copy করুন":"Copy number"}</button><br>
+     <li>${bn?"Package কিনতে <b>Admin-এর সঙ্গে WhatsApp-এ যোগাযোগ করুন</b> — Admin payment-এর উপায় জানিয়ে দেবেন। Admin না বললে টাকা পাঠাবেন না।":"To buy a package, <b>contact Admin on WhatsApp</b> — Admin will tell you how to pay. Do not send money unless Admin tells you to."}
+       <a class="btn ghost sm" href="https://wa.me/8801411460900" target="_blank" rel="noopener">WhatsApp</a><br>
        ${bn?("পাঠানোর পরিমাণ: <b>৳"+pk.price+"</b> ("+pk.nameBn+" package, Approve-এর দিন থেকে 30 দিন, "+(pk.bids===null?"Unlimited":pk.bids+"টা")+" bid)।"):("Amount to send: <b>৳"+pk.price+"</b> ("+pk.nameEn+" package, 30 days from approval).")}</li>
      <li>${bn?"নিচের form-এ আপনার sender number আর Transaction ID দিন — status হবে <b>Pending</b>।":"Enter your sender number and Transaction ID below — status: <b>Pending</b>."}</li>
      <li>${bn?"Admin আসল টাকা এসেছে কিনা যাচাই করে <b>Approve</b> করলে তবেই bid যোগ হবে; Reject হলে bid যোগ হবে না। শুধু screenshot পাঠালেই হবে না — screenshot payment-এর প্রমাণ নয়।":"Admin verifies the real money arrived, then Approves — bids are added only after approval. A screenshot alone is not proof of payment."}</li>
     </ol>
-    <p class="small" style="margin:6px 0"><b>⚠️ ${bn?"এই number শুধু bid/package কেনার জন্য, কাজের payment-এর জন্য নয়।":"This number is only for buying bids/packages, not for job payments."}</b>
-    ${bn?"কাজের payment Manual Escrow দিয়ে হবে — এই bid number-এ কাজের টাকা পাঠাবেন না।":"Job payments use manual escrow — do not send job money to this bid number."}</p>
+    <p class="small" style="margin:6px 0"><b>⚠️ ${bn?"Bid/package কেনার টাকা আর কাজের টাকা আলাদা।":"Bid/package money and job money are separate."}</b>
+    ${bn?"কাজের payment Manual Escrow দিয়ে হবে — কাজের টাকা bid কেনার জন্য পাঠাবেন না।":"Job payments use manual escrow — do not send job money as bid payment."}</p>
     <p class="small" style="margin:6px 0">🔒 ${bn?"আপনার bKash/Nagad <b>PIN বা OTP কাউকে দেবেন না</b> — SkillSphere কখনো PIN/OTP চাইবে না।":"Never share your bKash/Nagad <b>PIN or OTP</b> — SkillSphere will never ask for them."}</p>
     <p class="small" style="margin:6px 0">↩️ <b>${bn?"টাকা ফেরতের নিয়ম:":"Refund rule:"}</b> ${bn?"টাকা না এলে বা Transaction ID না মিললে request Reject হবে, bid যোগ হবে না, ফেরতের প্রশ্ন নেই। আসল টাকা এসেছে কিন্তু package দেওয়া যাচ্ছে না (আগেই Unlimited বা বড় package চালু আছে) — তাহলে পুরো টাকা sender number-এ bKash/Nagad-এ ফেরত দেওয়া হবে। Approve হয়ে package চালু হলে সেই টাকা ফেরত হবে না। ভুল Transaction ID লিখলে ৭ দিনের মধ্যে Admin-কে সঠিক ID জানান — টাকা যাচাই হলে Approve হবে, না হলে ফেরতের নিয়ম প্রযোজ্য হবে। ভুল পরিমাণ পাঠালে (কম বা বেশি) package চালু হবে না; যাচাইয়ের পর পুরো টাকা sender number-এ ৭ কর্মদিবসের মধ্যে ফেরত দেওয়া হবে। ফেরতযোগ্য সব টাকাই যাচাই শেষে ৭ কর্মদিবসের মধ্যে sender number-এ bKash/Nagad-এ ফেরত যাবে।":"If money did not arrive or the Transaction ID does not match, the request is rejected, no bids are added and no refund is due. If real money arrived but the package cannot be given (Unlimited or a bigger package is already active), the full amount is refunded to the sender number via bKash/Nagad. Once approved and active, the payment is not refundable. If you typed a wrong Transaction ID, tell Admin the correct ID within 7 days — if the money verifies it will be approved, otherwise the refund rule applies. If you sent a wrong amount (less or more), the package will not start; after verification the full amount is refunded to the sender number within 7 working days. All refundable money is returned to the sender number via bKash/Nagad within 7 working days after verification."}</p>
    </div>`}
@@ -1372,7 +1372,7 @@ function clearLocalAccount(){
   SB.bidStatus=null; SB.bidStatusBusy=false; SB.auditRows=null;
   try{ bidPkgSel="basic"; bidPayDemo=null; bidPayMine=null; bidPayMineBusy=false;
        bidPayAdmin=null; bidPayAdminBusy=false; bidPayAdminErr=""; }catch(e){}
-  try{ escrowMine=null; escrowWithdraws=null; escrowBalance=null; escrowMineBusy=false;
+  try{ escrowMine=null; escrowWithdraws=null; escrowBalance=null; escrowMineBusy=false; escrowSettings=null; escrowSettingsBusy=false;
        escrowErr=""; escrowAdmin=null; escrowAdminWithdraws=null; escrowAdminBusy=false;
        escrowAdminErr=""; escrowAdminQ=""; escrowAdminFilter="all"; }catch(e){}
   try{ const _d=readFormDrafts();
@@ -4488,7 +4488,7 @@ let escrowMine=null, escrowWithdraws=null, escrowBalance=null, escrowMineBusy=fa
 let escrowAdmin=null, escrowAdminWithdraws=null, escrowAdminBusy=false, escrowAdminErr="";
 let escrowAdminQ="", escrowAdminFilter="all";
 const ESCROW_HELD_STATES=["held","delivered","completed","disputed","refund_pending"];
-function escrowPayNumber(){ return (escrowSettings&&escrowSettings.pay_number)||"01703955895"; }
+function escrowPayNumber(){ return (escrowSettings&&escrowSettings.pay_number)||""; } /* v47: number শুধু server থেকে, শুধু Client form-এর জন্য */
 function escrowRate(){ const r=escrowSettings?Number(escrowSettings.commission_rate):10; return isNaN(r)?10:r; }
 function escrowEnabled(){ return !escrowSettings||escrowSettings.is_enabled!==false; }
 function escrowMoney(n){ const v=Number(n||0); return "৳"+v.toLocaleString("en-IN",{minimumFractionDigits:(v%1?2:0),maximumFractionDigits:2}); }
@@ -4523,8 +4523,9 @@ function escrowDecorate(rows,names){ return (rows||[]).map(r=>Object.assign({},r
 async function sbLoadEscrowSettings(force){
  if(!(SB.on&&SB.client)||escrowSettingsBusy||(escrowSettings&&!force))return;
  escrowSettingsBusy=true;
+ const wantPay=!!(SB.user&&(isAdmin()||effRole()==="client"));
  try{ const r=await SB.client.from("escrow_settings")
-   .select("is_enabled,commission_rate,pay_number").eq("id",true).maybeSingle();
+   .select(wantPay?"is_enabled,commission_rate,pay_number":"is_enabled,commission_rate").eq("id",true).maybeSingle();
   if(!r.error&&r.data)escrowSettings=r.data; }catch(e){}
  escrowSettingsBusy=false; render(); }
 async function sbLoadEscrowMine(force){
@@ -4561,6 +4562,7 @@ async function sbLoadEscrowAdmin(force){
  escrowAdminBusy=false; render(); }
 function escrowEnsure(){
  if(!escrowSettings&&!escrowSettingsBusy)setTimeout(()=>sbLoadEscrowSettings(),0);
+ else if(escrowSettings&&!escrowSettings.pay_number&&!escrowSettingsBusy&&SB.user&&(isAdmin()||effRole()==="client"))setTimeout(()=>sbLoadEscrowSettings(true),0);
  if(SB.on&&SB.user&&escrowMine===null&&!escrowMineBusy)setTimeout(()=>sbLoadEscrowMine(),0);
  if(isAdmin()&&escrowAdmin===null&&!escrowAdminBusy)setTimeout(()=>sbLoadEscrowAdmin(),0); }
 async function escrowReloadAll(){
@@ -4568,6 +4570,38 @@ async function escrowReloadAll(){
  if(isAdmin()){escrowAdmin=null;escrowAdminWithdraws=null;}
  await Promise.all([sbLoadEscrowMine(true),isAdmin()?sbLoadEscrowAdmin(true):Promise.resolve(),
    sbLoadEscrowSettings(true)]); render(); }
+
+function escrowButtonCardHtml(kind){
+ const bn=S.lang==="bn"; try{escrowEnsure();}catch(e){}
+ const uid=SB.user?SB.user.id:null;
+ let sub="", badges="", btn="";
+ if(kind==="admin"){
+  const rows=escrowAdmin||[], pend=rows.filter(r=>r.status==="pending_verification").length;
+  const held=rows.filter(r=>["held","delivered","completed","disputed"].includes(r.status));
+  const heldSum=held.reduce((a,r)=>a+Number(r.amount_bdt||0),0);
+  const wd=(escrowAdminWithdraws||[]).filter(r=>r.status==="pending").length;
+  sub=bn?"Client-এর কাজের টাকা এখানে আসবে — যাচাই করে Held, কাজ শেষে ছাড়ুন, দরকারে Refund।":"Client job payments arrive here — verify and Hold, release after completion, refund if needed.";
+  badges=`<span class="badge amber">🕐 ${pend} ${bn?"যাচাই বাকি":"pending"}</span> <span class="badge green">🔐 ${bn?"মোট Held":"Held"}: ${escrowMoney(heldSum)} (${held.length})</span> <span class="badge">🏧 ${wd} Withdraw ${bn?"বাকি":"pending"}</span>`;
+  btn=`<button class="btn block" type="button" data-act="adminTab" data-tab="escrow">🔐 ${bn?"Escrow Payment দেখুন":"View Escrow Payments"}${pend?` <span class="badge amber">🕐 ${pend}</span>`:""}</button>`;
+ } else if(kind==="freelancer"){
+  const mine=(escrowMine||[]).filter(r=>uid&&r.freelancer_id===uid);
+  const held=mine.filter(r=>["held","delivered","disputed"].includes(r.status));
+  const heldSum=held.reduce((a,r)=>a+Number(r.freelancer_bdt||0),0);
+  sub=bn?"Client টাকা Held করলে এখানে দেখতে পাবেন। কাজ শেষ হলে Balance-এ আসবে, তারপর Withdraw।":"See Held job money here. After completion it moves to your Balance for Withdraw.";
+  badges=`<span class="badge green">🔐 Held: ${escrowMoney(heldSum)} (${held.length})</span> <span class="badge">💲 Balance: ${escrowBalance===null?"—":escrowMoney(escrowBalance)}</span>`;
+  btn=`<button class="btn block" type="button" data-act="dashTab" data-tab="payment">🔐 ${bn?"Escrow Payment / Balance দেখুন":"View Escrow Payment / Balance"}</button>`;
+ } else {
+  const mine=(escrowMine||[]).filter(r=>uid&&r.client_id===uid);
+  const pend=mine.filter(r=>r.status==="pending_verification").length;
+  const held=mine.filter(r=>["held","delivered","disputed"].includes(r.status)).length;
+  sub=bn?"কাজের টাকা Admin-এর কাছে Held করুন — freelancer-কে সরাসরি আগাম টাকা নয়।":"Hold job money with Admin — never pay a freelancer directly in advance.";
+  badges=`<span class="badge amber">🕐 ${pend} ${bn?"যাচাই বাকি":"pending"}</span> <span class="badge green">🔐 ${held} Held</span>`;
+  btn=`<button class="btn block" type="button" data-act="dashTab" data-tab="payment">🔐 ${bn?"Escrow Payment-এ টাকা পাঠান":"Pay via Escrow Payment"}</button>`;
+ }
+ return `<div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">🔐 Escrow Payment</h3>
+  <p class="muted small" style="margin:0 0 10px">${sub}</p>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${badges}</div>${btn}</div>`;
+}
 function escrowStepHtml(){
  const bn=S.lang==="bn";
  const steps=bn?["Client Admin-এর number-এ টাকা পাঠায়","Admin আসল টাকা যাচাই করে Held করে","Freelancer কাজ জমা দেয়","Client Complete করে","Admin commission কেটে Balance-এ ছাড়ে","Freelancer Withdraw request করে","Admin নিজে টাকা পাঠিয়ে Paid লেখে"]
@@ -4578,7 +4612,7 @@ function escrowRulesHtml(){
  const bn=S.lang==="bn", rate=escrowRate();
  return `<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px">📜 ${bn?"Manual Escrow নিয়ম":"Manual escrow rules"}</h3>
  <ul class="small" style="margin:0;padding-left:19px;line-height:1.75">
- <li>${bn?("টাকা শুধু Admin-এর bKash/Nagad number <b>"+esc(escrowPayNumber())+"</b>-এ Send Money করবেন। Freelancer-কে সরাসরি আগাম টাকা নয়।"):("Send Money only to the Admin bKash/Nagad number <b>"+esc(escrowPayNumber())+"</b>. Never pay a freelancer directly in advance.")}</li>
+ <li>${bn?"টাকা শুধু Escrow Payment form-এ দেওয়া Admin bKash/Nagad number-এ Send Money করবেন। Freelancer-কে সরাসরি আগাম টাকা নয়।":"Send Money only to the Admin bKash/Nagad number shown in the Escrow Payment form. Never pay a freelancer directly in advance."}</li>
  <li>${bn?"Screenshot প্রমাণ নয়। Admin নিজের account-এ আসল টাকা, পরিমাণ আর Transaction ID মিলিয়ে তবেই Held করবেন। Held হওয়ার আগে কাজ শুরু নয়।":"A screenshot is not proof. Admin marks Held only after matching real money, amount and Transaction ID in his own account. No work before Held."}</li>
  <li>${bn?("কাজ Complete হলে Admin commission "+rate+"% রেখে বাকি টাকা freelancer-এর Balance-এ ছাড়বেন। উদাহরণ: ৳1,000 কাজে commission ৳100, freelancer পাবেন ৳900।"):("On completion Admin keeps "+rate+"% commission and releases the rest to the freelancer balance. Example: ৳1,000 job, ৳100 commission, freelancer gets ৳900.")}</li>
  <li>${bn?"কাজ না হলে বা দুই পক্ষ রাজি হলে Admin যাচাই করে client-এর sender number-এ নিজে refund পাঠিয়ে Transaction ID লিখবেন।":"If work is not done or both sides agree, Admin verifies, sends the refund manually to the client sender number, then records the Transaction ID."}</li>
@@ -4638,6 +4672,7 @@ function escrowClientHtml(){
  if(!escrowEnabled())form=`<div class="note warn">⛔ ${bn?"Manual Escrow এখন বন্ধ আছে — এখন টাকা পাঠাবেন না।":"Manual escrow is currently off — do not send money now."}</div>`;
  else if(escrowMine===null)form=`<div class="note">⏳ ${bn?"আপনার কাজের তালিকা লোড হচ্ছে…":"Loading your jobs…"}</div>`;
  else if(!sources.length)form=`<div class="note">${bn?"এখন Escrow করার মতো খোলা Order/Project/Hire নেই। আগে Service Order, Hire বা Proposal Accept করে কাজ ও দাম chat-এ ঠিক করুন — তারপর সেই কাজ এখানে আসবে। আগেই করা Escrow নিচে দেখুন।":"No open Order/Project/Hire is ready for escrow. First order/hire a service or accept a proposal and agree the price in chat — that job will appear here. Existing escrows are below."}</div>`;
+ else if(!escrowPayNumber())form=`<div class="note">⏳ ${bn?"Payment-এর তথ্য লোড হচ্ছে… একটু পরে আবার দেখুন।":"Loading payment details… please check again shortly."}</div>`;
  else form=`<div class="note warn">⚠️ ${bn?"আগে কাজ, দাম আর সময় chat-এ ঠিক করুন। তারপর ঠিক সেই পরিমাণ Admin-এর এই number-এ Send Money করুন:":"Agree work, price and time in chat first. Then Send Money of exactly that amount to this Admin number:"}
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><b style="font-size:21px;letter-spacing:.5px">${esc(escrowPayNumber())}</b>
   <button class="btn ghost sm" type="button" data-act="escrowCopy">📋 ${bn?"Number copy করুন":"Copy number"}</button><span class="badge">bKash / Nagad</span></div>
@@ -4756,7 +4791,7 @@ function escrowAdminHtml(){
   ["disputed","Dispute"],["refund_pending",bn?"Refund বাকি":"Refund pending"],
   ["released",bn?"Release হয়েছে":"Released"],["refunded","Refunded"],["rejected","Rejected"],["resolved",bn?"সিদ্ধান্ত হয়েছে":"Resolved"]];
  return `<div class="adminhero"><h2>🔐 Escrow Payment</h2>
-  <p>${bn?("Client Admin number "+esc(escrowPayNumber())+"-এ টাকা পাঠিয়ে sender number + Transaction ID জমা দিলে এখানে আসবে। আসল টাকা যাচাই করে Held করুন — screenshot প্রমাণ নয়। Commission "+escrowRate()+"%."):("Client payments to the Admin number "+esc(escrowPayNumber())+" arrive here with sender number + Transaction ID. Verify real money before Held — a screenshot is not proof. Commission "+escrowRate()+"%.")}</p>
+  <p>${bn?("Client টাকা পাঠিয়ে sender number + Transaction ID জমা দিলে এখানে আসবে। আসল টাকা যাচাই করে Held করুন — screenshot প্রমাণ নয়। Commission "+escrowRate()+"%."):("Client payments arrive here with sender number + Transaction ID. Verify real money before Held — a screenshot is not proof. Commission "+escrowRate()+"%.")}</p>
   <span class="locknote">🔒 ${bn?"শুধু আপনি (Admin) দেখতে পাবেন":"Only you (Admin) can see this"}</span>
   <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
    <span class="badge amber">🕐 ${pend.length} ${bn?"যাচাই বাকি":"Pending verification"}</span>
@@ -4893,7 +4928,7 @@ function vEscrow(){
  return `<div class="wrap"><section class="blk" style="max-width:760px;margin:0 auto">
  <h2>🔐 ${bn?"Manual Escrow Payment":"Manual escrow payment"}</h2>
  <div class="note warn">🔐 <b>${bn?"কাজের টাকা Admin-এর কাছে Held থাকবে, কাজ শেষ হলে freelancer পাবেন।":"Job money stays Held with Admin; the freelancer is paid after completion."}</b>
- ${bn?("এটা manual payment — কোনো button চাপলেই automatic bKash/Nagad টাকা যায় না। Client Admin number "+esc(escrowPayNumber())+"-এ Send Money করে তথ্য জমা দেবেন, Admin আসল টাকা যাচাই করে Held করবেন (screenshot প্রমাণ নয়), commission "+escrowRate()+"%. PIN/OTP কখনো চাওয়া হবে না।"):("This is manual payment — no button moves bKash/Nagad money automatically. The client sends money to the Admin number "+esc(escrowPayNumber())+" and submits details; Admin verifies real money before Held (a screenshot is not proof). Commission "+escrowRate()+"%. PIN/OTP is never asked.")}</div>
+ ${bn?("এটা manual payment — কোনো button চাপলেই automatic bKash/Nagad টাকা যায় না। Client Escrow Payment form-এর number-এ Send Money করে তথ্য জমা দেবেন, Admin আসল টাকা যাচাই করে Held করবেন (screenshot প্রমাণ নয়), commission "+escrowRate()+"%. PIN/OTP কখনো চাওয়া হবে না।"):("This is manual payment — no button moves bKash/Nagad money automatically. The client sends money to the number in the Escrow Payment form and submits details; Admin verifies real money before Held (a screenshot is not proof). Commission "+escrowRate()+"%. PIN/OTP is never asked.")}</div>
  ${escrowStepHtml()}
  ${body}
  ${escrowRulesHtml()}
@@ -4982,7 +5017,7 @@ function vFreeDash(){
    ${statCard(pending,t("pending"),"⏳")}${statCard(active,t("activeN"),"🚀")}
    ${statCard(personStats(SB.user?SB.user.id:"me",true).completedJobs,S.lang==="bn"?"কাজ শেষ করেছেন":"Completed jobs","✅")}
    ${statCard(personStats(SB.user?SB.user.id:"me",true).reviewCount,"Review","⭐")}</div>
-  ${bidCardHtml()}
+  ${escrowButtonCardHtml("freelancer")}${bidCardHtml()}
   <div class="card" style="margin-top:14px"><div class="small" style="display:flex;justify-content:space-between">
    <span>${t("completion")}</span><b>${completion()}%</b></div><div class="progress"><i style="width:${completion()}%"></i></div>
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
@@ -5025,7 +5060,7 @@ function vFreeDash(){
  else if(dashTab==="settings"){ body=settingsCard(); }
  return `<div class="wrap"><section class="blk"><h2>📊 ${t("dashboard")} — ${t("freelancer")}</h2>
  <p class="sub" style="display:flex;align-items:center;gap:9px">${myAvatar("width:38px;height:38px;font-size:14px")}<span>${t("welcome")}, ${esc(S.me.name)}</span></p>
- ${dashTabs([["overview",t("overview")],["saved","🔖 "+(S.lang==="bn"?"Save করা কাজ":"Saved Jobs")+" ("+savedVisible+")"],["proposals",t("myProposals")],["projects",t("activeProj")],["portfolio",t("portfolio")],["payment","💰 "+(S.lang==="bn"?"Balance / Withdraw":"Balance / Withdraw")],["profile",t("profileSet")],["settings","⚙️ "+(S.lang==="bn"?"সেটিংস":"Settings")]])}
+ ${dashTabs([["overview",t("overview")],["saved","🔖 "+(S.lang==="bn"?"Save করা কাজ":"Saved Jobs")+" ("+savedVisible+")"],["proposals",t("myProposals")],["projects",t("activeProj")],["portfolio",t("portfolio")],["payment","🔐 "+(S.lang==="bn"?"Escrow Payment / Balance":"Escrow Payment / Balance")],["profile",t("profileSet")],["settings","⚙️ "+(S.lang==="bn"?"সেটিংস":"Settings")]])}
  ${dataStateHtml()}${truncationHtml()}${body}</section></div>`;
 }
 function profileForm(){
@@ -5405,7 +5440,7 @@ function vClientDash(){
    ${statCard((S.projects||[]).filter(x=>!x.sample&&x.status==="Completed"&&!myReviewForProject(x.id)).length,S.lang==="bn"?"Review বাকি":"Reviews pending","⭐")}</div>
   <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
    <button class="btn" data-act="go" data-v="postjob">＋ ${t("postJob")}</button>
-   <button class="btn ghost" data-act="go" data-v="freelancers">${t("findFreelancers")}</button></div>${orderHireSection()}`;
+   <button class="btn ghost" data-act="go" data-v="freelancers">${t("findFreelancers")}</button></div>${escrowButtonCardHtml("client")}${orderHireSection()}`;
  } else if(dashTab==="myjobs"){
   body=`<button class="btn" data-act="go" data-v="postjob">＋ ${t("postJob")}</button>
   <div class="grid c2" style="margin-top:14px">${myJobs.map(j=>`
@@ -5571,7 +5606,7 @@ function vAdmin(){
  return `<div class="wrap"><section class="blk"><h2>👑 ${t("admin")} ${t("dashboard")}</h2>
  <p class="sub" style="display:flex;align-items:center;gap:9px">${myAvatar("width:38px;height:38px;font-size:14px")}<span>${t("welcome")}, ${esc(S.me.name)} · ${t("adminNote")}</span></p>
  <div class="tabs">${tabs.map(x=>`<button class="${adminTab===x[0]?"on":""}" data-act="adminTab" data-tab="${x[0]}">${x[1]}</button>`).join("")}</div>
- ${truncationHtml()}${(adminTab==="overview"||adminTab==="mywork")?bidCardHtml():""}${body}</section></div>`;
+ ${truncationHtml()}${adminTab==="overview"?escrowButtonCardHtml("admin"):""}${(adminTab==="overview"||adminTab==="mywork")?bidCardHtml():""}${body}</section></div>`;
 }
 function audit(action,detail){
   S.audit.push({action,detail,at:Date.now()});
@@ -5676,8 +5711,8 @@ const PAGES={
         en:["Contact Us","Questions? Message us: WhatsApp +8801411460900 · Website: srshovon.bond"]},
  help:{bn:["Help Center","১. Account খুলুন। ২. Profile সম্পূর্ণ করুন। ৩. কাজ খুঁজে proposal পাঠান, বা client হলে কাজ post করুন। সমস্যা হলে report করুন। কখনো password/OTP কাউকে দেবেন না।"],
         en:["Help Center","1. Create an account. 2. Complete your profile. 3. Find jobs and send proposals, or post a job as a client. Report problems. Never share passwords or OTPs."]},
- terms:{bn:["Terms ও নিয়ম","পরিচালক: Shovon Roy, Freelancer Shovon Digital Agency। Admin নিজেও এখানে freelancer হিসেবে Service দিতে পারেন; তাঁর ক্ষেত্রেও একই নিয়ম। টাকা-পয়সার চুক্তির সিদ্ধান্তে বয়স ১৮+ হতে হবে। দুটি payment আলাদা: ① Bid কেনা চালু — মাসে 15টা free bid, কেনা package Approve থেকে 30 দিন, টাকা শুধু Dashboard-এর bid number-এ; ভুল ID ৭ দিনে জানালে যাচাই হবে, ভুল পরিমাণ/দেওয়া-যায়-না এমন package-এর টাকা যাচাইয়ের পর ৭ কর্মদিবসে sender number-এ ফেরত, Approve হলে ফেরত নয়। ② কাজের payment Manual Escrow: client Admin-এর bKash/Nagad-এ টাকা পাঠিয়ে sender number + Transaction ID দেবেন; screenshot প্রমাণ নয়, Admin আসল টাকা যাচাই করে Held করলে কাজ শুরু। Client Complete করলে Admin 10% commission রেখে বাকি টাকা freelancer Balance-এ ছাড়বেন; withdraw Admin নিজে পাঠিয়ে Paid লিখবেন, automatic নয়। কাজ না হলে/দুই পক্ষ রাজি হলে যাচাইয়ের পর sender number-এ refund; dispute-এ টাকা Held থাকবে ও প্রমাণ দেখে Admin সিদ্ধান্ত দেবেন। Freelancer-কে সরাসরি বা বাইরে পাঠানো টাকার ফেরতের নিশ্চয়তা নেই। PIN/OTP কখনো নয়। কাজ, দাম, সময়, revision ও কী file/link দেওয়া হবে chat-এ লিখিতভাবে ঠিক করুন। নিষিদ্ধ: প্রতারণা, hack/password বের করা, ভুয়া follower/review, spam, হয়রানি, অন্যের কাজ নিজের বলে দেওয়া। AI দিয়ে তৈরি কাজ হলে আগেই জানাতে হবে। Profile-এর অভিজ্ঞতা/শিক্ষা/company নিজের দেওয়া তথ্য — SkillSphere যাচাই করেনি। Dispute: আগে chat-এ জানান, তারপর Report করুন প্রমাণসহ; Admin সতর্ক/পোস্ট সরানো/account বন্ধ করতে পারবেন।"],
-        en:["Terms and Conditions","Operator: Shovon Roy, Freelancer Shovon Digital Agency. The Admin may also offer Services here as a freelancer, under the same rules. You must be 18+ to make money agreements. Two payments are separate: (1) Buying bids is live — 15 free bids per month, bought packages run 30 days from Admin approval, money only to the bid number in Dashboard; wrong Transaction ID reported within 7 days will be verified, wrong-amount or cannot-be-given package money is refunded to the sender number within 7 working days after verification, approved packages are not refundable. (2) Job payments use manual escrow: the client pays the Admin bKash/Nagad number and submits sender number + Transaction ID; a screenshot is not proof, and work starts only after Admin verifies real money and marks Held. On client completion Admin keeps 10% commission and releases the rest to the freelancer balance; withdraw is sent manually by Admin and marked Paid, never automatic. If work is not done or both sides agree, verified money is refunded to the sender number; during disputes money stays Held and Admin decides from proof. Direct/outside payments have no refund guarantee. Never share PIN/OTP. Agree work, price, time, revisions and files/links in chat in writing. Prohibited: fraud, hacking/password theft, fake followers/reviews, spam, harassment, passing off others work as your own. Disclose AI-made work in advance. Profile experience/education/company details are self-reported and not verified by SkillSphere. Disputes: message in chat first, then Report with proof; Admin may warn, remove posts, or suspend accounts."]},
+ terms:{bn:["Terms ও নিয়ম","পরিচালক: Shovon Roy, Freelancer Shovon Digital Agency। Admin নিজেও এখানে freelancer হিসেবে Service দিতে পারেন; তাঁর ক্ষেত্রেও একই নিয়ম। টাকা-পয়সার চুক্তির সিদ্ধান্তে বয়স ১৮+ হতে হবে। দুটি payment আলাদা: ① Bid কেনা চালু — মাসে 15টা free bid, কেনা package Approve থেকে 30 দিন, package কিনতে Admin-এর সঙ্গে যোগাযোগ করতে হবে, Admin না বললে টাকা পাঠাবেন না; ভুল ID ৭ দিনে জানালে যাচাই হবে, ভুল পরিমাণ/দেওয়া-যায়-না এমন package-এর টাকা যাচাইয়ের পর ৭ কর্মদিবসে sender number-এ ফেরত, Approve হলে ফেরত নয়। ② কাজের payment Manual Escrow: client Admin-এর bKash/Nagad-এ টাকা পাঠিয়ে sender number + Transaction ID দেবেন; screenshot প্রমাণ নয়, Admin আসল টাকা যাচাই করে Held করলে কাজ শুরু। Client Complete করলে Admin 10% commission রেখে বাকি টাকা freelancer Balance-এ ছাড়বেন; withdraw Admin নিজে পাঠিয়ে Paid লিখবেন, automatic নয়। কাজ না হলে/দুই পক্ষ রাজি হলে যাচাইয়ের পর sender number-এ refund; dispute-এ টাকা Held থাকবে ও প্রমাণ দেখে Admin সিদ্ধান্ত দেবেন। Freelancer-কে সরাসরি বা বাইরে পাঠানো টাকার ফেরতের নিশ্চয়তা নেই। PIN/OTP কখনো নয়। কাজ, দাম, সময়, revision ও কী file/link দেওয়া হবে chat-এ লিখিতভাবে ঠিক করুন। নিষিদ্ধ: প্রতারণা, hack/password বের করা, ভুয়া follower/review, spam, হয়রানি, অন্যের কাজ নিজের বলে দেওয়া। AI দিয়ে তৈরি কাজ হলে আগেই জানাতে হবে। Profile-এর অভিজ্ঞতা/শিক্ষা/company নিজের দেওয়া তথ্য — SkillSphere যাচাই করেনি। Dispute: আগে chat-এ জানান, তারপর Report করুন প্রমাণসহ; Admin সতর্ক/পোস্ট সরানো/account বন্ধ করতে পারবেন।"],
+        en:["Terms and Conditions","Operator: Shovon Roy, Freelancer Shovon Digital Agency. The Admin may also offer Services here as a freelancer, under the same rules. You must be 18+ to make money agreements. Two payments are separate: (1) Buying bids is live — 15 free bids per month, bought packages run 30 days from Admin approval, contact Admin to buy a package and do not send money unless Admin tells you how; wrong Transaction ID reported within 7 days will be verified, wrong-amount or cannot-be-given package money is refunded to the sender number within 7 working days after verification, approved packages are not refundable. (2) Job payments use manual escrow: the client pays the Admin bKash/Nagad number and submits sender number + Transaction ID; a screenshot is not proof, and work starts only after Admin verifies real money and marks Held. On client completion Admin keeps 10% commission and releases the rest to the freelancer balance; withdraw is sent manually by Admin and marked Paid, never automatic. If work is not done or both sides agree, verified money is refunded to the sender number; during disputes money stays Held and Admin decides from proof. Direct/outside payments have no refund guarantee. Never share PIN/OTP. Agree work, price, time, revisions and files/links in chat in writing. Prohibited: fraud, hacking/password theft, fake followers/reviews, spam, harassment, passing off others work as your own. Disclose AI-made work in advance. Profile experience/education/company details are self-reported and not verified by SkillSphere. Disputes: message in chat first, then Report with proof; Admin may warn, remove posts, or suspend accounts."]},
  privacy:{bn:["Privacy","নাম, email, profile, পোস্ট, proposal, message, order ও report তথ্য Supabase server-এ সংরক্ষণ করা হয়। Public profile/পোস্ট সবাই দেখতে পারেন; private message সাধারণত দুই পক্ষই দেখেন; report/dispute যাচাইয়ে Admin প্রাসঙ্গিক তথ্য দেখতে পারেন। Password Admin দেখতে পারেন না — OTP/PIN/password কাউকে দেবেন না। তথ্য টাকার বিনিময়ে অন্যের কাছে দেওয়া হবে না। Account মুছতে চাইলে account-এর email থেকে Support-এ অনুরোধ পাঠান; প্রতারণা/dispute-এর record কিছুদিন থাকতে পারে।"],
         en:["Privacy Policy","Your data is used only to run SkillSphere. Passwords are never stored in plain text. We never give your data to others for money. Contact us to delete your account."]},
  guidelines:{bn:["Community নিয়ম","ভদ্র ভাষা ব্যবহার করুন। Spam, ভুয়া প্রতিশ্রুতি, আগাম টাকা চাওয়া, password চাওয়া — এসব নিষেধ। সন্দেহ হলে report করুন।"],
@@ -5952,10 +5987,10 @@ document.addEventListener("click",async e=>{
  else if(act==="proposalForm"){ if(!canPropose()){ toast(S.lang==="bn"?"Proposal শুধু Freelancer account থেকে পাঠানো যায়":"Proposals need a Freelancer account","bad"); return; }
    const pj=S.jobs.find(x=>x.id===id); if(pj&&jobStatus(pj)!=="Open"){ toast(S.lang==="bn"?"এই কাজ এখন Open নেই — Proposal পাঠানো যাবে না":"This job is not open — proposals are closed","bad"); return; }
    proposalSheet(id); }
- else if(act==="shareHome"){ const u="https://srshovon.bond/skillsphere-market/?v=46"; if(navigator.share)navigator.share({title:"SkillSphere",url:u}).catch(()=>{}); else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast(S.lang==="bn"?"Link copy হয়েছে":"Link copied","good")); }
+ else if(act==="shareHome"){ const u="https://srshovon.bond/skillsphere-market/?v=47"; if(navigator.share)navigator.share({title:"SkillSphere",url:u}).catch(()=>{}); else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast(S.lang==="bn"?"Link copy হয়েছে":"Link copied","good")); }
  else if(act==="bidStatusRetry"){ SB.bidStatus=null; sbLoadBidStatus(true).then(()=>render()); }
  else if(act==="bidPkg"){ if(bidPkgBlocked(bidPkgById(id))){ toast(S.lang==="bn"?"আপনার বড় package চালু আছে — একই/ছোট package এখন কেনা যাবে না":"Your bigger package is active — same/smaller package cannot be bought now","bad"); return; } bidPkgSel=id; bidPayDemo=null; render(); }
- else if(act==="copyBidPayNumber"){ try{ await navigator.clipboard.writeText(BID_PAY_NUMBER); toast(S.lang==="bn"?"bKash/Nagad number copy হয়েছে ✓":"bKash/Nagad number copied ✓","good"); }catch(e){ toast(BID_PAY_NUMBER,"good"); } }
+ else if(act==="copyBidPayNumber"){ toast(S.lang==="bn"?"Package কিনতে Admin-এর সঙ্গে WhatsApp-এ যোগাযোগ করুন":"Contact Admin on WhatsApp to buy a package","good"); }
  else if(act==="bidPaySubmit"){ const bn=S.lang==="bn"; const pk=bidPkgById(bidPkgSel); if(SB.on&&SB.user&&!SB.bidStatus){ toast(bn?"Bid হিসাব আসেনি — টাকা পাঠাবেন না, আবার চেষ্টা করুন":"Bid status not loaded — do not send money, retry","bad"); return; } if(bidStatus().packageId==="unlimited"||bidStatus().isUnlimited){ toast(bn?"Unlimited চালু আছে — এখন টাকা পাঠানোর দরকার নেই":"Unlimited is active — no need to send money now","bad"); return; }
    if(!(SB.on&&SB.client&&SB.user)){ toast(bn?"আগে Login করুন":"Login first","bad"); go("auth",{mode:"login"}); return; }
    if(isAdmin()){ toast(bn?"আপনি Admin — আপনার bid লাগে না":"You are Admin — no bids needed","bad"); return; }
@@ -6643,10 +6678,10 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v46"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v46","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v47"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v47","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=46",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.register("sw.js?v=47",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 
