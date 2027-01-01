@@ -14,22 +14,24 @@
 <meta property="og:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta property="og:description" content="Freelancing marketplace: client কাজ post করবেন, freelancer proposal পাঠাবেন, Service-এ অনুরোধ পাঠাতে পারবেন।">
 <meta property="og:url" content="https://srshovon.bond/skillsphere-market/">
-<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=40">
+<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=41">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:alt" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:description" content="Find work. Hire talent. Build your future. Freelancing marketplace by Shovon Roy.">
-<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=40">
+<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=41">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=40","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=40","slogan":"Your Skills. Your Global Future."}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=41","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=41","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v39">
+<meta name="app-version" content="skillsphere-market-v41">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="manifest" href="manifest.webmanifest?v=40">
+<link rel="manifest" href="manifest.webmanifest?v=41">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="icon.svg?v=40" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=40">
+<link rel="icon" href="icon.svg?v=41" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg?v=41">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SkillSphere"><meta name="color-scheme" content="light dark">
 <script>try{var _s=JSON.parse(localStorage.getItem("skillsphere-mp-v1")||"{}");var _m=(_s.settings&&_s.settings.themeMode)||"system";var _t=_m==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):_m;document.documentElement.dataset.theme=_t;if(_s.lang)document.documentElement.lang=_s.lang;}catch(e){}</script>
 <style>
@@ -543,7 +545,7 @@ img{max-width:100%}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=40"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=41"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -631,14 +633,16 @@ function purgeAccountStorage(removeAuthToken){
   try{
     const kill=[];
     for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(!k)continue;
-      if(k==="skillsphere-mp-v1"||k==="skillsphere_owner_id")continue;
+      if(k==="skillsphere-mp-v1"||k==="skillsphere_owner_id"||k==="skillsphere_pending_reg_v41")continue;
       if(k.indexOf("skillsphere")===0)kill.push(k);
       else if(removeAuthToken && /^sb-.*-auth-token$/.test(k))kill.push(k);
     }
     kill.forEach(k=>localStorage.removeItem(k));
   }catch(e){}
   try{ sessionStorage.removeItem("skillsphere_proposal_draft");
-       sessionStorage.removeItem("skillsphere_form_drafts_v27"); }catch(e){}
+       sessionStorage.removeItem("skillsphere_form_drafts_v27");
+       for(let i=sessionStorage.length-1;i>=0;i--){ const k=sessionStorage.key(i);
+         if(k&&k.indexOf("skillsphere")===0)sessionStorage.removeItem(k); } }catch(e){}
 }
 const FORM_DRAFT_KEY="skillsphere_form_drafts_v27";
 function readFormDrafts(){ try{ const d=JSON.parse(sessionStorage.getItem(FORM_DRAFT_KEY)||"{}"); return isPlainObj(d)?d:{}; }catch(e){ return {}; } }
@@ -661,6 +665,7 @@ function saveFormDraft(f){
   [...f.querySelectorAll("input,textarea,select")].forEach(el=>{
     if(!el.name||el.type==="password"||el.type==="file"||el.type==="hidden"||el.type==="submit")return;
     if(/password|pass|otp|code/i.test(el.name)&&f.id!=="authForm")return;
+    if(/sender|transaction|txn|bkash|nagad|payment/i.test(el.name+" "+el.id))return; /* v41: payment তথ্য draft-এ নয় */
     values[el.name]=(el.type==="checkbox"||el.type==="radio")?!!el.checked:String(el.value==null?"":el.value).slice(0,8000);
   });
   const all=readFormDrafts(); all[key]={at:Date.now(),values};
@@ -911,6 +916,7 @@ function bidPackagesHtml(){
     <p class="small" style="margin:6px 0"><b>⚠️ ${bn?"এই number শুধু bid/package কেনার জন্য, কাজের payment-এর জন্য নয়।":"This number is only for buying bids/packages, not for job payments."}</b>
     ${bn?"কাজের (job/order) payment এখনো চালু হয়নি — Not Paid।":"Job/order payments are not live yet — Not Paid."}</p>
     <p class="small" style="margin:6px 0">🔒 ${bn?"আপনার bKash/Nagad <b>PIN বা OTP কাউকে দেবেন না</b> — SkillSphere কখনো PIN/OTP চাইবে না।":"Never share your bKash/Nagad <b>PIN or OTP</b> — SkillSphere will never ask for them."}</p>
+    <p class="small" style="margin:6px 0">↩️ <b>${bn?"টাকা ফেরতের নিয়ম:":"Refund rule:"}</b> ${bn?"টাকা না এলে বা Transaction ID না মিললে request Reject হবে, bid যোগ হবে না, ফেরতের প্রশ্ন নেই। আসল টাকা এসেছে কিন্তু package দেওয়া যাচ্ছে না (আগেই Unlimited বা বড় package চালু আছে) — তাহলে পুরো টাকা sender number-এ bKash/Nagad-এ ফেরত দেওয়া হবে। Approve হয়ে package চালু হলে সেই টাকা ফেরত হবে না।":"If money did not arrive or the Transaction ID does not match, the request is rejected, no bids are added and no refund is due. If real money arrived but the package cannot be given (Unlimited or a bigger package is already active), the full amount is refunded to the sender number via bKash/Nagad. Once approved and active, the payment is not refundable."}</p>
    </div>
    <div>
     <b class="small">${bn?"Payment-এর তথ্য দিন":"Submit payment details"}</b>
@@ -1331,6 +1337,14 @@ function sbUnsubscribeAll(){
 function clearLocalAccount(){
   sbUnsubscribeAll();
   SB.user=null; SB.profile=null; SB.adminStats=null; SB.adminUsers=null;
+  /* v41 privacy: আগের account-এর membership/bid/payment তথ্য
+     পরের account-এ কখনো দেখাবে না। */
+  SB.bidStatus=null; SB.bidStatusBusy=false; SB.auditRows=null;
+  try{ bidPkgSel="basic"; bidPayDemo=null; bidPayMine=null; bidPayMineBusy=false;
+       bidPayAdmin=null; bidPayAdminBusy=false; bidPayAdminErr=""; }catch(e){}
+  try{ const _d=readFormDrafts();
+       Object.keys(_d).forEach(k=>{ if(/bid|pay|proposal|review|chat/i.test(k)) delete _d[k]; });
+       writeFormDrafts(_d); }catch(e){}
   SB.notifs=[]; SB.convs=[]; SB.unread=0; SB.chatId=""; SB.chatMsgs=[];
   SB.blockedUsers=[]; SB.mfaPending=false; SB.chatMissing=""; SB.mfaAutoChecked=false;
   SB.blockLoadFailed=false; SB.blockWarned=false; SB.startingConvs={};
@@ -1357,7 +1371,7 @@ function clearLocalAccount(){
 function purgeIfAccountChanged(newUser){
   if(!newUser)return false;
   const prev=storedOwnerId();
-  const legacyMismatch=!prev && S.loggedIn && S.me && S.me.email && newUser.email &&
+  const legacyMismatch=!prev && S.me && S.me.email && newUser.email &&
     String(S.me.email).toLowerCase()!==String(newUser.email).toLowerCase();
   if((prev&&prev!==newUser.id)||legacyMismatch){
     const u=newUser; clearLocalAccount(); SB.user=u; setStoredOwnerId(u.id);
@@ -1675,6 +1689,52 @@ async function sbLoadPortfolio(){
     save(); render();
   }catch(e){}
 }
+/* v41: email confirm-এর আগে দেওয়া profile তথ্য হারাবে না।
+   Password ছাড়া draft এই browser-এ থাকে; confirm/login-এর পর
+   server-এ খালি জায়গায় বসে, তারপর draft মুছে যায়। */
+const PENDING_REG_KEY="skillsphere_pending_reg_v41";
+function savePendingReg(email,role,name,username,d){
+  try{ localStorage.setItem(PENDING_REG_KEY,JSON.stringify({email:String(email||"").toLowerCase(),role:role,name:name,username:username,d:d,at:Date.now()})); }catch(e){}
+}
+function readPendingReg(){
+  try{ const x=JSON.parse(localStorage.getItem(PENDING_REG_KEY)||"null");
+    if(!x||Date.now()-(x.at||0)>14*24*3600*1000)return null; return x; }catch(e){ return null; }
+}
+async function applyPendingReg(){
+  let p=readPendingReg();
+  if(!p&&SB.user&&SB.user.user_metadata&&SB.user.user_metadata.full_name){
+    const m=SB.user.user_metadata;
+    const split=v=>String(v||"").split(",").map(x=>x.trim()).filter(Boolean);
+    p={email:String(SB.user.email||"").toLowerCase(),role:m.role==="client"?"client":"freelancer",
+       name:m.full_name,username:m.username||"",
+       d:{phone:m.phone||"",country:m.country||"",city:m.city||"",bio:m.bio||"",title:m.title||"",
+          category:m.category||"",experience:m.experience||"",expYears:m.exp_years||"",
+          skills:split(m.skills),education:m.education||"",languages:split(m.languages),
+          hourly:m.hourly_rate||null,availability:m.availability||"available",
+          portfolio:m.portfolio||"",company:m.company||"",companyInfo:m.company_info||"",website:m.website||""}};
+  }
+  if(!p||!SB.user)return;
+  if(String(SB.user.email||"").toLowerCase()!==p.email)return;
+  const d=p.d||{}, role=p.role==="client"?"client":"freelancer";
+  try{
+    await SB.client.from("profiles").upsert({id:SB.user.id,role:role,username:p.username||undefined,
+      full_name:p.name||undefined,country:d.country||undefined,bio:d.bio||undefined});
+    if(role==="freelancer"){
+      await SB.client.from("freelancer_profiles").upsert({user_id:SB.user.id,title:d.title||"",
+        skills:d.skills||[],category_id:d.category||null,experience:d.experience||"",
+        education:d.education||"",languages:d.languages||[],hourly_rate:d.hourly||null,
+        availability:d.availability||"available",visibility:"public",searchable:true});
+    }else{
+      await SB.client.from("client_profiles").upsert({user_id:SB.user.id,company_name:d.company||"",
+        business_description:d.companyInfo||"",website:d.website||d.portfolio||"",visibility:"public"});
+    }
+    await SB.client.from("user_settings").upsert({user_id:SB.user.id,phone:d.phone||"",
+      settings:Object.assign({},JSON.parse(JSON.stringify(SETDEF)),{lang:S.lang,city:d.city||"",
+        prefCats:role==="freelancer"?d.category:"",clientCats:role==="client"?d.category:""}),
+      updated_at:new Date().toISOString()});
+    localStorage.removeItem(PENDING_REG_KEY); regDraft={};
+  }catch(e){ /* draft থাকে, পরের login-এ আবার চেষ্টা হবে */ }
+}
 async function sbLoadMe(){
   if (!SB.on || !SB.user) return;
   /* v36-B: profile load 10s-এ না এলে একই page-এ error/retry skeleton।
@@ -1692,6 +1752,7 @@ async function sbLoadMeInner(){
   if (!SB.on || !SB.user) return;
   SB.profileState = "loading";
   purgeIfAccountChanged(SB.user);
+  await applyPendingReg();
   const _meGen=++SB.meGen, _meUid=SB.user.id;
   const _meStale=()=>_meGen!==SB.meGen||!SB.user||SB.user.id!==_meUid;
   let data=null, error=null;
@@ -1714,7 +1775,7 @@ async function sbLoadMeInner(){
     const r = await SB.client.from("freelancer_profiles").select("*").eq("user_id", _meUid).single();
     if (_meStale()) return;
     if (r.data) { if(r.data.title) S.me.title = r.data.title;
-      if(Array.isArray(r.data.skills)) S.me.skills = r.data.skills;
+      if(Array.isArray(r.data.skills)&&r.data.skills.length) S.me.skills = r.data.skills;
       if(r.data.experience) S.settings.experience = r.data.experience;
       if(r.data.education) S.settings.education = r.data.education;
       if(r.data.availability) S.settings.availability = r.data.availability;
@@ -1730,7 +1791,7 @@ async function sbLoadMeInner(){
   }
   try { const us = await SB.client.from("user_settings").select("*").eq("user_id", _meUid).maybeSingle();
     if (_meStale()) return;
-    if (us.data) { const _srvPhone=typeof us.data.phone==="string"?us.data.phone:""; S.settings.phone=_srvPhone;
+    if (us.data) { const _srvPhone=(typeof us.data.phone==="string"&&us.data.phone)?us.data.phone:(S.settings.phone||""); S.settings.phone=_srvPhone;
       if(us.data.settings && typeof us.data.settings==="object"){
         const keepLang=S.lang;
         S.settings=Object.assign({},SETDEF,S.settings,us.data.settings);
@@ -2082,7 +2143,7 @@ async function sbLoadDeepLinkTarget(){
         let company="",companyInfo="",social="";
         if(!priv){ try{ const cp=await SB.client.from("client_profiles").select("company_name,business_description,website").eq("user_id",view.id).maybeSingle();
           if(cp.data){ company=cp.data.company_name||""; companyInfo=cp.data.business_description||""; social=cp.data.website||""; } }catch(e){} }
-        if(!S.freelancers.some(f=>f.id===x.id))S.freelancers.unshift({id:x.id,remote:1,privateProfile:priv?1:0,name:priv?"":(x.full_name||"SkillSphere User"),username:priv?"":(x.username||""),photo:priv?"":(x.avatar_url||""),banner:priv?"":(x.banner_url||""),title:x.role_public==="client"?"Client":"Freelancer",country:priv?"":(x.country||""),bio:priv?"":(x.bio||""),skills:[],cat:"",completion:0,portfolio:[],company:company,companyInfo:companyInfo,social:social,lastSeen:x.is_online?new Date().toISOString():"",rolePublic:x.role_public==="admin"?"freelancer":x.role_public});
+        if(!S.freelancers.some(f=>f.id===x.id)&&!priv&&(x.role_public!=="client"))S.freelancers.unshift({id:x.id,remote:1,privateProfile:priv?1:0,name:priv?"":(x.full_name||"SkillSphere User"),username:priv?"":(x.username||""),photo:priv?"":(x.avatar_url||""),banner:priv?"":(x.banner_url||""),title:x.role_public==="client"?"Client":"Freelancer",country:priv?"":(x.country||""),bio:priv?"":(x.bio||""),skills:[],cat:"",completion:0,portfolio:[],company:company,companyInfo:companyInfo,social:social,lastSeen:x.is_online?new Date().toISOString():"",rolePublic:x.role_public==="admin"?"freelancer":x.role_public});
         /* client profile: load their public jobs too */
         const jr=await SB.client.from("jobs").select("*").eq("client_id",view.id).in("status",["Open","In Progress","Completed"]).order("created_at",{ascending:false}).limit(50);
         if(!jr.error&&jr.data){ const names={}; names[x.id]=x;
@@ -2486,7 +2547,8 @@ async function sbHandleForm(f, g){
           } catch(e) { regSaveFailed=true; }
         }
         if (!data.session) {
-          toast(S.lang==="bn" ? "Email-এ confirm link গেছে, চাপ দিয়ে তারপর Login করুন"
+          savePendingReg(email,role,g("name"),wantedUsername,d);
+          toast(S.lang==="bn" ? "Email-এ confirm link গেছে, চাপ দিয়ে তারপর Login করুন। আপনার দেওয়া তথ্য save আছে, হারাবে না।"
                               : "Check your email to confirm, then login", "good");
           go("auth", { mode:"login" }); return true;
         }
@@ -3405,7 +3467,7 @@ function vHome(){
  const role=viewerRole(), bn=S.lang==="bn";
  const open=realOnly(S.jobs).filter(j=>jobStatus(j)==="Open"&&!isBlockedId(j.clientId));
  const gigs=realOnly(S.gigs||[]).filter(g=>!isBlockedId(g.sellerId)&&(!g.status||g.status==="Open"||g.mine)).slice(0,6);
- const frees=freelancerList().slice(0,4); /* Fix8-A: count/list একই source */
+ const allFrees=freelancerList(); const frees=allFrees.slice(0,4); /* v41: count/list একই source */
  const fg=gigs.find(g=>!g.sample)||gigs[0], fj=open[0];
  const pop=[["Canva Design","canva"],["Facebook Marketing","facebook"],["Data Entry","data entry"],["YouTube SEO","youtube seo"]];
  const heroTitle=role==="freelancer"
@@ -4258,7 +4320,7 @@ function vAuth(){
     <button type="button" class="${S.role==="client"?"on":""}" data-act="regRole" data-r="client" style="padding:14px 10px;text-align:left;line-height:1.35">💼 <b>${t("client")}</b><br><small>${S.lang==="bn"?"আমি কাজ দেবো / freelancer ভাড়া করবো":"I will post jobs / hire freelancers"}</small></button></div>
    <p class="hint">${S.lang==="bn"?"একটা বেছে নিন — Freelancer account-এ শুধু freelancer option, Client account-এ শুধু client option থাকবে।":"Choose one — Freelancer accounts get freelancer options only, Client accounts get client options only."}</p>
    <label class="fl">${S.lang==="bn"?"Username (সবার আলাদা)":"Username (unique)"} *</label>
-   <input name="username" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" pattern="[a-z][a-z0-9_]{2,23}" maxlength="24" value="${regVal("username","")}" placeholder="shovon980" required>
+   <input name="username" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" pattern="[A-Za-z][A-Za-z0-9_]{2,23}" maxlength="24" title="ছোট English অক্ষর দিয়ে শুরু করুন, তারপর অক্ষর/সংখ্যা/_ — যেমন shovon980" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_]/g,'')" value="${regVal("username","")}" placeholder="shovon980" required>
    <p class="hint">${S.lang==="bn"?"একই username আর কেউ পাবে না। ছোট English অক্ষর দিয়ে শুরু, তারপর অক্ষর/সংখ্যা/_ — যেমন shovon980, shovon457। নাম এক হলেও username দিয়ে আলাদা চেনা ও খোঁজা যাবে।":"No one else can take the same username. Start with a small English letter, then letters/numbers/_ — e.g. shovon980."}</p>`:""}
   <label class="fl">${t("email")} *</label><input name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" value="${regVal("email",S.me.email)}" required>
   <div class="err" id="emailErr">${t("validEmail")}</div>
@@ -4458,7 +4520,7 @@ function profileForm(){
    ${m.banner?`<button type="button" class="btn outline sm" data-act="removeImg" data-kind="banner">${t("remove")}</button>`:""}
   </div>
   <label class="fl">${t("name")}</label><input name="name" type="text" value="${esc(m.name)}">
-  <label class="fl">${S.lang==="bn"?"Username (সবার আলাদা)":"Username (unique)"}</label><input name="username" type="text" autocapitalize="none" spellcheck="false" pattern="[a-z][a-z0-9_]{2,23}" maxlength="24" value="${esc(m.username||"")}" placeholder="shovon980">
+  <label class="fl">${S.lang==="bn"?"Username (সবার আলাদা)":"Username (unique)"}</label><input name="username" type="text" autocapitalize="none" spellcheck="false" pattern="[A-Za-z][A-Za-z0-9_]{2,23}" maxlength="24" title="ছোট English অক্ষর দিয়ে শুরু করুন, তারপর অক্ষর/সংখ্যা/_ — যেমন shovon980" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9_]/g,'')" value="${esc(m.username||"")}" placeholder="shovon980">
   <p class="hint">${S.lang==="bn"?"একই username আর কেউ পাবে না। বদলালে পুরনো username অন্য কেউ নিতে পারবে।":"No one else can take the same username. If you change it, the old one becomes free."}</p>
   <label class="fl">${t("title")}</label><input name="title" type="text" value="${esc(m.title)}">
   <label class="fl">${t("country")}</label><input name="country" type="text" value="${esc(m.country)}">
@@ -4870,7 +4932,7 @@ function vAdmin(){
   ${!st?`<div class="card empty"><span class="big">📊</span><b>${bn?"হিসাব লোড হচ্ছে…":"Loading stats…"}</b></div>`:`
   <div class="agrid">
    ${adminStatCard("👥",bn?"মোট Registered User":"Registered users",st.total_users,st.new_users_today!=null?`+${st.new_users_today} ${bn?"আজ নতুন":"new today"}`:"","#7657E8","#F0EBFF")}
-   ${adminStatCard("🧑‍💻","Freelancer",st.freelancers,"","#3987FF","#E8F1FF")}
+   ${adminStatCard("🧑‍💻",bn?"Registered Freelancer (Admin ছাড়া)":"Registered freelancers (excl. Admin)",st.freelancers,(bn?"Public তালিকায়: ":"Public list: ")+freelancerList().length+(bn?" জন (আপনি seller হিসেবে সহ)":" (incl. you as seller)"),"#3987FF","#E8F1FF")}
    ${adminStatCard("💼","Client",st.clients,"","#16A34A","#E8F7EE")}
    ${adminStatCard("💬",bn?"মোট Message":"Total messages",st.total_messages,st.total_messages==null?(bn?"007 SQL Run করলে আসবে":"Run SQL 007 to enable"):(st.messages_today!=null?`+${st.messages_today} ${bn?"আজ":"today"}`:(bn?"সব user-এর মোট":"all users")),"#06B6D4","#E0F7FA")}
    ${adminStatCard("🆕",bn?"আজ নতুন User":"New users today",st.new_users_today,"","#F59E0B","#FEF3C7")}
@@ -5421,7 +5483,7 @@ document.addEventListener("click",async e=>{
    if(SB.user&&u.id===SB.user.id){ toast(S.lang==="bn"?"এটা আপনার নিজের Profile":"This is your own profile","bad"); return; }
    if(SB.on&&sbUuid(u.id)){ sbStartConversation(u.id,u.full_name||"SkillSphere User",""); return; }
    toast(S.lang==="bn"?"আসল user হলে Message যাবে":"Messages go to real users","bad"); }
- else if(act==="recoveryCancel"){ sbSetRecoveryPending(false); SB.user=null; S.loggedIn=false; save(); go("auth",{mode:"login"}); sbLogout(); }
+ else if(act==="recoveryCancel"){ sbSetRecoveryPending(false); clearLocalAccount(); go("auth",{mode:"login"}); sbLogout(); }
  else if(act==="authMode"){ go("auth",{mode:el.dataset.mode}); }
  else if(act==="resendConfirm"){ const f=document.getElementById("authForm");
    const em=f?String(new FormData(f).get("email")||"").trim().toLowerCase():"";
@@ -6050,10 +6112,10 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v39"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v39","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v41"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v41","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=40",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.register("sw.js?v=41",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 
