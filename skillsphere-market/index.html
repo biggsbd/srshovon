@@ -14,24 +14,24 @@
 <meta property="og:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta property="og:description" content="Freelancing marketplace: client কাজ post করবেন, freelancer proposal পাঠাবেন, Service-এ অনুরোধ পাঠাতে পারবেন।">
 <meta property="og:url" content="https://srshovon.bond/skillsphere-market/">
-<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=50">
+<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=51">
 <meta property="og:image:type" content="image/svg+xml">
 <meta property="og:image:alt" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:description" content="Find work. Hire talent. Build your future. Freelancing marketplace by Shovon Roy.">
-<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=50">
+<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=51">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=50","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=50","slogan":"Your Skills. Your Global Future."}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=51","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=51","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v50">
+<meta name="app-version" content="skillsphere-market-v51">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="manifest" href="manifest.webmanifest?v=50">
+<link rel="manifest" href="manifest.webmanifest?v=51">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="icon.svg?v=50" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=50">
+<link rel="icon" href="icon.svg?v=51" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg?v=51">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SkillSphere"><meta name="color-scheme" content="light dark">
 <script>try{var _s=JSON.parse(localStorage.getItem("skillsphere-mp-v1")||"{}");var _m=(_s.settings&&_s.settings.themeMode)||"system";var _t=_m==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):_m;document.documentElement.dataset.theme=_t;if(_s.lang)document.documentElement.lang=_s.lang;}catch(e){}</script>
 <style>
@@ -545,7 +545,7 @@ img{max-width:100%}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=50"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=51"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -4455,6 +4455,10 @@ function vAccount(){
  const roleLabel=role==="admin"?"👑 Admin":role==="client"?(bn?"Client":"Client"):(bn?"Freelancer":"Freelancer");
  const themeMode=(S.settings&&S.settings.themeMode)||"system";
  const row=(icon,label,act,extra)=>`<button class="acctrow" data-act="${act}" ${extra||""}><span class="ai">${icon}</span><span class="grow">${label}</span><span class="chev">›</span></button>`;
+ if(SB.on&&SB.user&&!escrowMine&&!escrowMineBusy)setTimeout(()=>sbLoadEscrowMine(),0);
+ const acctHeld=(escrowMine||[]).filter(r=>SB.user&&r.freelancer_id===SB.user.id&&(r.status==="held"||r.status==="completed")).reduce((a,r)=>a+Number(r.freelancer_bdt||0),0);
+ const acctBalText=escrowBalance===null?(escrowErr?(bn?"আবার চেষ্টা করুন":"Retry"):(bn?"আসছে…":"Loading…")):escrowMoney(escrowBalance);
+ const acctBalNote=escrowBalance===null?(escrowErr?(bn?"Balance আসেনি — চাপ দিয়ে Escrow page-এ আবার দেখুন":"Balance did not load — tap to retry in Escrow"):(bn?"আসল Balance আসছে…":"Loading your real balance…")):(bn?("তোলা যাবে "+escrowMoney(escrowBalance)+(acctHeld>0?(" · 🔐 Held "+escrowMoney(acctHeld)):" · Held নেই")):("Available "+escrowMoney(escrowBalance)+(acctHeld>0?(" · 🔐 Held "+escrowMoney(acctHeld)):" · nothing held")));
  const drow=(icon,label)=>`<button class="acctrow" data-act="go" data-v="escrow"><span class="ai">${icon}</span><span class="grow">${label}<div class="acctnote">${bn?"Manual Escrow-তে দেখুন — Admin যাচাই করে টাকা ছাড়বেন":"See Manual Escrow — Admin verifies and releases"}</div></span><span class="badge green">${bn?"চালু":"Live"}</span><span class="chev">›</span></button>`;
  return `<div class="wrap"><section class="blk"><div class="acctwrap">
   <h2 style="margin:0 0 4px">${bn?"আমার Account":"Account"}</h2>
@@ -4473,7 +4477,7 @@ function vAccount(){
   </div>
   <div class="acctsec"></div>
   <div class="acctlist">
-   <button class="acctrow" data-act="go" data-v="escrow"><span class="ai">💲</span><span class="grow">${bn?"Balance (টাকা)":"Balance"}<div class="acctnote">${bn?"Manual Escrow চালু — Admin যাচাই করে টাকা ছাড়বেন":"Manual escrow is live — Admin verifies and releases"}</div></span><span class="acctbal">—</span><span class="chev">›</span></button>
+   <button class="acctrow" data-act="go" data-v="escrow"><span class="ai">💲</span><span class="grow">${bn?"Balance (টাকা)":"Balance"}<div class="acctnote">${acctBalNote}</div></span><span class="acctbal">${acctBalText}</span><span class="chev">›</span></button>
    ${role==="client"||role==="admin"?drow("💳",bn?"টাকা যোগ করুন":"Add funds"):""}
    ${role==="freelancer"||role==="admin"?drow("🏧",bn?"টাকা তুলুন":"Withdraw funds"):""}
    ${drow("🏛️",bn?"লেনদেনের হিসাব":"Transaction history")}
@@ -6094,7 +6098,7 @@ document.addEventListener("click",async e=>{
  else if(act==="proposalForm"){ if(!canPropose()){ toast(S.lang==="bn"?"Proposal শুধু Freelancer account থেকে পাঠানো যায়":"Proposals need a Freelancer account","bad"); return; }
    const pj=S.jobs.find(x=>x.id===id); if(pj&&jobStatus(pj)!=="Open"){ toast(S.lang==="bn"?"এই কাজ এখন Open নেই — Proposal পাঠানো যাবে না":"This job is not open — proposals are closed","bad"); return; }
    proposalSheet(id); }
- else if(act==="shareHome"){ const u="https://srshovon.bond/skillsphere-market/?v=50"; if(navigator.share)navigator.share({title:"SkillSphere",url:u}).catch(()=>{}); else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast(S.lang==="bn"?"Link copy হয়েছে":"Link copied","good")); }
+ else if(act==="shareHome"){ const u="https://srshovon.bond/skillsphere-market/?v=51"; if(navigator.share)navigator.share({title:"SkillSphere",url:u}).catch(()=>{}); else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast(S.lang==="bn"?"Link copy হয়েছে":"Link copied","good")); }
  else if(act==="bidStatusRetry"){ SB.bidStatus=null; sbLoadBidStatus(true).then(()=>render()); }
  else if(act==="bidPkg"){ if(bidPkgBlocked(bidPkgById(id))){ toast(S.lang==="bn"?"আপনার বড় package চালু আছে — একই/ছোট package এখন কেনা যাবে না":"Your bigger package is active — same/smaller package cannot be bought now","bad"); return; } bidPkgSel=id; bidPayDemo=null; render(); }
  else if(act==="copyBidPayNumber"){ toast(S.lang==="bn"?"Package কিনতে Admin-এর সঙ্গে WhatsApp-এ যোগাযোগ করুন":"Contact Admin on WhatsApp to buy a package","good"); }
@@ -6785,10 +6789,10 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v50"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v50","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v51"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v51","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=50",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.register("sw.js?v=51",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 
