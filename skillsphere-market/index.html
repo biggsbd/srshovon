@@ -3542,11 +3542,10 @@ render();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(swReloaded||sessionStorage.getItem("ss-sw-v5"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v5","1");location.reload();
+   if(swReloaded||sessionStorage.getItem("ss-sw-v21"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v21","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=15",{updateViaCache:"none"})
-   .then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.filter(r=>!r.active||!r.active.scriptURL.includes("v=21")).map(r=>r.unregister()))).then(()=>navigator.serviceWorker.register("sw.js?v=21",{updateViaCache:"none"})).then(r=>r.update()).catch(()=>{});
 }
 </script>
 <div id="sbsetup" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,15,35,.92);padding:20px;overflow:auto">
