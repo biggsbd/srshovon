@@ -4606,8 +4606,9 @@ function escrowMineRowHtml(r){
  if((asClient||asFree)&&["held","delivered","completed"].includes(r.status))
   acts+=escrowInput("escrowDispute-"+r.id,bn?"সমস্যা থাকলে কারণ লিখে Dispute জানান":"If there is a problem, write it and open a dispute",bn?"কী সমস্যা হয়েছে লিখুন":"Describe the problem")
    +`<button class="btn outline sm" type="button" data-act="escrowDispute" data-id="${r.id}" style="margin-top:10px">⚠️ ${bn?"সমস্যা / Dispute জানাই":"Report problem / dispute"}</button>`;
- const hint=r.status==="pending_verification"?(bn?"Admin আসল টাকা যাচাই করছেন — Held হলে notification পাবেন, তার আগে কাজ শুরু নয়।":"Admin is verifying the real money — you will be notified when Held; no work before that.")
-  :r.status==="held"?(bn?"টাকা Held আছে — freelancer কাজ শুরু করতে পারবেন।":"Money is Held — the freelancer can start work.")
+ const hint=r.status==="pending_verification"?(bn?"🕐 Pending verification (যাচাই বাকি) — Shovon/Admin আসল টাকা যাচাই করে Approve/Held করলে notification পাবেন, তার আগে কাজ শুরু নয়।":"🕐 Pending verification — you will be notified when Shovon/Admin verifies the real money and marks Held; no work before that.")
+  :r.status==="held"?(asFree?(bn?"🔐 টাকা Admin-এর কাছে Held আছে — কাজ শেষ হলে Balance-এ আসবে। এখনো Withdraw করা যাবে না; নিশ্চিন্তে কাজ শুরু করুন।":"🔐 Money is Held with Admin — it will come to your Balance after the work is complete. Not withdrawable yet; start work with peace of mind.")
+    :(bn?"🔐 টাকা Admin-এর কাছে Held আছে — কাজ শেষ হলে freelancer-এর Balance-এ যাবে।":"🔐 Money is Held with Admin — it goes to the freelancer Balance after completion."))
   :r.status==="completed"?(bn?"Admin commission কেটে freelancer-এর Balance-এ টাকা ছাড়বেন।":"Admin will release the money to the freelancer balance minus commission."):"";
  return `<div class="listrow" style="align-items:flex-start;flex-wrap:wrap;margin-top:10px"><div style="flex:1;min-width:220px">
   <b>${esc(r.title||"Escrow")}</b> ${escrowStatusBadge(r.status,bn)}
@@ -4673,6 +4674,7 @@ function escrowFreelancerHtml(){
   ${statCard(escrowBalance===null?"—":escrowMoney(escrowBalance),bn?"Balance (তোলা যাবে)":"Balance (available)","💲")}
   ${statCard(escrowMoney(heldTotal),bn?"Held কাজের টাকা ("+held.length+"টা)":"Held job money ("+held.length+")","🔐")}
  </div>
+ ${held.length?`<div class="note" style="margin-top:12px;border:2px solid var(--green,#16a34a)"><b style="font-size:17px">🔐 ${bn?("টাকা Admin-এর কাছে Held আছে — কাজ শেষ হলে Balance-এ আসবে"):("Money is Held with Admin — it will come to your Balance after the work is complete")}</b><br><span class="small">${bn?("Held মোট "+escrowMoney(heldTotal)+" ("+held.length+"টা কাজ)। এটা এখনো Withdraw করার Balance নয় — Client Complete করলে Admin commission কেটে Balance-এ ছাড়বেন, তারপর Withdraw request করতে পারবেন। নিশ্চিন্তে কাজ করুন।"):("Total Held "+escrowMoney(heldTotal)+" ("+held.length+" job(s)). This is not withdrawable balance yet — after client completion Admin releases it minus commission to your Balance, then you can request withdraw.")}</span></div>`:""}
  <p class="muted small">${bn?"Held মানে টাকা Admin-এর কাছে আছে, এখনো আপনার Balance নয়। Client Complete করলে Admin commission কেটে Balance-এ ছাড়বেন। Held হওয়ার আগে কাজ শুরু করবেন না।":"Held means Admin has the money; it is not your balance yet. After client completion Admin releases it minus commission. Do not start work before Held."}</p>
  <h4 style="margin:16px 0 4px">🔐 ${bn?"আমার Escrow কাজ":"My escrow jobs"} (${mine.length})</h4>
  ${escrowMine===null?`<div class="note">⏳ ${bn?"লোড হচ্ছে…":"Loading…"}</div>`
