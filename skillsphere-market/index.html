@@ -23,7 +23,7 @@
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=35","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=35","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v36">
+<meta name="app-version" content="skillsphere-market-v37">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <link rel="manifest" href="manifest.webmanifest?v=35">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -932,9 +932,12 @@ function bidPayAdminHtml(){
 
 function bidCardHtml(){
   const bn=S.lang==="bn"; const b=bidStatus();
-  if(b.isAdmin) return `<div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">🎟️ ${bn?"Bid":"Bids"}</h3>
-   <p style="margin:0"><b>${bn?"Admin — bid লাগে না":"Admin — no bids needed"}</b></p>
-   <p class="muted small" style="margin:6px 0 0">${bn?"আপনি Admin, তাই আপনার Proposal-এ bid কাটা হয় না। Freelancer-রা প্রতি মাসে ২০টা free bid পান। নিচে freelancer-দের package preview:":"You are Admin, so your proposals use no bids. Freelancers get 20 free bids every month. Package preview below:"}</p>${bidPackagesHtml()}</div>`;
+  if(b.isAdmin){ if(bidPayAdmin===null) setTimeout(()=>sbLoadBidPayAdmin(),0);
+   const pend=bidPayAdmin?(bidPayAdmin||[]).filter(r=>r.status==="pending").length:null;
+   return `<div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">🎟️ Bid Payment</h3>
+   <p class="muted small" style="margin:0 0 10px">${bn?"Admin — আপনার bid লাগে না। Freelancer bid package কিনলে তার request Bid Payment tab-এ আসবে।":"Admin — no bids needed. Bid package payment requests arrive in the Bid Payment tab."}</p>
+   <button class="btn block" type="button" data-act="adminTab" data-tab="bidpay">🎟️ ${bn?"Bid Payment দেখুন":"View Bid Payments"}${pend?` <span class="badge amber">🕐 ${pend} Pending</span>`:""}</button>
+   ${pend===0?`<p class="muted small" style="margin:8px 0 0">${bn?"এখন কোনো Pending request নেই।":"No pending requests right now."}</p>`:""}</div>`; }
   const left=b.remaining, total=b.allowance;
   if(b.isUnlimited) return `<div class="card" style="margin-top:14px"><h3 style="margin:0 0 6px">🎟️ ${bn?"আমার Bid":"My Bids"}</h3>
    <p style="margin:0;font-size:18px"><b>♾️ Unlimited ${bn?"package":"package"}</b></p>
@@ -5968,8 +5971,8 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v36"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v36","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v37"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v37","1");location.reload();
  });
  navigator.serviceWorker.register("sw.js?v=35",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
