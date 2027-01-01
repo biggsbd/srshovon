@@ -441,6 +441,12 @@ table.tbl{display:block;overflow-x:auto}
 /* Bottom nav: 6 items incl. Settings */
 nav.bottom button{min-width:0;white-space:nowrap}
 @media(max-width:480px){nav.bottom button{font-size:10.5px;letter-spacing:-.2px;padding:7px 0}nav.bottom button .bi{font-size:23px}}
+/* Bottom nav fix 2027-01-01: 6 equal buttons, no overlap */
+nav.bottom{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+nav.bottom button{min-width:0;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:7px 1px;font-size:10.5px;cursor:pointer;touch-action:manipulation}
+nav.bottom button .bi{font-size:22px}
+@media(max-width:380px){nav.bottom button{font-size:9.5px}nav.bottom button .bi{font-size:20px}}
+@media(min-width:900px){nav.bottom{display:none}}
 </style>
 </head>
 <body>
@@ -452,7 +458,7 @@ nav.bottom button{min-width:0;white-space:nowrap}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=8"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=9"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -1212,9 +1218,6 @@ function renderChrome(){
   <button class="logo" data-act="go" data-v="home">${logoSVG()}<span>SkillSphere<small>Your Skills. Your Global Future.</small></span></button>
   <nav class="main">${navBtn("services",S.lang==="bn"?"Service":"Services")}${navBtn("jobs",t("findJobs"))}${navBtn("freelancers",t("findTalent"))}${navBtn("messages","💬 "+t("messages")+(SB.unread?" ("+SB.unread+")":""))}${isAdmin()?navBtn("dashboard","👑 Admin"):""}<button data-act="settings" class="${setActive?"on":""}">⚙️ ${setLabel}</button></nav>
   <div class="topright">${S.loggedIn?`<button class="iconbtn" data-act="go" data-v="notifications" aria-label="Notification">🔔${unreadCount()?`<span class="dot">${unreadCount()}</span>`:""}</button>`:""}
-   <button class="iconbtn" data-act="settings" aria-label="Settings" title="Settings">⚙️</button>
-   <button class="iconbtn" data-act="lang" aria-label="Language">${S.lang==="bn"?"EN":"বাং"}</button>
-   <button class="iconbtn" data-act="theme" aria-label="Theme">${S.theme==="dark"?"☀️":"🌙"}</button>
    ${S.loggedIn?`<button class="userchip" data-act="go" data-v="dashboard"><span class="avatar">${initials(S.me.name||"S")}</span><span>${esc(S.me.name||"")}</span></button><button class="btn ghost sm" data-act="logout">${t("logout")}</button>`
               :`<button class="btn ghost sm" data-act="go" data-v="auth" data-mode="login">${t("login")}</button><button class="btn sm" data-act="go" data-v="auth" data-mode="register">${t("register")}</button>`}
   </div>`;
@@ -2420,7 +2423,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
    if(swReloaded||sessionStorage.getItem("ss-sw-v5"))return;
    swReloaded=true;sessionStorage.setItem("ss-sw-v5","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=8",{updateViaCache:"none"})
+ navigator.serviceWorker.register("sw.js?v=9",{updateViaCache:"none"})
    .then(r=>r.update()).catch(()=>{});
 }
 </script>
