@@ -14,22 +14,22 @@
 <meta property="og:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta property="og:description" content="Freelancing marketplace: client কাজ post করবেন, freelancer proposal পাঠাবেন, Service কিনতে পারবেন।">
 <meta property="og:url" content="https://srshovon.bond/skillsphere-market/">
-<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=29">
+<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=30">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:description" content="Find work. Hire talent. Build your future. Freelancing marketplace by Shovon Roy.">
-<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=29">
+<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=30">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=29","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=29","slogan":"Your Skills. Your Global Future."}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=30","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=30","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v29">
+<meta name="app-version" content="skillsphere-market-v30">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="manifest" href="manifest.webmanifest?v=29">
+<link rel="manifest" href="manifest.webmanifest?v=30">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="icon.svg?v=29" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=29">
+<link rel="icon" href="icon.svg?v=30" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg?v=30">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SkillSphere"><meta name="color-scheme" content="light dark">
 <script>try{var _s=JSON.parse(localStorage.getItem("skillsphere-mp-v1")||"{}");var _m=(_s.settings&&_s.settings.themeMode)||"system";var _t=_m==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):_m;document.documentElement.dataset.theme=_t;if(_s.lang)document.documentElement.lang=_s.lang;}catch(e){}</script>
 <style>
@@ -536,7 +536,7 @@ img{max-width:100%}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=29"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=30"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -702,7 +702,11 @@ function fbBannerHtml(){ if(!isFbInApp()||sessionStorage.getItem("ss_fb_banner_o
 function linkifyText(text){ return esc(text).replace(/(https?:\/\/[^\s<]+)/g,function(u){ const clean=u.replace(/[.,;:!?)]+$/,""); const tail=u.slice(clean.length); return `<a href="${clean}" target="_blank" rel="noopener noreferrer">${clean}</a>${tail}`; }); }
 function isJobExpired(j){ if(!j||!j.deadline)return false; const d=new Date(j.deadline); if(isNaN(d))return false; const t=new Date(); t.setHours(0,0,0,0); return d<t; }
 function availBadge(a){ const bn=S.lang==="bn"; if(a==="busy")return `<span class="badge amber">🟡 ${bn?"ব্যস্ত — উত্তর দেরি হতে পারে":"Busy"}</span>`; if(a==="away")return `<span class="badge">⚪ ${bn?"এখন কাজ নিচ্ছি না":"Away"}</span>`; return `<span class="badge green">🟢 ${bn?"কাজ নিচ্ছি":"Available"}</span>`; }
-function canMessageRole(targetRole){ return !isSuspended(); } /* Batch2: সবাই সব দেখতে/message করতে পারবে; Order/Hire/Proposal role-gated থাকবে */
+function canMessageRole(targetRole){ /* Fix5: একই role-এ Message বোতাম দেখানো হবে না (আগে দেখিয়ে চাপলে আটকাত)।
+   Guest -> login prompt-এর জন্য বোতাম থাকবে; Admin সবাইকে message করতে পারবে। */
+  if(isSuspended())return false;
+  if(!isLogged()||isAdmin())return true;
+  return effRole()!==targetRole; }
 function truncationHtml(){
   const tr=SB.truncated||{}; const bn=S.lang==="bn";
   const labels={jobs:bn?"কাজ":"jobs",services:"Service",freelancers:"Freelancer",projects:"Project",orders:"Order",hires:"Hire",notifications:"Notification",portfolio:"Portfolio",reviews:"Review",stats:bn?"হিসাব":"stats"};
@@ -1824,15 +1828,18 @@ async function sbSendText(convId, text, clientMsgId){
   if (r.error) throw r.error;
   return r.data;
 }
-async function sbStartConversation(otherId, otherName, firstText){
+async function sbStartConversation(otherId, otherName, firstText, opts){
   const _lockKey=String(otherId||"");
-  if(_lockKey&&SB.startingConvs[_lockKey])return SB.startingConvs[_lockKey];
-  const _p=sbStartConversationInner(otherId,otherName,firstText);
+  if(_lockKey&&SB.startingConvs[_lockKey]){
+    /* Fix5: forced বিবরণ/কারণ lock-এ বাদ যাবে না — আগের call শেষ হলে queue থেকে যাবে */
+    if(opts&&opts.forceText)return SB.startingConvs[_lockKey].catch(()=>{}).then(()=>sbStartConversation(otherId,otherName,firstText,opts));
+    return SB.startingConvs[_lockKey]; }
+  const _p=sbStartConversationInner(otherId,otherName,firstText,opts);
   if(_lockKey){ SB.startingConvs[_lockKey]=_p;
     _p.finally(()=>{ if(SB.startingConvs[_lockKey]===_p)delete SB.startingConvs[_lockKey]; }); }
   return _p;
 }
-async function sbStartConversationInner(otherId, otherName, firstText){
+async function sbStartConversationInner(otherId, otherName, firstText, opts){
   if (isBlockedId(otherId)) { toast(S.lang==="bn" ? "এই user-কে আপনি Block করেছেন — Settings থেকে Unblock করুন" : "You blocked this user — unblock in Settings", "bad"); return true; }
   if (!SB.on) return false;
   if (!SB.user) { msgLoginFirst(); return true; }
@@ -1889,25 +1896,27 @@ async function sbStartConversationInner(otherId, otherName, firstText){
         { conversation_id:convId, user_id:otherId } ]);
       if (mem.error) throw mem.error;
     }
+    let _sentText=false;
     if (firstText) {
-      /* Greeting only once: existing conversation with messages gets no repeat. */
-      let sendGreeting=!convExisted;
-      if (convExisted) {
+      /* Greeting only once: existing conversation with messages gets no repeat.
+         Fix5: opts.forceText (Order/Hire বিবরণ, Reject কারণ) পুরনো chat থাকলেও যাবে — নইলে হারিয়ে যেত। */
+      let sendGreeting=!convExisted||!!(opts&&opts.forceText);
+      if (convExisted&&!(opts&&opts.forceText)) {
         const ex=await SB.client.from("messages").select("id")
           .eq("conversation_id",convId).limit(1);
         sendGreeting=!ex.error&&(!ex.data||!ex.data.length);
       }
-      if (sendGreeting) await sbSendText(convId, firstText);
+      if (sendGreeting){ await sbSendText(convId, firstText); _sentText=true; }
       else firstText="";
     }
     await sbLoadConversations();
     if (!SB.convs.some(function(c){ return c.id === convId; }))
       SB.convs.unshift({ id:convId, remote:1, otherId:otherId,
         with:otherName || "SkillSphere User", lastText:firstText || "", lastAt:Date.now(), unread:0 });
-    await sbOpenChat(convId);
+    if(!(opts&&opts.openChat===false))await sbOpenChat(convId);
     if (firstText) toast(t("msgSent"), "good");
-  } catch(e) { toast(sbErr(e), "bad"); }
-  return true;
+    return {ok:true,convId:convId,sent:_sentText};
+  } catch(e) { toast(sbErr(e), "bad"); return {ok:false,error:e,sent:false}; }
 }
 function sbSubscribeMessages(){
   if (!SB.on || !SB.user || !SB.client.channel) return;
@@ -2214,25 +2223,41 @@ async function sbHandleForm(f, g){
       S.me.country = g("country"); S.me.company = g("company"); S.me.bio = g("bio");
       S.me.skills = g("skills").split(",").map(function(s){return s.trim();}).filter(Boolean);
       const r1 = await SB.client.from("profiles").update({
-        full_name: S.me.name, country: S.me.country, bio: S.me.bio }).eq("id", SB.user.id);
-      if (r1.error) { toast(sbErr(r1.error), "bad"); return true; }
-      if (S.role === "client") {
-        const r2=await SB.client.from("client_profiles").upsert(
-          { user_id: SB.user.id, company_name: S.me.company });
-        if(r2.error){ toast(sbErr(r2.error),"bad"); return true; }
-      } else if (S.role === "freelancer") {
+        full_name: S.me.name, country: S.me.country, bio: S.me.bio }).eq("id", SB.user.id)
+        .select("id,full_name,country,bio").single();
+      if (r1.error||!r1.data) { toast(sbErr(r1.error||new Error("profile row not saved")), "bad"); return true; }
+      /* Fix5: S.role নয়, আসল effRole — Admin হলে title/skills ও company দুটোই save হবে।
+         আগে একদিক save হয়ে "Save হয়েছে" দেখাত, reload-এ বাকিটা পুরনো হয়ে যেত। */
+      const _role=effRole(); let _partial=[];
+      if (_role === "freelancer" || _role === "admin") {
         const r2=await SB.client.from("freelancer_profiles").upsert(
-          { user_id: SB.user.id, title: S.me.title });
-        if(r2.error){ toast(sbErr(r2.error),"bad"); return true; }
-        if (S.me.skills.length) {
+          { user_id: SB.user.id, title: S.me.title, skills: S.me.skills })
+          .select("user_id,title,skills").single();
+        if(r2.error||!r2.data)_partial.push(S.lang==="bn"?"title/skills":"title/skills");
+        else if (S.me.skills.length) {
           const sk = await SB.client.from("skills").select("id,name")
             .in("name", S.me.skills);
-          const rows = (sk.data || []).map(function(x){
-            return { user_id: SB.user.id, skill_id: x.id }; });
-          if (rows.length) await SB.client.from("user_skills").upsert(rows);
+          if(sk.error)_partial.push("skills");
+          else{
+            const rows = (sk.data || []).map(function(x){
+              return { user_id: SB.user.id, skill_id: x.id }; });
+            if (rows.length){ const us=await SB.client.from("user_skills").upsert(rows);
+              if(us.error)_partial.push("skills"); }
+          }
         }
       }
-      save(); render(); toast(t("savedOk"), "good"); return true;
+      if (_role === "client" || _role === "admin") {
+        const r3=await SB.client.from("client_profiles").upsert(
+          { user_id: SB.user.id, company_name: S.me.company })
+          .select("user_id,company_name").single();
+        if(r3.error||!r3.data)_partial.push(S.lang==="bn"?"company":"company");
+      }
+      save(); render();
+      if(_partial.length)
+        toast((S.lang==="bn"?"⚠ নাম/দেশ/bio save হয়েছে, কিন্তু ":"⚠ Name/country/bio saved, but ")
+          +_partial.join(", ")+(S.lang==="bn"?" save হয়নি — আবার চেষ্টা করুন":" did not save — please retry"),"bad");
+      else toast(t("savedOk"), "good");
+      return true;
     }
   } catch(e) { toast(sbErr(e), "bad"); return true; }
   return false;
@@ -2618,6 +2643,9 @@ if(typeof window!=="undefined"&&!window.__ssNetBanner){
   window.addEventListener("offline",function(){ updateNetBanner(); });
   window.addEventListener("online",function(){ updateNetBanner();
     if(typeof sbLoadData==="function"&&SB.on)sbLoadData(); });
+  /* Fix5: offline অবস্থায় page খুললেও banner আসবে (আগে শুধু online->offline বদলালে আসত) */
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){ updateNetBanner(); });
+  else updateNetBanner();
 }
 function dataStateHtml(){ const bn=S.lang==="bn";
   if(SB.on&&SB.dataState==="loading"&&!SB.dataLoadedAt) return `<div class="note statebox" role="status">⏳ ${bn?"Server থেকে তথ্য আসছে…":"Loading from server…"}</div>`;
@@ -2843,7 +2871,7 @@ function freeCard(f){
    ${canHire()&&!(SB.user&&f.id===SB.user.id)?`<button class="btn sm" style="background:linear-gradient(135deg,#16A34A,#3987FF)" data-act="hireFree" data-id="${f.id}">🤝 ${S.lang==="bn"?"Hire করুন":"Hire"}</button>`:""}
    <button class="btn sm" data-act="freeDetail" data-id="${f.id}">${t("viewProfile")}</button>
    <button class="btn ghost sm" data-act="saveFree" data-id="${f.id}">${S.savedFree.includes(f.id)?"⭐ "+t("shortlisted"):"⭐ "+t("shortlist")}</button>
-   ${canMessageRole("freelancer")?`<button class="btn outline sm" data-act="msgFree" data-id="${f.id}">💬 ${t("message")}</button>`:""}
+   ${canMessageRole(f.rolePublic||"freelancer")?`<button class="btn outline sm" data-act="msgFree" data-id="${f.id}">💬 ${t("message")}</button>`:""}
   </div></div>`;
 }
 /* ============ Home ============ */
@@ -3155,7 +3183,7 @@ function vJobDetail(){
      :!canPropose()?`<span class="badge" style="padding:10px 14px">ℹ️ ${S.lang==="bn"?"Proposal শুধু Freelancer account থেকে":"Proposals are for Freelancer accounts"}</span>`
      :st==="Open"?(mine?`<span class="badge green" style="padding:10px 14px">✓ ${t("dupProposal")}</span>`
      :`<button class="btn" data-act="proposalForm" data-id="${j.id}">📝 ${rejectedMine?(S.lang==="bn"?"আবার Proposal পাঠান":"Apply again"):(S.lang==="bn"?"Proposal পাঠান — কাজটা নিন":t("apply"))}</button>`):`<span class="badge red" style="padding:10px 14px">${t("closed")}</span>`}
-   ${!ownJob&&viewerRole()!=="client"?`<button class="btn ghost" data-act="msgClient" data-id="${j.id}">💬 ${S.lang==="bn"?"Client-কে Message":"Message client"}</button>`:""}
+   ${!ownJob&&canMessageRole("client")?`<button class="btn ghost" data-act="msgClient" data-id="${j.id}">💬 ${S.lang==="bn"?"Client-কে Message":"Message client"}</button>`:""}
    <button class="btn ghost" data-act="saveJob" data-id="${j.id}">${S.savedJobs.includes(j.id)?"🔖 "+t("saved"):"🔖 "+t("save")}</button>
    ${canDelJob(j)&&["Open","Closed","Draft"].includes(st)?`<button class="btn ghost sm" data-act="editJob" data-id="${j.id}">✏️ ${S.lang==="bn"?"Edit করুন":"Edit"}</button>`:""}${canDelJob(j)?delBtn("delJob",j.id):""}
    ${shareBtn("job",j.id,j.title)}
@@ -3254,7 +3282,7 @@ function vFreeDetail(){
    <button class="btn" data-act="orderFree" data-id="${f.id}">🛒 ${S.lang==="bn"?"তার Service Order করুন":"Order their Service"}</button>
    <button class="btn ghost" data-act="msgFree" data-id="${f.id}">💬 ${S.lang==="bn"?"Freelancer-কে Message":"Message freelancer"}</button>`
      :`<span class="badge" style="padding:10px 14px">ℹ️ ${S.lang==="bn"?"Hire / Order শুধু Client account থেকে":"Hire / Order is for Client accounts"}</span>
-   <button class="btn ghost" data-act="msgFree" data-id="${f.id}">💬 ${S.lang==="bn"?"Freelancer-কে Message":"Message freelancer"}</button>`}
+   ${canMessageRole("freelancer")?`<button class="btn ghost" data-act="msgFree" data-id="${f.id}">💬 ${S.lang==="bn"?"Freelancer-কে Message":"Message freelancer"}</button>`:""}`}
    <button class="btn ghost" data-act="saveFree" data-id="${f.id}">${S.savedFree.includes(f.id)?"⭐ "+t("shortlisted"):"⭐ "+t("shortlist")}</button>
    <button class="btn outline" data-act="reportFree" data-id="${f.id}">🚩 ${t("report")}</button>
    ${!(SB.user&&f.id===SB.user.id)?`<button class="btn outline" data-act="blockUser" data-id="${f.id}" data-name="${esc(f.name)}">🚫 ${t("block")}</button>`:""}
@@ -3335,7 +3363,7 @@ function vPersonProfile(){
            ${canMessageRole("freelancer")?`<button class="btn ghost" data-act="msgPerson" data-id="${person.id}">💬 ${bn?"Freelancer-কে Message":"Message freelancer"}</button>`:""}`
         : `<span class="badge" style="padding:10px 14px">ℹ️ ${bn?"Hire / Order শুধু Client account থেকে":"Hire / Order is for Client accounts"}</span>
            ${canMessageRole("freelancer")?`<button class="btn ghost" data-act="msgPerson" data-id="${person.id}">💬 ${bn?"Freelancer-কে Message":"Message freelancer"}</button>`:""}`)
-     : `${canMessageRole("client")?`<button class="btn ghost" data-act="msgPerson" data-id="${person.id}">💬 ${bn?"Client-কে Message":"Message client"}</button>`:""}
+     : `${canMessageRole(role)?`<button class="btn ghost" data-act="msgPerson" data-id="${person.id}">💬 ${role==="admin"?(bn?"Message করুন":"Message"):(bn?"Client-কে Message":"Message client")}</button>`:""}
         ${canPropose()?`<span class="badge" style="padding:10px 14px">ℹ️ ${bn?"নিচের কাজে Proposal পাঠাতে কাজটা খুলুন":"Open a job below to send a proposal"}</span>`:""}`;
  return `<div class="wrap"><section class="blk">
   <button class="btn ghost sm" data-act="go" data-v="${person.isSelf?"account":role==="client"?"jobs":canFindFreelancers()?"freelancers":"home"}">${t("back")}</button>
@@ -3801,9 +3829,13 @@ async function sbSaveSettings(extra){
   const writeProfile=!!(extra&&extra.profile);
   if(!(SB.on&&SB.user&&SB.client)) return L("এই device-এ save হয়েছে ✓","Saved on this device ✓");
   const prof={}; if(writeProfile){ if(S.me.name)prof.full_name=S.me.name; prof.country=S.me.country||S.settings.country; prof.bio=S.me.bio; }
-  if(writeProfile&&S.me.photo&&S.me.photo.length<500000)prof.avatar_url=S.me.photo;
-  let r={error:null}; if(writeProfile&&Object.keys(prof).length){ r=await SB.client.from("profiles").update(prof).eq("id",SB.user.id); if(r.error) throw r.error; }
   let partial=false;
+  if(writeProfile&&S.me.photo&&S.me.photo.length<500000)prof.avatar_url=S.me.photo;
+  else if(writeProfile&&S.me.photo)partial=true; /* বড় ছবি বাদ গেলে আংশিক save বলে জানানো হবে */
+  let r={error:null}; if(writeProfile&&Object.keys(prof).length){
+    r=await SB.client.from("profiles").update(prof).eq("id",SB.user.id).select("id");
+    if(r.error) throw r.error;
+    if(!r.data||!r.data.length)partial=true; /* 0-row update = save হয়নি */ }
   const role=effRole();
   if(writeProfile&&(role==="freelancer"||role==="admin")){
     r=await SB.client.from("freelancer_profiles").upsert({user_id:SB.user.id,title:S.me.title||"",experience:S.settings.experience||"",education:S.settings.education||"",skills:S.me.skills||[],availability:S.settings.availability||"available",visibility:S.settings.visibility||"public",searchable:!(S.settings.privacy&&S.settings.privacy.searchable===false)});
@@ -4452,12 +4484,24 @@ async function handlePropStatusInner(id,st){
      if(rpc.error)throw rpc.error;
      toast(bn?"Proposal Accept হয়েছে — Project শুরু হয়েছে ✓":"Proposal accepted — project started ✓","good");
    }else{
-     const upd=await SB.client.from("proposals").update({status:st}).eq("id",id).eq("status",p.status).select().single();
+     const _rejPend=(st==="Rejected"&&window.__ssPendingReject&&window.__ssPendingReject.id===id)?window.__ssPendingReject:null;
+     const _updRow={status:st}; if(_rejPend&&_rejPend.reason)_updRow.reject_reason=_rejPend.reason;
+     let upd=await SB.client.from("proposals").update(_updRow).eq("id",id).eq("status",p.status).select().single();
+     if(upd.error&&_updRow.reject_reason&&/reject_reason|schema cache|42703/i.test(String(upd.error.message||upd.error)))
+       upd=await SB.client.from("proposals").update({status:st}).eq("id",id).eq("status",p.status).select().single();
      if(upd.error)throw upd.error;
      toast(t("savedOk"),"good");
+     /* Fix5: Reject কারণ status সফল হওয়ার পরেই যাবে (আগে আগেই যেত/পুরনো chat-এ হারাত) */
+     const _rej=_rejPend;
+     if(_rej){ window.__ssPendingReject=null;
+       const _rr=await sbStartConversation(_rej.freelancerId,_rej.name,_rej.text,{forceText:true,openChat:false});
+       if(!_rr||!_rr.sent)
+         toast(bn?"⚠ Reject হয়েছে, কিন্তু কারণের message যায়নি — chat থেকে জানিয়ে দিন":"⚠ Rejected, but the reason message did not send — please tell them in chat","bad");
+     }
    }
    await sbLoadData(); render();
- }catch(err){ toast(sbErr(err),"bad"); await sbLoadData(); }
+ }catch(err){ if(window.__ssPendingReject&&window.__ssPendingReject.id===id)window.__ssPendingReject=null;
+   toast(sbErr(err),"bad"); await sbLoadData(); }
 }
 async function handleProjectStatus(id,st){
  const busyKey="project:"+id; if(statusBusy.has(busyKey))return; statusBusy.add(busyKey);
@@ -4632,7 +4676,14 @@ document.addEventListener("click",async e=>{
            firstText=act==="orderGig"?(S.lang==="bn"?"হ্যালো, আপনার এই service-টা Order করতে চাই: ":"Hello, I want to order this service: ")+g.title+" ("+gigPrice(g)+")"
              :(S.lang==="bn"?"হ্যালো, আপনাকে Hire করে এই কাজটা করাতে চাই: ":"Hello, I want to hire you for: ")+g.title+" ("+gigPrice(g)+")";
          }
+         /* Fix5: confirmation sheet-এর বিবরণ একটাই forced message হিসেবে যাবে (আগে আলাদা দেরি-করা call-এ হারাত) */
+         const _pend=(window.__ssPendingBrief&&window.__ssPendingBrief.otherId===g.sellerId)?window.__ssPendingBrief:null;
+         if(_pend){ firstText=_pend.text; window.__ssPendingBrief=null; }
          sbLoadData();
+         const _chatRes=await sbStartConversation(g.sellerId,g.seller,firstText,{forceText:!!_pend});
+         if(_pend&&(!_chatRes||!_chatRes.sent))
+           toast(S.lang==="bn"?"⚠ Order/Hire হয়েছে, কিন্তু বিবরণ chat-এ যায়নি — chat খুলে বিবরণ আবার পাঠান":"⚠ Order/hire placed, but the brief did not reach chat — open chat and resend it","bad");
+         return;
        }finally{ delete el.dataset.busy; el.disabled=false; }
      }
      sbStartConversation(g.sellerId,g.seller,firstText); return; }
@@ -4747,8 +4798,13 @@ document.addEventListener("click",async e=>{
        if(!res.ok){ toast(S.lang==="bn"?"Hire request server-এ যায়নি — আবার চেষ্টা করুন":"Hire request did not reach the server — try again","bad"); return; }
        toast(res.existing?(S.lang==="bn"?"আগের Hire request-টাই আছে — নতুন করে পাঠানো হয়নি":"Your earlier hire request is still active")
          :(S.lang==="bn"?"Hire request পাঠানো হয়েছে ✓ Payment: Not Paid":"Hire request sent ✓ Payment: Not Paid"),"good");
+       const _pend=(window.__ssPendingBrief&&window.__ssPendingBrief.otherId===f.id)?window.__ssPendingBrief:null;
+       if(_pend)window.__ssPendingBrief=null;
        sbLoadData();
-       sbStartConversation(f.id,f.name,res.created?(S.lang==="bn"?"হ্যালো, আপনাকে Hire করে কাজ করাতে চাই। কাজের বিবরণ বলছি:":"Hello, I want to hire you for a job. Here are the details:"):""); return;
+       const _chatRes=await sbStartConversation(f.id,f.name,_pend?_pend.text:(res.created?(S.lang==="bn"?"হ্যালো, আপনাকে Hire করে কাজ করাতে চাই। কাজের বিবরণ বলছি:":"Hello, I want to hire you for a job. Here are the details:"):""),{forceText:!!_pend});
+       if(_pend&&(!_chatRes||!_chatRes.sent))
+         toast(S.lang==="bn"?"⚠ Hire হয়েছে, কিন্তু বিবরণ chat-এ যায়নি — chat খুলে বিবরণ আবার পাঠান":"⚠ Hire placed, but the brief did not reach chat — open chat and resend it","bad");
+       return;
      }finally{ delete el.dataset.busy; el.disabled=false; } }
    toast(S.lang==="bn"?"এটা নমুনা — আসল freelancer হলে Hire হবে":"Sample — hire works with real freelancers","bad"); }
  else if(act==="msgPerson"){ const person=resolvePerson(id); if(!person)return;
@@ -4947,7 +5003,7 @@ async function handleSubmitForm(f,e){
    S.me.company=g("company"); S.me.bio=g("bio");
    S.me.skills=g("skills").split(",").map(s=>s.trim()).filter(Boolean);
    save();
-   try{ const msg=await sbSaveSettings({profile:true}); render(); toast(msg,"good"); }
+   try{ const msg=await sbSaveSettings({profile:true}); render(); toast(msg,/কিছু|Partly/.test(msg)?"bad":"good"); }
    catch(err){ render(); toast(sbErr(err),"bad"); }
  }
 
@@ -4966,7 +5022,7 @@ async function handleSubmitForm(f,e){
      if(f.id==="setThemeForm"){ S.settings.themeMode=g("themeMode"); }
      if(f.id==="setFreeForm"){ S.settings.availability=g("availability"); S.settings.prefCats=g("prefCats"); S.settings.workPrefs=g("workPrefs"); S.settings.visibility=g("visibility"); }
      if(f.id==="setClientForm"){ S.me.company=g("company"); S.settings.companyInfo=g("companyInfo"); S.settings.hiringPrefs=g("hiringPrefs"); S.settings.clientCats=g("clientCats"); S.settings.jobPostPrefs=g("jobPostPrefs"); }
-     const msg=await sbSaveSettings({profile:["setAccountForm","setProfileForm","setFreeForm","setClientForm"].includes(f.id)}); render(); toast(msg,"good");
+     const msg=await sbSaveSettings({profile:["setAccountForm","setProfileForm","setFreeForm","setClientForm"].includes(f.id)}); render(); toast(msg,/কিছু|Partly/.test(msg)?"bad":"good");
    }catch(err){ toast(sbErr(err),"bad"); }
  }
  else if(f.id==="setPasswordForm"){
@@ -5159,7 +5215,7 @@ function associateLabels(root){ (root||document).querySelectorAll("label.fl:not(
 /* Persist form drafts (incl. sheets) so render/refresh never loses typed text. */
 document.addEventListener("input",function(e){ if(e.target&&e.target.form)saveFormDraft(e.target.form); });
 document.addEventListener("change",function(e){ if(e.target&&e.target.form)saveFormDraft(e.target.form); });
-function render(){
+function render(){ if(typeof updateNetBanner==="function")updateNetBanner();
  const draft=captureDraft();
  renderChrome();
  const v=view.name; let html="";
@@ -5236,6 +5292,7 @@ function render(){
    document.title="SkillSphere — "+tt; }
  restoreFormDrafts(document.getElementById("app"));
  restoreActiveDraft(draft);
+ if(typeof updateNetBanner==="function")updateNetBanner();
 }
 (function(){
   const rawHash=location.hash||"";
@@ -5260,10 +5317,10 @@ render();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(swReloaded||sessionStorage.getItem("ss-sw-v29"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v29","1");location.reload();
+   if(swReloaded||sessionStorage.getItem("ss-sw-v30"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v30","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=29",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.register("sw.js?v=30",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 
@@ -5281,7 +5338,7 @@ document.addEventListener("click",function(e){
    openSheet(sheetHead(isOrder?(bn?"Order নিশ্চিত করুন":"Confirm order"):(bn?"Hire নিশ্চিত করুন":"Confirm hire"))+
    `<div class="note">${bn?"🛒 Order = তৈরি Service এই দামে নেওয়া। 🤝 Hire = এই মানুষটাকে আপনার কাজের জন্য ডাকা; দাম/সময় chat-এ লিখিতভাবে ঠিক হবে।":"Order = take the ready service at its price. Hire = invite this person; agree price/time in writing in chat."}</div>`+
    payWarnHtml()+
-   `<form id="orderHireConfirmForm"><label>${bn?"কী কাজ, কী কী পেতে চান, কবে লাগবে — পরিষ্কার করে লিখুন * (কমপক্ষে ২০ অক্ষর)":"Describe the work, deliverables and deadline * (min 20 characters)"}<textarea name="brief" required minlength="20" rows="4"></textarea></label>
+   `<form id="orderHireConfirmForm"><label>${bn?"কী কাজ, কী কী পেতে চান, কবে লাগবে — পরিষ্কার করে লিখুন * (কমপক্ষে ২০ অক্ষর)":"Describe the work, deliverables and deadline * (min 20 characters)"}<textarea name="brief" required minlength="20" maxlength="2000" rows="4"></textarea></label>
    <label>${bn?"প্রথম message (বদলাতে পারবেন)":"First message (editable)"}<textarea name="firstMsg" rows="2">${bn?"হ্যালো, কাজটা নিয়ে কথা বলতে চাই। বিবরণ নিচে দিলাম।":"Hello, I would like to discuss this work. Details below."}</textarea></label>
    <label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" name="payOk" required> <span>${bn?"বুঝেছি: Payment চালু হয়নি (Not Paid), আগাম টাকা পাঠাব না।":"I understand: payments are not live (Not Paid), no advance payment."}</span></label>
    <button class="btn block" type="submit">${isOrder?(bn?"হ্যাঁ, Order পাঠান":"Yes, send order"):(bn?"হ্যাঁ, Hire request পাঠান":"Yes, send hire request")}</button>
@@ -5306,24 +5363,26 @@ document.addEventListener("submit",function(e){
    const brief=f.brief.value.trim(), msg=f.firstMsg.value.trim();
    if(brief.length<20||!f.payOk.checked){toast(S.lang==="bn"?"বিবরণ ও সম্মতি দরকার":"Brief and confirmation required","bad");return;}
    const pend=_b2Pending; closeSheet(); if(!pend)return;
+   /* Fix5: বিবরণ pending রেখে মূল handler-ই একবারে forced message পাঠাবে */
+   try{
+     let otherId="";
+     if(pend.act==="hireFree"){const fr=(S.freelancers||[]).find(x=>x.id===pend.id); if(fr)otherId=fr.id;}
+     else{const g=(S.gigs||[]).find(x=>x.id===pend.id); if(g)otherId=g.sellerId;}
+     if(otherId)window.__ssPendingBrief={otherId:otherId,text:msg+"\n\n📋 কাজের বিবরণ:\n"+brief,at:Date.now()};
+   }catch(err){}
    _b2Bypass=pend.el; pend.el.click();
-   setTimeout(function(){
-     try{
-       let otherId="",otherName="";
-       if(pend.act==="hireFree"){const fr=(S.freelancers||[]).find(x=>x.id===pend.id); if(fr){otherId=fr.id;otherName=fr.name;}}
-       else{const g=(S.gigs||[]).find(x=>x.id===pend.id); if(g){otherId=g.sellerId;otherName=g.seller;}}
-       if(otherId&&typeof sbStartConversation==="function")sbStartConversation(otherId,otherName,msg+"\n\n📋 কাজের বিবরণ:\n"+brief);
-     }catch(err){}
-   },1800);
    return;
  }
  if(f.id==="rejectReasonForm"){
    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
    const reason=f.reason.value; const pend=_b2Pending; closeSheet(); if(!pend)return;
+   /* Fix5: কারণ এখন পাঠানো হবে না — Reject সফল হলে handlePropStatus পাঠাবে */
    try{const pr=(S.proposals||[]).find(x=>x.id===pend.id);
-     if(pr&&pr.freelancerId&&typeof sbStartConversation==="function")sbStartConversation(pr.freelancerId,pr.by||"Freelancer","হ্যালো, আপনার Proposal-টা এবার নেওয়া হয়নি। কারণ: "+reason);
+     if(pr&&pr.freelancerId)window.__ssPendingReject={id:pend.id,freelancerId:pr.freelancerId,name:pr.by||"Freelancer",
+       reason:reason,
+       text:(S.lang==="bn"?"হ্যালো, আপনার Proposal-টা এবার নেওয়া হয়নি। কারণ: ":"Hello, your proposal was not accepted this time. Reason: ")+reason};
    }catch(err){}
-   setTimeout(function(){_b2Bypass=pend.el;pend.el.click();},600);
+   _b2Bypass=pend.el; pend.el.click();
    return;
  }
  if(f.id==="chatForm"&&!_b2ChatWarned){
