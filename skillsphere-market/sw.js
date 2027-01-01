@@ -2,7 +2,7 @@
    Fix8-A: page, manifest, precache list আর cache নাম — সব একই v36।
    আগের ভুল: cache নাম v31 হলেও precache list-এ ?v=30 ছিল, তাই offline-এ
    পুরনো page আসতে পারত। এখন VERSION এক জায়গা থেকে সব তৈরি হয়। */
-const VERSION = "v39";
+const VERSION = "v40";
 const CACHE = "skillsphere-market-" + VERSION;
 const PREFIX = "skillsphere-market-";
 const SHELL = "./index.html?v=" + VERSION.slice(1);
