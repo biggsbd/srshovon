@@ -505,7 +505,7 @@ nav.bottom button .bi{font-size:22px}
    ============================================================ */
 const SUPABASE_URL = localStorage.getItem("skillsphere_sb_url")||"https://zsxmygkgrdzbzriznkkn.supabase.co";
 const SUPABASE_ANON_KEY = localStorage.getItem("skillsphere_sb_anon")||"sb_publishable__t-qe8sADf9LnJAhiddCDQ_oHx_gxEy";
-const SB = { on:false, client:null, user:null, profile:null, convs:[], unread:0, chatId:"", chatMsgs:[], msgChannel:null, msgBusy:false, adminStats:null, adminStatsBusy:false, notifs:[] };
+const SB = { on:false, recoveryPending:false, client:null, user:null, profile:null, convs:[], unread:0, chatId:"", chatMsgs:[], msgChannel:null, msgBusy:false, adminStats:null, adminStatsBusy:false, notifs:[] };
 /* Admin lock: only a server profile with role=admin (Shovon) is Admin.
    localStorage / S.role can NEVER make anyone Admin. */
 function isAdmin(){ return !!(SB.on && SB.user && SB.profile && SB.profile.role==="admin" && !SB.profile.is_suspended); }
@@ -777,9 +777,35 @@ function validGig(title,desc,price,days){ const bn=S.lang==="bn";
   if(!(Number(price)>0)) return bn?"দাম ০-এর বেশি দিন":"Price must be more than 0";
   if(!(Number(days)>=1&&Number(days)<=90)) return bn?"Delivery ১ থেকে ৯০ দিনের মধ্যে দিন":"Delivery must be 1 to 90 days";
   return ""; }
+function sbIsRecoveryUrl(){
+  try{
+    const h=new URLSearchParams((location.hash||"").replace(/^#/,""));
+    const q=new URLSearchParams(location.search||"");
+    return h.get("type")==="recovery" || q.get("type")==="recovery";
+  }catch(e){ return false; }
+}
+function sbRecoveryFlagFresh(){
+  try{
+    const t=Number(sessionStorage.getItem("skillsphere_recovery_pending")||0);
+    return t>0 && (Date.now()-t)<30*60*1000;
+  }catch(e){ return false; }
+}
+function sbSetRecoveryPending(on){
+  SB.recoveryPending=!!on;
+  try{
+    if(on) sessionStorage.setItem("skillsphere_recovery_pending",String(Date.now()));
+    else sessionStorage.removeItem("skillsphere_recovery_pending");
+  }catch(e){}
+  if(on){ S.loggedIn=false; view={name:"auth",mode:"recovery"}; }
+}
 function sbInit(){
   if ((location.hash||"").includes("preview-")) return; /* PREVIEW ONLY */
+  /* Email reset link: lock to new-password page BEFORE any auto-login.
+     Supabase creates a session from the link, but the user must set a
+     new password first; SIGNED_IN / INITIAL_SESSION must not skip it. */
+  if (sbIsRecoveryUrl() || sbRecoveryFlagFresh()) sbSetRecoveryPending(true);
   if ((location.hash||"").includes("error=") && (location.hash||"").includes("otp_expired")) {
+    sbSetRecoveryPending(false); view={name:"auth",mode:"forgot"};
     setTimeout(function(){ toast(S.lang==="bn" ? "Reset link-এর সময় শেষ — আবার Password ভুলে গেছেন থেকে নতুন link নিন" : "Reset link expired — request a new one from Forgot Password", "bad"); }, 600);
   }
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !window.supabase) return; // local preview mode
@@ -794,11 +820,13 @@ function sbInit(){
   I18N.en.msgNote = "Real messages go through the server. Never send passwords, OTPs or payment details.";
   SB.client.auth.onAuthStateChange(function(_ev, session){
     SB.user = session ? session.user : null;
-    if (_ev === "PASSWORD_RECOVERY") {
-      /* Email reset link: show new-password form, do not go to dashboard yet */
-      try { history.replaceState(null, "", location.pathname + location.search + "#auth-recovery"); } catch(e){}
-      view = { name:"auth", mode:"recovery" };
-      toast(S.lang==="bn" ? "নতুন password দিন" : "Set a new password", "good");
+    if (_ev === "PASSWORD_RECOVERY" || SB.recoveryPending) {
+      /* Email reset link: session exists only to change the password.
+         Stay locked on the new-password form; no dashboard/home yet. */
+      sbSetRecoveryPending(true);
+      try { history.replaceState(null, "", location.pathname + "#auth-recovery"); } catch(e){}
+      if (_ev === "PASSWORD_RECOVERY")
+        toast(S.lang==="bn" ? "আগে নতুন password দিন" : "Set a new password first", "good");
       render(); return;
     }
     if (SB.user) { sbLoadMe(); sbSubscribeMessages(); }
@@ -1264,7 +1292,7 @@ async function sbHandleForm(f, g){
       }
       if (mode === "forgot") {
         const { error } = await SB.client.auth.resetPasswordForEmail(email,
-          { redirectTo: location.href.split("#")[0] });
+          { redirectTo: location.href.split("#")[0].split("?")[0] + "?type=recovery" });
         toast(error ? sbErr(error)
           : (S.lang==="bn" ? "Reset link email-এ পাঠানো হয়েছে ✓ spam folder-ও দেখুন" : "Reset link sent ✓ check spam too"),
           error ? "bad" : "good");
@@ -1277,6 +1305,7 @@ async function sbHandleForm(f, g){
         const { error } = await SB.client.auth.updateUser({ password: pw });
         if (error) { toast(sbErr(error), "bad"); return true; }
         toast(S.lang==="bn" ? "Password বদলে গেছে ✓ এখন নতুন password দিয়ে Login করুন" : "Password changed ✓ login with the new password", "good");
+        sbSetRecoveryPending(false);
         try { await SB.client.auth.signOut(); } catch(e){}
         go("auth", { mode:"login" });
         return true;
@@ -1657,7 +1686,13 @@ function unreadCount(){ return realOnly(S.notifications).filter(n=>!n.read).leng
 function completion(){ const m=S.me; let n=0; const total=6;
   if(m.name)n++; if(m.title)n++; if(m.bio)n++; if(m.country)n++; if(m.skills&&m.skills.length)n++; if(m.photo)n++;
   return Math.round(n/total*100); }
-function go(name,params){ view=Object.assign({name},params||{}); if(name==="messages"&&SB.on&&SB.user) sbLoadConversations(); try{history.replaceState(null,"","#"+name+(params&&params.mode?"-"+params.mode:""));}catch(e){} window.scrollTo(0,0); render(); }
+function go(name,params){
+ if(SB.recoveryPending && !(name==="auth"&&params&&params.mode==="recovery")){
+   view={name:"auth",mode:"recovery"};
+   toast(S.lang==="bn"?"আগে নতুন password দিয়ে save করুন":"Save a new password first","bad");
+   render(); return;
+ }
+ view=Object.assign({name},params||{}); if(name==="messages"&&SB.on&&SB.user) sbLoadConversations(); try{history.replaceState(null,"","#"+name+(params&&params.mode?"-"+params.mode:""));}catch(e){} window.scrollTo(0,0); render(); }
 function openSheet(html){ document.getElementById("sheetIn").innerHTML=html; document.getElementById("sheet").classList.add("open"); }
 function closeSheet(){ document.getElementById("sheet").classList.remove("open"); }
 function sheetHead(title){ return `<button class="xbtn" data-act="closeSheet" aria-label="Close">✕</button><h3>${esc(title)}</h3>`; }
@@ -1668,6 +1703,13 @@ function renderChrome(){
  const navBtn=(v,label)=>`<button data-act="go" data-v="${v}" class="${view.name===v?"on":""}">${label}</button>`;
  const setLabel=S.lang==="bn"?"সেটিংস":"Settings";
  const setActive=view.name==="dashboard"&&(isAdmin()?adminTab==="settings":dashTab==="settings");
+ if(SB.recoveryPending){
+   document.getElementById("topbar").innerHTML=`<span class="logo">${logoSVG()}<span>SkillSphere<small>${S.lang==="bn"?"🔑 নতুন password দিন":"🔑 Set a new password"}</small></span></span>`;
+   const _b=document.getElementById("bottomnav"); _b.innerHTML=""; _b.style.display="none";
+   document.getElementById("foot").innerHTML="";
+   return;
+ }
+ document.getElementById("bottomnav").style.display="";
  document.getElementById("topbar").innerHTML=`
   <button class="logo" data-act="go" data-v="home">${logoSVG()}<span>SkillSphere<small>Your Skills. Your Global Future.</small></span></button>
   <nav class="main">${canBrowseServices()?navBtn("services",S.lang==="bn"?"Service":"Services"):""}${canBrowseJobs()?navBtn("jobs",t("findJobs")):""}${canFindFreelancers()?navBtn("freelancers",t("findTalent")):""}${navBtn("messages","💬 "+t("messages")+(SB.unread?" ("+SB.unread+")":""))}${isAdmin()?navBtn("dashboard","👑 Admin"):""}<button data-act="go" data-v="account" class="${view.name==="account"?"on":""}">👤 ${S.lang==="bn"?"Account":"Account"}</button></nav>
@@ -2277,11 +2319,12 @@ function vAuth(){
  <div class="hero" style="background:none;color:var(--text);padding:6px 0 0;text-align:center"><div class="logoBig">${logoSVG()}</div><h2 style="margin:6px 0 0">SkillSphere</h2>
  <p class="muted small" style="margin:2px 0">${S.lang==="bn"?"🔑 নতুন password দিন":"🔑 Set a new password"}</p></div>
  <form id="authForm" class="card" style="margin-top:14px">
-  <div class="note">🛡️ ${S.lang==="bn"?"Email-এর reset link থেকে এসেছেন। নতুন password দিয়ে save করুন, তারপর নতুন password দিয়ে Login করুন। Password কাউকে দেবেন না।":"You came from the email reset link. Save a new password, then login with it. Never share your password."}</div>
+  <div class="note">🛡️ ${S.lang==="bn"?"আপনি এখনো Login হননি। Email-এর link শুধু password বদলানোর জন্য — আগে নতুন password দিয়ে save করুন, তারপর নতুন password দিয়ে Login করুন। Password কাউকে দেবেন না।":"You are not logged in yet. The email link is only for changing your password — save a new password first, then login with it. Never share your password."}</div>
   <label class="fl">${S.lang==="bn"?"নতুন password":"New password"} *</label><div style="display:flex;gap:8px"><input id="pwInput" name="password" type="password" minlength="6" autocomplete="new-password" style="flex:1" required><button type="button" class="btn ghost sm" data-act="togglePw">${S.lang==="bn"?"দেখুন":"Show"}</button></div>
   <div class="err" id="pwErr">${S.lang==="bn"?"কমপক্ষে ৬ অক্ষর দিন":"At least 6 characters"}</div>
   <label class="fl">${S.lang==="bn"?"আবার নতুন password":"Repeat new password"} *</label><input name="password2" type="password" minlength="6" autocomplete="new-password" required>
   <button class="btn block" type="submit" style="margin-top:18px">🔑 ${S.lang==="bn"?"Password বদলান":"Change password"}</button>
+  <button class="btn ghost block" type="button" data-act="recoveryCancel" style="margin-top:10px">${S.lang==="bn"?"বাতিল করে Login-এ ফিরুন":"Cancel and return to Login"}</button>
  </form></section></div>`;
  return `<div class="wrap"><section class="blk" style="max-width:480px;margin:0 auto">
  <div class="hero" style="background:none;color:var(--text);padding:6px 0 0;text-align:center"><div class="logoBig">${logoSVG()}</div><h2 style="margin:6px 0 0">SkillSphere</h2>
@@ -3158,6 +3201,7 @@ document.addEventListener("click",async e=>{
    if(SB.user&&u.id===SB.user.id){ toast(S.lang==="bn"?"এটা আপনার নিজের Profile":"This is your own profile","bad"); return; }
    if(SB.on&&sbUuid(u.id)){ sbStartConversation(u.id,u.full_name||"SkillSphere User",""); return; }
    toast(S.lang==="bn"?"আসল user হলে Message যাবে":"Messages go to real users","bad"); }
+ else if(act==="recoveryCancel"){ sbSetRecoveryPending(false); SB.user=null; S.loggedIn=false; save(); go("auth",{mode:"login"}); sbLogout(); }
  else if(act==="authMode"){ go("auth",{mode:el.dataset.mode}); }
  else if(act==="togglePw"){ const i=document.getElementById("pwInput"); if(i){ i.type=i.type==="password"?"text":"password"; el.textContent=i.type==="password"?(S.lang==="bn"?"দেখুন":"Show"):(S.lang==="bn"?"লুকান":"Hide"); } }
  else if(act==="regRole"){ S.role=el.dataset.r==="client"?"client":"freelancer"; save(); render(); }
@@ -3362,7 +3406,7 @@ async function handleSubmitForm(f,e){
    if(!emailOk) return;
    if(mode!=="forgot"&&g("password").length<6){ const pe=document.getElementById("pwErr"); if(pe) pe.style.display="block"; return; }
    if(mode==="forgot"){ toast(t("resetSent")); return; }
-   if(mode==="recovery"){ if(g("password")!==g("password2")){ toast(S.lang==="bn"?"দুই জায়গায় একই password দিন":"Passwords do not match","bad"); return; } toast(S.lang==="bn"?"Password বদলে গেছে ✓":"Password changed ✓","good"); go("auth",{mode:"login"}); return; }
+   if(mode==="recovery"){ if(g("password")!==g("password2")){ toast(S.lang==="bn"?"দুই জায়গায় একই password দিন":"Passwords do not match","bad"); return; } toast(S.lang==="bn"?"Password বদলে গেছে ✓":"Password changed ✓","good"); sbSetRecoveryPending(false); go("auth",{mode:"login"}); return; }
    if(mode==="register"&&g("name")) S.me.name=g("name");
    S.me.email=email; S.loggedIn=true; save();
    toast(t("welcome")+", "+S.me.name+" ✓","good"); dashTab="overview"; go("dashboard");
@@ -3545,7 +3589,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
    if(swReloaded||sessionStorage.getItem("ss-sw-v21"))return;
    swReloaded=true;sessionStorage.setItem("ss-sw-v21","1");location.reload();
  });
- navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.filter(r=>!r.active||!r.active.scriptURL.includes("v=21")).map(r=>r.unregister()))).then(()=>navigator.serviceWorker.register("sw.js?v=21",{updateViaCache:"none"})).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.filter(r=>!r.active||!r.active.scriptURL.includes("v=22")).map(r=>r.unregister()))).then(()=>navigator.serviceWorker.register("sw.js?v=22",{updateViaCache:"none"})).then(r=>r.update()).catch(()=>{});
 }
 </script>
 <div id="sbsetup" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,15,35,.92);padding:20px;overflow:auto">
