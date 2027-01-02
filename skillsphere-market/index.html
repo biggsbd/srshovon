@@ -25,9 +25,9 @@
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=53","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=53","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v61">
+<meta name="app-version" content="skillsphere-market-v62">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="manifest" href="manifest.webmanifest?v=61">
+<link rel="manifest" href="manifest.webmanifest?v=62">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="icon" href="icon.svg?v=53" type="image/svg+xml">
@@ -1795,9 +1795,18 @@ async function applyPendingReg(){
   const d=p.d||{}, role=p.role==="client"?"client":"freelancer";
   const done=()=>{ try{localStorage.setItem(appliedKey,"1");localStorage.removeItem(PENDING_REG_KEY);}catch(e){} regDraft={}; };
   try{
-    const pr=await SB.client.from("profiles").select("*").eq("id",SB.user.id).maybeSingle();
-    if(pr.error)throw pr.error;
-    const prof=pr&&pr.data;
+    /* Profile-save fix: profiles.select("*") fails — role/bio/is_suspended/
+       last_seen_at columns are not granted to users (SQL 020/021), so every
+       login with registration metadata toasted "Could not save...".
+       my_profile() (SQL 018, security definer) returns the owner's full row. */
+    let prof=null;
+    const _rpc=await SB.client.rpc("my_profile");
+    if(!_rpc.error&&_rpc.data) prof=_rpc.data;
+    else{
+      const pr=await SB.client.from("profiles").select("id,username,full_name,country").eq("id",SB.user.id).maybeSingle();
+      if(pr.error)throw pr.error;
+      prof=pr&&pr.data;
+    }
     const subTable=role==="freelancer"?"freelancer_profiles":"client_profiles";
     const sr=await SB.client.from(subTable).select("*").eq("user_id",SB.user.id).maybeSingle();
     if(sr.error)throw sr.error;
@@ -1812,13 +1821,18 @@ async function applyPendingReg(){
       if((!prof||empty(prof.full_name))&&p.name)row.full_name=p.name;
       if((!prof||empty(prof.country))&&d.country)row.country=d.country;
       if((!prof||empty(prof.bio))&&d.bio)row.bio=d.bio;
-      if(Object.keys(row).length>1){const r=await SB.client.from("profiles").upsert(row);if(r.error)throw r.error;}
+      if(Object.keys(row).length>1){let r=await SB.client.from("profiles").upsert(row);
+        if(r.error&&row.username&&(r.error.code==="23505"||/duplicate|unique/i.test(r.error.message||""))){
+          delete row.username; /* username অন্য কেউ নিয়েছে — বাকি তথ্য বসবে, পরে Settings থেকে username বেছে নেওয়া যাবে */
+          if(Object.keys(row).length>1)r=await SB.client.from("profiles").upsert(row); else r={error:null};
+        }
+        if(r.error)throw r.error;}
     }
     if(role==="freelancer"){
       const row={user_id:SB.user.id};
       if(!sub||empty(sub.title))row.title=d.title||"";
       if(!sub||empty(sub.skills))row.skills=d.skills||[];
-      if(!sub||empty(sub.category_id))row.category_id=d.category||null;
+      if(!sub||empty(sub.category_id))row.category_id=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(d.category||"")?d.category:null;
       if(!sub||empty(sub.experience))row.experience=d.experience||"";
       if(!sub||empty(sub.education))row.education=d.education||"";
       if(!sub||empty(sub.languages))row.languages=d.languages||[];
@@ -6949,10 +6963,10 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v61"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v61","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v62"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v62","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=61",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.register("sw.js?v=62",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 
