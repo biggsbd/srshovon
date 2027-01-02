@@ -1,8 +1,8 @@
-/* SkillSphere Marketplace — service worker v72 (network-first, own cache only)
-   Fix8-A: page, manifest, precache list আর cache নাম — সব একই v72।
+/* SkillSphere Marketplace — service worker v73 (network-first, own cache only)
+   Fix8-A: page, manifest, precache list আর cache নাম — সব একই v73।
    আগের ভুল: cache নাম v31 হলেও precache list-এ ?v=30 ছিল, তাই offline-এ
    পুরনো page আসতে পারত। এখন VERSION এক জায়গা থেকে সব তৈরি হয়। */
-const VERSION = "v72";
+const VERSION = "v73";
 const CACHE = "skillsphere-market-" + VERSION;
 const PREFIX = "skillsphere-market-";
 const SHELL = "./index.html?v=" + VERSION.slice(1);
@@ -77,8 +77,8 @@ self.addEventListener("fetch", e => {
       }
       return res;
     } catch (err) {
-      /* Offline: শুধু এই v72 cache থেকেই দাও (ignoreSearch: ?v= ছাড়া খুললেও
-         একই v72 shell)। অন্য app-এর বা পুরনো version-এর cache নয়। */
+      /* Offline: শুধু এই v73 cache থেকেই দাও (ignoreSearch: ?v= ছাড়া খুললেও
+         একই v73 shell)। অন্য app-এর বা পুরনো version-এর cache নয়। */
       const cache = await caches.open(CACHE);
       const hit = await cache.match(e.request, { ignoreSearch: true });
       if (hit) return hit;

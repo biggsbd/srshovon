@@ -554,6 +554,46 @@ img{content-visibility:auto}
 </style>
 </head>
 <body>
+<script>
+/* Batch I-fix v73: guard FIRST. Earlier capture handlers used to run
+   before the late guard script, so review/report/account/bid-cancel/
+   escrow-consent could bypass 2FA+suspended. This listener is
+   registered before all app scripts, so it runs first. */
+(function(){
+"use strict";
+var ACTS=["reviewEdit50","reviewReply50","reportNote50","cancelAccountRequest",
+  "bidPayCancelMine","escrowCustomConsent"];
+function bn(){try{return typeof S!=="undefined"&&S.lang==="bn";}catch(e){return true;}}
+function blocked(){
+  try{
+    if(typeof SB!=="undefined"&&SB.mfaPending){
+      if(typeof toast==="function")toast(bn()?"আগে 2FA code দিয়ে যাচাই করুন":"Verify your 2FA code first","bad");
+      if(typeof sbMfaGate==="function")sbMfaGate(); return true; }
+    if(typeof isSuspended==="function"&&isSuspended()){
+      if(typeof toast==="function")toast(bn()?"আপনার account বন্ধ করা হয়েছে":"Your account is suspended","bad");
+      return true; }
+  }catch(e){}
+  return false;
+}
+window.ssGuardEarly=blocked;
+document.addEventListener("click",function(e){
+  var el=e.target&&e.target.closest?e.target.closest("[data-act],[data-ss51edit],[data-ss51del],#ss51Save,#ss51CatBtn,#ss51BalBtn,#ssRoleChange50"):null;
+  if(!el)return;
+  var act=el.dataset?el.dataset.act:"";
+  var late=ACTS.indexOf(act)>=0||el.hasAttribute("data-ss51edit")||el.hasAttribute("data-ss51del")
+    ||["ss51Save","ss51CatBtn","ss51BalBtn","ssRoleChange50"].indexOf(el.id)>=0;
+  if(!late)return;
+  if(act==="reportNote50"&&typeof isAdmin==="function"&&!isAdmin()){
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    if(typeof toast==="function")toast(bn()?"অনুমতি নেই — শুধু Admin":"Admin only","bad"); return; }
+  if(blocked()){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}
+},true);
+document.addEventListener("submit",function(e){
+  if(e.target&&e.target.id==="setDangerForm"&&blocked()){
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation(); }
+},true);
+})();
+</script>
 <header class="top"><div class="topin" id="topbar"></div></header>
 <div class="previewbar" id="previewbar"></div>
 <div class="netbar" id="netbar" role="status" aria-live="polite"></div>
@@ -651,7 +691,10 @@ function purgeAccountStorage(removeAuthToken){
   try{
     const kill=[];
     for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(!k)continue;
-      if(k==="skillsphere-mp-v1"||k==="skillsphere_owner_id"||k==="skillsphere_pending_reg_v41")continue;
+      if(k==="skillsphere-mp-v1"||k==="skillsphere_owner_id")continue;
+      /* Batch I-fix: Logout-এ pending registration-এর নাম/email/username-ও মুছবে;
+         account বদলের পথে (removeAuthToken=false) নতুন user-এর draft থাকবে */
+      if(k==="skillsphere_pending_reg_v41"&&!removeAuthToken)continue;
       if(k.indexOf("skillsphere")===0||k.indexOf("ss-")===0||k.indexOf("ss_")===0)kill.push(k);
       else if(removeAuthToken && /^sb-.*-auth-token$/.test(k))kill.push(k);
     }
@@ -1657,6 +1700,8 @@ function validJob(title,desc,budget,currency,type){ const bn=S.lang==="bn";
 function validGig(title,desc,price,days,currency){ const bn=S.lang==="bn";
   if(String(title||"").trim().length<5) return bn?"Service-এর নাম কমপক্ষে ৫ অক্ষর লিখুন":"Service title must be at least 5 characters";
   if(String(desc||"").trim().length<10) return bn?"Service-এর বিবরণ কমপক্ষে ১০ অক্ষর লিখুন":"Service description must be at least 10 characters";
+  if(safeCurrency(currency)==="BDT"&&parseMoney(price)>0&&!Number.isInteger(parseMoney(price)))
+    return bn?"Service-এর দাম পুরো টাকায় দিন (দশমিক নয়, যেমন ৫০০)":"Service price must be whole taka (no decimals, e.g. 500)";
   if(!(parseMoney(price)>=minPriceFor(currency))) return bn?("দাম কমপক্ষে "+minPriceText(currency)+" দিন — এটা মোট শুরুর দাম, ঘণ্টার দাম নয়।"):("Price must be at least "+minPriceText(currency)+" — this is the total starting price, not hourly.");
   if(!(Number.isInteger(parseMoney(days))&&parseMoney(days)>=1&&parseMoney(days)<=90)) return bn?"Delivery ১ থেকে ৯০ দিনের মধ্যে দিন":"Delivery must be 1 to 90 days";
   return ""; }
@@ -3166,11 +3211,19 @@ async function sbHandleForm(f, g){
           .select("id").single();
         if(!r1.error)toast(S.lang==="bn"?"Profile save হয়েছে, কিন্তু username এখনো চালু হয়নি (SQL 024 বাকি)":"Profile saved, username not active yet (SQL 024 pending)","bad");
       }
+      let _bioFailed=false;
+      if(r1.error&&/bio|permission|column|show_online|42501/i.test(String(r1.error.message||r1.error.code||""))){
+        /* Batch I-fix: bio আটকালে পুরো save লাল error নয় — বাকিটা save হবে */
+        const _noBio=Object.assign({},_profUpd); delete _noBio.bio;
+        const _r1b=await SB.client.from("profiles").update(_noBio).eq("id", SB.user.id)
+          .select("id").single();
+        if(!_r1b.error&&_r1b.data){ r1=_r1b; _bioFailed=true; }
+      }
       if (r1.error||!r1.data) { toast(sbErr(r1.error||new Error("profile row not saved")), "bad"); return true; }
       if(_newUsername)S.me.username=_newUsername;
       /* Fix5: S.role নয়, আসল effRole — Admin হলে title/skills ও company দুটোই save হবে।
          আগে একদিক save হয়ে "Save হয়েছে" দেখাত, reload-এ বাকিটা পুরনো হয়ে যেত। */
-      const _role=effRole(); let _partial=[];
+      const _role=effRole(); let _partial=_bioFailed?["bio"]:[];
       if (_role === "freelancer" || _role === "admin") {
         const r2=await SB.client.from("freelancer_profiles").upsert(
           { user_id: SB.user.id, title: S.me.title, skills: S.me.skills })
@@ -4878,8 +4931,10 @@ async function revealPayNumber(ctx){ const bn=S.lang==="bn"; if(typeof isSuspend
    p=await SB.client.rpc("payment_number_for_source",{p_source_type:parts[0],p_source_id:parts[1]}); }
  else p=await SB.client.rpc("payment_number_for",{p_context:ctx});
  if(p.error||!p.data){toast(escrowErrMsg(p.error||new Error("number")), "bad");return;}
- escrowSettings=Object.assign({},escrowSettings||{},{pay_number:p.data,pay_context:ctx,pay_until:Date.now()+5*60000});
- setTimeout(()=>{if(escrowSettings){escrowSettings.pay_number="";escrowSettings.pay_until=0;escrowSettings.pay_context="";render();}},5*60000);
+const _payTok=((escrowSettings&&escrowSettings.pay_token)||0)+1;
+  escrowSettings=Object.assign({},escrowSettings||{},{pay_number:p.data,pay_context:ctx,pay_until:Date.now()+5*60000,pay_token:_payTok});
+  /* Batch I-fix: পুরনো timer নতুন reveal-এর number আগেভাগে লুকাবে না */
+  setTimeout(()=>{if(escrowSettings&&escrowSettings.pay_token===_payTok){escrowSettings.pay_number="";escrowSettings.pay_until=0;escrowSettings.pay_context="";render();}},5*60000);
  render(); } /* number শুধু server থেকে; Client escrow form আর freelancer bid কেনার form ছাড়া কোথাও দেখানো হয় না */
 function escrowRate(){ const r=escrowSettings?Number(escrowSettings.commission_rate):10; return isNaN(r)?10:r; }
 function escrowEnabled(){ return !escrowSettings||escrowSettings.is_enabled!==false; }
@@ -5473,6 +5528,7 @@ async function escrowHandle(act,el,id){
  if(act==="escrowAdminRefundStart"){
   const amt=Number(escrowVal("escrowRefundAmt-"+id));
   if(!amt||amt<=0){toast(bn?"Refund-এর পরিমাণ লিখুন":"Enter the refund amount","bad");return;}
+   if(!Number.isInteger(amt)){toast(bn?"Refund পুরো টাকায় দিন (দশমিক নয়)":"Refund must be whole taka (no decimals)","bad");return;}
   if(!window.confirm(bn?"Refund শুরু করবেন? তারপর নিজে Client-এর sender number-এ টাকা পাঠিয়ে Transaction ID লিখতে হবে।":"Start the refund? You must then send money yourself to the client sender number and record the Transaction ID."))return;
   await escrowRpc(el,"admin_start_escrow_refund",{p_escrow_id:id,p_refund_bdt:amt,p_note:note},
    bn?"↩️ Refund শুরু হয়েছে — এখন নিজে Client-এর sender number-এ টাকা পাঠান, তারপর Transaction ID দিয়ে Refunded লিখুন।":"↩️ Refund started — send money yourself to the client sender number, then mark Refunded with the Transaction ID."); return; }
@@ -5484,6 +5540,7 @@ async function escrowHandle(act,el,id){
  if(act==="escrowAdminResolve"){
   const work=Number(escrowVal("escrowWorkAmt-"+id));
   if(isNaN(work)||work<0){toast(bn?"কাজের মূল্য লিখুন (০ হতে পারে)":"Enter the work value (may be 0)","bad");return;}
+   if(!Number.isInteger(work)){toast(bn?"কাজের মূল্য পুরো টাকায় দিন (দশমিক নয়)":"Work value must be whole taka (no decimals)","bad");return;}
   if(!window.confirm(bn?"Dispute সিদ্ধান্ত দেবেন? কাজের অংশ commission বাদে freelancer Balance-এ যাবে, বাকিটা Client refund হিসেবে নিজে পাঠাতে হবে।":"Resolve this dispute? The work part goes to the freelancer balance minus commission; the rest must be refunded manually."))return;
   await escrowRpc(el,"admin_resolve_escrow_dispute",{p_escrow_id:id,p_work_bdt:work,p_note:note},
    bn?"⚖️ Dispute সিদ্ধান্ত হয়েছে — refund অংশ থাকলে নিজে পাঠিয়ে Transaction ID দিয়ে Refunded লিখুন।":"⚖️ Dispute resolved — if a refund part remains, send it manually and mark Refunded."); return; }
@@ -5853,20 +5910,26 @@ function openReportSheet(kind,targetId,about,reportedUserId,jobId,gigId,convId){
     <select name="cat" required>${cats.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("")}</select>
     <label class="fl">${bn?"বিস্তারিত লিখুন":"Details"} *</label>
     <textarea name="details" rows="4" minlength="5" maxlength="1500" placeholder="${bn?"কী হয়েছে পরিষ্কার করে লিখুন":"Write clearly what happened"}" required></textarea>
+    <label class="fl">${bn?"প্রমাণের link (যদি থাকে, শুধু https://)":"Evidence link (optional, https:// only)"}</label>
+    <input name="evidence" maxlength="500" placeholder="https://…" autocomplete="off">
     <div class="note warn">🛡️ ${bn?"Report শুধু Admin দেখবেন। যাকে report করছেন, সে জানতে পারবে না কে report করেছে। Password/OTP লিখবেন না।":"Only Admin sees reports. The reported person will not know who reported. Never write passwords/OTPs."}</div>
     <button class="btn block" type="submit" style="margin-top:14px;background:linear-gradient(135deg,#DC2626,#7657E8)">🚩 ${bn?"Report পাঠান":"Send report"}</button>
    </form>`);
 }
-async function sbSendReport(cat,details){
+async function sbSendReport(cat,details,evidence){
   const bn=S.lang==="bn", tg=reportTarget||{};
   const reason="["+cat+"] "+(tg.about?tg.about+" — ":"")+details;
   if(SB.on&&SB.user){
     const row={reporter_id:SB.user.id,reported_user_id:sbUuid(tg.reportedUserId)?tg.reportedUserId:null,
       job_id:sbUuid(tg.jobId)?tg.jobId:null,reason:reason.slice(0,2000),status:"Open"};
     /* reported_type/gig_id/conversation_id come with SQL 011; retry without them if missing */
+    const _ev=String(evidence||"").trim();
+    if(_ev&&!/^https:\/\/[^\s"'<>]+$/.test(_ev)){
+      toast(bn?"প্রমাণের link শুধু https:// দিয়ে শুরু হতে হবে":"Evidence link must start with https://","bad"); return false; }
     let r=await SB.client.from("reports").insert(Object.assign({},row,{
       reported_type:tg.kind||"user",gig_id:sbUuid(tg.gigId)?tg.gigId:null,
-      conversation_id:sbUuid(tg.convId)?tg.convId:null}));
+      conversation_id:sbUuid(tg.convId)?tg.convId:null,
+      evidence_url:_ev||null}));
     if(r.error) r=await SB.client.from("reports").insert(row);
     if(r.error){ toast(sbErr(r.error),"bad"); return false; }
   }
@@ -6262,7 +6325,7 @@ function vAdmin(){
    <div class="listrow"><div style="flex:1"><b>${esc(a.action)}</b><div class="small muted">${esc(a.detail)} · ${fmtTime(a.at)}</div></div></div>`).join("")
    :`<div class="empty"><span class="big">🧾</span>${t("noData")}</div>`}</div>`;
  }
- const tabs=[["overview","📊 "+(bn?"হিসাব":"Stats")],["users",t("users")],["jobs",t("jobs")],["services",bn?"Service":"Services"],["reports",t("reports")],["reviews",t("reviews")],["mywork","🛒 "+(bn?"আমার Order/Hire":"My Orders")],["escrow","🔐 Escrow Payment"+((escrowAdmin||[]).filter(r=>r.status==="pending_verification").length?" ("+(escrowAdmin||[]).filter(r=>r.status==="pending_verification").length+")":"")],["bidpay","🎟️ Bid Payment"+((bidPayAdmin||[]).filter(r=>r.status==="pending").length?" ("+(bidPayAdmin||[]).filter(r=>r.status==="pending").length+")":"")],["settings","⚙️ Settings"],["audit",t("audit")]];
+ const tabs=[["overview","📊 "+(bn?"হিসাব":"Stats")],["users",t("users")],["jobs",t("jobs")],["services",bn?"Service":"Services"],["reports",t("reports")],["reviews",t("reviews")],["mywork","🛒 "+(bn?"আমার Order/Hire":"My Orders")],["escrow","🔐 Escrow Payment"+((escrowAdmin||[]).filter(r=>r.status==="pending_verification").length?" ("+(escrowAdmin||[]).filter(r=>r.status==="pending_verification").length+")":"")],["bidpay","🎟️ Bid Payment"+((bidPayAdmin||[]).filter(r=>r.status==="pending").length?" ("+(bidPayAdmin||[]).filter(r=>r.status==="pending").length+")":"")],["portfolio","🖼️ Portfolio"],["settings","⚙️ Settings"],["audit",t("audit")]];
  return `<div class="wrap"><section class="blk"><h2>👑 ${t("admin")} ${t("dashboard")}</h2>
  <p class="sub" style="display:flex;align-items:center;gap:9px">${myAvatar("width:38px;height:38px;font-size:14px")}<span>${t("welcome")}, ${esc(S.me.name)} · ${t("adminNote")}</span></p>
  <div class="tabs">${tabs.map(x=>`<button class="${adminTab===x[0]?"on":""}" data-act="adminTab" data-tab="${x[0]}">${x[1]}</button>`).join("")}</div>
@@ -7086,7 +7149,7 @@ async function handleSubmitForm(f,e){
      S.jobs.unshift(j); notify(S.lang==="bn"?"আপনার কাজ post হয়েছে: "+j.title:"Your job is live: "+j.title);
      save(); toast(t("jobPosted"),"good"); go("job",{id:j.id}); }
  }
- else if(f.id==="reportForm"){ await sbSendReport(g("cat"),g("details")); }
+ else if(f.id==="reportForm"){ await sbSendReport(g("cat"),g("details"),g("evidence")); }
  else if(f.id==="authForm"){
    const email=g("email"), mode=view.mode||"login";
    const emailOk=mode==="recovery"||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -7953,19 +8016,32 @@ document.addEventListener("click",async function(e){
   }
 },true);
 /* Terms/18+ consent stamp: register-এ টিক দিলে login-এর পর server-এ লিখবে */
+function _ssTermsStamp(form){
+  try{const _em=form?String(new FormData(form).get("email")||"").trim().toLowerCase():"";
+    localStorage.setItem("ss-terms-pending",JSON.stringify({email:_em,at:Date.now()}));}catch(err){}
+}
 document.addEventListener("change",function(e){
   const el=e.target;
   if(el&&el.type==="checkbox"&&/terms|age|18/i.test((el.name||"")+" "+(el.id||""))&&el.checked){
-    try{const _f=el.closest("form");const _em=_f?String(new FormData(_f).get("email")||"").trim().toLowerCase():"";
-      localStorage.setItem("ss-terms-pending",JSON.stringify({email:_em,at:Date.now()}));}catch(err){}
+    _ssTermsStamp(el.closest("form"));
   }
+},true);
+/* Batch I-fix: টিক আগে, email পরে লিখলেও stamp-এ email বসবে */
+document.addEventListener("input",function(e){
+  const el=e.target;
+  if(!el||el.name!=="email"||!el.closest)return;
+  const f=el.closest("form"); if(!f)return;
+  const box=f.querySelector('input[type="checkbox"][name*="terms" i],input[type="checkbox"][id*="terms" i],input[type="checkbox"][name*="age" i]');
+  if(box&&box.checked)_ssTermsStamp(f);
 },true);
 setInterval(async function(){
   try{
     if(!logged())return;
     let _tp=null; try{_tp=JSON.parse(localStorage.getItem("ss-terms-pending")||"null");}catch(e){}
-    if(!_tp||!_tp.email||Date.now()-(_tp.at||0)>48*3600*1000
-       ||String(SB.user.email||"").toLowerCase()!==_tp.email){
+    if(!_tp||Date.now()-(_tp.at||0)>48*3600*1000){
+      if(localStorage.getItem("ss-terms-pending"))localStorage.removeItem("ss-terms-pending"); return; }
+    if(!_tp.email)return; /* email পরে বসতে পারে — এখনই ফেলবেন না */
+    if(String(SB.user.email||"").toLowerCase()!==_tp.email){
       if(localStorage.getItem("ss-terms-pending"))localStorage.removeItem("ss-terms-pending"); return; }
     if(SB.mfaPending||(typeof isSuspended==="function"&&isSuspended()))return;
     const r=await SB.client.rpc("accept_terms_and_age",{});
@@ -8087,6 +8163,7 @@ enhance();
 <!-- Final small items preview v71. NOT LIVE. SQL 051 not run. -->
 <!-- Header search removed preview v71: hero search only, desktop+mobile. NOT LIVE. -->
 <!-- Batch I preview v72: money/security + dead buttons. NOT LIVE. SQL 052 not run. -->
+<!-- Batch I-fix preview v73: guard-first + 8 small fixes. NOT LIVE. SQL 053 not run. -->
 <script>
 /* Batch I v72: late-script (v50/v51) actions must pass the same
    2FA + suspended guard as the main handlers. Capture phase here
@@ -8102,7 +8179,7 @@ window.ssGuard=function(){
   if(typeof isSuspended==="function"&&isSuspended()){
     toast(bn()?"আপনার account বন্ধ করা হয়েছে":"Your account is suspended","bad"); return false; }
   return true; };
-var LATE_ACTS=["reviewEdit50","reviewReply50","reportNote50","cancelAccountRequest"];
+var LATE_ACTS=["reviewEdit50","reviewReply50","reportNote50","cancelAccountRequest","bidPayCancelMine","escrowCustomConsent"];
 document.addEventListener("click",function(e){
   var el=e.target.closest&&e.target.closest("[data-act],[data-ss51edit],[data-ss51del],#ss51Save,#ss51CatBtn,#ss51BalBtn,#ssRoleChange50");
   if(!el)return;
