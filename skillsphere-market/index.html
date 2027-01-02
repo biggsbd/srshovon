@@ -25,7 +25,7 @@
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=53","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=53","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v57">
+<meta name="app-version" content="skillsphere-market-v58">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <link rel="manifest" href="manifest.webmanifest?v=53">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -869,7 +869,7 @@ const BID_PACKAGES=[
  {id:"pro",nameBn:"Pro",nameEn:"Pro",bids:70,price:200},
  {id:"premium",nameBn:"Premium",nameEn:"Premium",bids:150,price:500},
  {id:"unlimited",nameBn:"Unlimited",nameEn:"Unlimited",bids:null,price:1000,dailyCap:30}];
-let bidPkgSel="basic", bidPayDemo=null;
+let bidPkgSel="basic", bidPayDemo=null, bidPayNumTried=false;
 function bidPkgById(id){ return BID_PACKAGES.find(x=>x.id===id)||BID_PACKAGES[0]; }
 function bidPkgRank(id){ return Math.max(0,BID_PACKAGES.findIndex(x=>x.id===id)); }
 /* v45: বড় package চালু থাকলে একই/ছোট package কেনা যাবে না */
@@ -928,6 +928,11 @@ function bidPackagesHtml(){
   let pk=bidPkgById(bidPkgSel);
   if(bidPkgBlocked(pk)){ const bigger=BID_PACKAGES.find(x=>!bidPkgBlocked(x)&&x.id!==(bidStatus().packageId||"free")); if(bigger){bidPkgSel=bigger.id;pk=bigger;} }
   const noBuy=bidPkgBlocked(pk)||pk.id===(bidStatus().packageId||"free");
+  /* v58: payment number শুধু freelancer-এর bid package কেনার form-এ।
+     Server থেকে আসে, page-এর লেখায় number নেই, অন্য freelancer page-এ দেখানো হয় না। */
+  const _bidPayNum=(typeof escrowPayNumber==="function")?escrowPayNumber():"";
+  if(!_unknown&&!_unlim&&!noBuy&&!_bidPayNum&&!bidPayNumTried&&SB.on&&SB.user&&effRole()==="freelancer"){
+    bidPayNumTried=true; setTimeout(()=>{ if(typeof sbLoadEscrowSettings==="function") sbLoadEscrowSettings(true); },0); }
   return `<div style="border-top:1px solid var(--line,#e5e7eb);margin-top:12px;padding-top:12px">
    <b>🎟️ ${bn?"Bid Package (30 দিন)":"Bid Packages (30 days)"}</b>
    <p class="small" style="margin:6px 0"><b>${bn?"দুটি আলাদা payment:":"Two separate payments:"}</b> ${bn?"① Bid কেনা — এখন চালু, bKash/Nagad-এ শুধু bid/package-এর টাকা। ② কাজের (job/order) payment — Manual Escrow চালু, Admin-এর কাছে Held করে তারপর কাজ শুরু; freelancer-কে সরাসরি আগাম টাকা নয়।":"① Buying bids — live now, bKash/Nagad for bids/packages only. ② Job/order payment — manual escrow is live; money is Held with Admin before work starts; never pay a freelancer directly in advance."}</p>
@@ -939,8 +944,7 @@ function bidPackagesHtml(){
     <b>${bn?"কীভাবে কিনবেন":"How to buy"}</b>
     <ol class="small" style="margin:6px 0 6px 18px;padding:0">
      <li>${bn?"উপরে package বেছে নিন।":"Choose a package above."}</li>
-     <li>${bn?"Package কিনতে <b>Admin-এর সঙ্গে WhatsApp-এ যোগাযোগ করুন</b> — Admin payment-এর উপায় জানিয়ে দেবেন। Admin না বললে টাকা পাঠাবেন না।":"To buy a package, <b>contact Admin on WhatsApp</b> — Admin will tell you how to pay. Do not send money unless Admin tells you to."}
-       <a class="btn ghost sm" href="https://wa.me/8801411460900" target="_blank" rel="noopener">WhatsApp</a><br>
+     <li>${bn?"নিচের form-এ <b>bid কেনার জন্য</b> দেওয়া bKash/Nagad number-এ <b>Send Money</b> করুন।":"Send Money to the bKash/Nagad number shown in the form below, labelled <b>for buying bids</b>."}<br>
        ${bn?("পাঠানোর পরিমাণ: <b>৳"+pk.price+"</b> ("+pk.nameBn+" package, Approve-এর দিন থেকে 30 দিন, "+(pk.bids===null?"Unlimited":pk.bids+"টা")+" bid)।"):("Amount to send: <b>৳"+pk.price+"</b> ("+pk.nameEn+" package, 30 days from approval).")}</li>
      <li>${bn?"নিচের form-এ আপনার sender number আর Transaction ID দিন — status হবে <b>Pending</b>।":"Enter your sender number and Transaction ID below — status: <b>Pending</b>."}</li>
      <li>${bn?"Admin আসল টাকা এসেছে কিনা যাচাই করে <b>Approve</b> করলে তবেই bid যোগ হবে; Reject হলে bid যোগ হবে না। শুধু screenshot পাঠালেই হবে না — screenshot payment-এর প্রমাণ নয়।":"Admin verifies the real money arrived, then Approves — bids are added only after approval. A screenshot alone is not proof of payment."}</li>
@@ -952,6 +956,10 @@ function bidPackagesHtml(){
    </div>`}
    ${_unknown||_unlim?"":noBuy?`<div class="note" style="margin:10px 0">✅ ${bn?"আপনার সবচেয়ে বড় package-টাই চালু আছে — এখন আর package কেনার দরকার নেই। মেয়াদ শেষ হলে আবার কিনতে পারবেন।":"Your biggest package is already active — no need to buy another now. You can buy again after it ends."}</div>`:`<div>
     <b class="small">${bn?"Payment-এর তথ্য দিন":"Submit payment details"}</b>
+    <div class="note" style="margin:10px 0">🎟️ <b>${bn?"bid কেনার জন্য":"For buying bids only"}</b> — bKash/Nagad number:<br>
+    ${_bidPayNum?`<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px"><b style="font-size:21px;letter-spacing:.5px">${esc(_bidPayNum)}</b><button class="btn ghost sm" type="button" data-act="copyBidPayNumber">📋 ${bn?"Number copy করুন":"Copy number"}</button></span>
+    <span class="small">${bn?("শুধু bid/package কেনার জন্য এই number-এ <b>৳"+pk.price+"</b> Send Money করুন। কাজের (job/order) টাকা এই number-এ bid হিসেবে পাঠাবেন না — কাজের টাকা Manual Escrow দিয়ে হবে।"):("Send <b>৳"+pk.price+"</b> to this number only for buying bids/packages. Do not send job/order money here as bid payment — job money uses manual escrow.")}</span>`
+    :`<span class="small">⏳ ${bn?"bid কেনার জন্য number লোড হচ্ছে… number না দেখলে টাকা পাঠাবেন না, একটু পরে আবার দেখুন।":"Loading the number for buying bids… do not send money until you see it."}</span>`}</div>
     <label class="fl">${bn?"কোন মাধ্যমে পাঠিয়েছেন":"Payment method"}</label>
     <select id="bidPayMethod" style="width:100%;padding:11px;border:1px solid var(--line,#e5e7eb);border-radius:12px;background:var(--card,#fff);color:inherit">
      <option value="bkash">bKash</option><option value="nagad">Nagad</option></select>
@@ -1392,7 +1400,7 @@ function clearLocalAccount(){
   /* v41 privacy: আগের account-এর membership/bid/payment তথ্য
      পরের account-এ কখনো দেখাবে না। */
   SB.bidStatus=null; SB.bidStatusBusy=false; SB.auditRows=null;
-  try{ bidPkgSel="basic"; bidPayDemo=null; bidPayMine=null; bidPayMineBusy=false;
+  try{ bidPkgSel="basic"; bidPayDemo=null; bidPayNumTried=false; bidPayMine=null; bidPayMineBusy=false;
        bidPayAdmin=null; bidPayAdminBusy=false; bidPayAdminErr=""; }catch(e){}
   try{ escrowMine=null; escrowWithdraws=null; escrowBalance=null; escrowMineBusy=false; escrowSettings=null; escrowSettingsBusy=false;
        escrowErr=""; escrowAdmin=null; escrowAdminWithdraws=null; escrowAdminBusy=false;
@@ -1915,7 +1923,7 @@ function sbMapJob(j, names){
     currency:j.currency, type:j.payment_type, duration:j.duration || "",
     deadline:j.deadline || "", need:j.freelancers_needed, status:j.status,
     by:(names && names[j.client_id] && names[j.client_id].full_name) || "SkillSphere Client",byUsername:(names && names[j.client_id] && names[j.client_id].username) || "", byPhoto:(names && names[j.client_id] && names[j.client_id].avatar_url) || "",byBanner:(names[j.client_id]||{}).banner_url||"", clientId:j.client_id,
-    country:j.country || "", at:new Date(j.created_at).getTime() };
+    country:j.country || "", deletedAt:j.deleted_at||"", at:new Date(j.created_at).getTime() };
 }
 /* Unique username (SQL 024): one username, one user only. */
 const USERNAME_RE=/^[a-z][a-z0-9_]{2,23}$/;
@@ -1990,11 +1998,11 @@ async function sbLoadDataInner(startedAt){
     if(_stale())return;
     SB.truncated.jobs=(jr.data||[]).length>500; if(jr.data)jr.data=jr.data.slice(0,500);
     if(jr.error) throw jr.error;
-    let rows = jr.data || [];
+    let rows = (jr.data || []).filter(function(j){return !j.deleted_at;});
     if (SB.user) {
       const own = await SB.client.from("jobs").select("*")
         .eq("client_id", SB.user.id).order("created_at", { ascending:false });
-      (own.data || []).forEach(function(j){
+      (own.data || []).filter(function(j){return !j.deleted_at;}).forEach(function(j){
         if (!rows.some(function(x){ return x.id === j.id; })) rows.unshift(j);
       });
     }
@@ -2182,20 +2190,21 @@ async function sbLoadDataInner(startedAt){
       }
     } catch(e4) { /* reviews/stats views not migrated yet: real empty state */ }
     try{
-      const gr = await SB.client.from("gigs").select("*")
-        .eq("status","Open").order("created_at",{ascending:false}).limit(501);
+      let gq = SB.client.from("gigs").select("*");
+      if(!isAdmin()) gq = gq.eq("status","Open");
+      const gr = await gq.order("created_at",{ascending:false}).limit(501);
       SB.truncated.services=((gr.data||[]).length>500); if(gr.data)gr.data=gr.data.slice(0,500);
       if(gr.error) throw gr.error;
-      if(gr.data){
+      if(gr.data){ gr.data=gr.data.filter(function(x){return !x.deleted_at;});
         if(SB.user){ const ownG=await SB.client.from("gigs").select("*").eq("seller_id",SB.user.id).order("created_at",{ascending:false});
-          (ownG.data||[]).forEach(x=>{ if(!gr.data.some(y=>y.id===x.id))gr.data.push(x); }); }
+          (ownG.data||[]).filter(x=>!x.deleted_at).forEach(x=>{ if(!gr.data.some(y=>y.id===x.id))gr.data.push(x); }); }
         const sids=[...new Set(gr.data.map(function(x){return x.seller_id;}))];
         let snames={};
         if(sids.length){ const sp={data:await sbNames(sids,"id,full_name,username,country,avatar_url,banner_url,bio,is_online,profile_visible")};
           (sp.data||[]).forEach(function(x){snames[x.id]=x;}); }
         const remote=gr.data.map(function(x){return {id:x.id,remote:1,
           mine:SB.user&&x.seller_id===SB.user.id?1:0,title:x.title,cat:x.category_id,
-          desc:x.description,price:Number(x.price),currency:x.currency||"BDT",status:x.status||"Open",
+          desc:x.description,price:Number(x.price),currency:x.currency||"BDT",status:x.status||"Open",deletedAt:x.deleted_at||"",
           deliveryDays:x.delivery_days,cover:x.cover_image_url||"",tags:x.tags||[],seller:(snames[x.seller_id]||{}).full_name||"SkillSphere Freelancer",sellerUsername:(snames[x.seller_id]||{}).username||"",
           sellerId:x.seller_id,sellerPhoto:(snames[x.seller_id]||{}).avatar_url||"",sellerBanner:(snames[x.seller_id]||{}).banner_url||"",country:(snames[x.seller_id]||{}).country||"",sellerBio:(snames[x.seller_id]||{}).bio||"",sellerOnline:!!(snames[x.seller_id]||{}).is_online,sellerVisible:!!snames[x.seller_id]&&(snames[x.seller_id].profile_visible!==false),
           at:new Date(x.created_at).getTime()};});
@@ -2238,12 +2247,12 @@ async function sbLoadDeepLinkTarget(){
   try{
     if(view.name==="job"&&sbUuid(view.id)&&!S.jobs.some(j=>j.id===view.id)){
       const r=await SB.client.from("jobs").select("*").eq("id",view.id).maybeSingle();
-      if(!r.error&&r.data){ const names={}; (await sbNames([r.data.client_id],"id,full_name,avatar_url,banner_url")).forEach(x=>names[x.id]=x);
+      if(!r.error&&r.data&&!r.data.deleted_at){ const names={}; (await sbNames([r.data.client_id],"id,full_name,avatar_url,banner_url")).forEach(x=>names[x.id]=x);
         S.jobs.unshift(sbMapJob(r.data,names)); render(); }
     } else if(view.name==="gig"&&sbUuid(view.id)&&!(S.gigs||[]).some(g=>g.id===view.id)){
       const r=await SB.client.from("gigs").select("*").eq("id",view.id).maybeSingle();
-      if(!r.error&&r.data){ const x=r.data; const sn={}; (await sbNames([x.seller_id],"id,full_name,username,country,avatar_url,banner_url,bio,is_online,profile_visible")).forEach(y=>sn[y.id]=y);
-        S.gigs.unshift({id:x.id,remote:1,mine:SB.user&&x.seller_id===SB.user.id?1:0,title:x.title,cat:x.category_id,desc:x.description,price:Number(x.price),currency:x.currency||"BDT",status:x.status||"Open",deepOnly:x.status!=="Open"?1:0,deliveryDays:x.delivery_days,cover:x.cover_image_url||"",tags:x.tags||[],seller:(sn[x.seller_id]||{}).full_name||"SkillSphere Freelancer",sellerUsername:(sn[x.seller_id]||{}).username||"",sellerId:x.seller_id,sellerPhoto:(sn[x.seller_id]||{}).avatar_url||"",sellerBanner:(sn[x.seller_id]||{}).banner_url||"",country:(sn[x.seller_id]||{}).country||"",sellerBio:(sn[x.seller_id]||{}).bio||"",sellerOnline:!!(sn[x.seller_id]||{}).is_online,sellerVisible:!!sn[x.seller_id]&&(sn[x.seller_id].profile_visible!==false),at:new Date(x.created_at).getTime()}); render(); }
+      if(!r.error&&r.data&&!r.data.deleted_at){ const x=r.data; const sn={}; (await sbNames([x.seller_id],"id,full_name,username,country,avatar_url,banner_url,bio,is_online,profile_visible")).forEach(y=>sn[y.id]=y);
+        S.gigs.unshift({id:x.id,remote:1,mine:SB.user&&x.seller_id===SB.user.id?1:0,title:x.title,cat:x.category_id,desc:x.description,price:Number(x.price),currency:x.currency||"BDT",status:x.status||"Open",deletedAt:x.deleted_at||"",deepOnly:x.status!=="Open"?1:0,deliveryDays:x.delivery_days,cover:x.cover_image_url||"",tags:x.tags||[],seller:(sn[x.seller_id]||{}).full_name||"SkillSphere Freelancer",sellerUsername:(sn[x.seller_id]||{}).username||"",sellerId:x.seller_id,sellerPhoto:(sn[x.seller_id]||{}).avatar_url||"",sellerBanner:(sn[x.seller_id]||{}).banner_url||"",country:(sn[x.seller_id]||{}).country||"",sellerBio:(sn[x.seller_id]||{}).bio||"",sellerOnline:!!(sn[x.seller_id]||{}).is_online,sellerVisible:!!sn[x.seller_id]&&(sn[x.seller_id].profile_visible!==false),at:new Date(x.created_at).getTime()}); render(); }
     } else if((view.name==="person"||view.name==="freelancer")&&sbUuid(view.id)&&view.id!=="me"&&!S.freelancers.some(f=>f.id===view.id)){
       const rows=await sbNames([view.id],"id,full_name,username,avatar_url,banner_url,country,bio,role_public,is_online,profile_visible");
       if(rows.length){ const x=rows[0]; const priv=x.profile_visible===false;
@@ -2254,7 +2263,7 @@ async function sbLoadDeepLinkTarget(){
         /* client profile: load their public jobs too */
         const jr=await SB.client.from("jobs").select("*").eq("client_id",view.id).in("status",["Open","In Progress","Completed"]).order("created_at",{ascending:false}).limit(50);
         if(!jr.error&&jr.data){ const names={}; names[x.id]=x;
-          jr.data.forEach(j=>{ if(!S.jobs.some(y=>y.id===j.id))S.jobs.push(sbMapJob(j,names)); }); }
+          jr.data.filter(j=>!j.deleted_at).forEach(j=>{ if(!S.jobs.some(y=>y.id===j.id))S.jobs.push(sbMapJob(j,names)); }); }
         render(); }
     }
   }catch(e){}
@@ -3871,7 +3880,7 @@ function vGigDetail(){ const bn=S.lang==="bn";
     <div class="kv"><span>${t("reviews")}</span><b>${starsHtml(personStats(g.sellerId).avgRating)} ${reviewSummary(g.sellerId)}</b></div><div class="kv"><span>${bn?"শেষ হওয়া কাজ":"Completed jobs"}</span><b>${personStats(g.sellerId).completedJobs}</b></div>
    </div>
    <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
-    ${canDelGig(g)?`<span class="badge" style="padding:10px 14px">👑 ${bn?"এটা আপনার নিজের Service":"Your service"}</span><button class="btn ghost sm" data-act="editGig" data-id="${g.id}">✏️ ${bn?"Edit করুন":"Edit"}</button>${delBtn("delGig",g.id)}`
+    ${ownGig(g)?`<span class="badge" style="padding:10px 14px">👑 ${bn?"এটা আপনার নিজের Service":"Your service"}</span><button class="btn ghost sm" data-act="editGig" data-id="${g.id}">✏️ ${bn?"Edit করুন":"Edit"}</button>${delBtn("delGig",g.id)}`
       :gigClosed?`<span class="badge red" style="padding:12px 16px">🔒 ${bn?"বন্ধ Service-এ Order/Hire হয় না":"Closed service — no order/hire"}</span>`
       :canHire()?(ordered?`<span class="badge green" style="padding:12px 16px">✓ ${bn?"আগের Order চলছে":"An order is already active"}</span>`
         :`<button class="btn" data-act="orderGig" data-id="${g.id}">📩 ${bn?"Order অনুরোধ পাঠান":"Send order request"}</button>`)
@@ -3879,9 +3888,9 @@ function vGigDetail(){ const bn=S.lang==="bn";
         +`<button class="btn ghost" data-act="contactSeller" data-id="${g.id}">💬 ${bn?"Freelancer-কে Message":"Message freelancer"}</button>`
       :`<span class="badge" style="padding:10px 14px">ℹ️ ${bn?"Order / Hire শুধু Client account থেকে":"Order / Hire is for Client accounts"}</span>`}
    </div>
-   <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${shareBtn("service",g.id,g.title,gigShareText(g))}</div>
+   <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${shareBtn("service",g.id,g.title,gigShareText(g))}${isAdmin()&&!ownGig(g)?`<span class="badge red" style="padding:10px 14px">👑 Admin</span>${delBtn("adminDelGig",g.id,bn?"Admin মুছুন":"Admin delete")}`:""}</div>
    <p class="small muted">${bn?"Share-এর লেখায় Service-এর নাম, দাম, delivery, freelancer ও @username, Not Paid আর link যাবে। কিন্তু Facebook/WhatsApp-এ link-এর পাশে যে preview ছবি/শিরোনাম আসে, সেটা এখনো সাধারণ SkillSphere-এরটাই হবে — প্রতি Service-এর নিজের preview ছবির জন্য server-এ প্রতি Service-এর আলাদা page লাগবে, এই static page দিয়ে হয় না।":"Share text carries title, price, delivery, freelancer + @username, Not Paid and the link. But the Facebook/WhatsApp link preview image/title stays the generic SkillSphere one — per-service previews need a server page per service; this static page cannot do it."}</p>
-   ${!canDelGig(g)?`<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn outline sm" data-act="reportGig" data-id="${g.id}">🚩 ${t("report")}</button><button class="btn outline sm" data-act="blockUser" data-id="${esc(g.sellerId||"")}" data-name="${esc(g.seller)}">🚫 ${t("block")}</button></div>`:""}
+   ${!ownGig(g)?`<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn outline sm" data-act="reportGig" data-id="${g.id}">🚩 ${t("report")}</button><button class="btn outline sm" data-act="blockUser" data-id="${esc(g.sellerId||"")}" data-name="${esc(g.seller)}">🚫 ${t("block")}</button></div>`:""}
    <div class="note warn">🛡️ ${bn?"Freelancer-কে সরাসরি আগাম টাকা পাঠাবেন না। কাজের টাকা Manual Escrow-তে Admin-এর কাছে Held করুন।":"Never pay a freelancer directly in advance. Hold job money with Admin in manual escrow."}</div>
   </div></div>
  <div class="card" style="margin-top:14px"><div class="seller">${avatarHtml(g.seller,g.sellerPhoto||(g.mine?S.me.photo:""),"width:52px;height:52px;font-size:19px")}
@@ -4009,7 +4018,7 @@ function vJobDetail(){
      :`<button class="btn" data-act="proposalForm" data-id="${j.id}">📝 ${rejectedMine?(S.lang==="bn"?"আবার Proposal পাঠান":"Apply again"):(S.lang==="bn"?"Proposal পাঠান — কাজটা নিন":t("apply"))}</button>`):`<span class="badge red" style="padding:10px 14px">${t("closed")}</span>`}
    ${!ownJob&&canMessageRole("client")?`<button class="btn ghost" data-act="msgClient" data-id="${j.id}">💬 ${S.lang==="bn"?"Client-কে Message":"Message client"}</button>`:""}
    <button class="btn ghost" data-act="saveJob" data-id="${j.id}">${S.savedJobs.includes(j.id)?"🔖 "+t("saved"):"🔖 "+t("save")}</button>
-   ${canDelJob(j)&&["Open","Closed","Draft"].includes(st)?`<button class="btn ghost sm" data-act="editJob" data-id="${j.id}">✏️ ${S.lang==="bn"?"Edit করুন":"Edit"}</button>`:""}${canDelJob(j)?delBtn("delJob",j.id):""}
+   ${ownJob&&["Open","Closed","Draft"].includes(st)?`<button class="btn ghost sm" data-act="editJob" data-id="${j.id}">✏️ ${S.lang==="bn"?"Edit করুন":"Edit"}</button>`:""}${ownJob?delBtn("delJob",j.id):(isAdmin()?delBtn("adminDelJob",j.id,S.lang==="bn"?"Admin মুছুন":"Admin delete"):"")}
    ${shareBtn("job",j.id,j.title)}
    <button class="btn outline" data-act="reportJob" data-id="${j.id}">🚩 ${t("report")}</button>
   </div></div>
@@ -4112,8 +4121,8 @@ function vFreeDetail(){
    <button class="btn outline" data-act="reportFree" data-id="${f.id}">🚩 ${t("report")}</button>
    ${!(SB.user&&f.id===SB.user.id)?`<button class="btn outline" data-act="blockUser" data-id="${f.id}" data-name="${esc(f.name)}">🚫 ${t("block")}</button>`:""}
   </div></div>
- ${(S.gigs||[]).filter(g=>g.sellerId===f.id).length?`<section class="blk"><h2>🛍️ ${S.lang==="bn"?"তার Service":"Their Services"}</h2>
-  <div class="grid c2" style="margin-top:12px">${(S.gigs||[]).filter(g=>g.sellerId===f.id).map(gigCard).join("")}</div></section>`:""}
+ ${(S.gigs||[]).filter(g=>g.sellerId===f.id&&!g.deletedAt&&(!g.status||g.status==="Open"||g.mine)).length?`<section class="blk"><h2>🛍️ ${S.lang==="bn"?"তার Service":"Their Services"}</h2>
+  <div class="grid c2" style="margin-top:12px">${(S.gigs||[]).filter(g=>g.sellerId===f.id&&!g.deletedAt&&(!g.status||g.status==="Open"||g.mine)).map(gigCard).join("")}</div></section>`:""}
  <section class="blk"><h2>${t("portfolio")}</h2><div class="pfgrid" style="margin-top:12px">
   ${(f.portfolio||[]).map(p=>`<div class="card pfitem">${safeImgUrl(p.img)?`<img src="${esc(safeImgUrl(p.img))}" alt="${esc(p.title||"")}" loading="lazy" decoding="async">`:`<div class="noimg">${catIcon(p.cat)}</div>`}
     <b style="display:block;margin-top:9px">${esc(p.title)}${sampleBadge(f)}</b><span class="muted small">${esc(p.desc||"")}</span></div>`).join("")
@@ -4516,7 +4525,7 @@ let escrowAdmin=null, escrowAdminWithdraws=null, escrowAdminBusy=false, escrowAd
 let escrowMineAt=0; /* v52 preview: শেষ কখন server থেকে escrow status এসেছে */
 let escrowAdminQ="", escrowAdminFilter="all";
 const ESCROW_HELD_STATES=["held","delivered","completed","disputed","refund_pending"];
-function escrowPayNumber(){ return (escrowSettings&&escrowSettings.pay_number)||""; } /* v47: number শুধু server থেকে, শুধু Client form-এর জন্য */
+function escrowPayNumber(){ return (escrowSettings&&escrowSettings.pay_number)||""; } /* number শুধু server থেকে; Client escrow form আর freelancer bid কেনার form ছাড়া কোথাও দেখানো হয় না */
 function escrowRate(){ const r=escrowSettings?Number(escrowSettings.commission_rate):10; return isNaN(r)?10:r; }
 function escrowEnabled(){ return !escrowSettings||escrowSettings.is_enabled!==false; }
 function escrowMoney(n){ const v=Number(n||0); return "৳"+v.toLocaleString("en-IN",{minimumFractionDigits:(v%1?2:0),maximumFractionDigits:2}); }
@@ -4551,7 +4560,7 @@ function escrowDecorate(rows,names){ return (rows||[]).map(r=>Object.assign({},r
 async function sbLoadEscrowSettings(force){
  if(!(SB.on&&SB.client)||escrowSettingsBusy||(escrowSettings&&!force))return;
  escrowSettingsBusy=true;
- const wantPay=!!(SB.user&&(isAdmin()||effRole()==="client"));
+ const wantPay=!!(SB.user&&(isAdmin()||effRole()==="client"||effRole()==="freelancer")); /* v58: freelancer শুধু bid কেনার form-এ দেখবে */
  try{ const r=await SB.client.from("escrow_settings")
    .select(wantPay?"is_enabled,commission_rate,pay_number":"is_enabled,commission_rate").eq("id",true).maybeSingle();
   if(!r.error&&r.data)escrowSettings=r.data; }catch(e){}
@@ -5717,23 +5726,23 @@ function vAdmin(){
     </div></div>`;}).join("")
    :`<div class="empty"><span class="big">👥</span>${bn?"এই খোঁজে কোনো user নেই":"No users match"}</div>`}</div>`;
  } else if(adminTab==="jobs"){
-  body=`<div class="card">${realOnly(S.jobs).length?realOnly(S.jobs).map(j=>`<div class="listrow"><div style="flex:1;min-width:0">
+  body=`<div class="card">${realOnly(S.jobs).filter(j=>!j.deletedAt).length?realOnly(S.jobs).filter(j=>!j.deletedAt).map(j=>`<div class="listrow"><div style="flex:1;min-width:0">
    <b>${esc(j.title)}</b>${sampleBadge(j)} ${statusBadge(jobStatus(j))}
    <div class="small muted">${esc(j.by)} · ${money(j)} · ${fmtDate(j.at)}</div></div>
    <div style="display:flex;gap:6px;flex-wrap:wrap">
     <button class="btn ghost sm" data-act="jobDetail" data-id="${j.id}">${bn?"দেখুন":"View"}</button>
     ${["Pending Review","Draft","Rejected","Closed"].includes(jobStatus(j))?`<button class="btn green sm" data-act="adminJob" data-id="${j.id}" data-st="Open">✓ ${t("approve")}</button>`:""}
     ${["Open","Pending Review","Draft"].includes(jobStatus(j))?`<button class="btn red sm" data-act="adminJob" data-id="${j.id}" data-st="Rejected">✕ ${t("reject")}</button>`:""}
-    <button class="btn red sm" data-act="adminDelJob" data-id="${j.id}">🗑️ ${bn?"মুছুন":"Delete"}</button>
+    <button class="btn red sm" data-act="adminDelJob" data-id="${j.id}">🗑️ ${bn?"Admin মুছুন":"Admin delete"}</button>
    </div></div>`).join(""):`<div class="empty"><span class="big">💼</span>${bn?"এখনো কাজ নেই":"No jobs yet"}</div>`}</div>`;
  } else if(adminTab==="services"){
-  const list=(S.gigs||[]).filter(g=>!g.sample);
+  const list=(S.gigs||[]).filter(g=>!g.sample&&!g.deletedAt);
   body=`<div class="card">${list.length?list.map(g=>`<div class="listrow"><div style="flex:1;min-width:0">
    <b>${esc(g.title)}</b> <span class="badge">${esc(catName(g.cat))}</span>
    <div class="small muted">${esc(g.seller)} · ${gigPrice(g)} · ${fmtDate(g.at)}</div></div>
    <div style="display:flex;gap:6px;flex-wrap:wrap">
     <button class="btn ghost sm" data-act="gigDetail" data-id="${g.id}">${bn?"দেখুন":"View"}</button>
-    <button class="btn red sm" data-act="adminDelGig" data-id="${g.id}">🗑️ ${bn?"মুছুন":"Delete"}</button>
+    <button class="btn red sm" data-act="adminDelGig" data-id="${g.id}">🗑️ ${bn?"Admin মুছুন":"Admin delete"}</button>
    </div></div>`).join(""):`<div class="empty"><span class="big">🛍️</span>${bn?"এখনো service নেই":"No services yet"}</div>`}</div>`;
  } else if(adminTab==="reports"){
   body=`<div class="card">${realOnly(S.reports).length?realOnly(S.reports).slice().reverse().map(r=>`
@@ -6013,14 +6022,28 @@ function pfSheet(i){
   <button class="btn block" type="submit" style="margin-top:16px">${t("saveBtn")}</button></form>`);
 }
 
-function canDelJob(j){ return !!(j && !j.sample && (j.mine || (SB.on&&SB.user&&j.clientId===SB.user.id))); }
-function canDelGig(g){ return !!(g && !g.sample && (g.mine || (SB.on&&SB.user&&g.sellerId===SB.user.id))); }
-function delBtn(act,id){ return `<button class="btn red sm" data-act="${act}" data-id="${id}">🗑️ ${S.lang==="bn"?"মুছে ফেলুন":"Delete"}</button>`; }
-async function sbDeleteRow(table,id){
+function ownJob(j){ return !!(j && !j.sample && !j.deletedAt && (j.mine || (SB.on&&SB.user&&j.clientId===SB.user.id))); }
+function ownGig(g){ return !!(g && !g.sample && !g.deletedAt && (g.mine || (SB.on&&SB.user&&g.sellerId===SB.user.id))); }
+function canDelJob(j){ return !!(j && !j.sample && !j.deletedAt && (ownJob(j) || isAdmin())); }
+function canDelGig(g){ return !!(g && !g.sample && !g.deletedAt && (ownGig(g) || isAdmin())); }
+function delBtn(act,id,label){ return `<button class="btn red sm" data-act="${act}" data-id="${id}">🗑️ ${esc(label||(S.lang==="bn"?"মুছে ফেলুন":"Delete"))}</button>`; }
+function deleteErrMsg(err){
+  const m=String((err&&err.message)||err||"");
+  const bn=S.lang==="bn";
+  if(/delete_listing|function .* does not exist|schema cache/i.test(m))
+    return bn?"মোছা যায়নি — আগে Supabase SQL-এ 041 file-টা Run করুন":"Could not delete — run SQL file 041 in Supabase first";
+  if(/DELETE_PERMISSION/.test(m)) return bn?"মোছা যায়নি — শুধু মালিক বা Admin মুছতে পারবেন":"Could not delete — only the owner or Admin can delete";
+  if(/DELETE_LOGIN/.test(m)) return bn?"আগে Login করুন":"Login first";
+  if(/DELETE_NOT_FOUND|DELETE_ALREADY/.test(m)) return bn?"এটা আগেই মোছা হয়েছে — তালিকা নতুন করে দেখুন":"Already deleted — refresh the list";
+  return bn?"মোছা যায়নি — server সমস্যা, আবার চেষ্টা করুন":"Could not delete — server error, try again";
+}
+/* SQL 041: server RPC only. Admin = any post, owner = own post, others blocked.
+   Marketplace থেকে সরানো হয়; order/escrow/review হিসাব evidence হিসেবে থাকে। */
+async function sbDeleteListing(kind,id){
   if(!SB.on || !sbUuid(id)) return true;
-  const r=await SB.client.from(table).delete().eq("id",id).select("id");
+  const r=await SB.client.rpc("delete_listing",{p_kind:kind,p_id:id});
   if(r.error) throw r.error;
-  if(!r.data || !r.data.length) throw new Error("no-permission");
+  if(r.data!=="deleted"&&r.data!=="already_deleted") throw new Error("DELETE_NOT_FOUND");
   return true;
 }
 function confirmSheet(msg,act,data){
@@ -6154,7 +6177,10 @@ document.addEventListener("click",async e=>{
  else if(act==="shareHome"){ const u="https://srshovon.bond/skillsphere-market/?v=53"; if(navigator.share)navigator.share({title:"SkillSphere",url:u}).catch(()=>{}); else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast(S.lang==="bn"?"Link copy হয়েছে":"Link copied","good")); }
  else if(act==="bidStatusRetry"){ SB.bidStatus=null; sbLoadBidStatus(true).then(()=>render()); }
  else if(act==="bidPkg"){ if(bidPkgBlocked(bidPkgById(id))){ toast(S.lang==="bn"?"আপনার বড় package চালু আছে — একই/ছোট package এখন কেনা যাবে না":"Your bigger package is active — same/smaller package cannot be bought now","bad"); return; } bidPkgSel=id; bidPayDemo=null; render(); }
- else if(act==="copyBidPayNumber"){ toast(S.lang==="bn"?"Package কিনতে Admin-এর সঙ্গে WhatsApp-এ যোগাযোগ করুন":"Contact Admin on WhatsApp to buy a package","good"); }
+ else if(act==="copyBidPayNumber"){ const _n=(typeof escrowPayNumber==="function")?escrowPayNumber():"";
+   if(!_n){ toast(S.lang==="bn"?"bid কেনার জন্য number এখনো লোড হয়নি":"Number for buying bids not loaded yet","bad"); return; }
+   try{ await navigator.clipboard.writeText(_n); toast(S.lang==="bn"?"bid কেনার জন্য number copy হয়েছে ✓":"Number for buying bids copied ✓","good"); }
+   catch(e){ toast(_n,"good"); } }
  else if(act==="bidPaySubmit"){ const bn=S.lang==="bn"; const pk=bidPkgById(bidPkgSel); if(SB.on&&SB.user&&!SB.bidStatus){ toast(bn?"Bid হিসাব আসেনি — টাকা পাঠাবেন না, আবার চেষ্টা করুন":"Bid status not loaded — do not send money, retry","bad"); return; } if(bidStatus().packageId==="unlimited"||bidStatus().isUnlimited){ toast(bn?"Unlimited চালু আছে — এখন টাকা পাঠানোর দরকার নেই":"Unlimited is active — no need to send money now","bad"); return; }
    if(!(SB.on&&SB.client&&SB.user)){ toast(bn?"আগে Login করুন":"Login first","bad"); go("auth",{mode:"login"}); return; }
    if(isAdmin()){ toast(bn?"আপনি Admin — আপনার bid লাগে না":"You are Admin — no bids needed","bad"); return; }
@@ -6253,25 +6279,26 @@ document.addEventListener("click",async e=>{
  else if(act==="reviewProject"){ reviewSheet(id); }
  else if(act==="pfForm"){ pfSheet(el.dataset.i); }
  else if(act==="adminDelJob"||act==="adminDelGig"){ if(!isAdmin()){toast(S.lang==="bn"?"অনুমতি নেই — শুধু Admin":"Admin only","bad");return;}
-   confirmSheet(S.lang==="bn"?"Admin হিসেবে সত্যিই মুছে ফেলবেন? মুছলে আর ফেরত আসবে না।":"Admin: really delete? This cannot be undone.",act==="adminDelJob"?"adminDelJobYes":"adminDelGigYes",`data-id="${id}"`); }
+   confirmSheet(S.lang==="bn"?"Admin হিসেবে সত্যিই মুছে ফেলবেন? Marketplace থেকে সরে যাবে, আর ফেরত আসবে না। Order/Escrow/Review হিসাব থাকবে।":"Admin: really delete? It leaves the marketplace and cannot be restored. Order/escrow/review records stay.",act==="adminDelJob"?"adminDelJobYes":"adminDelGigYes",`data-id="${id}"`); }
  else if(act==="adminDelJobYes"||act==="adminDelGigYes"){ if(!isAdmin()){closeSheet();return;}
    const isJob=act==="adminDelJobYes"; const item=isJob?S.jobs.find(x=>x.id===id):(S.gigs||[]).find(x=>x.id===id);
-   try{ await sbDeleteRow(isJob?"jobs":"gigs",id); }catch(err){ closeSheet(); toast(S.lang==="bn"?"মোছা যায়নি — server সমস্যা":"Could not delete — server error","bad"); return; }
-   if(isJob){ S.jobs=S.jobs.filter(x=>x.id!==id); S.proposals=S.proposals.filter(x=>x.jobId!==id); }
-   else { S.gigs=S.gigs.filter(x=>x.id!==id); S.orders=(S.orders||[]).filter(x=>x.gigId!==id); }
-   audit(isJob?"Admin delete job":"Admin delete service", item?item.title:id); save(); closeSheet(); render();
-   toast(S.lang==="bn"?"মোছা হয়েছে ✓":"Deleted ✓","good"); }
- else if(act==="delJob"){ const j=S.jobs.find(x=>x.id===id); if(!canDelJob(j)){toast(S.lang==="bn"?"অনুমতি নেই":"No permission","bad");return;}
-   confirmSheet(S.lang==="bn"?"সত্যিই এই কাজটা মুছে ফেলবেন? মুছলে আর ফেরত আসবে না।":"Really delete this job? This cannot be undone.","delJobYes",`data-id="${id}"`); }
- else if(act==="delJobYes"){ const j=S.jobs.find(x=>x.id===id); if(!canDelJob(j)){closeSheet();return;}
-   try{ await sbDeleteRow("jobs",id); }catch(err){ closeSheet(); toast(S.lang==="bn"?"মোছা যায়নি — অনুমতি নেই বা server সমস্যা":"Could not delete — no permission or server error","bad"); return; }
-   S.jobs=S.jobs.filter(x=>x.id!==id); S.proposals=S.proposals.filter(x=>x.jobId!==id); S.savedJobs=S.savedJobs.filter(x=>x!==id);
+   try{ await sbDeleteListing(isJob?"job":"service",id); }catch(err){ closeSheet(); toast(deleteErrMsg(err),"bad"); return; }
+   if(isJob){ S.jobs=S.jobs.filter(x=>x.id!==id); S.savedJobs=S.savedJobs.filter(x=>x!==id); }
+   else { S.gigs=S.gigs.filter(x=>x.id!==id); }
+   audit(isJob?"Admin delete job":"Admin delete service", item?item.title:id); save(); closeSheet();
+   toast(S.lang==="bn"?"মোছা হয়েছে ✓":"Deleted ✓","good");
+   if(view.name===(isJob?"job":"gig")&&view.id===id) go(isJob?"jobs":"services"); else render(); }
+ else if(act==="delJob"){ const j=S.jobs.find(x=>x.id===id); if(!ownJob(j)){toast(S.lang==="bn"?"অনুমতি নেই — শুধু মালিক বা Admin":"No permission — owner or Admin only","bad");return;}
+   confirmSheet(S.lang==="bn"?"সত্যিই এই কাজটা মুছে ফেলবেন? Marketplace থেকে সরে যাবে, আর ফেরত আসবে না। Proposal/Order/Escrow হিসাব থাকবে।":"Really delete this job? It leaves the marketplace and cannot be restored. Proposal/order/escrow records stay.","delJobYes",`data-id="${id}"`); }
+ else if(act==="delJobYes"){ const j=S.jobs.find(x=>x.id===id); if(!ownJob(j)){closeSheet();return;}
+   try{ await sbDeleteListing("job",id); }catch(err){ closeSheet(); toast(deleteErrMsg(err),"bad"); return; }
+   S.jobs=S.jobs.filter(x=>x.id!==id); S.savedJobs=S.savedJobs.filter(x=>x!==id);
    if(isAdmin()) audit("Delete job", j.title); save(); closeSheet(); toast(S.lang==="bn"?"কাজ মোছা হয়েছে ✓":"Job deleted ✓","good"); go("jobs"); }
- else if(act==="delGig"){ const g=(S.gigs||[]).find(x=>x.id===id); if(!canDelGig(g)){toast(S.lang==="bn"?"অনুমতি নেই":"No permission","bad");return;}
-   confirmSheet(S.lang==="bn"?"সত্যিই এই Service-টা মুছে ফেলবেন? মুছলে আর ফেরত আসবে না।":"Really delete this service? This cannot be undone.","delGigYes",`data-id="${id}"`); }
- else if(act==="delGigYes"){ const g=(S.gigs||[]).find(x=>x.id===id); if(!canDelGig(g)){closeSheet();return;}
-   try{ await sbDeleteRow("gigs",id); }catch(err){ closeSheet(); toast(S.lang==="bn"?"মোছা যায়নি — অনুমতি নেই বা server সমস্যা":"Could not delete — no permission or server error","bad"); return; }
-   S.gigs=S.gigs.filter(x=>x.id!==id); S.orders=(S.orders||[]).filter(x=>x.gigId!==id);
+ else if(act==="delGig"){ const g=(S.gigs||[]).find(x=>x.id===id); if(!ownGig(g)){toast(S.lang==="bn"?"অনুমতি নেই — শুধু মালিক বা Admin":"No permission — owner or Admin only","bad");return;}
+   confirmSheet(S.lang==="bn"?"সত্যিই এই Service-টা মুছে ফেলবেন? Marketplace থেকে সরে যাবে, আর ফেরত আসবে না। Order/Escrow/Review হিসাব থাকবে।":"Really delete this service? It leaves the marketplace and cannot be restored. Order/escrow/review records stay.","delGigYes",`data-id="${id}"`); }
+ else if(act==="delGigYes"){ const g=(S.gigs||[]).find(x=>x.id===id); if(!ownGig(g)){closeSheet();return;}
+   try{ await sbDeleteListing("service",id); }catch(err){ closeSheet(); toast(deleteErrMsg(err),"bad"); return; }
+   S.gigs=S.gigs.filter(x=>x.id!==id);
    if(isAdmin()) audit("Delete service", g.title); save(); closeSheet(); toast(S.lang==="bn"?"Service মোছা হয়েছে ✓":"Service deleted ✓","good"); go("services"); }
  else if(act==="pfDel"){ confirmSheet(t("confirmDel"),"pfDelYes",`data-i="${el.dataset.i}"`); }
  else if(act==="pfDelYes"){ const ix=Number(el.dataset.i), it=S.portfolio[ix];
@@ -6842,8 +6869,8 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v57"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v57","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v58"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v58","1");location.reload();
  });
  navigator.serviceWorker.register("sw.js?v=53",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
