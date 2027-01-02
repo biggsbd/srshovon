@@ -25,7 +25,7 @@
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=53","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=53","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v54">
+<meta name="app-version" content="skillsphere-market-v55">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <link rel="manifest" href="manifest.webmanifest?v=53">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4579,6 +4579,14 @@ async function sbLoadEscrowAdmin(force){
   if(!SB.user||SB.user.id!==uid){escrowAdminBusy=false;return;}
   escrowAdmin=escrowDecorate(a.data,names);
   escrowAdminWithdraws=escrowDecorate(b.data,names); escrowAdminErr="";
+  try{ const hireIds=escrowAdmin.filter(r=>r.source_type==="hire"&&r.source_id).map(r=>r.source_id);
+   const orderIds=escrowAdmin.filter(r=>r.source_type==="order"&&r.source_id).map(r=>r.source_id);
+   const [h,o]=await Promise.all([
+    hireIds.length?SB.client.from("hire_requests").select("id,status").in("id",hireIds):Promise.resolve({data:[]}),
+    orderIds.length?SB.client.from("gig_orders").select("id,status").in("id",orderIds):Promise.resolve({data:[]})]);
+   const sm={}; (h.data||[]).concat(o.data||[]).forEach(x=>sm[x.id]=x.status);
+   escrowAdmin.forEach(r=>{ if(r.source_id&&sm[r.source_id])r._srcStatus=sm[r.source_id]; });
+  }catch(e){}
  }catch(e){ escrowAdminErr=escrowErrMsg(e); if(!escrowAdmin)escrowAdmin=[]; if(!escrowAdminWithdraws)escrowAdminWithdraws=[]; }
  escrowAdminBusy=false; render(); }
 function escrowEnsure(){
@@ -4658,7 +4666,7 @@ function escrowMineRowHtml(r){
  let acts="";
  if(asFree&&r.status==="held")acts+=escrowInput("escrowDeliverNote-"+r.id,bn?"কাজের link / note (chat-এও পাঠান)":"Work link / note (also send in chat)",bn?"যেমন: Drive link, file নাম":"e.g. Drive link, file name")
   +`<button class="btn green sm" type="button" data-act="escrowDelivered" data-id="${r.id}" style="margin-top:10px">📤 ${bn?"কাজ জমা দিয়েছি":"Mark delivered"}</button>`;
- if(asClient&&r.status==="delivered")acts+=`<button class="btn green sm" type="button" data-act="escrowComplete" data-id="${r.id}" style="margin-top:10px">✅ ${bn?"কাজ শেষ হয়েছে — Complete করুন":"Work received — Complete"}</button>`;
+
  if(asClient&&["completed","released"].includes(r.status)){
    const _proj=r.source_type==="project"?(S.projects||[]).find(x=>x.id===r.source_id)
      :projectForOrderHire(r.source_type,r.source_id);
@@ -4671,8 +4679,9 @@ function escrowMineRowHtml(r){
   :r.status==="held"?(asFree?(bn?"🔐 টাকা Admin-এর কাছে Held আছে — কাজ শেষ হলে Balance-এ আসবে। এখনো Withdraw করা যাবে না; নিশ্চিন্তে কাজ শুরু করুন।":"🔐 Money is Held with Admin — it will come to your Balance after the work is complete. Not withdrawable yet; start work with peace of mind.")
     :(bn?"🔐 টাকা Admin-এর কাছে Held আছে — কাজ শেষ হলে freelancer-এর Balance-এ যাবে।":"🔐 Money is Held with Admin — it goes to the freelancer Balance after completion."))
   :r.status==="completed"?(Number(r.commission_rate)===0?(bn?"👑 Admin-এর নিজের কাজ — পুরো টাকা তাঁর Balance-এ ছাড়া হবে, Commission নেই।":"👑 Admin's own work — the full amount will be released to his balance, no commission."):(bn?"Admin commission কেটে freelancer-এর Balance-এ টাকা ছাড়বেন।":"Admin will release the money to the freelancer balance minus commission.")):"";
- return `<div class="listrow" style="align-items:flex-start;flex-wrap:wrap;margin-top:10px"><div style="flex:1;min-width:220px">
-  <b>${esc(r.title||"Escrow")}</b> ${escrowStatusBadge(r.status,bn)}
+ const completeTop=(asClient&&r.status==="delivered")?`<button class="btn green block" type="button" data-act="escrowComplete" data-id="${r.id}" style="width:100%;font-size:18px;font-weight:800;padding:16px;margin:0 0 12px;border-radius:14px">✅ ${bn?"কাজ পেয়েছি — এখন Complete করুন":"Work received — Complete now"}</button><div class="small" style="margin:-4px 0 10px;font-weight:700;color:#15803D">${bn?"📤 Freelancer কাজ জমা দিয়েছেন। কাজ ঠিক থাকলে এই বাটনে চাপ দিন — তারপর Admin টাকা ছাড়বেন।":"📤 The freelancer delivered. If the work is fine, tap this button — Admin then releases the money."}</div>`:"";
+ return `<div class="listrow" style="align-items:flex-start;flex-wrap:wrap;margin-top:10px;${completeTop?"border:2px solid #16A34A;border-radius:16px;padding:14px;background:rgba(22,163,74,.06)":""}"><div style="flex:1;min-width:220px">
+  ${completeTop}<b>${esc(r.title||"Escrow")}</b> ${escrowStatusBadge(r.status,bn)}
   ${escrowPartyHtml(r,bn)}${escrowAmountsHtml(r,bn)}
   ${hint?`<div class="small muted" style="margin-top:6px">${hint}</div>`:""}${acts}</div></div>`; }
 function escrowIsAdminOwn(fid,gigId){
@@ -4825,9 +4834,10 @@ function escrowAdminRowHtml(r){
   acts+=`<div class="note warn small" style="margin-top:10px">↩️ ${bn?("আগে নিজে "+escrowMethod(r.method)+"-এ "+escrowMoney(r.refund_bdt)+" পাঠান Client-এর sender number "+esc(r.sender_number)+"-এ। তারপর সেই Transaction ID লিখে Refunded করুন। Button চাপলেই টাকা যাবে না।"):("First send "+escrowMoney(r.refund_bdt)+" yourself via "+escrowMethod(r.method)+" to the client sender number "+esc(r.sender_number)+". Then enter that Transaction ID and mark Refunded. The button does not send money.")}</div>
   ${escrowInput("escrowRefundTxn-"+r.id,"Refund Transaction ID *",bn?"যেমন: 9HX7K2ABCD":"e.g. 9HX7K2ABCD")}
   <button class="btn green sm" type="button" data-act="escrowAdminRefunded" data-id="${r.id}" style="margin-top:10px">✅ ${bn?"টাকা পাঠিয়েছি — Refunded লিখুন":"Money sent — mark Refunded"}</button>`;
+ const reopenTop=(["held","delivered"].includes(r.status)&&["Cancelled","Declined"].includes(r._srcStatus))?`<div class="note warn small" style="margin:0 0 10px">⚠️ ${bn?("এই "+(r.source_type==="hire"?"Hire request":"Order")+" Cancel হয়ে গেছে, কিন্তু টাকা Held আছে — তাই client Complete করতে পারছেন না।"):("This "+r.source_type+" was cancelled but money is Held — the client cannot complete.")}</div><button class="btn green block" type="button" data-act="escrowAdminReopen" data-id="${r.id}" style="width:100%;font-size:18px;font-weight:800;padding:16px;margin:0 0 12px;border-radius:14px">🔓 ${bn?("আবার খুলুন — client Complete করতে পারবেন"):("Reopen — client can complete")}</button>`:"";
  const releaseTop=r.status==="completed"?`<button class="btn green block" type="button" data-act="escrowAdminRelease" data-id="${r.id}" style="width:100%;font-size:18px;font-weight:800;padding:16px;margin:0 0 12px;border-radius:14px">💸 ${bn?("এখন Release করুন — "+escrowMoney(r.freelancer_bdt)):("Release now — "+escrowMoney(r.freelancer_bdt))}</button>`:"";
  return `<div class="listrow" style="align-items:flex-start;flex-wrap:wrap;margin-top:10px;${r.status==="completed"?"border:2px solid #16A34A;background:rgba(22,163,74,.07)":""}"><div style="flex:1;min-width:230px">
-  ${releaseTop}<b>${esc(r.title||"Escrow")}</b> ${escrowStatusBadge(r.status,bn)} <span class="badge">${esc(r.source_type)}</span>
+  ${reopenTop}${releaseTop}<b>${esc(r.title||"Escrow")}</b> ${escrowStatusBadge(r.status,bn)} <span class="badge">${esc(r.source_type)}</span>
   ${escrowPartyHtml(r,bn)}${escrowAmountsHtml(r,bn)}${acts}</div></div>`; }
 function escrowAdminListHtml(){
  const bn=S.lang==="bn", rows=escrowAdminFiltered();
@@ -5014,6 +5024,10 @@ async function escrowHandle(act,el,id){
   if(note.length<3){toast(bn?"Reject-এর কারণ লিখুন — client সেটা দেখতে পাবেন":"Write the reject reason — the client will see it","bad");return;}
   await escrowRpc(el,"admin_verify_escrow",{p_escrow_id:id,p_approve:false,p_note:note},
    bn?"✕ Reject হয়েছে — দুই পক্ষ notification পেয়েছেন, কাজ শুরু হবে না।":"✕ Rejected — both sides notified; work must not start."); return; }
+ if(act==="escrowAdminReopen"){
+  if(!window.confirm(bn?"Cancel হয়ে যাওয়া কাজটা আবার খুলবেন? টাকা Held-ই থাকবে, client তখন Complete করতে পারবেন।":"Reopen the cancelled work? Money stays Held; the client can then complete."))return;
+  await escrowRpc(el,"admin_reopen_escrow_source",{p_escrow_id:id},
+   bn?"🔓 কাজ আবার খোলা হয়েছে — client এখন Complete করতে পারবেন, দুই পক্ষ notification পেয়েছেন।":"🔓 Reopened — the client can complete now; both sides notified."); return; }
  if(act==="escrowAdminRelease"){
   if(!window.confirm(bn?"Client Complete করেছেন। Freelancer-এর Balance-এ commission বাদে টাকা ছাড়বেন?":"The client completed. Release the money to the freelancer balance minus commission?"))return;
   await escrowRpc(el,"admin_release_escrow",{p_escrow_id:id},
@@ -5093,6 +5107,7 @@ function projectRow(x){
 }
 function orderHireSection(){
  const bn=S.lang==="bn", uid=SB.user?SB.user.id:null;
+ if(SB.on&&SB.user&&!escrowMineBusy&&(escrowMine===null||Date.now()-escrowMineAt>15000))setTimeout(()=>sbLoadEscrowMine(true),0);
  const orders=(S.orders||[]).filter(o=>!o.sample);
  const hires=(S.hireRequests||[]).filter(o=>!o.sample);
  const inO=orders.filter(o=>(uid&&o.sellerId===uid)||(!uid&&o.sellerId==="me")), outO=orders.filter(o=>uid?o.buyerId===uid:!o.sellerId);
@@ -5108,8 +5123,10 @@ function orderHireSection(){
      else if(st==="Completed")b=[`<span class="badge" style="padding:8px 12px">⭐ ${bn?"Client এখন Review দিতে পারবেন":"Client can now review"}</span>`];
    }else{
      if(st==="Completed")return `<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${reviewActionHtml(projectForOrderHire(kind,o.id))}</div>`;
+     const _esc=(escrowMine||[]).find(r=>uid&&r.client_id===uid&&r.source_type===kind&&r.source_id===o.id&&r.status==="delivered");
+     if(_esc&&st!=="Cancelled")return `<div style="margin-top:10px"><button class="btn green block" type="button" data-act="escrowComplete" data-id="${_esc.id}" style="width:100%;font-size:17px;font-weight:800;padding:15px;border-radius:14px">✅ ${bn?"কাজ পেয়েছি — এখন Complete করুন":"Work received — Complete now"}</button><div class="small" style="margin-top:6px;font-weight:700;color:#15803D">${bn?"📤 Freelancer কাজ জমা দিয়েছেন (Escrow-তে টাকা Held আছে)। কাজ ঠিক থাকলে Complete করুন।":"📤 Delivered (money Held in escrow). Complete if the work is fine."}</div></div>`;
      if(st==="Requested"||st==="Accepted")b=[btn(kind,o,"Cancelled",bn?"Cancel করুন":"Cancel","outline")];
-     else if(st==="Submitted")b=[btn(kind,o,"Completed","✅ "+(bn?"কাজ শেষ হয়েছে":"Confirm completed"),"green"),btn(kind,o,"In Progress","↩ "+(bn?"Revision চাই":"Request revision"),"outline"),btn(kind,o,"Cancelled",bn?"Cancel / সমস্যা জানাই":"Cancel / report problem","outline")];
+     else if(st==="Submitted")return `<div style="margin-top:10px"><button class="btn green block" type="button" data-act="orderHireStatus" data-kind="${kind}" data-id="${o.id}" data-st="Completed" style="width:100%;font-size:17px;font-weight:800;padding:15px;border-radius:14px">✅ ${bn?"কাজ পেয়েছি — এখন Complete করুন":"Work received — Complete now"}</button><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${btn(kind,o,"In Progress","↩ "+(bn?"Revision চাই":"Request revision"),"outline")}${btn(kind,o,"Cancelled",bn?"Cancel / সমস্যা জানাই":"Cancel / report problem","outline")}</div></div>`;
      else if(st==="In Progress")b=[`<span class="badge blue" style="padding:8px 12px">🚀 ${bn?"কাজ চলছে":"Work in progress"}</span>`];
    }
    return b.length?`<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${b.join("")}</div>`:"";
@@ -6817,8 +6834,8 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v54"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v54","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v55"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v55","1");location.reload();
  });
  navigator.serviceWorker.register("sw.js?v=53",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
