@@ -25,7 +25,7 @@
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=53","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=53","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v55">
+<meta name="app-version" content="skillsphere-market-v56">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <link rel="manifest" href="manifest.webmanifest?v=53">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4460,7 +4460,7 @@ function vAccount(){
  const acctHeld=(escrowMine||[]).filter(r=>SB.user&&r.freelancer_id===SB.user.id&&(r.status==="held"||r.status==="completed")).reduce((a,r)=>a+Number(r.freelancer_bdt||0),0);
  const acctBalText=escrowBalance===null?(escrowErr?(bn?"আবার চেষ্টা করুন":"Retry"):(bn?"আসছে…":"Loading…")):escrowMoney(escrowBalance);
  const acctBalNote=escrowBalance===null?(escrowErr?(bn?"Balance আসেনি — চাপ দিয়ে Escrow page-এ আবার দেখুন":"Balance did not load — tap to retry in Escrow"):(bn?"আসল Balance আসছে…":"Loading your real balance…")):(bn?("তোলা যাবে "+escrowMoney(escrowBalance)+(acctHeld>0?(" · 🔐 Held "+escrowMoney(acctHeld)):" · Held নেই")):("Available "+escrowMoney(escrowBalance)+(acctHeld>0?(" · 🔐 Held "+escrowMoney(acctHeld)):" · nothing held")));
- const drow=(icon,label)=>`<button class="acctrow" data-act="go" data-v="escrow"><span class="ai">${icon}</span><span class="grow">${label}<div class="acctnote">${bn?"Manual Escrow-তে দেখুন — Admin যাচাই করে টাকা ছাড়বেন":"See Manual Escrow — Admin verifies and releases"}</div></span><span class="badge green">${bn?"চালু":"Live"}</span><span class="chev">›</span></button>`;
+ const drow=(icon,label,focus,note)=>`<button class="acctrow" data-act="go" data-v="escrow" ${focus?`data-focus="${focus}"`:""}><span class="ai">${icon}</span><span class="grow">${label}<div class="acctnote">${note||(bn?"Manual Escrow-তে দেখুন — Admin যাচাই করে টাকা ছাড়বেন":"See Manual Escrow — Admin verifies and releases")}</div></span><span class="badge green">${bn?"চালু":"Live"}</span><span class="chev">›</span></button>`;
  return `<div class="wrap"><section class="blk"><div class="acctwrap">
   <h2 style="margin:0 0 4px">${bn?"আমার Account":"Account"}</h2>
   <div class="accthead">${myAvatar()}
@@ -4480,7 +4480,7 @@ function vAccount(){
   <div class="acctlist">
    <button class="acctrow" data-act="go" data-v="escrow"><span class="ai">💲</span><span class="grow">${bn?"Balance (টাকা)":"Balance"}<div class="acctnote">${acctBalNote}</div></span><span class="acctbal">${acctBalText}</span><span class="chev">›</span></button>
    ${role==="client"||role==="admin"?drow("💳",bn?"টাকা যোগ করুন":"Add funds"):""}
-   ${role==="freelancer"||role==="admin"?drow("🏧",bn?"টাকা তুলুন":"Withdraw funds"):""}
+   ${role==="freelancer"||role==="admin"?drow("🏧",bn?"টাকা তুলুন":"Withdraw funds","withdraw",role==="admin"?(bn?"আপনার নিজের Balance থেকে Withdraw request — সরাসরি form খুলবে":"Withdraw from your own Balance — opens the form directly"):(bn?"নিজের Balance থেকে Withdraw request — সরাসরি form খুলবে":"Withdraw from your Balance — opens the form directly")):""}
    ${drow("🏛️",bn?"লেনদেনের হিসাব":"Transaction history")}
    ${role==="client"||role==="admin"?drow("🔁",bn?"Payment ভাগ করা":"Payment sharing"):""}
   </div>
@@ -4796,13 +4796,14 @@ function escrowFreelancerHtml(){
  ${escrowMine===null?`<div class="note">⏳ ${bn?"লোড হচ্ছে…":"Loading…"}</div>`
    :mine.length?mine.map(escrowMineRowHtml).join("")
    :`<div class="empty"><span class="big">🔐</span>${bn?"এখনো কোনো Escrow কাজ নেই। Client টাকা Held করলে এখানে আসবে।":"No escrow jobs yet. They appear here when a client payment is Held."}</div>`}
- <h4 style="margin:18px 0 4px">🏧 ${bn?"Withdraw request":"Withdraw request"}</h4>
+ <div id="withdrawForm" style="margin-top:18px;border:2px solid var(--green,#16a34a);border-radius:14px;padding:14px"><h4 style="margin:0 0 4px;font-size:18px">🏧 ${bn?"টাকা তুলুন — Withdraw request":"Withdraw request"}</h4>
+ ${isAdmin()?`<div class="note" style="margin:8px 0"><b>👑 ${bn?"আপনি Admin — এটা আপনার নিজের Balance":"You are Admin — this is your own Balance"}</b><br><span class="small">${bn?"নিজের bKash/Nagad number আর পরিমাণ দিয়ে request পাঠান। Request আপনার Admin Withdraw তালিকায় আসবে; টাকা নিজের account-এ নেওয়ার পর সেখানে Paid লিখলেই Balance থেকে কমবে। Automatic টাকা যাবে না।":"Send a request with your own bKash/Nagad number and amount. It appears in your Admin withdraw list; mark Paid there after taking the money and the Balance will reduce. Nothing moves automatically."}</span></div>`:""}
  <p class="muted small">${bn?"নিজের bKash/Nagad number দিন। Request গেলে Admin নিজে টাকা পাঠিয়ে Paid লিখবেন — automatic withdraw নয়। PIN/OTP কখনো দেবেন না।":"Give your own bKash/Nagad number. Admin sends the money manually and marks Paid — this is not automatic. Never share PIN/OTP."}</p>
  <label class="fl">${bn?"কোন মাধ্যমে নেবেন?":"Payout method"}</label>
  <select id="escrowWdMethod" style="width:100%;padding:11px;border:1px solid var(--line,#e5e7eb);border-radius:12px;background:var(--card,#fff);color:inherit"><option value="bkash">bKash</option><option value="nagad">Nagad</option></select>
  ${escrowInput("escrowWdNumber",bn?"আপনার নিজের bKash/Nagad number *":"Your own bKash/Nagad number *","01XXXXXXXXX","tel")}
  ${escrowInput("escrowWdAmount",bn?"কত টাকা তুলবেন? *":"Withdraw amount *",escrowBalance?String(escrowBalance):"900","number")}
- <button class="btn block" type="button" data-act="escrowWithdraw" style="margin-top:12px">🏧 ${bn?"Withdraw request পাঠান":"Request withdraw"}</button>
+ <button class="btn block" type="button" data-act="escrowWithdraw" style="margin-top:12px">🏧 ${bn?"Withdraw request পাঠান":"Request withdraw"}</button></div>
  ${wds.length?`<h4 style="margin:18px 0 4px">${bn?"আমার Withdraw":"My withdraws"} (${wds.length})</h4>`+wds.map(w=>
   `<div class="listrow" style="align-items:flex-start;flex-wrap:wrap;margin-top:8px"><div style="flex:1;min-width:200px">
    <b>${escrowMoney(w.amount_bdt)}</b> ${escrowWithdrawBadge(w.status,bn)}
@@ -5069,7 +5070,7 @@ function vEscrow(){
  if(!logged)body=`<div class="card empty"><span class="big">🔐</span><b>${bn?"Escrow ব্যবহার করতে আগে Login করুন":"Login to use escrow"}</b>
   <p class="muted small">${bn?"Client টাকা পাঠানো, freelancer Balance/Withdraw — সব নিজের account থেকে হয়।":"Client payments and freelancer balance/withdraw all happen from your own account."}</p>
   <button class="btn" style="margin-top:10px" data-act="go" data-v="auth" data-mode="login">${t("login")}</button></div>`;
- else if(isAdmin())body=escrowAdminHtml();
+ else if(isAdmin())body=(view.focus==="withdraw"?escrowFreelancerHtml():"")+escrowAdminHtml();
  else{ const role=effRole();
   const mine=escrowMine||[], uid=SB.user.id;
   const asClient=mine.some(r=>r.client_id===uid), asFree=mine.some(r=>r.freelancer_id===uid);
@@ -5082,7 +5083,7 @@ function vEscrow(){
  ${escrowStepHtml()}
  ${body}
  ${escrowRulesHtml()}
- </section></div>`;
+ </section></div>${view.focus==="withdraw"?`<script>setTimeout(function(){var e=document.getElementById("withdrawForm");if(e){e.scrollIntoView({behavior:"smooth",block:"start"});e.style.boxShadow="0 0 0 4px #facc15";}},60)<\/script>`:""}`;
 }
 
 /* ============ Dashboards ============ */
@@ -6059,7 +6060,7 @@ document.addEventListener("click",async e=>{
  if(SB.mfaPending&&act!=="mfaGateAgain"&&act!=="logout"){ toast(S.lang==="bn"?"আগে 2FA code দিয়ে যাচাই করুন":"Verify your 2FA code first","bad"); sbMfaGate(); return; }
  if(act==="go"){ const v=el.dataset.v;
    if(v==="dashboard") dashTab="overview";
-   go(v, el.dataset.mode?{mode:el.dataset.mode}:{}); }
+   go(v, Object.assign(el.dataset.mode?{mode:el.dataset.mode}:{}, el.dataset.focus?{focus:el.dataset.focus}:{})); }
  else if(act==="acctProfile"){ go("person",{id:"me"}); }
  else if(act==="editMyProfile"){ if(isAdmin()){adminTab="settings";} else dashTab="profile"; go("dashboard"); }
  else if(act==="acctMembership"){ const m=membershipInfo(), bn=S.lang==="bn", b=bidStatus();
@@ -6834,8 +6835,8 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v55"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v55","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v56"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v56","1");location.reload();
  });
  navigator.serviceWorker.register("sw.js?v=53",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
