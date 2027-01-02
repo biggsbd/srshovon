@@ -25,9 +25,9 @@
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=53","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=53","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v62">
+<meta name="app-version" content="skillsphere-market-v63">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="manifest" href="manifest.webmanifest?v=62">
+<link rel="manifest" href="manifest.webmanifest?v=63">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="icon" href="icon.svg?v=53" type="image/svg+xml">
@@ -1794,6 +1794,20 @@ async function applyPendingReg(){
   if(String(SB.user.email||"").toLowerCase()!==p.email)return;
   const d=p.d||{}, role=p.role==="client"?"client":"freelancer";
   const done=()=>{ try{localStorage.setItem(appliedKey,"1");localStorage.removeItem(PENDING_REG_KEY);}catch(e){} regDraft={}; };
+  /* Profile-save fix 2 (v63): server-side RPC does the whole
+     fill-empty-fields job atomically (SQL 045), so column grants /
+     upsert triggers can no longer block it. If SQL 045 is not run yet
+     and a profile already exists, finish silently — never show the
+     red toast again for an existing account. */
+  try{
+    const _rpcApply=await SB.client.rpc("apply_pending_registration",{p:{role:role,name:p.name||"",username:p.username||"",d:d}});
+    if(!_rpcApply.error){ done(); return; }
+    const _me=await SB.client.rpc("my_profile");
+    if(!_me.error&&_me.data&&(_me.data.username||_me.data.full_name)){ done(); return; }
+  }catch(_e){
+    try{ const _me2=await SB.client.rpc("my_profile");
+      if(!_me2.error&&_me2.data&&(_me2.data.username||_me2.data.full_name)){ done(); return; } }catch(_){}
+  }
   try{
     /* Profile-save fix: profiles.select("*") fails — role/bio/is_suspended/
        last_seen_at columns are not granted to users (SQL 020/021), so every
@@ -1858,7 +1872,9 @@ async function applyPendingReg(){
       if(_usr.error)throw _usr.error;
     }
     done();
-  }catch(e){ /* v45: server error হলে draft মুছবে না — পরের login-এ আবার চেষ্টা হবে */
+  }catch(e){ /* fix2: profile থাকলে লাল বার্তা নয়, চুপচাপ শেষ */
+    try{ const _me3=await SB.client.rpc("my_profile");
+      if(!_me3.error&&_me3.data&&(_me3.data.username||_me3.data.full_name)){ done(); return; } }catch(_){}
     try{ if(typeof toast==="function")setTimeout(()=>toast(S.lang==="bn"?"Profile-এর তথ্য server-এ বসাতে সমস্যা হয়েছে — তথ্য হারায়নি, পরের login-এ আবার চেষ্টা হবে":"Could not save your profile details — nothing is lost, we will retry on next login","bad"),600); }catch(_){} }
 }
 async function sbLoadMe(){
@@ -6963,10 +6979,10 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v62"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v62","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v63"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v63","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=62",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.register("sw.js?v=63",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 
