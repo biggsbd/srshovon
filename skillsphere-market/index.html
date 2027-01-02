@@ -25,9 +25,9 @@
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=53","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=53","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v59">
+<meta name="app-version" content="skillsphere-market-v60">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="manifest" href="manifest.webmanifest?v=59">
+<link rel="manifest" href="manifest.webmanifest?v=60">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="icon" href="icon.svg?v=53" type="image/svg+xml">
@@ -755,6 +755,8 @@ function goAfterAuth(){
     } else go("dashboard"); },800);
     go("dashboard"); return; }
   if(pendingRoute){ const pr=pendingRoute; pendingRoute=null;
+    /* Batch B: a route saved by a previous account never opens for the next. */
+    if(pr.owner&&SB.user&&pr.owner!==SB.user.id){ go("dashboard"); return; }
     setTimeout(()=>{ if(SB.user)go(pr.name,pr.params); else go("dashboard"); },700);
     go("dashboard"); return; }
   go("dashboard");
@@ -1395,6 +1397,7 @@ function sbUnsubscribeAll(){
   if(typeof sbPresenceTimer!=="undefined"&&sbPresenceTimer){ clearInterval(sbPresenceTimer); sbPresenceTimer=null; }
 }
 function clearLocalAccount(){
+  pendingRoute=null;
   sbUnsubscribeAll();
   SB.user=null; SB.profile=null; SB.adminStats=null; SB.adminUsers=null;
   /* v41 privacy: আগের account-এর membership/bid/payment তথ্য
@@ -1660,7 +1663,7 @@ function sbInit(){
       if (S.loggedIn || storedOwnerId()) clearLocalAccount();
       const needLogin=["dashboard","account","messages","chat","notifications","postjob","creategig"];
       if(needLogin.includes(view.name)&&!pendingRoute){
-        pendingRoute={name:view.name,params:Object.assign(view.id?{id:view.id}:{},view.editId?{editId:view.editId}:{})};
+        pendingRoute={name:view.name,owner:(SB.user?SB.user.id:""),params:Object.assign(view.id?{id:view.id}:{},view.editId?{editId:view.editId}:{})};
         view={name:"auth",mode:"login"};
         try{history.replaceState({view},'',location.pathname+"#auth-login");}catch(e){}
       }
@@ -1762,8 +1765,11 @@ function savePendingReg(email,role,name,username,d){
 }
 function readPendingReg(){
   try{ const x=JSON.parse(localStorage.getItem(PENDING_REG_KEY)||"null");
-    if(!x||Date.now()-(x.at||0)>14*24*3600*1000)return null; return x; }catch(e){ return null; }
+    if(!x)return null;
+    if(Date.now()-(x.at||0)>14*24*3600*1000){ localStorage.removeItem(PENDING_REG_KEY); return null; }
+    return x; }catch(e){ return null; }
 }
+function clearPendingReg(){ try{localStorage.removeItem(PENDING_REG_KEY);}catch(e){} regDraft={}; }
 async function applyPendingReg(){
   /* v43: pending registration applies ONCE only, then is deleted.
      It only fills EMPTY fields of a brand-new profile and never
@@ -1871,29 +1877,36 @@ async function sbLoadMeInner(){
   SB.profile = data; SB.profileState = "ready";
   S.loggedIn = true;
   S.role = data.role;
-  S.me.name = data.full_name || S.me.name; S.me.username = data.username || S.me.username || "";
-  S.me.country = data.country || S.me.country;
-  S.me.bio = data.bio || S.me.bio;
+  /* Batch B: server profile wins; cleared fields stay cleared. */
+  S.me.name = data.full_name || ""; S.me.username = data.username || "";
+  S.me.country = data.country || "";
+  S.me.bio = data.bio || "";
+  if(data.show_online===false||data.show_online===true){
+    S.settings.privacy=Object.assign({},SETDEF.privacy,S.settings.privacy||{},{hideOnline:data.show_online===false}); }
   S.me.email = (SB.user&&SB.user.email) || S.me.email;
   S.me.photo = data.avatar_url || "";
-  if (data.banner_url) S.me.banner = data.banner_url;
+  S.me.banner = data.banner_url || "";
   if (data.role === "freelancer" || data.role === "admin") {
     const r = await SB.client.from("freelancer_profiles").select("*").eq("user_id", _meUid).single();
     if (_meStale()) return;
-    if (r.data) { if(r.data.title) S.me.title = r.data.title;
-      if(Array.isArray(r.data.skills)&&r.data.skills.length) S.me.skills = r.data.skills;
-      if(r.data.experience) S.settings.experience = r.data.experience;
-      if(r.data.education) S.settings.education = r.data.education;
+    if (r.data) { S.me.title = r.data.title||"";
+      S.me.skills = Array.isArray(r.data.skills)?r.data.skills:[];
+      S.settings.experience = r.data.experience||"";
+      S.settings.education = r.data.education||"";
       if(r.data.availability) S.settings.availability = r.data.availability;
-      if(r.data.visibility) S.settings.visibility = r.data.visibility; }
+      if(r.data.visibility) S.settings.visibility = r.data.visibility;
+      if(r.data.searchable===false||r.data.searchable===true)
+        S.settings.privacy=Object.assign({},SETDEF.privacy,S.settings.privacy||{},{searchable:r.data.searchable!==false}); }
   }
   if (data.role === "client" || data.role === "admin") {
     const r = await SB.client.from("client_profiles").select("*").eq("user_id", _meUid).single();
     if (_meStale()) return;
-    if (r.data) { if(r.data.company_name) S.me.company = r.data.company_name;
-      if(r.data.business_description) S.settings.companyInfo = r.data.business_description;
-      if(r.data.website) S.settings.social = r.data.website;
-      if(r.data.visibility) S.settings.visibility = r.data.visibility; }
+    if (r.data) { S.me.company = r.data.company_name||"";
+      S.settings.companyInfo = r.data.business_description||"";
+      S.settings.social = r.data.website||"";
+      if(r.data.visibility) S.settings.visibility = r.data.visibility;
+      if(r.data.searchable===false||r.data.searchable===true)
+        S.settings.privacy=Object.assign({},SETDEF.privacy,S.settings.privacy||{},{searchable:r.data.searchable!==false}); }
   }
   try { const us = await SB.client.from("user_settings").select("*").eq("user_id", _meUid).maybeSingle();
     if (_meStale()) return;
@@ -2557,13 +2570,19 @@ function sbSubscribeMessages(){
   } catch(e) { SB.msgChannel = null; }
 }
 async function sbLogout(){ SB.explicitLogout=true; sbUnsubscribeAll();
-  if (SB.on&&SB.client) { try { await SB.client.auth.signOut(); } catch(e){} }
-  purgeAccountStorage(true); setStoredOwnerId(""); }
+  /* Batch B: offline logout still finishes on this device.
+     scope local clears the stored session without network. */
+  if (SB.on&&SB.client) {
+    try { await Promise.race([SB.client.auth.signOut({scope:"local"}),
+      new Promise(r=>setTimeout(r,2500))]); } catch(e){}
+    try{ Object.keys(localStorage).forEach(k=>{ if(/^sb-.*-auth-token$/.test(k))localStorage.removeItem(k); }); }catch(e){}
+  }
+  SB.user=null; purgeAccountStorage(true); setStoredOwnerId(""); }
 /* Returns true when the form was handled against Supabase. */
 async function sbHandleForm(f, g){
   if (!SB.on) return false;
   try {
-    if(isSuspended()&&["postJobForm","proposalForm","gigForm","reviewForm","chatForm"].includes(f.id)){
+    if(isSuspended()&&["postJobForm","proposalForm","gigForm","reviewForm","chatForm","profileForm","setAccountForm","setProfileForm","setFreeForm","setClientForm","setPasswordForm"].includes(f.id)){
       toast(S.lang==="bn"?"আপনার account বন্ধ করা হয়েছে — এই কাজ এখন করা যাবে না":"Your account is suspended","bad"); return true; }
     if (f.id === "authForm") {
       const mode = view.mode || "login", email = g("email").toLowerCase(), pw = g("password", true);
@@ -2573,9 +2592,12 @@ async function sbHandleForm(f, g){
       if (mode === "forgot") {
         const { error } = await SB.client.auth.resetPasswordForEmail(email,
           { redirectTo: location.href.split("#")[0].split("?")[0] + "?type=recovery" });
-        toast(error ? sbErr(error)
-          : (S.lang==="bn" ? "Reset link email-এ পাঠানো হয়েছে ✓ spam folder-ও দেখুন" : "Reset link sent ✓ check spam too"),
-          error ? "bad" : "good");
+        /* Batch B: same message whether or not the account exists. */
+        if(error&&/rate|too many/i.test(String(error.message||"")))
+          toast(S.lang==="bn"?"অনেকবার চেষ্টা হয়েছে — কিছুক্ষণ পরে আবার চেষ্টা করুন":"Too many attempts — try again later","bad");
+        else
+          toast(S.lang==="bn" ? "এই email-এ account থাকলে reset link যাবে ✓ inbox ও spam folder দেখুন। Link না এলে email ঠিক লিখেছেন কিনা দেখে আবার পাঠান।"
+                              : "If an account exists for this email, a reset link is on its way ✓ Check inbox and spam.", "good");
         return true;
       }
       if (mode === "recovery") {
@@ -2597,6 +2619,8 @@ async function sbHandleForm(f, g){
         {const pe=document.getElementById("pwErr"); if(pe) pe.style.display="block"; return true;}
       }
       if (mode === "register") {
+        if (SB.user) { toast(S.lang==="bn"?"আপনি এখন Login করা আছেন — নতুন account খুলতে আগে Logout করুন":"You are logged in — logout first to create a new account","bad");
+          go("account"); return true; }
         const role = S.role === "client" ? "client" : "freelancer";
         /* Never copy a previous user's settings/phone into a new account. */
         if (storedOwnerId() || (S.me.email && S.me.email.toLowerCase()!==email)) {
@@ -2620,7 +2644,9 @@ async function sbHandleForm(f, g){
             availability: d.availability, portfolio: d.portfolio,
             company: d.company, company_info: d.companyInfo, website: d.website } }
         });
-        if (error) { toast(sbErr(error), "bad"); return true; }
+        if (error) { toast(/username|duplicate|unique/i.test(String(error.message||""))
+          ? (S.lang==="bn"?"এই username এইমাত্র অন্য একজন নিয়েছে — অন্য username দিন":"That username was just taken — choose another")
+          : sbErr(error), "bad"); return true; }
         if (data.user && Array.isArray(data.user.identities) && data.user.identities.length===0) {
           toast(S.lang==="bn"?"এই email-এ account থাকতে পারে — Login করে দেখুন":"An account may already exist with this email — try login","bad");
           go("auth",{mode:"login"}); return true; }
@@ -2666,6 +2692,7 @@ async function sbHandleForm(f, g){
           savePendingReg(email,role,g("name"),wantedUsername,d);
           toast(S.lang==="bn" ? "Email-এ confirm link গেছে, চাপ দিয়ে তারপর Login করুন। আপনার দেওয়া তথ্য save আছে, হারাবে না।"
                               : "Check your email to confirm, then login", "good");
+          clearFormDraft(f); regDraft={};
           go("auth", { mode:"login" }); return true;
         }
         if(regSaveFailed){
@@ -2731,7 +2758,7 @@ async function sbHandleForm(f, g){
       const jobId = f.dataset.job;
       if (!SB.user) {
         setProposalDraft({jobId:jobId,cover:g("cover"),budget:g("budget"),delivery:g("delivery"),exp:g("exp"),link:g("link")});
-        pendingRoute={name:"job",params:{id:jobId}};
+        pendingRoute={name:"job",owner:(SB.user?SB.user.id:""),params:{id:jobId}};
         closeSheet(); toast(S.lang==="bn" ? "Proposal লেখা save আছে — Freelancer account-এ Login করলেই আবার আসবে" : "Proposal draft saved — login as a freelancer to continue", "bad"); go("auth",{mode:"login"}); return true; }
       if (!sbUuid(jobId)) { closeSheet(); toast(S.lang==="bn" ? "এটা নমুনা কাজ, আসল কাজে proposal যাবে" : "Sample job — proposals go to real jobs", "bad"); return true; }
       const dup = await SB.client.from("proposals").select("id")
@@ -3451,7 +3478,7 @@ function go(name,params,opts){
  const allow=routeAllowed(name);
  if(!allow.ok){
    if(allow.notice){ view={name}; render(); return; }
-   pendingRoute={name,params:params||{}};
+   pendingRoute={name,owner:(SB.user?SB.user.id:""),params:params||{}};
    toast(allow.msg,"bad");
    if(allow.auth&&!(SB.on&&SB.user)){ view={name:"auth",mode:allow.auth}; }
    else if(!SB.user){ view={name:"auth",mode:"login"}; }
@@ -4422,6 +4449,15 @@ function regApplyLocal(d,role){
 /* ============ Auth ============ */
 function vAuth(){
  const mode=view.mode||"login";
+ /* Batch B: register tab while logged in explains instead of mixing accounts. */
+ if(mode==="register"&&SB.user&&!SB.recoveryPending){
+   const bn=S.lang==="bn";
+   return `<div class="wrap"><section class="blk" style="max-width:480px;margin:0 auto"><div class="card empty">
+    <span class="big">👤</span><b>${bn?"আপনি এখন Login করা আছেন":"You are already logged in"}</b>
+    <p class="muted">${bn?"নতুন account খুলতে আগে এই account থেকে Logout করুন। তাহলে দুই account-এর তথ্য গুলিয়ে যাবে না।":"Logout first to create a new account, so the two accounts never mix."}</p>
+    <button class="btn" data-act="go" data-v="account">${bn?"আমার Account-এ যান":"Go to my account"}</button>
+    <button class="btn ghost" style="margin-top:8px" data-act="logout">${bn?"Logout করুন":"Logout"}</button>
+   </div></section></div>`; }
  const segBtn=(m,label)=>`<button type="button" class="${mode===m?"on":""}" data-act="authMode" data-mode="${m}">${label}</button>`;
  if(mode==="recovery") return `<div class="wrap"><section class="blk" style="max-width:480px;margin:0 auto">
  <div class="hero" style="background:none;color:var(--text);padding:6px 0 0;text-align:center"><div class="logoBig">${logoSVG()}</div><h2 style="margin:6px 0 0">SkillSphere</h2>
@@ -5289,22 +5325,26 @@ async function sbSaveSettings(extra){
   const writeProfile=!!(extra&&extra.profile);
   if(!(SB.on&&SB.user&&SB.client)) return L("এই device-এ save হয়েছে ✓","Saved on this device ✓");
   const prof={}; if(writeProfile){ if(S.me.name)prof.full_name=S.me.name; prof.country=S.me.country||S.settings.country; prof.bio=S.me.bio; }
+  /* Batch B: privacy switches are server truth, not device-only.
+     hideOnline -> profiles.show_online (public views honour it);
+     searchable -> freelancer/client profile row below. */
+  if(extra&&extra.privacy){ prof.show_online=!(S.settings.privacy&&S.settings.privacy.hideOnline); }
   let partial=false;
   if(writeProfile&&S.me.photo&&S.me.photo.length<500000)prof.avatar_url=S.me.photo;
   else if(writeProfile&&S.me.photo)partial=true; /* বড় ছবি বাদ গেলে আংশিক save বলে জানানো হবে */
-  let r={error:null}; if(writeProfile&&Object.keys(prof).length){
+  let r={error:null}; if((writeProfile||(extra&&extra.privacy))&&Object.keys(prof).length){
     r=await SB.client.from("profiles").update(prof).eq("id",SB.user.id).select("id");
     if(r.error) throw r.error;
     if(!r.data||!r.data.length)partial=true; /* 0-row update = save হয়নি */ }
   const role=effRole();
-  if(writeProfile&&(role==="freelancer"||role==="admin")){
+  if((writeProfile||(extra&&extra.privacy))&&(role==="freelancer"||role==="admin")){
     r=await SB.client.from("freelancer_profiles").upsert({user_id:SB.user.id,title:S.me.title||"",experience:S.settings.experience||"",education:S.settings.education||"",skills:S.me.skills||[],availability:S.settings.availability||"available",visibility:S.settings.visibility||"public",searchable:!(S.settings.privacy&&S.settings.privacy.searchable===false)});
     if(r.error){ partial=true;
       const r2=await SB.client.from("freelancer_profiles").upsert({user_id:SB.user.id,title:S.me.title||"",experience:S.settings.experience||"",education:S.settings.education||""});
       if(r2.error) throw r2.error; }
   }
-  if(writeProfile&&(role==="client"||role==="admin")){
-    r=await SB.client.from("client_profiles").upsert({user_id:SB.user.id,company_name:S.me.company||"",business_description:S.settings.companyInfo||"",website:S.settings.social||"",visibility:S.settings.visibility||"public"});
+  if((writeProfile||(extra&&extra.privacy))&&(role==="client"||role==="admin")){
+    r=await SB.client.from("client_profiles").upsert({user_id:SB.user.id,company_name:S.me.company||"",business_description:S.settings.companyInfo||"",website:S.settings.social||"",visibility:S.settings.visibility||"public",searchable:!(S.settings.privacy&&S.settings.privacy.searchable===false)});
     if(r.error){ partial=true;
       const r2=await SB.client.from("client_profiles").upsert({user_id:SB.user.id,company_name:S.me.company||"",business_description:S.settings.companyInfo||"",website:S.settings.social||""});
       if(r2.error) throw r2.error; }
@@ -5510,7 +5550,7 @@ function settingsCard(){
   </div><p class="hint">${L("Email বদলালে নতুন email-এ confirmation যেতে পারে। Phone শুধু আপনার account তথ্যে থাকবে, public profile-এ দেখাবে না। মুছতে চাইলে ঘর খালি করে Save করুন।","Changing email may send a confirmation. Phone stays private; clear the field and Save to remove it.")}</p>
   <button class="btn" type="submit">${L("Save করুন","Save")}</button></form>
   <form id="setPasswordForm" style="margin-top:18px"><h4>🔑 ${L("Password বদলান","Change password")}</h4><div class="setgrid">
-   ${setInput("newpass",L("নতুন password","New password"),"","password","••••••••")}${setInput("confpass",L("আবার লিখুন","Confirm password"),"","password","••••••••")}
+   ${setInput("curpass",L("বর্তমান password","Current password"),"","password","••••••••")}${setInput("newpass",L("নতুন password","New password"),"","password","••••••••")}${setInput("confpass",L("আবার লিখুন","Confirm password"),"","password","••••••••")}
   </div><button class="btn ghost" type="submit">${L("Password বদলান","Change password")}</button></form>
   <div class="kv"><span>${L("Account ধরন","Account type")}</span><b>${esc(role)}</b></div>
   <div class="kv"><span>${L("Login অবস্থা","Login status")}</span><b>${SB.user?L("Login করা","Logged in"):L("Login করা নেই","Not logged in")}</b></div>`);
@@ -5546,7 +5586,7 @@ function settingsCard(){
  sec.privacy=setSection("privacy","🔒",L("Privacy ও Security","Privacy & Security"),`
   ${setSwitch("privacy","searchable",L("Search-এ profile দেখাও","Show profile in search"))}
   ${setSwitch("privacy","hideOnline",L("Online অবস্থা লুকান (অন্যরা Offline দেখবে)","Hide online status (others see Offline)"))}
-  <p class="hint">${L("চালু করলে আপনার Online সময় server-এ update হবে না; প্রায় ৩ মিনিট পর অন্যরা Offline দেখবেন। Admin নিরাপত্তার জন্য শেষ Online সময় দেখতে পারেন।","When on, your online time stops updating; after about 3 minutes others see Offline. Admins can still see last-online for safety.")}</p>
+  <p class="hint">${L("চালু করলেই অন্যরা Offline দেখবেন, আর আপনার Online সময় server-এ update হবে না। Admin নিরাপত্তার জন্য শেষ Online সময় দেখতে পারেন।","When on, others see Offline immediately and your online time stops updating. Admins can still see last-online for safety.")}</p>
   <div class="switchrow"><span>${L("Profile-এ email দেখানো হয় না","Email is never shown on profile")}</span><input class="switch" type="checkbox" disabled></div>
   <div class="switchrow"><span>${L("Profile-এ phone দেখানো হয় না","Phone is never shown on profile")}</span><input class="switch" type="checkbox" disabled></div>
   <div class="kv"><span>🛡️ Two-Factor Authentication</span><b id="mfaState">${L("দেখা হচ্ছে…","Checking…")}</b></div>
@@ -6584,10 +6624,15 @@ async function handleSubmitForm(f,e){
    }catch(err){ toast(sbErr(err),"bad"); }
  }
  else if(f.id==="setPasswordForm"){
-   const a=g("newpass",1),b=g("confpass",1);
+   const cur=g("curpass",1),a=g("newpass",1),b=g("confpass",1);
+   if(!cur){toast(L("আগে বর্তমান password দিন","Enter your current password first"),"bad");return;}
+   if(cur===a){toast(L("নতুন password বর্তমানের থেকে আলাদা দিন","New password must differ from the current one"),"bad");return;}
    if(a.length<6){toast(L("Password কমপক্ষে ৬ অক্ষর","Password must be at least 6 characters"),"bad");return;}
    if(a!==b){toast(L("দুই password মেলেনি","Passwords do not match"),"bad");return;}
    if(!(SB.on&&SB.user&&SB.client)){toast(L("Password বদলাতে login করুন","Login to change password"),"bad");return;}
+   /* Batch B: re-authenticate with current password before changing it. */
+   const _re=await SB.client.auth.signInWithPassword({email:SB.user.email,password:cur});
+   if(_re.error){toast(L("বর্তমান password ঠিক নয় — password বদল হয়নি","Current password is wrong — password not changed"),"bad");return;}
    const r=await SB.client.auth.updateUser({password:a});
    toast(r.error?sbErr(r.error):L("Password বদলেছে ✓","Password changed ✓"),r.error?"bad":"good"); if(!r.error)f.reset();
  }
@@ -6653,8 +6698,15 @@ async function handleSubmitForm(f,e){
 document.addEventListener("change",e=>{
  if(e.target.id==="gigCat"){ updateScopeHelp(e.target.value); return; }
  if(e.target.dataset&&e.target.dataset.setkey){ const gr=e.target.dataset.setgroup,k=e.target.dataset.setkey;
+   if(isSuspended()){ e.target.checked=!e.target.checked;
+     toast(S.lang==="bn"?"আপনার account বন্ধ করা হয়েছে — Settings বদলানো যাবে না":"Your account is suspended — settings cannot be changed","bad"); return; }
    if(gr)S.settings[gr][k]=e.target.checked; else S.settings[k]=e.target.checked; save();
-   sbSaveSettings().then(msg=>toast(msg,"good")).catch(err=>toast(sbErr(err),"bad")); return; }
+   const _priv=(gr==="privacy");
+   sbSaveSettings(_priv?{privacy:true}:undefined).then(msg=>{ toast(msg,"good");
+     if(_priv){ try{sbTouchPresence();}catch(e){} if(k==="searchable")sbLoadData({force:true}); }
+   }).catch(err=>{ e.target.checked=!e.target.checked;
+     if(gr)S.settings[gr][k]=e.target.checked; else S.settings[k]=e.target.checked; save();
+     toast(sbErr(err),"bad"); }); return; }
  if(e.target.id==="acctTheme"){ S.settings.themeMode=e.target.value; syncSettingsSoon(); render(); toast(L("Save হয়েছে ✓","Saved ✓"),"good"); return; }
  if(e.target.id==="acctLang"){ S.lang=e.target.value; syncSettingsSoon(); render(); return; }
  const id=e.target.id;
@@ -6872,11 +6924,11 @@ function render(){ if(typeof updateNetBanner==="function")updateNetBanner();
   const v=parseRouteHash(); if(v)view=v;
   const needLogin=["dashboard","account","messages","chat","notifications","postjob","creategig"];
   if(needLogin.includes(view.name)&&!S.loggedIn&&!hasStoredSession()){
-    pendingRoute={name:view.name,params:Object.assign(view.id?{id:view.id}:{},view.editId?{editId:view.editId}:{})};
+    pendingRoute={name:view.name,owner:(SB.user?SB.user.id:""),params:Object.assign(view.id?{id:view.id}:{},view.editId?{editId:view.editId}:{})};
     view={name:"auth",mode:"login"};
   } else if(needLogin.includes(view.name)&&!S.loggedIn){
     /* Stored session: stay on this page/hash; skeleton shows until profile ready. */
-    pendingRoute={name:view.name,params:Object.assign(view.id?{id:view.id}:{},view.editId?{editId:view.editId}:{})};
+    pendingRoute={name:view.name,owner:(SB.user?SB.user.id:""),params:Object.assign(view.id?{id:view.id}:{},view.editId?{editId:view.editId}:{})};
   }
   try{history.replaceState({view},'',routeHash(view));}catch(e){}
 })();
@@ -6888,10 +6940,10 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v59"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v59","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v60"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v60","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=59",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.register("sw.js?v=60",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 
@@ -6909,7 +6961,7 @@ document.addEventListener("click",function(e){
    if(typeof SB!=="undefined"&&SB.on&&SB.user&&typeof canHire==="function"&&!canHire()){
      toast(bn?"Order / Hire শুধু Client account থেকে করা যায় — বিবরণ লেখার দরকার নেই":"Order / Hire needs a Client account — no need to write a brief","bad"); return; }
    if(typeof SB!=="undefined"&&SB.on&&!SB.user){
-     try{ pendingRoute={name:view.name,params:Object.assign(view.id?{id:view.id}:{},view.editId?{editId:view.editId}:{})}; }catch(err){}
+     try{ pendingRoute={name:view.name,owner:(SB.user?SB.user.id:""),params:Object.assign(view.id?{id:view.id}:{},view.editId?{editId:view.editId}:{})}; }catch(err){}
      toast(bn?"আগে Client account-এ Login করুন — তারপর বিবরণ লিখবেন, লেখা হারাবে না":"Login as a client first — then write the brief, nothing will be lost","bad");
      go("auth",{mode:"login"}); return;
    }
