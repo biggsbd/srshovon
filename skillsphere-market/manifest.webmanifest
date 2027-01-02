@@ -3,10 +3,9 @@
   "short_name": "SkillSphere",
   "description": "Your Skills. Your Global Future. Freelancing marketplace — client কাজ post করবেন, freelancer proposal পাঠাবেন, Manual Escrow-তে Admin টাকা Held করবেন।",
   "id": "/skillsphere-market/",
-  "start_url": "./?v=67",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#142B55",
   "theme_color": "#142B55",
   "lang": "bn",
@@ -17,7 +16,7 @@
   ],
   "icons": [
     {
-      "src": "icon.svg?v=67",
+      "src": "icon.svg?v=68",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

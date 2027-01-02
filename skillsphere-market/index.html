@@ -14,13 +14,13 @@
 <meta property="og:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta property="og:description" content="Freelancing marketplace: client কাজ post করবেন, freelancer proposal পাঠাবেন, Service-এ অনুরোধ পাঠাতে পারবেন।">
 <meta property="og:url" content="https://srshovon.bond/skillsphere-market/">
-<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=67">
+<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=68">
 <meta property="og:image:type" content="image/svg+xml">
 <meta property="og:image:alt" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:description" content="Find work. Hire talent. Build your future. Freelancing marketplace by Shovon Roy.">
-<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=67">
+<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=68">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=67","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=67","slogan":"Your Skills. Your Global Future."}]}
 </script>
@@ -28,7 +28,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1526">
 <meta property="og:locale" content="bn_BD">
 <meta property="og:locale:alternate" content="en_US">
-<meta name="app-version" content="skillsphere-market-v67">
+<meta name="app-version" content="skillsphere-market-v68">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <link rel="manifest" href="manifest.webmanifest?v=67">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2158,11 +2158,12 @@ function sbLoadData(opts){
   }
   const startedAt=Date.now();
   const inner=sbLoadDataInner(startedAt);
-  const timed=withTimeout(inner,12000).catch(e=>{
+  const timed=withTimeout(inner,35000).catch(e=>{ /* Batch H: ধীর net-এ 12s-এ কেটে banner নয়; 35s, আর inner শেষ হলে banner নিজে সরে যাবে */
     /* Timeout: error/retry state; guard ছেড়ে দেওয়া হয় যাতে Retry নতুন load পারে।
        পুরনো inner stale হয়ে যাবে (loadGen বেড়ে যায়)। */
     if(e&&e.message==="timeout"&&SB.dataLoadStartedAt===startedAt&&SB.dataState==="loading"){
-      SB.loadGen++; SB.dataState="error";
+      /* loadGen বাড়ানো নয়: চলমান load শেষ হলে ready হয়ে banner সরে যাবে */
+      SB.dataState="error";
       SB.dataError=S.lang==="bn"?"Server থেকে তথ্য আসতে দেরি হচ্ছে":"Server is taking too long";
       if(typeof updateNetBanner==="function")updateNetBanner();
       render();
@@ -2178,7 +2179,7 @@ async function sbLoadDataInner(startedAt){
   if (!SB.on) return;
   const _gen=++SB.loadGen, _uid=SB.user?SB.user.id:"";
   const _stale=()=>_gen!==SB.loadGen||(SB.user?SB.user.id:"")!==_uid;
-  SB.dataState="loading"; SB.dataLoadStartedAt=startedAt||Date.now();
+  SB.dataState="loading"; SB.dataPartial=[]; SB.dataLoadStartedAt=startedAt||Date.now();
   clearTimeout(SB.dataBannerTimer);
   SB.dataBannerTimer=setTimeout(()=>{ if(typeof updateNetBanner==="function")updateNetBanner(); },1550);
   if(typeof updateNetBanner==="function")updateNetBanner();
@@ -2188,7 +2189,7 @@ async function sbLoadDataInner(startedAt){
     const jr = await jq.order("created_at", { ascending:false }).limit((SB.caps.jobs||500)+1);
     if(_stale())return;
     SB.truncated.jobs=(jr.data||[]).length>(SB.caps.jobs||500); if(jr.data)jr.data=jr.data.slice(0,SB.caps.jobs||500);
-    if(jr.error) throw jr.error;
+    if(jr.error){ SB.dataPartial=(SB.dataPartial||[]).concat('jobs'); jr.data=jr.data||[]; } /* Batch H: এক অংশ ব্যর্থ = পুরো app error নয় */
     let rows = (jr.data || []).filter(function(j){return !j.deleted_at;});
     if (SB.user) {
       const own = await SB.client.from("jobs").select("*")
@@ -2407,7 +2408,7 @@ async function sbLoadDataInner(startedAt){
       if(!isAdmin()) gq = gq.eq("status","Open");
       const gr = await gq.order("created_at",{ascending:false}).limit((SB.caps.services||500)+1);
       SB.truncated.services=((gr.data||[]).length>(SB.caps.services||500)); if(gr.data)gr.data=gr.data.slice(0,SB.caps.services||500);
-      if(gr.error) throw gr.error;
+      if(gr.error){ SB.dataPartial=(SB.dataPartial||[]).concat('services'); gr.data=gr.data||[]; }
       if(gr.data){ gr.data=gr.data.filter(function(x){return !x.deleted_at;});
         if(SB.user){ const ownG=await SB.client.from("gigs").select("*").eq("seller_id",SB.user.id).order("created_at",{ascending:false});
           (ownG.data||[]).filter(x=>!x.deleted_at).forEach(x=>{ if(!gr.data.some(y=>y.id===x.id))gr.data.push(x); }); }
@@ -2447,12 +2448,20 @@ async function sbLoadDataInner(startedAt){
           S.freelancers.push({id:g.sellerId,remote:1,name:g.seller,username:g.sellerUsername||"",photo:g.sellerPhoto||"",banner:g.sellerBanner||"",lastSeen:g.sellerOnline?new Date().toISOString():"",title:(S.lang==="bn"?"Service দেন":"Offers a Service"),country:g.country||"",bio:g.sellerBio||"",completedProjects:0,skills:[],cat:g.cat,availability:"",experience:"",education:"",languages:"",hourlyRate:null,timezone:"",replyTime:"",rolePublic:"freelancer",completion:0,portfolio:[],serviceSeller:1});
         });
       }
-    }catch(e2){ SB.dataState="error"; SB.dataError=sbErr(e2); S.gigs=(S.gigs||[]).filter(x=>!x.sample); }
+    }catch(e2){ SB.dataPartial=(SB.dataPartial||[]).concat('services'); SB.dataError=sbErr(e2); S.gigs=(S.gigs||[]).filter(x=>!x.sample); }
     if(_stale())return;
-    if(SB.dataState!=="error"){ SB.dataState="ready"; SB.dataError=""; }
+    /* Batch H: আংশিক সফল হলেও ready — উপরে হলুদ banner নয়, Dashboard-এ ছোট note */
+    if((SB.dataPartial||[]).length>=2 && !hasCachedData()){ SB.dataState="error"; }
+    else { SB.dataState="ready"; if(!(SB.dataPartial||[]).length)SB.dataError=""; SB.dataRetryCount=0; }
     SB.dataLoadedAt=Date.now();
     save(); render(); sbLoadPortfolio(); sbLoadDeepLinkTarget();
-  } catch(e){ if(_stale())return; SB.dataState="error"; SB.dataError=sbErr(e); render(); }
+  } catch(e){ if(_stale())return; SB.dataState="error"; SB.dataError=sbErr(e); render();
+    /* Batch H: নিজে নিজে ২ বার আবার চেষ্টা (6s/15s), সফল হলে banner সরে যাবে */
+    SB.dataRetryCount=(SB.dataRetryCount||0)+1;
+    if(SB.dataRetryCount<=2 && navigator.onLine!==false){
+      clearTimeout(SB.dataRetryTimer);
+      SB.dataRetryTimer=setTimeout(()=>{ if(SB.dataState==="error")sbLoadData({force:true}); }, SB.dataRetryCount===1?6000:15000);
+    } }
 }
 
 async function sbLoadDeepLinkTarget(){
@@ -3234,7 +3243,7 @@ suspend:"Suspend",restore:"ফিরিয়ে আনুন",approve:"Approve"
 adminNote:"আপনি Admin — user, কাজ আর report এখান থেকে দেখুন।",
 previewMode:"Preview mode",roleView:"দেখুন:",backup:"Backup নামান",restoreData:"Backup খুলুন",resetDemo:"নমুনা তথ্য reset",
 about:"আমাদের সম্পর্কে",contact:"যোগাযোগ",help:"Help Center",terms:"Terms",privacy:"Privacy",guidelines:"Community নিয়ম",
-home:"হোম",talent:"Talent",dash:"Dashboard",notif:"Notification",markRead:"সব পড়া হিসেবে চিহ্নিত করুন",close:"বন্ধ করুন",paymentState:"Payment অবস্থা",notPaid:"Not Paid",
+home:"হোম",talent:"Talent",dash:"Dashboard",notif:"Notification",markRead:"সব পড়া হিসেবে চিহ্নিত করুন",close:"বন্ধ করুন",paymentState:"Payment অবস্থা",notPaid:"টাকা এখনো Held হয়নি",
 recJobs:"আপনার জন্য কাজ",recentNotif:"সাম্প্রতিক notification",viewAll:"সব দেখুন",back:"← ফিরে যান",
 searchFreePh:"নাম / @username / skill খুঁজুন… যেমন shovon980",allSkills:"সব skill",sortNew:"নতুন আগে",sortBudget:"বাজেট বেশি আগে",
 confirmDel:"সত্যিই মুছবেন?",yes:"হ্যাঁ",no:"না",savedOk:"Save হয়েছে ✓",deletedOk:"মোছা হয়েছে",
@@ -3295,7 +3304,7 @@ suspend:"Suspend",restore:"Restore",approve:"Approve",reject:"Reject",closeJob:"
 adminNote:"You are Admin — manage users, jobs and reports here.",
 previewMode:"Preview mode",roleView:"View as:",backup:"Download Backup",restoreData:"Restore Backup",resetDemo:"Reset sample data",
 about:"About Us",contact:"Contact Us",help:"Help Center",terms:"Terms and Conditions",privacy:"Privacy Policy",guidelines:"Community Guidelines",
-home:"Home",talent:"Talent",dash:"Dashboard",notif:"Notifications",markRead:"Mark all read",close:"Close",paymentState:"Payment state",notPaid:"Not Paid",
+home:"Home",talent:"Talent",dash:"Dashboard",notif:"Notifications",markRead:"Mark all read",close:"Close",paymentState:"Payment state",notPaid:"টাকা এখনো Held হয়নি",
 recJobs:"Recommended jobs",recentNotif:"Recent notifications",viewAll:"View all",back:"← Back",
 searchFreePh:"Search name / @username / skill… e.g. shovon980",allSkills:"All skills",sortNew:"Newest first",sortBudget:"Highest budget",
 confirmDel:"Really delete?",yes:"Yes",no:"No",savedOk:"Saved ✓",deletedOk:"Deleted",
@@ -3572,7 +3581,7 @@ function updateNetBanner(){
       :("📴 You are offline — showing the SkillSphere copy saved on this phone"+(_ver?" ("+_ver+")":"")+"; data may be old. Posting/messages will not send now.");
   }else if(dataLoadingBannerDue()){
     cls="loading"; msg=bn?"⏳ Server থেকে নতুন তথ্য আসছে…":"⏳ Loading fresh data from the server…";
-  }else if(SB.on&&SB.dataState==="error"){
+  }else if(SB.on&&SB.dataState==="error" && !window.__ssStaleDismissed && !(SB.dataLoadedAt&&Date.now()-SB.dataLoadedAt<5*60*1000)){
     cls="stale"; msg=bn?"⚠ Server থেকে নতুন তথ্য আসেনি — আগের তথ্য দেখাচ্ছি, সংখ্যা পুরনো হতে পারে।"
       :"⚠ Could not load fresh data — showing previous data; counts may be stale.";
   }
@@ -3585,6 +3594,13 @@ function updateNetBanner(){
     btn.textContent="↻ "+(bn?"আবার চেষ্টা করুন":"Retry");
     btn.style.cssText="margin-left:6px;padding:2px 10px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer";
     el.appendChild(span); el.appendChild(btn);
+    if(cls==="stale"){ const x=document.createElement("button"); x.type="button"; x.textContent="✕";
+      x.setAttribute("aria-label",bn?"বন্ধ করুন":"Dismiss");
+      x.style.cssText="margin-left:6px;padding:2px 10px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer;min-height:32px";
+      x.onclick=function(){ window.__ssStaleDismissed=1; updateNetBanner(); };
+      el.appendChild(x);
+      if(SB.dataError){ const d=document.createElement("span"); d.textContent=" ("+String(SB.dataError).slice(0,90)+")";
+        d.style.cssText="opacity:.75;font-size:12px"; el.appendChild(d); } }
   }else el.textContent=msg;
 }
 if(typeof window!=="undefined"&&!window.__ssNetBanner){
@@ -3598,6 +3614,7 @@ if(typeof window!=="undefined"&&!window.__ssNetBanner){
 }
 function dataStateHtml(){ if(!(typeof view!=="undefined"&&view.name==="dashboard"))return ""; const bn=S.lang==="bn";
   if(dataLoadingBannerDue()) return `<div class="note statebox" role="status">⏳ ${bn?"Server থেকে তথ্য আসছে…":"Loading from server…"}</div>`;
+  if(SB.on&&SB.dataState==="ready"&&(SB.dataPartial||[]).length) return `<div class="note statebox" role="status">ℹ ${bn?"কিছু তথ্য এখনো আসেনি, বাকিটা ঠিক আছে। একটু পরে আবার চেষ্টা করুন।":"Some data has not loaded yet; the rest is fine. Please retry shortly."}<br><button class="btn ghost sm" data-act="retryData">↻ ${bn?"আবার চেষ্টা করুন":"Retry"}</button></div>`;
   if(SB.on&&SB.dataState==="error") return `<div class="note warn statebox" role="alert">⚠ ${bn?"Server থেকে নতুন তথ্য আসেনি। আগের তথ্য দেখাচ্ছি, খালি মনে হলে আবার চেষ্টা করুন।":"Could not load fresh data. Showing what we have — please retry."}<br><button class="btn ghost sm" data-act="retryData">↻ ${bn?"আবার চেষ্টা করুন":"Retry"}</button></div>`;
   return ""; }
 function proposalCountFor(j){ if(j&&j.proposalCount!=null)return Number(j.proposalCount)||0; return proposalsFor(j?j.id:"").length; }
@@ -3819,7 +3836,7 @@ function renderChrome(){
      ?`তৈরি করেছেন <b style="color:#fff">শোভন রায়</b> · প্রতিষ্ঠাতা (Founder) · Freelancer Shovon Digital Agency · বাংলাদেশ`
      :`Created by <b style="color:#fff">Shovon Roy</b> · Founder · Freelancer Shovon Digital Agency · Bangladesh`}
     <br><a href="https://wa.me/8801411460900" target="_blank" rel="noopener" style="font-size:13px;text-decoration:underline;text-underline-offset:3px">WhatsApp</a> · <button data-act="shareHome" style="font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:0">${S.lang==="bn"?"SkillSphere share করুন":"Share SkillSphere"}</button> · <a href="https://srshovon.bond/" target="_blank" rel="noopener" style="font-size:13px;text-decoration:underline;text-underline-offset:3px">srshovon.bond</a></p>
-   <p class="small" style="opacity:.7;margin:10px 0 0">© 2027 SkillSphere — Your Skills. Your Global Future. · v67</p>
+   <p class="small" style="opacity:.7;margin:10px 0 0">© 2027 SkillSphere — Your Skills. Your Global Future. · v68</p>
   </div></div></footer>`;
 
 }
@@ -4166,7 +4183,7 @@ function vGigDetail(){ const bn=S.lang==="bn";
     <div class="kv"><span>${bn?"শুরুর দাম (মোট)":"Starting price (total)"}</span><b>${gigPrice(g)}</b></div>
     ${gigScopeHtml(g)}
     <div class="kv"><span>${bn?"Delivery সময়":"Delivery"}</span><b>${g.deliveryDays} ${bn?"দিন":"days"}</b></div>
-    <div class="kv"><span>${t("paymentState")}</span><b>${t("notPaid")} <span class="muted small">(${bn?"payment পরে আসবে":"payments later"})</span></b></div>
+    <div class="kv"><span>${t("paymentState")}</span><b>${t("notPaid")} <span class="muted small">(${bn?"Manual Escrow-তে Admin-এর কাছে Held হবে":"held by Admin in manual escrow"})</span></b></div>
     <div class="kv"><span>${t("reviews")}</span><b>${starsHtml(personStats(g.sellerId).avgRating)} ${reviewSummary(g.sellerId)}</b></div><div class="kv"><span>${bn?"শেষ হওয়া কাজ":"Completed jobs"}</span><b>${personStats(g.sellerId).completedJobs}</b></div>
    </div>
    <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
@@ -4180,7 +4197,7 @@ function vGigDetail(){ const bn=S.lang==="bn";
    </div>
    ${ownGig(g)&&(g.status&&g.status!=="Open")?`<div class="note warn" style="margin-top:10px">⏸ ${g.status==="Paused"?(bn?"Service থামানো আছে — public দেখতে পায় না, নতুন Order/Hire হয় না। চলমান Order চলবে।":"Paused — not public, no new orders. Active orders continue."):g.status==="Draft"?(bn?"Draft — শুধু আপনি দেখেন, public নয়, Order হয় না। Publish করলে চালু হবে।":"Draft — only you see it, no orders. Publish to go live."):(bn?"Service বন্ধ আছে — Order হয় না।":"Closed — no orders.")}</div>`:""}
    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${!ownGig(g)?`<button class="btn ghost sm" data-act="saveGig" data-id="${g.id}">${(S.savedGigs||[]).includes(g.id)?"🔖 "+(bn?"Save করা":"Saved"):"🔖 "+(bn?"Service Save করুন":"Save service")}</button>`:""}${shareBtn("service",g.id,g.title,gigShareText(g))}${isAdmin()&&!ownGig(g)?`<span class="badge red" style="padding:10px 14px">👑 Admin</span>${delBtn("adminDelGig",g.id,bn?"Admin মুছুন":"Admin delete")}`:""}</div>
-   <p class="small muted">${bn?"Share-এর লেখায় Service-এর নাম, দাম, delivery, freelancer ও @username, Not Paid আর link যাবে। কিন্তু Facebook/WhatsApp-এ link-এর পাশে যে preview ছবি/শিরোনাম আসে, সেটা এখনো সাধারণ SkillSphere-এরটাই হবে — প্রতি Service-এর নিজের preview ছবির জন্য server-এ প্রতি Service-এর আলাদা page লাগবে, এই static page দিয়ে হয় না।":"Share text carries title, price, delivery, freelancer + @username, Not Paid and the link. But the Facebook/WhatsApp link preview image/title stays the generic SkillSphere one — per-service previews need a server page per service; this static page cannot do it."}</p>
+   <p class="small muted">${bn?"Share-এর লেখায় Service-এর নাম, দাম, delivery, freelancer ও @username, দাম আর link যাবে। কিন্তু Facebook/WhatsApp-এ link-এর পাশে যে preview ছবি/শিরোনাম আসে, সেটা এখনো সাধারণ SkillSphere-এরটাই হবে — প্রতি Service-এর নিজের preview ছবির জন্য server-এ প্রতি Service-এর আলাদা page লাগবে, এই static page দিয়ে হয় না।":"Share text carries title, price, delivery, freelancer + @username, price and the link. But the Facebook/WhatsApp link preview image/title stays the generic SkillSphere one — per-service previews need a server page per service; this static page cannot do it."}</p>
    ${!ownGig(g)?`<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn outline sm" data-act="reportGig" data-id="${g.id}">🚩 ${t("report")}</button><button class="btn outline sm" data-act="blockUser" data-id="${esc(g.sellerId||"")}" data-name="${esc(g.seller)}">🚫 ${t("block")}</button></div>`:""}
    <div class="note warn">🛡️ ${bn?"Freelancer-কে সরাসরি আগাম টাকা পাঠাবেন না। কাজের টাকা Manual Escrow-তে Admin-এর কাছে Held করুন।":"Never pay a freelancer directly in advance. Hold job money with Admin in manual escrow."}</div>
   </div></div>
@@ -4302,7 +4319,7 @@ function vJobDetail(){
    <div class="kv"><span>${t("needCount")}</span><b>${j.need||1}</b></div>
    <div class="kv"><span>${t("postedBy")}</span><b><button class="chip" data-act="personDetail" data-id="${esc(j.mine?"me":(j.clientId||j.by))}">👤 ${esc(j.by)} · ${S.lang==="bn"?"Profile ও তার কাজ দেখুন":"View profile & their jobs"} ›</button> 🌍 ${esc(j.country||"")}</b></div>
    ${j.clientId?`<div class="kv"><span>${S.lang==="bn"?"Client-এর সুনাম":"Client reputation"}</span><b>${clientRepHtml(j)}</b></div>`:""}
-   <div class="kv"><span>${t("paymentState")}</span><b>${t("notPaid")} <span class="muted small">${S.lang==="bn"?"(payment পরে আসবে)":"(payments coming later)"}</span></b></div>
+   <div class="kv"><span>${t("paymentState")}</span><b>${t("notPaid")} <span class="muted small">${S.lang==="bn"?"(Manual Escrow-তে Held হবে)":"(held in manual escrow)"}</span></b></div>
    <div class="kv"><span>${t("proposals")}</span><b>${proposalCountFor(j)}</b></div>
   </div>
   <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
@@ -4549,7 +4566,7 @@ function vAdminUserProfile(){
    <div class="muted">${esc(u.title||u.company_name||"")}${u.country?" · 🌍 "+esc(u.country):""}</div>
    <div style="margin-top:6px">${adminPresence(u)}</div>
    <div class="meta" style="margin-top:10px">
-    <span>🔑 ${bn?"শেষ Login":"Last login"}: <b>${u.last_sign_in_at?adminWhen(u.last_sign_in_at):(SB.adminUsersNeedsSql?(bn?"014 SQL Run করলে আসবে":"Run SQL 014"):"—")}</b></span>
+    <span>🔑 ${bn?"শেষ Login":"Last login"}: <b>${u.last_sign_in_at?adminWhen(u.last_sign_in_at):(SB.adminUsersNeedsSql?(bn?"এখনো আসেনি":"Not available yet"):"—")}</b></span>
     <span>📅 ${bn?"যোগ দিয়েছেন":"Joined"}: <b>${adminWhen(u.created_at)}</b></span>
     ${u.jobs_count!=null?`<span>💼 <b>${u.jobs_count||0}</b> ${bn?"কাজ post":"jobs posted"}</span>
     <span>🛍️ <b>${u.services_count||0}</b> Service</span>
@@ -4872,6 +4889,7 @@ function escrowStatusBadge(st,bn){
 function escrowWithdrawBadge(st,bn){
  if(st==="paid")return `<span class="badge green">✅ Paid</span>`;
  if(st==="rejected")return `<span class="badge red">✕ ${bn?"Reject হয়েছে":"Rejected"}</span>`;
+ if(st==="cancelled")return `<span class="badge">✕ ${bn?"বাতিল হয়েছে":"Cancelled"}</span>`;
  return `<span class="badge amber">🕐 Pending</span>`; }
 function escrowErrMsg(e){ const m=String((e&&(e.message||e.error_description))||e||"");
  const hit=m.match(/ESCROW_[A-Z_]+:\s*([^\n]+)/); if(hit)return hit[1].trim();
@@ -6093,7 +6111,7 @@ function vAdmin(){
    ${adminStatCard("👥",bn?"মোট Registered User":"Registered users",st.total_users,st.new_users_today!=null?`+${st.new_users_today} ${bn?"আজ নতুন":"new today"}`:"","#7657E8","#F0EBFF")}
    ${adminStatCard("🧑‍💻",bn?"Registered Freelancer (Admin ছাড়া)":"Registered freelancers (excl. Admin)",st.freelancers,(bn?"Public তালিকায়: ":"Public list: ")+freelancerList().length+(bn?" জন (আপনি seller হিসেবে সহ)":" (incl. you as seller)"),"#3987FF","#E8F1FF")}
    ${adminStatCard("💼","Client",st.clients,"","#16A34A","#E8F7EE")}
-   ${adminStatCard("💬",bn?"মোট Message":"Total messages",st.total_messages,st.total_messages==null?(bn?"007 SQL Run করলে আসবে":"Run SQL 007 to enable"):(st.messages_today!=null?`+${st.messages_today} ${bn?"আজ":"today"}`:(bn?"সব user-এর মোট":"all users")),"#06B6D4","#E0F7FA")}
+   ${adminStatCard("💬",bn?"মোট Message":"Total messages",st.total_messages,st.total_messages==null?(bn?"এখনো আসেনি":"Not available yet"):(st.messages_today!=null?`+${st.messages_today} ${bn?"আজ":"today"}`:(bn?"সব user-এর মোট":"all users")),"#06B6D4","#E0F7FA")}
    ${adminStatCard("🆕",bn?"আজ নতুন User":"New users today",st.new_users_today,"","#F59E0B","#FEF3C7")}
    ${adminStatCard("💼",bn?"মোট কাজ Post":"Total jobs",st.total_jobs,st.new_jobs_today!=null?`+${st.new_jobs_today} ${bn?"আজ":"today"}`:"","#3987FF","#E8F1FF")}
    ${adminStatCard("🟢",bn?"খোলা কাজ":"Open jobs",st.open_jobs,"","#16A34A","#E8F7EE")}
@@ -6145,7 +6163,7 @@ function vAdmin(){
      ${adminRoleBadge(u.role)}${self?` <span class="badge">${bn?"আপনি নিজে":"You"}</span>`:""}${u.is_suspended?` <span class="badge red">${bn?"বন্ধ করা":"Suspended"}</span>`:""}
      <div class="small muted">${esc(u.title||u.company_name||"")}${u.country?" · 🌍 "+esc(u.country):""}</div>
      <div class="small" style="margin-top:3px">${adminPresence(u)}</div>
-     <div class="small muted">🔑 ${bn?"শেষ Login":"Last login"}: <b>${u.last_sign_in_at?adminWhen(u.last_sign_in_at):(SB.adminUsersNeedsSql?(bn?"014 SQL Run করলে আসবে":"Run SQL 014"):"—")}</b>
+     <div class="small muted">🔑 ${bn?"শেষ Login":"Last login"}: <b>${u.last_sign_in_at?adminWhen(u.last_sign_in_at):(SB.adminUsersNeedsSql?(bn?"এখনো আসেনি":"Not available yet"):"—")}</b>
       · 📅 ${bn?"যোগ দিয়েছেন":"Joined"}: ${adminWhen(u.created_at)}</div>
      ${(u.jobs_count!=null||u.services_count!=null)?`<div class="small muted">💼 ${u.jobs_count||0} ${bn?"কাজ post":"jobs"} · 🛍️ ${u.services_count||0} Service · 📝 ${u.proposals_count||0} Proposal · ⭐ ${u.reviews_count||0} review${u.avg_rating?" ("+u.avg_rating+")":""}</div>`:""}
     </div>
@@ -7397,7 +7415,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
    /* Batch G 46: জোর করে reload নয় — লেখার মাঝে বাধা নয়, নিজে চাপলে reload। */
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v67"))return;
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v68"))return;
    swReloaded=true;
    const bn=(typeof S!=="undefined"&&S.lang==="bn");
    const bar=document.createElement("div");
@@ -7406,7 +7424,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
    bar.innerHTML="<span style='flex:1'>"+(bn?"✨ নতুন version এসেছে। লেখা শেষ করে নিজে reload করুন — এখন reload হবে না।":"✨ A new version is ready. Finish typing, then reload when you choose — no forced reload.")+"</span>";
    const b1=document.createElement("button"); b1.textContent=bn?"এখন reload":"Reload now";
    b1.style.cssText="background:#fff;color:#142B55;border:0;border-radius:10px;padding:9px 12px;font-weight:800;cursor:pointer";
-   b1.onclick=function(){sessionStorage.setItem("ss-sw-v67","1");location.reload();};
+   b1.onclick=function(){sessionStorage.setItem("ss-sw-v68","1");location.reload();};
    const b2=document.createElement("button"); b2.textContent=bn?"পরে":"Later";
    b2.style.cssText="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:10px;padding:9px 12px;cursor:pointer";
    b2.onclick=function(){bar.remove();};
@@ -7503,9 +7521,9 @@ document.addEventListener("submit",function(e){
  }
 },true);
 </script>
-<!-- Batch G preview v67: medium fixes 29-47. NOT LIVE. SQL 049 not run. -->
+<!-- Batch G preview v68: medium fixes 29-47. NOT LIVE. SQL 049 not run. -->
 <script>
-/* ===== Batch G preview v67: medium fixes 29-47 (app part) =====
+/* ===== Batch G preview v68: medium fixes 29-47 (app part) =====
    SQL 049 না চালালে server অংশ কাজ করবে না — app সৎভাবে error দেখাবে। */
 (function(){
 "use strict";
@@ -7729,5 +7747,42 @@ new MutationObserver(function(){enhanceReports();}).observe(document.documentEle
 })();
 </script>
 
+
+<style id="batch-h-css">
+/* Batch H 53/56: ছোট লেখা বড়, footer/switch ছোঁয়ার জায়গা 44px */
+.small{font-size:13px!important}
+footer.foot button,footer.foot a{min-height:44px!important;padding:8px 0!important}
+.switch{width:52px;height:32px}
+.bottomnav button,.bottomnav a{font-size:11px!important;min-height:52px}
+.sheet{max-height:92dvh}
+:focus-visible{outline:3px solid #3987FF;outline-offset:2px}
+.skiplink{position:absolute;left:-9999px;top:0;background:#142B55;color:#fff;padding:10px 16px;z-index:9999;border-radius:0 0 12px 0}
+.skiplink:focus{left:0}
+@media print{header,footer,.bottomnav,#netbar,#toast{display:none!important}body{background:#fff!important}}
+</style>
+<script>
+/* Batch H preview v68: accessibility + theme-color + toast close. NOT LIVE. */
+(function(){
+  var a=document.createElement('a');a.className='skiplink';a.href='#main';
+  a.textContent=(document.documentElement.lang==='bn')?'মূল অংশে যান':'Skip to main content';
+  document.body.insertBefore(a,document.body.firstChild);
+  function sync(){
+    var dark=document.documentElement.getAttribute('data-theme')==='dark'||document.body.classList.contains('dark');
+    var m=document.querySelector('meta[name="theme-color"]');
+    if(m)m.setAttribute('content',dark?'#0B1530':'#142B55');
+    document.querySelectorAll('.bottomnav button,.bottomnav a').forEach(function(b){
+      if(b.classList.contains('on')||b.classList.contains('active'))b.setAttribute('aria-current','page');
+      else b.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('img:not([alt])').forEach(function(i){i.alt='';});
+  }
+  new MutationObserver(sync).observe(document.body,{attributes:true,childList:true,subtree:true,attributeFilter:['class','data-theme']});
+  sync();
+  var toastEl=document.getElementById('toast');
+  if(toastEl){toastEl.setAttribute('role','status');
+    toastEl.addEventListener('click',function(){toastEl.className='';});}
+})();
+</script>
+<!-- Batch H preview v68 + data-load fix. NOT LIVE. No SQL needed. -->
 </body>
 </html>
