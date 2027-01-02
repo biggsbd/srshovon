@@ -25,9 +25,9 @@
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=53","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=53","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v60">
+<meta name="app-version" content="skillsphere-market-v61">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="manifest" href="manifest.webmanifest?v=60">
+<link rel="manifest" href="manifest.webmanifest?v=61">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="icon" href="icon.svg?v=53" type="image/svg+xml">
@@ -1297,12 +1297,12 @@ async function sbLoadNotifications(){
   const _gen=++SB.notifGen, _uid=SB.user.id;
   try{
     const r = await SB.client.from("notifications").select("*")
-      .eq("user_id", SB.user.id).order("created_at",{ascending:false}).limit(51);
+      .eq("user_id", SB.user.id).order("created_at",{ascending:false}).limit(201); /* Batch C C10 */
     if(_gen!==SB.notifGen||!SB.user||SB.user.id!==_uid)return;
     if(!r.error && r.data){
-      SB.notifs = r.data.slice(0,50).map(function(n){ return {id:n.id, remote:1, text:n.text, type:n.type||"", link:n.link||"",
+      SB.notifs = r.data.slice(0,200).map(function(n){ return {id:n.id, remote:1, text:n.text, type:n.type||"", link:n.link||"",
         at:new Date(n.created_at).getTime(), read:!!n.is_read}; });
-      SB.notifsLoaded=true; SB.truncated.notifications=r.data.length>50;
+      SB.notifsLoaded=true; SB.truncated.notifications=r.data.length>200;
       render();
     }
   }catch(e){}
@@ -3414,7 +3414,7 @@ function statusBadge(st){ const m={Open:"green",Closed:"red",Rejected:"red",Subm
   const bnMap={Open:"খোলা",Closed:"বন্ধ",Rejected:"Rejected (বাতিল)",Submitted:"পাঠানো হয়েছে","Under Review":"দেখা হচ্ছে",Shortlisted:"Shortlist করা",Accepted:"Accept করা",Withdrawn:"ফিরিয়ে নেওয়া",Draft:"Draft","In Progress":"কাজ চলছে",Completed:"শেষ হয়েছে",Requested:"অনুরোধ এসেছে",Declined:"Decline করা",Cancelled:"Cancel করা",Resolved:"সমাধান হয়েছে",Suspended:"বন্ধ করা"};
   const label=S.lang==="bn"?(bnMap[st]||st):st;
   return `<span class="badge ${m[st]||""}">${esc(label)}</span>`; }
-function jobStatus(j){ return j.status; }
+function jobStatus(j){ return (j.status==="Open"&&isJobExpired(j))?"Closed":j.status; } /* Batch C */
 function myProposals(){ return S.proposals.filter(p=>p.mine); }
 function proposalsFor(jobId){ return S.proposals.filter(p=>p.jobId===jobId); }
 function unreadCount(){ return realOnly(S.notifications).filter(n=>!n.read&&notifAllowed(n.text,n.type)).length + (SB.notifs||[]).filter(n=>!n.read&&notifAllowed(n.text,n.type)).length; }
@@ -3440,7 +3440,7 @@ function parseRouteHash(){ const h=(location.hash||"").replace(/^#/,"");
     if(m[1]==="service")return {name:"gig",id};
     if(m[1]==="profile")return {name:"person",id};
     return {name:"chat",id}; }
-  const pages=["home","services","creategig","jobs","freelancers","categories","postjob","dashboard","account","messages","notifications","escrow","about","contact","help","faq","terms","privacy","guidelines"];
+  const pages=["home","search","services","creategig","jobs","freelancers","categories","postjob","dashboard","account","messages","notifications","escrow","about","contact","help","faq","terms","privacy","guidelines"];
   if(pages.includes(h))return {name:h};
   if(h==="auth-register")return {name:"auth",mode:"register"};
   if(h==="auth-login"||h==="auth")return {name:"auth",mode:"login"};
@@ -3855,6 +3855,14 @@ function filteredGigs(){
  else list.sort((a,b)=>b.at-a.at);
  return list;
 }
+function vSearchResults(){ const bn=S.lang==="bn"; const q=(view.q||jobFilter.q||"").trim();
+ const jobs=filteredJobs().filter(j=>jobStatus(j)==="Open"); const gigs=filteredGigs().filter(g=>!g.status||g.status==="Open");
+ return `<div class="wrap"><section class="blk"><h2>🔎 ${bn?"খোঁজার ফলাফল":"Search results"}: ${esc(q)}</h2>
+ <p class="sub">💼 ${bn?"Client-এর কাজ":"Client Jobs"}: ${jobs.length} · 🛍️ Service: ${gigs.length}</p>
+ ${jobs.length?`<h3>💼 ${bn?"কাজ":"Jobs"}</h3><div class="grid">${jobs.slice(0,12).map(jobCard).join("")}</div>`:""}
+ ${gigs.length?`<h3>🛍️ Service</h3><div class="grid">${gigs.slice(0,12).map(gigCard).join("")}</div>`:""}
+ ${!jobs.length&&!gigs.length?`<div class="card empty"><b>${bn?"কিছু পাওয়া যায়নি — অন্য শব্দে খুঁজুন":"Nothing found — try another word"}</b></div>`:""}
+ </section></div>`; }
 function vServices(){ const bn=S.lang==="bn"; const list=filteredGigs(); const mineOnly=false; const isFree=viewerRole()==="freelancer"; const mineCount=list.filter(g=>g.mine).length;
  const hasSample=list.some(g=>g.sample);
  const shown=list.slice(0,LIST_LIMITS.services);
@@ -3972,7 +3980,7 @@ function vCreateGig(){ const bn=S.lang==="bn"; const eg=view.editId?(S.gigs||[])
 
 /* ============ Jobs ============ */
 function filteredJobs(){
- let list=realOnly(S.jobs).slice().filter(j=>!isBlockedId(j.clientId));
+ let list=realOnly(S.jobs).slice().filter(j=>!isBlockedId(j.clientId)&&(jobStatus(j)==="Open"||j.mine||isAdmin())); /* Batch C C1/C2 */
  const q=jobFilter.q.trim();
  if(q) list=list.filter(j=>matchUsernameSearch(j.byUsername,j.title+" "+j.desc+" "+(j.skills||[]).join(" ")+" "+(j.by||"")+" @"+(j.byUsername||"")+" "+(j.byUsername||"")+" "+(j.country||"")+" "+catSearchText(j.cat),q));
  if(jobFilter.cat) list=list.filter(j=>j.cat===jobFilter.cat);
@@ -5912,7 +5920,7 @@ function vChat(){
   <div class="chatbox" id="chatbox">${rc&&SB.chatHasOlder?`<button class="btn ghost sm" data-act="chatOlder" style="align-self:center">${bn?"↑ আগের message দেখুন":"↑ Load older messages"}</button>`:""}${msgs.length?msgs.map(m=>`<div class="msg ${m.from==="me"?"me":""}">${linkifyText(m.text)}
     <time>${fmtTime(m.at)}${m.from==="me"?(m.at&&SB.chatOtherReadAt>=m.at?' <span style="color:#BFE3FF;font-weight:800">✓✓</span>':" ✓"):""}</time></div>`).join("")
    :`<div class="empty"><span class="big">👋</span>${bn?"নমস্কার বলে কথা শুরু করুন।":"Say hello to start."}</div>`}</div>
-  <form id="chatForm" class="chatbar" data-conv="${esc(c.id)}"><input id="chatInput" name="chatText" type="text" maxlength="4000" placeholder="${t("typeMsg")}" autocomplete="off" aria-label="${bn?'Message লিখুন':'Type a message'}">
+  <form id="chatForm" class="chatbar" data-conv="${esc(c.id)}"><input id="chatInput" maxlength="4000" name="chatText" type="text" maxlength="4000" placeholder="${t("typeMsg")}" autocomplete="off" aria-label="${bn?'Message লিখুন':'Type a message'}">
    <button class="btn" type="submit">${t("send")} ➤</button></form>
  </div></section></div>`;
 }
@@ -6077,7 +6085,7 @@ function pfSheet(i){
   <select name="cat">${CATS.map(c=>`<option value="${c.id}" ${p&&p.cat===c.id?"selected":""}>${c.icon} ${S.lang==="bn"?c.bn:c.en}</option>`).join("")}</select>
   <label class="fl">${t("workDesc")}</label><textarea name="desc" rows="3">${esc(p?p.desc||"":"")}</textarea>
   <label class="fl">${t("workSkills")} (কমা দিয়ে)</label><input name="skills" type="text" value="${esc(p?(p.skills||[]).join(", "):"")}">
-  <label class="fl">${t("workUrl")}</label><input name="url" type="text" value="${esc(p?p.url||"":"")}">
+  <label class="fl">${t("workUrl")}</label><input name="url" type="url" maxlength="500" placeholder="https://" value="${esc(p?p.url||"":"")}">
   <button class="btn block" type="submit" style="margin-top:16px">${t("saveBtn")}</button></form>`);
 }
 
@@ -6537,7 +6545,7 @@ async function handleSubmitForm(f,e){
  if(SB.mfaPending&&f.id!=="mfaLoginForm"){ toast(S.lang==="bn"?"আগে 2FA code দিয়ে যাচাই করুন":"Verify your 2FA code first","bad"); sbMfaGate(); return; }
  const fd=new FormData(f), g=(k,raw)=>raw?String(fd.get(k)||""):String(fd.get(k)||"").trim();
  if(SB.on && await sbHandleForm(f,g)) return;
- if(f.id==="heroSearch"){ const q=document.getElementById("heroQ").value; if(viewerRole()==="freelancer"){ jobFilter.q=q; jobFilter.cat=""; go("jobs"); } else { gigFilter.q=q; gigFilter.cat=""; go("services"); } }
+ if(f.id==="heroSearch"){ const q=document.getElementById("heroQ").value.trim(); jobFilter.q=q; gigFilter.q=q; jobFilter.cat=""; gigFilter.cat=""; go("search",{q}); } /* Batch C C6 */
  else if(f.id==="gigSearchForm"){ gigFilter.q=document.getElementById("gigQ").value; render(); }
  else if(f.id==="gigForm"){
    const vErr=validGig(g("title"),g("desc"),g("price"),g("days"),g("currency")); if(vErr){ toast(vErr,"bad"); return; }
@@ -6878,6 +6886,7 @@ function render(){ if(typeof updateNetBanner==="function")updateNetBanner();
  else if(v==="account")html=vAccount();
  else if(v==="messages")html=vMessages();
  else if(v==="chat")html=vChat();
+ else if(v==="search")html=vSearchResults();
  else if(v==="notifications")html=vNotifications();
  else if(v==="escrow")html=vEscrow();
  else html=vPage();
@@ -6940,10 +6949,10 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v60"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v60","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v61"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v61","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=60",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.register("sw.js?v=61",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 
@@ -7034,5 +7043,6 @@ document.addEventListener("submit",function(e){
  }
 },true);
 </script>
+<!-- Batch C preview: C1-C17 work-flow fixes. NOT LIVE. SQL 044 not run. -->
 </body>
 </html>
