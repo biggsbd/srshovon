@@ -25,9 +25,9 @@
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=53","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=53","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v58">
+<meta name="app-version" content="skillsphere-market-v59">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="manifest" href="manifest.webmanifest?v=53">
+<link rel="manifest" href="manifest.webmanifest?v=59">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="icon" href="icon.svg?v=53" type="image/svg+xml">
@@ -1479,11 +1479,11 @@ async function sbMfaGate(){
   if(!SB.on||!SB.user||!SB.client.auth.mfa) return;
   try{
     const a=await SB.client.auth.mfa.getAuthenticatorAssuranceLevel();
-    if(a.error||!a.data) return;
+    if(a.error||!a.data){ SB.mfaPending=true; openSheet(sheetHead(S.lang==="bn"?"🔐 2FA যাচাই হয়নি":"🔐 2FA not verified")+`<p class="muted">${S.lang==="bn"?"নিরাপত্তার জন্য তথ্য দেখানো হচ্ছে না। আবার চেষ্টা করুন, না হলে Logout করে আবার Login করুন।":"For safety no data is shown. Retry, or log out and log in again."}</p><button class="btn block" type="button" data-act="mfaGateAgain">${S.lang==="bn"?"আবার চেষ্টা করুন":"Retry"}</button>`); return; }
     if(a.data.nextLevel==="aal2"&&a.data.currentLevel!=="aal2"){
       const lf=await SB.client.auth.mfa.listFactors();
       const f=lf.data&&lf.data.totp?lf.data.totp.find(x=>x.status==="verified"):null;
-      if(!f) return;
+      if(!f){ SB.mfaPending=true; return; }
       SB.mfaPending=true; SB.mfaFactorId=f.id;
       openSheet(sheetHead(S.lang==="bn"?"🔐 2FA code দিন":"🔐 Enter 2FA code")+
         `<p class="muted">${S.lang==="bn"?"Authenticator app-এর ৬ সংখ্যার code দিন। Code কাউকে দেবেন না।":"Enter the 6-digit authenticator code. Never share it."}</p>
@@ -1491,7 +1491,7 @@ async function sbMfaGate(){
          <input name="code" inputmode="numeric" maxlength="6" required autocomplete="one-time-code">
          <button class="btn block" type="submit" style="margin-top:12px">${S.lang==="bn"?"যাচাই করে ঢুকুন":"Verify and continue"}</button></form>`);
     } else SB.mfaPending=false;
-  }catch(e){}
+  }catch(e){ SB.mfaPending=true; }
 }
 function sbSubscribeNotifications(){
   if(!SB.on||!SB.user||!SB.client.channel) return;
@@ -4539,7 +4539,9 @@ function escrowStatusBadge(st,bn){
   refund_pending:["amber","↩️ "+(bn?"Refund পাঠানো হচ্ছে":"Refund pending")],
   refunded:["","↩️ "+(bn?"Refund হয়ে গেছে":"Refunded")],
   rejected:["red","✕ "+(bn?"Reject হয়েছে":"Rejected")],
-  resolved:["green","⚖️ "+(bn?"Dispute সিদ্ধান্ত হয়েছে":"Dispute resolved")]};
+  resolved:["green","⚖️ "+(bn?"Dispute সিদ্ধান্ত হয়েছে":"Dispute resolved")],
+  partially_refunded:["amber","↩️ "+(bn?"আংশিক Refund — বাকি হিসাব আছে":"Partially refunded — remainder held")],
+  cancelled:["","✕ "+(bn?"বাতিল হয়েছে":"Cancelled")]};
  const x=map[st]||["",st||"—"]; return `<span class="badge ${x[0]}">${esc(x[1])}</span>`; }
 function escrowWithdrawBadge(st,bn){
  if(st==="paid")return `<span class="badge green">✅ Paid</span>`;
@@ -4561,9 +4563,12 @@ async function sbLoadEscrowSettings(force){
  if(!(SB.on&&SB.client)||escrowSettingsBusy||(escrowSettings&&!force))return;
  escrowSettingsBusy=true;
  const wantPay=!!(SB.user&&(isAdmin()||effRole()==="client"||effRole()==="freelancer")); /* v58: freelancer শুধু bid কেনার form-এ দেখবে */
- try{ const r=await SB.client.from("escrow_settings")
-   .select(wantPay?"is_enabled,commission_rate,pay_number":"is_enabled,commission_rate").eq("id",true).maybeSingle();
-  if(!r.error&&r.data)escrowSettings=r.data; }catch(e){}
+ try{ const r=await SB.client.rpc("escrow_public_settings");
+  if(!r.error&&r.data){ const row=Array.isArray(r.data)?r.data[0]:r.data;
+   escrowSettings=Object.assign({},row||{});
+   if(wantPay){ const ctx=effRole()==="freelancer"?"bid":"escrow";
+    const p=await SB.client.rpc("payment_number_for",{p_context:ctx});
+    if(!p.error&&p.data)escrowSettings.pay_number=p.data; } } }catch(e){}
  escrowSettingsBusy=false; render(); }
 async function sbLoadEscrowMine(force){
  if(!(SB.on&&SB.client&&SB.user)||escrowMineBusy||(escrowMine&&!force))return;
@@ -4673,6 +4678,8 @@ function escrowPartyHtml(r,bn){
 function escrowAmountsHtml(r,bn){
  return `<div class="small" style="margin-top:4px">💰 ${bn?"মোট":"Total"} <b>${escrowMoney(r.amount_bdt)}</b> · ${Number(r.commission_rate)===0?(bn?"👑 Admin-এর নিজের কাজ · Commission 0% · পুরো টাকা Balance-এ":"👑 Admin's own work · 0% commission · full amount to balance"):"Commission "+esc(r.commission_rate)+"% = <b>"+escrowMoney(r.commission_bdt)+"</b>"} · Freelancer ${bn?"পাবেন":"gets"} <b>${escrowMoney(r.freelancer_bdt)}</b><br>
  ${escrowMethod(r.method)} · sender <b>${esc(r.sender_number)}</b> · Transaction ID <b>${esc(r.transaction_id)}</b><br>🕐 ${adminWhen(r.created_at)}${r.refund_bdt!=null?`<br>↩️ Refund: <b>${escrowMoney(r.refund_bdt)}</b>${r.refund_transaction_id?" · Refund Transaction ID <b>"+esc(r.refund_transaction_id)+"</b>":""}`:""}
+ ${r.remainder_bdt>0?`<br>↩️ ${bn?"বাকি টাকা":"Remainder"}: <b>${escrowMoney(r.remainder_bdt)}</b> (${bn?"মোট = refund + বাকি":"total = refund + remainder"})`:""}
+ ${r.is_custom_amount?`<br>✏️ ${bn?"chat-এ ঠিক করা দাম":"Chat-agreed custom amount"}${r.original_amount_bdt?` · ${bn?"record-এর দাম":"record price"} ${escrowMoney(r.original_amount_bdt)}`:""}`:""}
  ${r.delivery_note?`<br>📤 ${bn?"Delivery note":"Delivery note"}: ${esc(r.delivery_note)}`:""}
  ${r.dispute_reason?`<br>⚠️ Dispute: ${esc(r.dispute_reason)}`:""}
  ${r.admin_note?`<br>👑 ${bn?"Admin-এর কথা":"Admin note"}: ${esc(r.admin_note)}`:""}</div>`; }
@@ -4691,6 +4698,8 @@ function escrowMineRowHtml(r){
  if((asClient||asFree)&&["held","delivered","completed"].includes(r.status))
   acts+=escrowInput("escrowDispute-"+r.id,bn?"সমস্যা থাকলে কারণ লিখে Dispute জানান":"If there is a problem, write it and open a dispute",bn?"কী সমস্যা হয়েছে লিখুন":"Describe the problem")
    +`<button class="btn outline sm" type="button" data-act="escrowDispute" data-id="${r.id}" style="margin-top:10px">⚠️ ${bn?"সমস্যা / Dispute জানাই":"Report problem / dispute"}</button>`;
+ if(asClient&&r.status==="pending_verification")acts+=`<button class="btn outline sm" type="button" data-act="escrowCancelPending" data-id="${r.id}" style="margin-top:10px">✕ ${bn?"এই জমা বাতিল করুন":"Cancel this submission"}</button>`;
+ if((asClient||asFree)&&r.status==="disputed")acts+=escrowInput("escrowEvidence-"+r.id,bn?"Dispute প্রমাণ (কথা / file link)":"Dispute evidence (text / file link)",bn?"প্রমাণ লিখুন":"Write evidence")+`<button class="btn outline sm" type="button" data-act="escrowEvidence" data-id="${r.id}" style="margin-top:10px">🧾 ${bn?"প্রমাণ জমা দিন":"Submit evidence"}</button>`;
  const hint=r.status==="pending_verification"?(bn?"🕐 Pending verification (যাচাই বাকি) — Shovon/Admin আসল টাকা যাচাই করে Approve/Held করলে notification পাবেন, তার আগে কাজ শুরু নয়।":"🕐 Pending verification — you will be notified when Shovon/Admin verifies the real money and marks Held; no work before that.")
   :r.status==="held"?(asFree?(bn?"🔐 টাকা Admin-এর কাছে Held আছে — কাজ শেষ হলে Balance-এ আসবে। এখনো Withdraw করা যাবে না; নিশ্চিন্তে কাজ শুরু করুন।":"🔐 Money is Held with Admin — it will come to your Balance after the work is complete. Not withdrawable yet; start work with peace of mind.")
     :(bn?"🔐 টাকা Admin-এর কাছে Held আছে — কাজ শেষ হলে freelancer-এর Balance-এ যাবে।":"🔐 Money is Held with Admin — it goes to the freelancer Balance after completion."))
@@ -4850,6 +4859,7 @@ function escrowAdminRowHtml(r){
  if(r.status==="refund_pending")
   acts+=`<div class="note warn small" style="margin-top:10px">↩️ ${bn?("আগে নিজে "+escrowMethod(r.method)+"-এ "+escrowMoney(r.refund_bdt)+" পাঠান Client-এর sender number "+esc(r.sender_number)+"-এ। তারপর সেই Transaction ID লিখে Refunded করুন। Button চাপলেই টাকা যাবে না।"):("First send "+escrowMoney(r.refund_bdt)+" yourself via "+escrowMethod(r.method)+" to the client sender number "+esc(r.sender_number)+". Then enter that Transaction ID and mark Refunded. The button does not send money.")}</div>
   ${escrowInput("escrowRefundTxn-"+r.id,"Refund Transaction ID *",bn?"যেমন: 9HX7K2ABCD":"e.g. 9HX7K2ABCD")}
+  ${r.status==="partially_refunded"?`<button class="btn green sm" type="button" data-act="escrowAdminReleaseRemainder" data-id="${r.id}" style="margin-top:10px">💸 ${bn?("বাকি "+escrowMoney(r.remainder_bdt)+" Balance-এ ছাড়ুন"):("Release remainder "+escrowMoney(r.remainder_bdt))}</button>`:""}
   <button class="btn green sm" type="button" data-act="escrowAdminRefunded" data-id="${r.id}" style="margin-top:10px">✅ ${bn?"টাকা পাঠিয়েছি — Refunded লিখুন":"Money sent — mark Refunded"}</button>`;
  const reopenTop=(["held","delivered"].includes(r.status)&&["Cancelled","Declined"].includes(r._srcStatus))?`<div class="note warn small" style="margin:0 0 10px">⚠️ ${bn?("এই "+(r.source_type==="hire"?"Hire request":"Order")+" Cancel হয়ে গেছে, কিন্তু টাকা Held আছে — তাই client Complete করতে পারছেন না।"):("This "+r.source_type+" was cancelled but money is Held — the client cannot complete.")}</div><button class="btn green block" type="button" data-act="escrowAdminReopen" data-id="${r.id}" style="width:100%;font-size:18px;font-weight:800;padding:16px;margin:0 0 12px;border-radius:14px">🔓 ${bn?("আবার খুলুন — client Complete করতে পারবেন"):("Reopen — client can complete")}</button>`:"";
  const releaseTop=r.status==="completed"?`<button class="btn green block" type="button" data-act="escrowAdminRelease" data-id="${r.id}" style="width:100%;font-size:18px;font-weight:800;padding:16px;margin:0 0 12px;border-radius:14px">💸 ${bn?("এখন Release করুন — "+escrowMoney(r.freelancer_bdt)):("Release now — "+escrowMoney(r.freelancer_bdt))}</button>`:"";
@@ -4955,6 +4965,15 @@ async function escrowHandle(act,el,id){
  if(act==="escrowCopy"){ try{await navigator.clipboard.writeText(escrowPayNumber());
    toast(bn?"Number copy হয়েছে ✓":"Number copied ✓","good");}catch(e){toast(escrowPayNumber(),"good");} return; }
  if(act==="escrowRefresh"){ await escrowReloadAll(); return; }
+ if(act==="escrowCancelPending"){ if(!window.confirm(bn?"এই যাচাই-বাকি জমা বাতিল করবেন? টাকা পাঠিয়ে থাকলে Admin-কে জানান।":"Cancel this pending submission? If you already sent money, tell Admin."))return;
+  await escrowRpc(el,"escrow_cancel_pending",{p_escrow_id:id},bn?"জমা বাতিল হয়েছে ✓":"Submission cancelled ✓"); return; }
+ if(act==="escrowEvidence"){ const tx=escrowVal("escrowEvidence-"+id);
+  if(tx.length<3){toast(bn?"প্রমাণের কথা লিখুন":"Write the evidence","bad");return;}
+  await escrowRpc(el,"escrow_add_evidence",{p_escrow_id:id,p_text:tx},bn?"🧾 প্রমাণ জমা হয়েছে ✓":"🧾 Evidence submitted ✓"); return; }
+ if(act==="escrowAdminReleaseRemainder"){ if(!window.confirm(bn?"আংশিক refund-এর বাকি টাকা commission কেটে freelancer Balance-এ ছাড়বেন?":"Release the remainder to the freelancer balance minus commission?"))return;
+  await escrowRpc(el,"admin_release_remainder",{p_escrow_id:id},bn?"💸 বাকি টাকা Balance-এ ছাড়া হয়েছে ✓":"💸 Remainder released ✓"); return; }
+ if(act==="escrowWithdrawCancel"){ if(!window.confirm(bn?"Withdraw request বাতিল করবেন? টাকা Balance-এই থাকবে।":"Cancel this withdraw request? Money stays in your balance."))return;
+  await escrowRpc(el,"cancel_withdraw",{p_id:id},bn?"Withdraw বাতিল হয়েছে — টাকা Balance-এ আছে ✓":"Withdraw cancelled — money stays in balance ✓"); return; }
  if(act==="escrowReleasePending"){ if(!isAdmin())return; escrowAdminFilter="completed"; escrowAdminQ=""; render();
    setTimeout(()=>{ const card=document.getElementById("escrowAdminListCard");
      const btn=document.querySelector('[data-act="escrowAdminRelease"]');
@@ -4995,7 +5014,7 @@ async function escrowHandle(act,el,id){
   const number=escrowVal("escrowWdNumber").replace(/[\s-]/g,"");
   const amount=Number(escrowVal("escrowWdAmount"));
   if(!/^01[3-9]\d{8}$/.test(number)){toast(bn?"নিজের bKash/Nagad number ঠিক করে লিখুন (01 দিয়ে ১১ সংখ্যা)":"Enter your own bKash/Nagad number correctly","bad");return;}
-  if(!amount||amount<=0){toast(bn?"কত টাকা তুলবেন লিখুন":"Enter the withdraw amount","bad");return;}
+  if(!amount||amount<100){toast(bn?"কমপক্ষে ৳100 তুলতে হবে":"Enter the withdraw amount","bad");return;}
   if(escrowBalance!==null&&amount>escrowBalance){toast(bn?("Balance-এ "+escrowMoney(escrowBalance)+" আছে, তার বেশি তোলা যাবে না"):("Your balance is "+escrowMoney(escrowBalance)),"bad");return;}
   await escrowRpc(el,"request_withdraw",
    {p_amount_bdt:amount,p_method:method,p_payout_number:number},
@@ -6869,10 +6888,10 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v58"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v58","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v59"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v59","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=53",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.register("sw.js?v=59",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 
