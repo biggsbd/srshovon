@@ -14,13 +14,13 @@
 <meta property="og:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta property="og:description" content="Freelancing marketplace: client কাজ post করবেন, freelancer proposal পাঠাবেন, Service-এ অনুরোধ পাঠাতে পারবেন।">
 <meta property="og:url" content="https://srshovon.bond/skillsphere-market/">
-<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=68">
+<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=69">
 <meta property="og:image:type" content="image/svg+xml">
 <meta property="og:image:alt" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:description" content="Find work. Hire talent. Build your future. Freelancing marketplace by Shovon Roy.">
-<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=68">
+<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=69">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=67","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=67","slogan":"Your Skills. Your Global Future."}]}
 </script>
@@ -28,7 +28,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1526">
 <meta property="og:locale" content="bn_BD">
 <meta property="og:locale:alternate" content="en_US">
-<meta name="app-version" content="skillsphere-market-v68">
+<meta name="app-version" content="skillsphere-market-v69">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <link rel="manifest" href="manifest.webmanifest?v=67">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1197,7 +1197,13 @@ function reviewsSection(person){
      <div style="flex:1;min-width:0"><b>${esc(r.reviewerName||(bn?"ব্যবহারকারী":"User"))}</b>
       <span class="stars">${starsHtml(r.rating)}</span> <b>${Number(r.rating).toFixed(1)}</b>
       <div class="small muted">${r.projectTitle?esc(r.projectTitle)+" · ":""}${fmtDate(r.at)} · ✓ ${bn?"শেষ হওয়া কাজের review":"Review after completed work"}</div>
-      ${r.feedback?`<div class="small" style="margin-top:3px">${esc(r.feedback)}</div>`:""}</div></div>`).join("")
+      ${r.feedback?`<div class="small" style="margin-top:3px">${esc(r.feedback)}</div>`:""}
+      ${r.editedAt?`<div class="small muted">✏️ ${bn?"বদলানো হয়েছে":"Edited"}</div>`:""}
+      ${r.replyText?`<div class="small" style="margin-top:6px;padding:8px;border-left:3px solid #7657E8;background:rgba(118,87,232,.08)"><b>${bn?"উত্তর":"Reply"}:</b> ${esc(r.replyText)}</div>`:""}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      ${SB.user&&r.reviewerId===SB.user.id&&Date.now()-r.at<7*864e5?`<button class="btn ghost sm" data-act="reviewEdit50" data-id="${r.id}">✏️ ${bn?"Review বদলান (৭ দিন)":"Edit review (7 days)"}</button>`:""}
+      ${SB.user&&r.revieweeId===SB.user.id?`<button class="btn ghost sm" data-act="reviewReply50" data-id="${r.id}">💬 ${bn?"উত্তর দিন":"Reply"}</button>`:""}
+      </div></div></div>`).join("")
     :`<p class="muted" style="margin:10px 0 0">${bn?(person.role==="client"?"এখনো কোনো review নেই। এখন Review শুধু Client-রা Freelancer-কে দিতে পারেন, শেষ হওয়া কাজের পর — ভুয়া review দেখানো হয় না।":"এখনো কোনো review নেই। কাজ শেষ হলে Client review দিতে পারবেন — ভুয়া review দেখানো হয় না।"):(person.role==="client"?"No reviews yet. For now only clients can review freelancers, after completed work — fake reviews are never shown.":"No reviews yet. Clients can review after completed work — fake reviews are never shown.")}</p>`}
   </div></section>`;
 }
@@ -2387,7 +2393,7 @@ async function sbLoadDataInner(startedAt){
             revieweeId:r.reviewee_id, rating:Number(r.rating), feedback:r.feedback || "",
             projectTitle:r.project_title || "",
             reviewerName:(rnames[r.reviewer_id]||{}).full_name || "Client",
-            reviewerPhoto:(rnames[r.reviewer_id]||{}).avatar_url || "",
+            reviewerPhoto:(rnames[r.reviewer_id]||{}).avatar_url || "", replyText:r.reply_text||"", editedAt:r.edited_at||null,
             at:new Date(r.created_at).getTime() };
         });
       }
@@ -3836,7 +3842,7 @@ function renderChrome(){
      ?`তৈরি করেছেন <b style="color:#fff">শোভন রায়</b> · প্রতিষ্ঠাতা (Founder) · Freelancer Shovon Digital Agency · বাংলাদেশ`
      :`Created by <b style="color:#fff">Shovon Roy</b> · Founder · Freelancer Shovon Digital Agency · Bangladesh`}
     <br><a href="https://wa.me/8801411460900" target="_blank" rel="noopener" style="font-size:13px;text-decoration:underline;text-underline-offset:3px">WhatsApp</a> · <button data-act="shareHome" style="font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:0">${S.lang==="bn"?"SkillSphere share করুন":"Share SkillSphere"}</button> · <a href="https://srshovon.bond/" target="_blank" rel="noopener" style="font-size:13px;text-decoration:underline;text-underline-offset:3px">srshovon.bond</a></p>
-   <p class="small" style="opacity:.7;margin:10px 0 0">© 2027 SkillSphere — Your Skills. Your Global Future. · v68</p>
+   <p class="small" style="opacity:.7;margin:10px 0 0">© 2027 SkillSphere — Your Skills. Your Global Future. · v69</p>
   </div></div></footer>`;
 
 }
@@ -5801,7 +5807,7 @@ async function sbLoadReports(){
     const names={}; if(ids.length)(await sbNames(ids)).forEach(x=>names[x.id]=x.full_name);
     S.reports=rows.map(x=>({id:x.id,remote:1,about:(x.reported_type||"report"),reason:x.reason,
       reporter:names[x.reporter_id]||"",reported:names[x.reported_user_id]||"",
-      at:new Date(x.created_at).getTime(),status:x.status||"Open"}));
+      at:new Date(x.created_at).getTime(),status:x.status||"Open",adminNote:x.admin_note||"",evidenceUrl:x.evidence_url||""}));
     save(); render();
   }catch(e){}
 }
@@ -6197,6 +6203,9 @@ function vAdmin(){
   body=`<div class="card">${realOnly(S.reports).length?realOnly(S.reports).slice().reverse().map(r=>`
    <div class="listrow"><div style="flex:1;min-width:0"><b>${esc(r.about)}</b>${sampleBadge(r)} ${statusBadge(r.status==="Open"?"Under Review":"Completed")}
    <div class="small muted">${r.reporter?`👤 ${bn?"Report করেছেন":"Reported by"}: <b>${esc(r.reporter)}</b>${r.reported?` · ${bn?"যার বিরুদ্ধে":"Against"}: <b>${esc(r.reported)}</b>`:""}<br>`:""}${esc(r.reason)} · ${fmtTime(r.at)}</div></div>
+   ${r.evidenceUrl?`<div class="small"><a href="${esc(r.evidenceUrl)}" target="_blank" rel="noopener noreferrer">🔗 ${bn?"প্রমাণের link":"Evidence link"}</a></div>`:""}
+   ${r.adminNote?`<div class="small muted">📝 Admin note: ${esc(r.adminNote)}</div>`:""}
+   <button class="btn ghost sm" data-act="reportNote50" data-id="${r.id}">📝 ${bn?"Admin note":"Admin note"}</button>
    ${r.status==="Open"?`<button class="btn green sm" data-act="reportDone" data-id="${r.id}">✓ ${bn?"সমাধান":"Resolve"}</button>`:""}
    </div>`).join(""):`<div class="empty">${t("noData")}</div>`}</div>`;
  } else if(adminTab==="reviews"){
@@ -7415,7 +7424,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
    /* Batch G 46: জোর করে reload নয় — লেখার মাঝে বাধা নয়, নিজে চাপলে reload। */
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v68"))return;
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v69"))return;
    swReloaded=true;
    const bn=(typeof S!=="undefined"&&S.lang==="bn");
    const bar=document.createElement("div");
@@ -7424,7 +7433,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
    bar.innerHTML="<span style='flex:1'>"+(bn?"✨ নতুন version এসেছে। লেখা শেষ করে নিজে reload করুন — এখন reload হবে না।":"✨ A new version is ready. Finish typing, then reload when you choose — no forced reload.")+"</span>";
    const b1=document.createElement("button"); b1.textContent=bn?"এখন reload":"Reload now";
    b1.style.cssText="background:#fff;color:#142B55;border:0;border-radius:10px;padding:9px 12px;font-weight:800;cursor:pointer";
-   b1.onclick=function(){sessionStorage.setItem("ss-sw-v68","1");location.reload();};
+   b1.onclick=function(){sessionStorage.setItem("ss-sw-v69","1");location.reload();};
    const b2=document.createElement("button"); b2.textContent=bn?"পরে":"Later";
    b2.style.cssText="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:10px;padding:9px 12px;cursor:pointer";
    b2.onclick=function(){bar.remove();};
@@ -7521,9 +7530,9 @@ document.addEventListener("submit",function(e){
  }
 },true);
 </script>
-<!-- Batch G preview v68: medium fixes 29-47. NOT LIVE. SQL 049 not run. -->
+<!-- Batch G preview v69: medium fixes 29-47. NOT LIVE. SQL 049 not run. -->
 <script>
-/* ===== Batch G preview v68: medium fixes 29-47 (app part) =====
+/* ===== Batch G preview v69: medium fixes 29-47 (app part) =====
    SQL 049 না চালালে server অংশ কাজ করবে না — app সৎভাবে error দেখাবে। */
 (function(){
 "use strict";
@@ -7761,7 +7770,7 @@ footer.foot button,footer.foot a{min-height:44px!important;padding:8px 0!importa
 @media print{header,footer,.bottomnav,#netbar,#toast{display:none!important}body{background:#fff!important}}
 </style>
 <script>
-/* Batch H preview v68: accessibility + theme-color + toast close. NOT LIVE. */
+/* Batch H preview v69: accessibility + theme-color + toast close. NOT LIVE. */
 (function(){
   var a=document.createElement('a');a.className='skiplink';a.href='#main';
   a.textContent=(document.documentElement.lang==='bn')?'মূল অংশে যান':'Skip to main content';
@@ -7783,6 +7792,164 @@ footer.foot button,footer.foot a{min-height:44px!important;padding:8px 0!importa
     toastEl.addEventListener('click',function(){toastEl.className='';});}
 })();
 </script>
-<!-- Batch H preview v68 + data-load fix. NOT LIVE. No SQL needed. -->
+<!-- Batch H preview v69 + data-load fix. NOT LIVE. No SQL needed. -->
+
+<style id="remaining-css">
+@media(min-width:900px){#ssHeadSearch{display:flex!important}}
+#ssHeadSearch{display:none;gap:6px;align-items:center;margin:0 10px;flex:1;max-width:420px}
+#ssHeadSearch input{flex:1;min-width:120px;padding:9px 12px;border:1px solid var(--line,#e5e7eb);border-radius:999px;background:var(--card,#fff);color:inherit}
+.ss50bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
+.ss50bar input,.ss50bar select{padding:10px;border:1px solid var(--line,#e5e7eb);border-radius:12px;background:var(--card,#fff);color:inherit;min-height:44px}
+.ss50bar input{flex:1;min-width:170px}
+</style>
+<script>
+/* Remaining small items preview v69. NOT LIVE. SQL 050 not run. */
+(function(){
+"use strict";
+function bn(){return typeof S!=="undefined"&&S.lang==="bn";}
+function logged(){return typeof SB!=="undefined"&&SB.on&&SB.client&&SB.user;}
+async function rpc(name,args,okMsg){
+  if(!logged()){toast(bn()?"আগে Login করুন":"Login first","bad");return false;}
+  try{const r=await SB.client.rpc(name,args); if(r.error)throw r.error;
+    toast(okMsg,"good"); if(typeof render==="function")render(); return true;
+  }catch(e){toast(typeof sbErr==="function"?sbErr(e):String(e&&e.message||e),"bad");return false;}
+}
+/* OS theme auto (settings system হলে) */
+try{
+  const mq=window.matchMedia("(prefers-color-scheme: dark)");
+  function osTheme(){
+    try{const mode=(S.settings&&S.settings.themeMode)||"system";
+      if(mode==="system")document.documentElement.setAttribute("data-theme",mq.matches?"dark":"light");
+    }catch(e){}
+  }
+  if(mq.addEventListener)mq.addEventListener("change",osTheme); osTheme();
+}catch(e){}
+/* Desktop header search */
+function headSearch(){
+  const top=document.getElementById("topbar"); if(!top||document.getElementById("ssHeadSearch"))return;
+  const f=document.createElement("form"); f.id="ssHeadSearch"; f.setAttribute("role","search");
+  f.innerHTML='<input type="search" aria-label="'+(bn()?"কাজ বা Service খুঁজুন":"Search jobs or services")+'" placeholder="'+(bn()?"🔎 কাজ / Service খুঁজুন":"🔎 Search jobs / services")+'"><button class="btn sm" type="submit">'+(bn()?"খুঁজুন":"Search")+'</button>';
+  f.addEventListener("submit",function(e){e.preventDefault();
+    const q=f.querySelector("input").value.trim(); if(!q)return;
+    try{jobFilter.q=q;gigFilter.q=q;jobFilter.cat="";gigFilter.cat="";go("search",{q:q});}catch(err){}
+  });
+  top.appendChild(f);
+}
+/* Dashboard/Admin list filter + sort (loaded rows) */
+function listTools(){
+  const app=document.getElementById("app"); if(!app)return;
+  app.querySelectorAll(".card").forEach(function(card){
+    const rows=[...card.querySelectorAll(":scope > .listrow")];
+    if(rows.length<3||card.dataset.ss50)return; card.dataset.ss50="1";
+    const bar=document.createElement("div"); bar.className="ss50bar";
+    bar.innerHTML='<input type="search" placeholder="'+(bn()?"🔎 এই তালিকায় খুঁজুন":"🔎 Filter this list")+'" aria-label="Filter list">'
+      +'<select aria-label="Sort list"><option value="new">'+(bn()?"নতুন আগে":"Newest first")+'</option><option value="old">'+(bn()?"পুরোনো আগে":"Oldest first")+'</option><option value="az">A–Z</option></select>'
+      +'<span class="small muted"></span>';
+    card.parentNode.insertBefore(bar,card);
+    const inp=bar.querySelector("input"),sel=bar.querySelector("select"),cnt=bar.querySelector("span");
+    const orig=rows.slice();
+    function apply(){
+      const q=inp.value.trim().toLowerCase(); let list=orig.slice();
+      if(sel.value==="old")list.reverse();
+      if(sel.value==="az")list.sort((a,b)=>a.textContent.localeCompare(b.textContent));
+      let n=0; list.forEach(function(r){const hit=!q||r.textContent.toLowerCase().includes(q);
+        r.style.display=hit?"":"none"; if(hit)n++; card.appendChild(r);});
+      cnt.textContent=q?(bn()?(n+"টি মিলেছে"):(n+" match(es)")):"";
+    }
+    bar.addEventListener("input",apply); bar.addEventListener("change",apply);
+  });
+}
+/* Settings: role-change request button */
+function roleBtn(){
+  if(document.getElementById("ssRoleChange50"))return;
+  const form=document.getElementById("setDangerForm"); if(!form)return;
+  const b=document.createElement("button"); b.type="button"; b.id="ssRoleChange50";
+  b.className="btn ghost sm"; b.style.marginTop="12px";
+  b.textContent=bn()?"🔄 Role বদলের অনুরোধ (Admin অনুমোদন লাগবে)":"🔄 Request role change (admin approval needed)";
+  b.onclick=async function(){
+    const detail=window.prompt(bn()?"কোন role চান আর কেন? নিজে role বদলানো যাবে না — Admin যাচাই করে সিদ্ধান্ত দেবেন।":"Which role and why? You cannot change it yourself — admin will verify.", "");
+    if(detail===null)return;
+    await rpc("request_account_action",{p_kind:"role_change",p_detail:detail.slice(0,1000)},
+      bn()?"✅ Role বদলের অনুরোধ Admin-এর কাছে গেছে":"✅ Role-change request sent to admin");
+  };
+  form.parentNode.insertBefore(b,form);
+}
+/* Heading order: sheet h3 -> aria-level, main h1 exists check */
+function headings(){
+  document.querySelectorAll(".sheet h3,.blk h3").forEach(function(h){h.setAttribute("aria-level","2");});
+}
+function enhance(){headSearch();listTools();roleBtn();headings();}
+new MutationObserver(enhance).observe(document.documentElement,{childList:true,subtree:true});
+enhance();
+/* Review edit/reply + Admin report note */
+document.addEventListener("click",async function(e){
+  const el=e.target.closest&&e.target.closest("[data-act]"); if(!el)return;
+  const act=el.dataset.act;
+  if(act==="reviewEdit50"){
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    const r=(S.reviews||[]).find(x=>x.id===el.dataset.id); if(!r)return;
+    const rating=window.prompt(bn()?"নতুন rating দিন (১–৫):":"New rating (1-5):",String(r.rating));
+    if(rating===null)return;
+    const fb=window.prompt(bn()?"নতুন লেখা:":"New feedback:",r.feedback||"");
+    if(fb===null)return;
+    if(await rpc("update_my_review",{p_review_id:r.id,p_rating:Math.max(1,Math.min(5,parseInt(rating,10)||5)),p_feedback:fb.slice(0,2000)},
+      bn()?"✅ Review বদলানো হয়েছে":"✅ Review updated")){r.rating=parseInt(rating,10)||r.rating;r.feedback=fb;render();}
+  }
+  if(act==="reviewReply50"){
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    const r=(S.reviews||[]).find(x=>x.id===el.dataset.id); if(!r)return;
+    const txt=window.prompt(bn()?"Review-এর উত্তর লিখুন (সবাই দেখতে পাবেন):":"Reply to this review (public):",r.replyText||"");
+    if(txt===null||txt.trim().length<2)return;
+    if(await rpc("reply_to_review",{p_review_id:r.id,p_reply:txt.slice(0,2000)},
+      bn()?"✅ উত্তর দেওয়া হয়েছে":"✅ Reply posted")){r.replyText=txt.trim();render();}
+  }
+  if(act==="reportNote50"){
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    const r=(S.reports||[]).find(x=>x.id===el.dataset.id);
+    const txt=window.prompt(bn()?"Admin note লিখুন (শুধু Admin দেখবেন):":"Admin note (admin only):",(r&&r.adminNote)||"");
+    if(txt===null)return;
+    if(await rpc("admin_set_report_note",{p_id:el.dataset.id,p_note:txt.slice(0,2000)},
+      bn()?"✅ Admin note save হয়েছে":"✅ Admin note saved")){if(r)r.adminNote=txt;render();}
+  }
+},true);
+/* Account request/cancel: server RPC (049) — পুরনো report পথ নয় */
+document.addEventListener("submit",async function(e){
+  const f=e.target; if(!f||f.id!=="setDangerForm")return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  const a=f.querySelector('[name="action"]'), reason=f.querySelector('[name="reason"]');
+  const kind=a?a.value:"deactivate";
+  if(await rpc("request_account_action",{p_kind:kind,p_detail:(reason?reason.value:"").slice(0,1000)},
+    bn()?"✅ অনুরোধ Admin-এর কাছে গেছে — account এখনো চালু আছে":"✅ Request sent to admin — account still active")){
+    if(kind==="deactivate")S.settings.deactivated=true; else S.settings.deleteRequested=true;
+    if(typeof save==="function")save(); render();
+  }
+},true);
+document.addEventListener("click",async function(e){
+  const el=e.target.closest&&e.target.closest('[data-act="cancelAccountRequest"]'); if(!el)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  const kind=el.dataset.kind;
+  if(await rpc("cancel_account_request",{p_kind:kind},
+    bn()?"✅ অনুরোধ বাতিল হয়েছে":"✅ Request cancelled")){
+    if(kind==="delete")S.settings.deleteRequested=false; else S.settings.deactivated=false;
+    if(typeof save==="function")save(); render();
+  }
+},true);
+/* Terms/18+ consent stamp: register-এ টিক দিলে login-এর পর server-এ লিখবে */
+document.addEventListener("change",function(e){
+  const el=e.target;
+  if(el&&el.type==="checkbox"&&/terms|age|18/i.test((el.name||"")+" "+(el.id||""))&&el.checked){
+    try{localStorage.setItem("ss-terms-pending","1");}catch(err){}
+  }
+},true);
+setInterval(async function(){
+  try{
+    if(!logged()||localStorage.getItem("ss-terms-pending")!=="1")return;
+    const r=await SB.client.rpc("accept_terms_and_age",{});
+    if(!r.error)localStorage.removeItem("ss-terms-pending");
+  }catch(e){}
+},4000);
+})();
+</script>
+<!-- Remaining small items preview v69. NOT LIVE. SQL 050 not run. -->
 </body>
 </html>
