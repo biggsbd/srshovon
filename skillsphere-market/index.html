@@ -25,7 +25,7 @@
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=53","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=53","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v56">
+<meta name="app-version" content="skillsphere-market-v57">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <link rel="manifest" href="manifest.webmanifest?v=53">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -533,6 +533,13 @@ input,select,textarea{min-height:44px}
 .setnav button{min-height:44px}
 .foot button{min-height:44px}
 img{max-width:100%}
+
+/* Dashboard tabs fix preview: tabs wrap, nothing cut off */
+.tabs{flex-wrap:wrap;overflow:visible;row-gap:8px;padding-bottom:12px}
+.tabs button{flex:0 1 auto;max-width:100%;white-space:normal;text-align:center;line-height:1.3;overflow-wrap:break-word}
+@media(max-width:699px){
+  .tabs button{flex:1 1 calc(50% - 8px);padding:11px 10px}
+}
 </style>
 </head>
 <body>
@@ -6835,8 +6842,8 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v56"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v56","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v57"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v57","1");location.reload();
  });
  navigator.serviceWorker.register("sw.js?v=53",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
