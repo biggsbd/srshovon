@@ -28,7 +28,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1526">
 <meta property="og:locale" content="bn_BD">
 <meta property="og:locale:alternate" content="en_US">
-<meta name="app-version" content="skillsphere-market-v70">
+<meta name="app-version" content="skillsphere-market-v71">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <link rel="manifest" href="manifest.webmanifest?v=67">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3842,7 +3842,7 @@ function renderChrome(){
      ?`তৈরি করেছেন <b style="color:#fff">শোভন রায়</b> · প্রতিষ্ঠাতা (Founder) · Freelancer Shovon Digital Agency · বাংলাদেশ`
      :`Created by <b style="color:#fff">Shovon Roy</b> · Founder · Freelancer Shovon Digital Agency · Bangladesh`}
     <br><a href="https://wa.me/8801411460900" target="_blank" rel="noopener" style="font-size:13px;text-decoration:underline;text-underline-offset:3px">WhatsApp</a> · <button data-act="shareHome" style="font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:0">${S.lang==="bn"?"SkillSphere share করুন":"Share SkillSphere"}</button> · <a href="https://srshovon.bond/" target="_blank" rel="noopener" style="font-size:13px;text-decoration:underline;text-underline-offset:3px">srshovon.bond</a></p>
-   <p class="small" style="opacity:.7;margin:10px 0 0">© 2027 SkillSphere — Your Skills. Your Global Future. · v70</p>
+   <p class="small" style="opacity:.7;margin:10px 0 0">© 2027 SkillSphere — Your Skills. Your Global Future. · v71</p>
   </div></div></footer>`;
 
 }
@@ -7424,7 +7424,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
    /* Batch G 46: জোর করে reload নয় — লেখার মাঝে বাধা নয়, নিজে চাপলে reload। */
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v70"))return;
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v71"))return;
    swReloaded=true;
    const bn=(typeof S!=="undefined"&&S.lang==="bn");
    const bar=document.createElement("div");
@@ -7433,7 +7433,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
    bar.innerHTML="<span style='flex:1'>"+(bn?"✨ নতুন version এসেছে। লেখা শেষ করে নিজে reload করুন — এখন reload হবে না।":"✨ A new version is ready. Finish typing, then reload when you choose — no forced reload.")+"</span>";
    const b1=document.createElement("button"); b1.textContent=bn?"এখন reload":"Reload now";
    b1.style.cssText="background:#fff;color:#142B55;border:0;border-radius:10px;padding:9px 12px;font-weight:800;cursor:pointer";
-   b1.onclick=function(){sessionStorage.setItem("ss-sw-v70","1");location.reload();};
+   b1.onclick=function(){sessionStorage.setItem("ss-sw-v71","1");location.reload();};
    const b2=document.createElement("button"); b2.textContent=bn?"পরে":"Later";
    b2.style.cssText="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:10px;padding:9px 12px;cursor:pointer";
    b2.onclick=function(){bar.remove();};
@@ -7530,9 +7530,9 @@ document.addEventListener("submit",function(e){
  }
 },true);
 </script>
-<!-- Batch G preview v70: medium fixes 29-47. NOT LIVE. SQL 049 not run. -->
+<!-- Batch G preview v71: medium fixes 29-47. NOT LIVE. SQL 049 not run. -->
 <script>
-/* ===== Batch G preview v70: medium fixes 29-47 (app part) =====
+/* ===== Batch G preview v71: medium fixes 29-47 (app part) =====
    SQL 049 না চালালে server অংশ কাজ করবে না — app সৎভাবে error দেখাবে। */
 (function(){
 "use strict";
@@ -7770,7 +7770,7 @@ footer.foot button,footer.foot a{min-height:44px!important;padding:8px 0!importa
 @media print{header,footer,.bottomnav,#netbar,#toast{display:none!important}body{background:#fff!important}}
 </style>
 <script>
-/* Batch H preview v70: accessibility + theme-color + toast close. NOT LIVE. */
+/* Batch H preview v71: accessibility + theme-color + toast close. NOT LIVE. */
 (function(){
   var a=document.createElement('a');a.className='skiplink';a.href='#main';
   a.textContent=(document.documentElement.lang==='bn')?'মূল অংশে যান':'Skip to main content';
@@ -7792,18 +7792,15 @@ footer.foot button,footer.foot a{min-height:44px!important;padding:8px 0!importa
     toastEl.addEventListener('click',function(){toastEl.className='';});}
 })();
 </script>
-<!-- Batch H preview v70 + data-load fix. NOT LIVE. No SQL needed. -->
+<!-- Batch H preview v71 + data-load fix. NOT LIVE. No SQL needed. -->
 
 <style id="remaining-css">
-@media(min-width:900px){#ssHeadSearch{display:flex!important}}
-#ssHeadSearch{display:none;gap:6px;align-items:center;margin:0 10px;flex:1;max-width:420px}
-#ssHeadSearch input{flex:1;min-width:120px;padding:9px 12px;border:1px solid var(--line,#e5e7eb);border-radius:999px;background:var(--card,#fff);color:inherit}
 .ss50bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
 .ss50bar input,.ss50bar select{padding:10px;border:1px solid var(--line,#e5e7eb);border-radius:12px;background:var(--card,#fff);color:inherit;min-height:44px}
 .ss50bar input{flex:1;min-width:170px}
 </style>
 <script>
-/* Remaining small items preview v70. NOT LIVE. SQL 050 not run. */
+/* Remaining small items preview v71. NOT LIVE. SQL 050 not run. */
 (function(){
 "use strict";
 function bn(){return typeof S!=="undefined"&&S.lang==="bn";}
@@ -7824,17 +7821,6 @@ try{
   }
   if(mq.addEventListener)mq.addEventListener("change",osTheme); osTheme();
 }catch(e){}
-/* Desktop header search */
-function headSearch(){
-  const top=document.getElementById("topbar"); if(!top||document.getElementById("ssHeadSearch"))return;
-  const f=document.createElement("form"); f.id="ssHeadSearch"; f.setAttribute("role","search");
-  f.innerHTML='<input type="search" aria-label="'+(bn()?"কাজ বা Service খুঁজুন":"Search jobs or services")+'" placeholder="'+(bn()?"🔎 কাজ / Service খুঁজুন":"🔎 Search jobs / services")+'"><button class="btn sm" type="submit">'+(bn()?"খুঁজুন":"Search")+'</button>';
-  f.addEventListener("submit",function(e){e.preventDefault();
-    const q=f.querySelector("input").value.trim(); if(!q)return;
-    try{jobFilter.q=q;gigFilter.q=q;jobFilter.cat="";gigFilter.cat="";go("search",{q:q});}catch(err){}
-  });
-  top.appendChild(f);
-}
 /* Dashboard/Admin list filter + sort (loaded rows) */
 function listTools(){
   const app=document.getElementById("app"); if(!app)return;
@@ -7878,7 +7864,7 @@ function roleBtn(){
 function headings(){
   document.querySelectorAll(".sheet h3,.blk h3").forEach(function(h){h.setAttribute("aria-level","2");});
 }
-function enhance(){headSearch();listTools();roleBtn();headings();}
+function enhance(){listTools();roleBtn();headings();}
 new MutationObserver(enhance).observe(document.documentElement,{childList:true,subtree:true});
 enhance();
 /* Review edit/reply + Admin report note */
@@ -7950,7 +7936,7 @@ setInterval(async function(){
 },4000);
 })();
 </script>
-<!-- Remaining small items preview v70. NOT LIVE. SQL 050 not run. -->
+<!-- Remaining small items preview v71. NOT LIVE. SQL 050 not run. -->
 
 <style id="final-small-css">
 .ss51card{margin:14px 0;padding:16px;border:1px solid var(--line,#e5e7eb);border-radius:18px;background:var(--card,#fff)}
@@ -7958,7 +7944,7 @@ setInterval(async function(){
 .ss51row input,.ss51row select{padding:10px;border:1px solid var(--line,#e5e7eb);border-radius:12px;background:var(--card,#fff);color:inherit;min-height:44px}
 </style>
 <script>
-/* Final small items preview v70. NOT LIVE. SQL 051 not run. */
+/* Final small items preview v71. NOT LIVE. SQL 051 not run. */
 (function(){
 "use strict";
 function bn(){return typeof S!=="undefined"&&S.lang==="bn";}
@@ -8060,6 +8046,7 @@ new MutationObserver(enhance).observe(document.documentElement,{childList:true,s
 enhance();
 })();
 </script>
-<!-- Final small items preview v70. NOT LIVE. SQL 051 not run. -->
+<!-- Final small items preview v71. NOT LIVE. SQL 051 not run. -->
+<!-- Header search removed preview v71: hero search only, desktop+mobile. NOT LIVE. -->
 </body>
 </html>
