@@ -28,7 +28,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1526">
 <meta property="og:locale" content="bn_BD">
 <meta property="og:locale:alternate" content="en_US">
-<meta name="app-version" content="skillsphere-market-v69">
+<meta name="app-version" content="skillsphere-market-v70">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <link rel="manifest" href="manifest.webmanifest?v=67">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3842,7 +3842,7 @@ function renderChrome(){
      ?`তৈরি করেছেন <b style="color:#fff">শোভন রায়</b> · প্রতিষ্ঠাতা (Founder) · Freelancer Shovon Digital Agency · বাংলাদেশ`
      :`Created by <b style="color:#fff">Shovon Roy</b> · Founder · Freelancer Shovon Digital Agency · Bangladesh`}
     <br><a href="https://wa.me/8801411460900" target="_blank" rel="noopener" style="font-size:13px;text-decoration:underline;text-underline-offset:3px">WhatsApp</a> · <button data-act="shareHome" style="font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:0">${S.lang==="bn"?"SkillSphere share করুন":"Share SkillSphere"}</button> · <a href="https://srshovon.bond/" target="_blank" rel="noopener" style="font-size:13px;text-decoration:underline;text-underline-offset:3px">srshovon.bond</a></p>
-   <p class="small" style="opacity:.7;margin:10px 0 0">© 2027 SkillSphere — Your Skills. Your Global Future. · v69</p>
+   <p class="small" style="opacity:.7;margin:10px 0 0">© 2027 SkillSphere — Your Skills. Your Global Future. · v70</p>
   </div></div></footer>`;
 
 }
@@ -7424,7 +7424,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
    /* Batch G 46: জোর করে reload নয় — লেখার মাঝে বাধা নয়, নিজে চাপলে reload। */
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v69"))return;
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v70"))return;
    swReloaded=true;
    const bn=(typeof S!=="undefined"&&S.lang==="bn");
    const bar=document.createElement("div");
@@ -7433,7 +7433,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
    bar.innerHTML="<span style='flex:1'>"+(bn?"✨ নতুন version এসেছে। লেখা শেষ করে নিজে reload করুন — এখন reload হবে না।":"✨ A new version is ready. Finish typing, then reload when you choose — no forced reload.")+"</span>";
    const b1=document.createElement("button"); b1.textContent=bn?"এখন reload":"Reload now";
    b1.style.cssText="background:#fff;color:#142B55;border:0;border-radius:10px;padding:9px 12px;font-weight:800;cursor:pointer";
-   b1.onclick=function(){sessionStorage.setItem("ss-sw-v69","1");location.reload();};
+   b1.onclick=function(){sessionStorage.setItem("ss-sw-v70","1");location.reload();};
    const b2=document.createElement("button"); b2.textContent=bn?"পরে":"Later";
    b2.style.cssText="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:10px;padding:9px 12px;cursor:pointer";
    b2.onclick=function(){bar.remove();};
@@ -7530,9 +7530,9 @@ document.addEventListener("submit",function(e){
  }
 },true);
 </script>
-<!-- Batch G preview v69: medium fixes 29-47. NOT LIVE. SQL 049 not run. -->
+<!-- Batch G preview v70: medium fixes 29-47. NOT LIVE. SQL 049 not run. -->
 <script>
-/* ===== Batch G preview v69: medium fixes 29-47 (app part) =====
+/* ===== Batch G preview v70: medium fixes 29-47 (app part) =====
    SQL 049 না চালালে server অংশ কাজ করবে না — app সৎভাবে error দেখাবে। */
 (function(){
 "use strict";
@@ -7770,7 +7770,7 @@ footer.foot button,footer.foot a{min-height:44px!important;padding:8px 0!importa
 @media print{header,footer,.bottomnav,#netbar,#toast{display:none!important}body{background:#fff!important}}
 </style>
 <script>
-/* Batch H preview v69: accessibility + theme-color + toast close. NOT LIVE. */
+/* Batch H preview v70: accessibility + theme-color + toast close. NOT LIVE. */
 (function(){
   var a=document.createElement('a');a.className='skiplink';a.href='#main';
   a.textContent=(document.documentElement.lang==='bn')?'মূল অংশে যান':'Skip to main content';
@@ -7792,7 +7792,7 @@ footer.foot button,footer.foot a{min-height:44px!important;padding:8px 0!importa
     toastEl.addEventListener('click',function(){toastEl.className='';});}
 })();
 </script>
-<!-- Batch H preview v69 + data-load fix. NOT LIVE. No SQL needed. -->
+<!-- Batch H preview v70 + data-load fix. NOT LIVE. No SQL needed. -->
 
 <style id="remaining-css">
 @media(min-width:900px){#ssHeadSearch{display:flex!important}}
@@ -7803,7 +7803,7 @@ footer.foot button,footer.foot a{min-height:44px!important;padding:8px 0!importa
 .ss50bar input{flex:1;min-width:170px}
 </style>
 <script>
-/* Remaining small items preview v69. NOT LIVE. SQL 050 not run. */
+/* Remaining small items preview v70. NOT LIVE. SQL 050 not run. */
 (function(){
 "use strict";
 function bn(){return typeof S!=="undefined"&&S.lang==="bn";}
@@ -7950,6 +7950,116 @@ setInterval(async function(){
 },4000);
 })();
 </script>
-<!-- Remaining small items preview v69. NOT LIVE. SQL 050 not run. -->
+<!-- Remaining small items preview v70. NOT LIVE. SQL 050 not run. -->
+
+<style id="final-small-css">
+.ss51card{margin:14px 0;padding:16px;border:1px solid var(--line,#e5e7eb);border-radius:18px;background:var(--card,#fff)}
+.ss51card h3{margin:0 0 8px}.ss51row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ss51row input,.ss51row select{padding:10px;border:1px solid var(--line,#e5e7eb);border-radius:12px;background:var(--card,#fff);color:inherit;min-height:44px}
+</style>
+<script>
+/* Final small items preview v70. NOT LIVE. SQL 051 not run. */
+(function(){
+"use strict";
+function bn(){return typeof S!=="undefined"&&S.lang==="bn";}
+function logged(){return typeof SB!=="undefined"&&SB.on&&SB.client&&SB.user;}
+async function rpc(name,args,ok){
+  if(!logged()){toast(bn()?"আগে Login করুন":"Login first","bad");return false;}
+  try{const r=await SB.client.rpc(name,args);if(r.error)throw r.error;
+    toast(ok,"good");if(typeof render==="function")render();return true;}
+  catch(e){toast(typeof sbErr==="function"?sbErr(e):String(e&&e.message||e),"bad");return false;}
+}
+function works(){
+  const out=[];
+  [["order",S.orders],["hire",S.hires],["project",S.projects]].forEach(function(pair){
+    (pair[1]||[]).forEach(function(w){
+      if(w&&w.id&&!/Completed|Cancelled|Declined/i.test(w.status||""))
+        out.push({type:pair[0],id:w.id,label:pair[0]+" · "+(w.title||w.serviceTitle||w.jobTitle||String(w.id).slice(0,8))+" · "+(w.status||"")});
+    });
+  }); return out;
+}
+function deadlineCard(){
+  if(!logged()||document.getElementById("ss51Deadline"))return;
+  const app=document.getElementById("app"); if(!app)return;
+  if(!/dashboard/i.test(location.hash))return;
+  const list=works(); if(!list.length)return;
+  const card=document.createElement("section");card.className="ss51card";card.id="ss51Deadline";
+  card.innerHTML="<h3>⏰ "+(bn()?"কাজের deadline বসান":"Set work deadline")+"</h3>"
+    +'<div class="ss51row"><select id="ss51Work" aria-label="Work">'
+    +list.map(w=>'<option value="'+w.type+"|"+w.id+'">'+esc(w.label)+"</option>").join("")
+    +'</select><input type="date" id="ss51Date" aria-label="Deadline">'
+    +'<button class="btn sm" id="ss51Save" type="button">'+(bn()?"Save করুন":"Save")+"</button></div>"
+    +'<p class="small muted">'+(bn()?"শুধু কাজের Client/Freelancer বসাতে পারবেন। Deadline কাছাকাছি এলে notification যাবে।":"Only the client/freelancer of this work can set it.")+"</p>";
+  app.prepend(card);
+  card.querySelector("#ss51Save").onclick=async function(){
+    const v=card.querySelector("#ss51Work").value.split("|");
+    const d=card.querySelector("#ss51Date").value;
+    if(!d){toast(bn()?"তারিখ বেছে নিন":"Pick a date","bad");return;}
+    await rpc("set_work_deadline",{p_type:v[0],p_id:v[1],p_deadline:d},
+      bn()?"✅ Deadline save হয়েছে":"✅ Deadline saved");
+  };
+}
+function chatTools(){
+  if(!logged()||document.getElementById("ss51Chat"))return;
+  if(!/message/i.test(location.hash))return;
+  const msgs=(typeof SB!=="undefined"&&SB.chatMsgs)||[];
+  const mine=msgs.filter(m=>m&&(m.from==="me"||m.sender_id===SB.user.id||m.senderId===SB.user.id)&&m.id);
+  if(!mine.length)return;
+  const app=document.getElementById("app");if(!app)return;
+  const card=document.createElement("section");card.className="ss51card";card.id="ss51Chat";
+  card.innerHTML="<h3>✏️ "+(bn()?"নিজের message বদলান / মুছুন":"Edit / delete my messages")+"</h3>"
+    +mine.slice(-5).map(m=>'<div class="ss51row" style="justify-content:space-between;border-top:1px solid var(--line,#eee);padding:8px 0"><span class="small">'+esc(String(m.text||m.body||"").slice(0,80))+'</span><span><button class="btn ghost sm" data-ss51edit="'+m.id+'">'+(bn()?"বদলান":"Edit")+'</button> <button class="btn ghost sm" data-ss51del="'+m.id+'">'+(bn()?"মুছুন":"Delete")+"</button></span></div>").join("")
+    +'<p class="small muted">'+(bn()?"বদলানো যাবে ১৫ মিনিটের মধ্যে। মুছলে লেখা সরে যাবে।":"Edit within 15 minutes. Delete removes the text.")+"</p>";
+  app.appendChild(card);
+  card.querySelectorAll("[data-ss51edit]").forEach(b=>b.onclick=async function(){
+    const m=mine.find(x=>x.id===b.dataset.ss51edit);
+    const txt=window.prompt(bn()?"নতুন লেখা:":"New text:",(m&&(m.text||m.body))||"");
+    if(txt===null)return;
+    await rpc("edit_my_message",{p_id:b.dataset.ss51edit,p_body:txt.slice(0,4000)},
+      bn()?"✅ Message বদলানো হয়েছে":"✅ Message edited");
+  });
+  card.querySelectorAll("[data-ss51del]").forEach(b=>b.onclick=async function(){
+    if(!window.confirm(bn()?"এই message মুছে ফেলবেন?":"Delete this message?"))return;
+    await rpc("delete_my_message",{p_id:b.dataset.ss51del},
+      bn()?"✅ Message মোছা হয়েছে":"✅ Message deleted");
+  });
+}
+function settingsTools(){
+  if(!logged()||document.getElementById("ss51Settings"))return;
+  const form=document.getElementById("setDangerForm");if(!form)return;
+  const card=document.createElement("section");card.className="ss51card";card.id="ss51Settings";
+  const isAdmin=typeof S!=="undefined"&&S.profile&&S.profile.role==="admin";
+  card.innerHTML="<h3>🧩 "+(bn()?"আরো ছোট সুবিধা":"More small options")+"</h3>"
+    +(isAdmin?'<div class="ss51row"><input id="ss51Cat" placeholder="'+(bn()?"নতুন Category নাম":"New category name")+'"><button class="btn sm" id="ss51CatBtn" type="button">➕ Category</button></div>':"")
+    +'<div class="ss51row" style="margin-top:10px"><input id="ss51Amt" type="number" min="1" max="99" placeholder="৳ (<100)"><select id="ss51Method"><option value="bkash">bKash</option><option value="nagad">Nagad</option></select><input id="ss51Num" inputmode="numeric" placeholder="01XXXXXXXXX"><button class="btn ghost sm" id="ss51BalBtn" type="button">'+(bn()?"ছোট Balance তোলার অনুরোধ":"Request small balance")+"</button></div>"
+    +'<p class="small muted">'+(bn()?"৳100-এর কম Balance account বন্ধের সময় Admin যাচাই করে পাঠাবেন। PIN/OTP দেবেন না।":"Admin verifies before paying a balance under ৳100. Never share PIN/OTP.")+"</p>";
+  form.parentNode.insertBefore(card,form);
+  const cb=card.querySelector("#ss51CatBtn");
+  if(cb)cb.onclick=async function(){
+    const name=card.querySelector("#ss51Cat").value.trim();if(!name)return;
+    await rpc("admin_add_category",{p_name:name,p_icon:"💼"},
+      bn()?"✅ Category যোগ হয়েছে":"✅ Category added");
+  };
+  card.querySelector("#ss51BalBtn").onclick=async function(){
+    const amt=Number(card.querySelector("#ss51Amt").value);
+    const num=card.querySelector("#ss51Num").value.trim();
+    if(!(amt>0&&amt<100)||!/^01\d{9}$/.test(num)){
+      toast(bn()?"পরিমাণ ৳100-এর কম আর ঠিক number দিন":"Amount under ৳100 and a valid number please","bad");return;}
+    await rpc("request_small_balance",{p_amount:amt,p_method:card.querySelector("#ss51Method").value,p_number:num},
+      bn()?"✅ অনুরোধ Admin-এর কাছে গেছে":"✅ Request sent to admin");
+  };
+}
+function inertSheets(){
+  document.querySelectorAll(".sheet,[role='dialog']").forEach(function(el){
+    el.setAttribute("aria-modal","true");
+    if(!el.getAttribute("aria-label"))el.setAttribute("aria-label",bn()?"তথ্য":"Details");
+  });
+}
+function enhance(){deadlineCard();chatTools();settingsTools();inertSheets();}
+new MutationObserver(enhance).observe(document.documentElement,{childList:true,subtree:true});
+enhance();
+})();
+</script>
+<!-- Final small items preview v70. NOT LIVE. SQL 051 not run. -->
 </body>
 </html>
