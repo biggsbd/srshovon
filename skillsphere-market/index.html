@@ -14,24 +14,27 @@
 <meta property="og:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta property="og:description" content="Freelancing marketplace: client কাজ post করবেন, freelancer proposal পাঠাবেন, Service-এ অনুরোধ পাঠাতে পারবেন।">
 <meta property="og:url" content="https://srshovon.bond/skillsphere-market/">
-<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=53">
+<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=64">
 <meta property="og:image:type" content="image/svg+xml">
 <meta property="og:image:alt" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:description" content="Find work. Hire talent. Build your future. Freelancing marketplace by Shovon Roy.">
-<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=53">
+<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=64">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=53","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=53","slogan":"Your Skills. Your Global Future."}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=64","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=64","slogan":"Your Skills. Your Global Future."}]}
 </script>
-<meta name="theme-color" content="#142B55">
-<meta name="app-version" content="skillsphere-market-v63">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#142B55">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1526">
+<meta property="og:locale" content="bn_BD">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="app-version" content="skillsphere-market-v64">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="manifest" href="manifest.webmanifest?v=63">
+<link rel="manifest" href="manifest.webmanifest?v=64">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="icon.svg?v=53" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=53">
+<link rel="icon" href="icon.svg?v=64" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg?v=64">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SkillSphere"><meta name="color-scheme" content="light dark">
 <script>try{var _s=JSON.parse(localStorage.getItem("skillsphere-mp-v1")||"{}");var _m=(_s.settings&&_s.settings.themeMode)||"system";var _t=_m==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):_m;document.documentElement.dataset.theme=_t;if(_s.lang)document.documentElement.lang=_s.lang;}catch(e){}</script>
 <style>
@@ -540,6 +543,15 @@ img{max-width:100%}
 @media(max-width:699px){
   .tabs button{flex:1 1 calc(50% - 8px);padding:11px 10px}
 }
+
+/* Batch D UI: theme/accessibility/performance */
+.btn,.chip,nav.bottom button{min-height:44px}
+.iconbtn{width:44px;height:44px}
+footer.foot button,footer.foot a{min-height:32px;display:inline-flex;align-items:center}
+.muted{color:var(--muted)}
+html[data-theme="dark"] .muted{color:#B7C2DA}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+img{content-visibility:auto}
 </style>
 </head>
 <body>
@@ -552,7 +564,7 @@ img{max-width:100%}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=53"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=64"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -1794,7 +1806,14 @@ async function applyPendingReg(){
   if(String(SB.user.email||"").toLowerCase()!==p.email)return;
   const d=p.d||{}, role=p.role==="client"?"client":"freelancer";
   const done=()=>{ try{localStorage.setItem(appliedKey,"1");localStorage.removeItem(PENDING_REG_KEY);}catch(e){} regDraft={}; };
-  /* Profile-save fix 2 (v63): server-side RPC does the whole
+  /* Profile-save fix 3 (Batch D v64 preview): root cause of the red
+     toast surviving v63 — silence required username/full_name, so an
+     existing profile row with both still empty (RPC all-or-nothing:
+     one failing step rolled back the name fill, done() never marked)
+     re-toasted on every login. Now ANY existing profile row finishes
+     silently; red only when there is truly no profile row. SQL 046
+     makes the RPC step-isolated so one step cannot roll back others.
+     Profile-save fix 2 (v63): server-side RPC does the whole
      fill-empty-fields job atomically (SQL 045), so column grants /
      upsert triggers can no longer block it. If SQL 045 is not run yet
      and a profile already exists, finish silently — never show the
@@ -1802,11 +1821,12 @@ async function applyPendingReg(){
   try{
     const _rpcApply=await SB.client.rpc("apply_pending_registration",{p:{role:role,name:p.name||"",username:p.username||"",d:d}});
     if(!_rpcApply.error){ done(); return; }
+    try{localStorage.setItem("skillsphere_profile_apply_error",String((_rpcApply.error.code||"")+" "+(_rpcApply.error.message||"")).slice(0,200));}catch(_){}
     const _me=await SB.client.rpc("my_profile");
-    if(!_me.error&&_me.data&&(_me.data.username||_me.data.full_name)){ done(); return; }
+    if(!_me.error&&_me.data&&(_me.data.id||_me.data.role||_me.data.username||_me.data.full_name)){ done(); return; }
   }catch(_e){
     try{ const _me2=await SB.client.rpc("my_profile");
-      if(!_me2.error&&_me2.data&&(_me2.data.username||_me2.data.full_name)){ done(); return; } }catch(_){}
+      if(!_me2.error&&_me2.data&&(_me2.data.id||_me2.data.role||_me2.data.username||_me2.data.full_name)){ done(); return; } }catch(_){}
   }
   try{
     /* Profile-save fix: profiles.select("*") fails — role/bio/is_suspended/
@@ -1874,7 +1894,7 @@ async function applyPendingReg(){
     done();
   }catch(e){ /* fix2: profile থাকলে লাল বার্তা নয়, চুপচাপ শেষ */
     try{ const _me3=await SB.client.rpc("my_profile");
-      if(!_me3.error&&_me3.data&&(_me3.data.username||_me3.data.full_name)){ done(); return; } }catch(_){}
+      if(!_me3.error&&_me3.data&&(_me3.data.id||_me3.data.role||_me3.data.username||_me3.data.full_name)){ done(); return; } }catch(_){}
     try{ if(typeof toast==="function")setTimeout(()=>toast(S.lang==="bn"?"Profile-এর তথ্য server-এ বসাতে সমস্যা হয়েছে — তথ্য হারায়নি, পরের login-এ আবার চেষ্টা হবে":"Could not save your profile details — nothing is lost, we will retry on next login","bad"),600); }catch(_){} }
 }
 async function sbLoadMe(){
@@ -3587,14 +3607,14 @@ function renderChrome(){
   <div><div style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:18px">${logoSVG()} SkillSphere</div>
    <p class="small" style="opacity:.85">Your Skills. Your Global Future.<br>Empowering people worldwide to turn their skills into opportunities.</p></div>
   <div><h4>SkillSphere</h4>${canBrowseServices()?fl("services",S.lang==="bn"?"Service দেখুন":"Browse Services"):""}${canBrowseJobs()?fl("jobs",t("findJobs")):""}${canFindFreelancers()?fl("freelancers",t("findTalent")):""}${viewerRole()==="client"||viewerRole()==="admin"||viewerRole()==="guest"?fl("postjob",t("postJob")):""}${viewerRole()==="freelancer"||viewerRole()==="admin"||viewerRole()==="guest"?fl("creategig",S.lang==="bn"?"নিজের Service দিন":"Add your Service"):""}</div>
-  <div><h4>${t("help")}</h4>${fl("about",t("about"))}${fl("contact",t("contact"))}${fl("help",t("help"))}${fl("faq",t("faq"))}</div>
+  <div><h4>${t("help")}</h4>${fl("categories",t("categories"))}${fl("about",t("about"))}${fl("contact",t("contact"))}${fl("help",t("help"))}${fl("faq",t("faq"))}</div>
   <div><h4>${S.lang==="bn"?"আইনি তথ্য":"Legal"}</h4>${fl("terms",t("terms"))}${fl("privacy",t("privacy"))}${fl("guidelines",t("guidelines"))}</div>
  </div><div style="border-top:1px solid rgba(255,255,255,.16);margin-top:22px;padding-top:14px">
    <p class="small" style="opacity:.88;margin:0;line-height:1.7">${S.lang==="bn"
      ?`তৈরি করেছেন <b style="color:#fff">শোভন রায়</b> · প্রতিষ্ঠাতা (Founder) · Freelancer Shovon Digital Agency · বাংলাদেশ`
      :`Created by <b style="color:#fff">Shovon Roy</b> · Founder · Freelancer Shovon Digital Agency · Bangladesh`}
     <br><a href="https://wa.me/8801411460900" target="_blank" rel="noopener" style="font-size:13px;text-decoration:underline;text-underline-offset:3px">WhatsApp</a> · <button data-act="shareHome" style="font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:0">${S.lang==="bn"?"SkillSphere share করুন":"Share SkillSphere"}</button> · <a href="https://srshovon.bond/" target="_blank" rel="noopener" style="font-size:13px;text-decoration:underline;text-underline-offset:3px">srshovon.bond</a></p>
-   <p class="small" style="opacity:.7;margin:10px 0 0">© 2027 SkillSphere — Your Skills. Your Global Future.</p>
+   <p class="small" style="opacity:.7;margin:10px 0 0">© 2027 SkillSphere — Your Skills. Your Global Future. · v64</p>
   </div></div></footer>`;
 
 }
@@ -3855,7 +3875,7 @@ document.addEventListener("input",function(e){ const inp=e.target;
  if(!inp||inp.name!=="cover"||!inp.form||inp.form.id!=="gigForm")return;
  const box=document.getElementById("coverPreview"); if(!box)return;
  const url=safeImgUrl(inp.value); const bn=S.lang==="bn";
- box.innerHTML=url?`<img src="${esc(url)}" alt="" referrerpolicy="no-referrer"><p class="hint">${bn?"ছবিটা উপরে দেখা গেলে link ঠিক আছে। না দেখালে link বদলান — ভাঙা ছবি হলে client icon আর ‘ছবি লোড হয়নি’ note দেখবেন।":"If the image shows above, the link works. Otherwise fix it — clients would see an icon and a ‘did not load’ note."}</p>`
+ box.innerHTML=url?`<img src="${esc(url)}" alt="${S.lang==="bn"?"ছবি":"Image"}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><p class="hint">${bn?"ছবিটা উপরে দেখা গেলে link ঠিক আছে। না দেখালে link বদলান — ভাঙা ছবি হলে client icon আর ‘ছবি লোড হয়নি’ note দেখবেন।":"If the image shows above, the link works. Otherwise fix it — clients would see an icon and a ‘did not load’ note."}</p>`
   :(String(inp.value||"").trim()?`<p class="hint">⚠️ ${bn?"Link-টা https দিয়ে শুরু হতে হবে।":"The link must start with https."}</p>`:"");
  const im=box.querySelector("img"); if(im)im.addEventListener("error",function(){ box.innerHTML=`<p class="hint">⚠️ ${S.lang==="bn"?"এই link-এর ছবি লোড হচ্ছে না — অন্য https link দিন, নয়তো খালি রাখুন (icon দেখাবে)।":"This image link does not load — use another https link or leave it empty (icon will show)."}</p>`; });
 });
@@ -3995,7 +4015,7 @@ function vCreateGig(){ const bn=S.lang==="bn"; const eg=view.editId?(S.gigs||[])
   <label class="fl">${bn?"নমুনা/cover ছবির link (https, ঐচ্ছিক)":"Sample/cover image link (https, optional)"}</label>
   <input name="cover" type="url" maxlength="1000" value="${esc(eg&&eg.cover?eg.cover:"")}" placeholder="https://…">
   <p class="hint">${bn?"শুধু নিজের আসল কাজের ছবির সরাসরি https link দিন, অন্যের কাজ নয়। বাইরের ছবির website visitor-এর IP দেখতে পারে। ছবি না দিলে category icon আর ‘নমুনা ছবি নেই’ লেখা দেখাবে; link ভাঙা হলে ‘ছবি লোড হয়নি’ note দেখাবে।":"Direct https link to your own real work only. An external image host can see visitor IPs. No image = category icon + ‘no sample image’ note; a broken link shows a ‘did not load’ note."}</p>
-  <div id="coverPreview">${eg&&safeImgUrl(eg.cover)?`<img src="${esc(safeImgUrl(eg.cover))}" alt="" referrerpolicy="no-referrer">`:""}</div>
+  <div id="coverPreview">${eg&&safeImgUrl(eg.cover)?`<img src="${esc(safeImgUrl(eg.cover))}" alt="${esc(eg.title||"Service")}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:""}</div>
   <label class="fl">${bn?"দাম শুরু — মোট (টাকা)":"Starting price — total"} *</label>
   <input name="price" type="text" inputmode="decimal" placeholder="1500 / ১৫০০" value="${eg?eg.price:""}" required>
   <p class="hint">${bn?"এটা পুরো service-এর মোট শুরুর দাম, ঘণ্টার দাম নয়। কমপক্ষে ৳100 (USD/EUR/GBP হলে 5)। বিবরণে লিখুন এই দামে কী কী পাবেন, বেশি কাজ হলে দাম বাড়তে পারে কিনা।":"Total starting price for the whole service, not hourly. Minimum ৳100 (USD/EUR/GBP: 5)."}</p>
@@ -5656,13 +5676,13 @@ function settingsCard(){
    ${setInput("jobPostPrefs",L("কাজ post-এর পছন্দ","Job posting preferences"),st.jobPostPrefs)}
   </div><p class="hint">${L("Company তথ্য profile-এ দেখানো হয়। পছন্দগুলো account-এ save থাকে; এখনো নিজে থেকে filter/post বদলায় না।","Company information is shown on your profile. Preferences are saved; they do not change filters or posts automatically yet.")}</p><button class="btn" type="submit" style="margin-top:12px">${L("Save করুন","Save")}</button></form>`);
  sec.payment=setSection("payment","💳",L("Payment ও Billing","Payment & Billing"),`
-  <div class="disabledbox"><span class="setpill">${L("এখনো চালু হয়নি","Not available yet")}</span>
-  <p>${L("আইনি, বয়স, business ও payment-provider-এর সব শর্ত পূরণ হলে payment চালু হবে। এখন কোনো card/bank তথ্য নেওয়া হয় না।","Payments will launch only after legal, age, business and provider requirements are met. No card or bank details are collected now.")}</p>
-  <div class="kv"><span>${L("Payment তথ্য","Payment information")}</span><b>${L("বন্ধ","Disabled")}</b></div>
+  <div class="disabledbox"><span class="setpill">${L("Manual payment চালু","Manual payment live")}</span>
+  <p>${L("কাজের টাকা Manual Escrow-তে Admin যাচাই করে Held করেন; bid কেনাও manual। Card/bank তথ্য এই app-এ নেওয়া হয় না, PIN/OTP কখনো দেবেন না।","Job money is verified and Held by Admin in manual escrow; bid buying is manual too. No card/bank details are collected in this app; never share PIN/OTP.")}</p>
+  <div class="kv"><span>${L("Payment তথ্য","Payment information")}</span><b>${L("Card/bank নেই","No card/bank")}</b></div>
   <div class="kv"><span>${L("কাজের payment","Job payments")}</span><b>${L("Manual Escrow চালু — Admin Held করেন","Manual escrow live — Admin holds the money")}</b></div>
   <div class="kv"><span>${L("Bid কেনার request","Bid purchase requests")}</span><b>${L("Dashboard-এ দেখুন","See in Dashboard")}</b></div>
-  <div class="kv"><span>${L("Payout পছন্দ","Payout preferences")}</span><b>${L("বন্ধ","Disabled")}</b></div>
-  <button class="btn" disabled>${L("Payment যোগ করুন — এখন বন্ধ","Add payment — disabled")}</button></div>`);
+  <div class="kv"><span>${L("Payout পছন্দ","Payout preferences")}</span><b>${L("Card/bank নেই","No card/bank")}</b></div>
+  <button class="btn" disabled>${L("Card/bank যোগ করা যায় না","Card/bank cannot be added")}</button></div>`);
  sec.help=setSection("help","🆘",L("Help ও Support","Help & Support"),`
   <div style="display:flex;gap:8px;flex-wrap:wrap">
    <button class="btn ghost sm" data-act="go" data-v="help">❓ Help Center</button>
@@ -6271,7 +6291,7 @@ document.addEventListener("click",async e=>{
  else if(act==="proposalForm"){ if(!canPropose()){ toast(S.lang==="bn"?"Proposal শুধু Freelancer account থেকে পাঠানো যায়":"Proposals need a Freelancer account","bad"); return; }
    const pj=S.jobs.find(x=>x.id===id); if(pj&&jobStatus(pj)!=="Open"){ toast(S.lang==="bn"?"এই কাজ এখন Open নেই — Proposal পাঠানো যাবে না":"This job is not open — proposals are closed","bad"); return; }
    proposalSheet(id); }
- else if(act==="shareHome"){ const u="https://srshovon.bond/skillsphere-market/?v=53"; if(navigator.share)navigator.share({title:"SkillSphere",url:u}).catch(()=>{}); else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast(S.lang==="bn"?"Link copy হয়েছে":"Link copied","good")); }
+ else if(act==="shareHome"){ const u="https://srshovon.bond/skillsphere-market/?v=64"; if(navigator.share)navigator.share({title:"SkillSphere",url:u}).catch(()=>{}); else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast(S.lang==="bn"?"Link copy হয়েছে":"Link copied","good")); }
  else if(act==="bidStatusRetry"){ SB.bidStatus=null; sbLoadBidStatus(true).then(()=>render()); }
  else if(act==="bidPkg"){ if(bidPkgBlocked(bidPkgById(id))){ toast(S.lang==="bn"?"আপনার বড় package চালু আছে — একই/ছোট package এখন কেনা যাবে না":"Your bigger package is active — same/smaller package cannot be bought now","bad"); return; } bidPkgSel=id; bidPayDemo=null; render(); }
  else if(act==="copyBidPayNumber"){ const _n=(typeof escrowPayNumber==="function")?escrowPayNumber():"";
@@ -6979,10 +6999,10 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v63"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v63","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v64"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v64","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=63",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.register("sw.js?v=64",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 
