@@ -14,27 +14,27 @@
 <meta property="og:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta property="og:description" content="Freelancing marketplace: client কাজ post করবেন, freelancer proposal পাঠাবেন, Service-এ অনুরোধ পাঠাতে পারবেন।">
 <meta property="og:url" content="https://srshovon.bond/skillsphere-market/">
-<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=64">
+<meta property="og:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=65">
 <meta property="og:image:type" content="image/svg+xml">
 <meta property="og:image:alt" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SkillSphere — Your Skills. Your Global Future.">
 <meta name="twitter:description" content="Find work. Hire talent. Build your future. Freelancing marketplace by Shovon Roy.">
-<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=64">
+<meta name="twitter:image" content="https://srshovon.bond/skillsphere-market/icon.svg?v=65">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=64","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=64","slogan":"Your Skills. Your Global Future."}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","inLanguage":["bn","en"],"publisher":{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=65","founder":{"@type":"Person","name":"Shovon Roy"}}},{"@type":"Organization","name":"SkillSphere","url":"https://srshovon.bond/skillsphere-market/","logo":"https://srshovon.bond/skillsphere-market/icon.svg?v=65","slogan":"Your Skills. Your Global Future."}]}
 </script>
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#142B55">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1526">
 <meta property="og:locale" content="bn_BD">
 <meta property="og:locale:alternate" content="en_US">
-<meta name="app-version" content="skillsphere-market-v64">
+<meta name="app-version" content="skillsphere-market-v65">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<link rel="manifest" href="manifest.webmanifest?v=64">
+<link rel="manifest" href="manifest.webmanifest?v=65">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="icon" href="icon.svg?v=64" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg?v=64">
+<link rel="icon" href="icon.svg?v=65" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg?v=65">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SkillSphere"><meta name="color-scheme" content="light dark">
 <script>try{var _s=JSON.parse(localStorage.getItem("skillsphere-mp-v1")||"{}");var _m=(_s.settings&&_s.settings.themeMode)||"system";var _t=_m==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):_m;document.documentElement.dataset.theme=_t;if(_s.lang)document.documentElement.lang=_s.lang;}catch(e){}</script>
 <style>
@@ -564,7 +564,7 @@ img{content-visibility:auto}
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="filePick" accept="image/*" style="display:none">
-<script src="supabase.js?v=64"></script><!-- supabase-js v2 UMD, vendored locally -->
+<script src="supabase.js?v=65"></script><!-- supabase-js v2 UMD, vendored locally -->
 <script>
 "use strict";
 /* ============================================================
@@ -945,8 +945,7 @@ function bidPackagesHtml(){
   /* v58: payment number শুধু freelancer-এর bid package কেনার form-এ।
      Server থেকে আসে, page-এর লেখায় number নেই, অন্য freelancer page-এ দেখানো হয় না। */
   const _bidPayNum=(typeof escrowPayNumber==="function")?escrowPayNumber():"";
-  if(!_unknown&&!_unlim&&!noBuy&&!_bidPayNum&&!bidPayNumTried&&SB.on&&SB.user&&effRole()==="freelancer"){
-    bidPayNumTried=true; setTimeout(()=>{ if(typeof sbLoadEscrowSettings==="function") sbLoadEscrowSettings(true); },0); }
+  /* Batch E: number button চাপলেই আসবে, আগাম নয় */
   return `<div style="border-top:1px solid var(--line,#e5e7eb);margin-top:12px;padding-top:12px">
    <b>🎟️ ${bn?"Bid Package (30 দিন)":"Bid Packages (30 days)"}</b>
    <p class="small" style="margin:6px 0"><b>${bn?"দুটি আলাদা payment:":"Two separate payments:"}</b> ${bn?"① Bid কেনা — এখন চালু, bKash/Nagad-এ শুধু bid/package-এর টাকা। ② কাজের (job/order) payment — Manual Escrow চালু, Admin-এর কাছে Held করে তারপর কাজ শুরু; freelancer-কে সরাসরি আগাম টাকা নয়।":"① Buying bids — live now, bKash/Nagad for bids/packages only. ② Job/order payment — manual escrow is live; money is Held with Admin before work starts; never pay a freelancer directly in advance."}</p>
@@ -973,7 +972,7 @@ function bidPackagesHtml(){
     <div class="note" style="margin:10px 0">🎟️ <b>${bn?"bid কেনার জন্য":"For buying bids only"}</b> — bKash/Nagad number:<br>
     ${_bidPayNum?`<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px"><b style="font-size:21px;letter-spacing:.5px">${esc(_bidPayNum)}</b><button class="btn ghost sm" type="button" data-act="copyBidPayNumber">📋 ${bn?"Number copy করুন":"Copy number"}</button></span>
     <span class="small">${bn?("শুধু bid/package কেনার জন্য এই number-এ <b>৳"+pk.price+"</b> Send Money করুন। কাজের (job/order) টাকা এই number-এ bid হিসেবে পাঠাবেন না — কাজের টাকা Manual Escrow দিয়ে হবে।"):("Send <b>৳"+pk.price+"</b> to this number only for buying bids/packages. Do not send job/order money here as bid payment — job money uses manual escrow.")}</span>`
-    :`<span class="small">⏳ ${bn?"bid কেনার জন্য number লোড হচ্ছে… number না দেখলে টাকা পাঠাবেন না, একটু পরে আবার দেখুন।":"Loading the number for buying bids… do not send money until you see it."}</span>`}</div>
+    :`<span class="small">${bn?"টাকা পাঠানোর ঠিক আগে number দেখুন — ৫ মিনিট পর নিজে লুকিয়ে যাবে।":"Reveal the number just before paying — it hides itself after 5 minutes."}</span><br><button class="btn sm" type="button" data-act="revealPayNumber" data-id="bid" style="margin-top:8px">🎟️ ${bn?"bid কেনার জন্য number দেখুন":"Show number for buying bids"}</button>`}</div>
     <label class="fl">${bn?"কোন মাধ্যমে পাঠিয়েছেন":"Payment method"}</label>
     <select id="bidPayMethod" style="width:100%;padding:11px;border:1px solid var(--line,#e5e7eb);border-radius:12px;background:var(--card,#fff);color:inherit">
      <option value="bkash">bKash</option><option value="nagad">Nagad</option></select>
@@ -1305,6 +1304,7 @@ function adminPresence(u){
   return `<span class="presence off"><i></i>⚪ Offline</span>`;
 }
 async function sbLoadNotifications(){
+  if(SB.mfaPending)return;
   if(!SB.on || !SB.user) return;
   const _gen=++SB.notifGen, _uid=SB.user.id;
   try{
@@ -1323,7 +1323,7 @@ async function sbLoadNotifications(){
    Order inserts into gig_orders (trigger 008/010 notifies seller).
    Hire inserts into hire_requests (migration 010 trigger notifies freelancer).
    If the table/trigger is not run yet, the message still goes; no fake success. */
-async function sbCreateOrder(g){
+async function sbCreateOrder(g,brief){
   if(isSuspended()) return {ok:false,suspended:true};
   if(isBlockedId(g&&g.sellerId)) return {ok:false,blocked:true};
   if(g.status&&g.status!=="Open") return {ok:false,closed:true};
@@ -1338,7 +1338,7 @@ async function sbCreateOrder(g){
     if(!hx.error&&hx.data&&hx.data.length) return {ok:false,crossActive:"hire",status:hx.data[0].status};
     const ins=await SB.client.from("gig_orders").insert({
       gig_id:g.id, buyer_id:SB.user.id, seller_id:g.sellerId,
-      price:Number(g.price), currency:g.currency||"BDT",
+      price:Number(g.price), currency:g.currency||"BDT", brief:String(brief||"").slice(0,4000),
       status:"Requested", payment_state:"Not Paid"}).select().single();
     if(ins.error) throw ins.error;
     return {ok:true,created:true,existing:false,id:ins.data.id,status:ins.data.status};
@@ -1350,7 +1350,7 @@ async function sbCreateOrder(g){
     }
     return {ok:false,error:e}; }
 }
-async function sbCreateHire(freelancerId,title,gigId){
+async function sbCreateHire(freelancerId,title,gigId,brief){
   if(isSuspended()) return {ok:false,suspended:true};
   if(isBlockedId(freelancerId)) return {ok:false,blocked:true};
   const _g=(S.gigs||[]).find(x=>x.id===gigId); if(_g&&_g.status&&_g.status!=="Open") return {ok:false,closed:true};
@@ -1367,6 +1367,7 @@ async function sbCreateHire(freelancerId,title,gigId){
     const ins=await SB.client.from("hire_requests").insert({
       client_id:SB.user.id, freelancer_id:freelancerId,
       gig_id:sbUuid(gigId)?gigId:null, title:String(title||"Hire request").slice(0,200),
+      brief:String(brief||"").slice(0,4000),
       status:"Requested", payment_state:"Not Paid"}).select().single();
     if(ins.error) throw ins.error;
     return {ok:true,created:true,existing:false,id:ins.data.id,status:ins.data.status};
@@ -1385,6 +1386,10 @@ async function sbSetOrderHireStatus(kind,id,next){
   if(orderHireBusy.has(key))return;
   if(!SB.on||!SB.user){ toast(bn?"আগে Login করুন":"Login first","bad"); return; }
   if(isSuspended()){ toast(bn?"আপনার account বন্ধ করা হয়েছে":"Your account is suspended","bad"); return; }
+  { const _live=(typeof escrowLiveForSource==="function")?escrowLiveForSource(kind,id):null;
+    if(_live&&(next==="Cancelled"||next==="Declined")){ toast(bn?"Escrow-তে টাকা আছে — Cancel নয়। সমস্যা হলে Escrow Payment-এ Dispute জানান, Admin সিদ্ধান্ত দেবেন।":"Money is in escrow — no cancel. Open a dispute in Escrow Payment; Admin decides.","bad"); return; }
+    if(next==="In Progress"&&!(_live&&_live.status==="held")){ toast(bn?"টাকা Escrow Held হলে তবেই কাজ শুরু হবে":"Work starts only after escrow is Held","bad"); return; }
+    if(next==="Submitted"&&!(_live&&["held","delivered"].includes(_live.status))){ toast(bn?"কাজ জমা Escrow Payment থেকে file link দিয়ে দিন":"Deliver with a file link from Escrow Payment","bad"); return; } }
   orderHireBusy.add(key);
   try{
     const rpc=await SB.client.rpc(kind==="order"?"set_order_status":"set_hire_status",
@@ -1491,22 +1496,24 @@ async function sbSetJobStatus(id,st){
   return true;
 }
 async function sbMfaGate(){
-  if(!SB.on||!SB.user||!SB.client.auth.mfa) return;
+  if(!SB.on||!SB.user) return true;
+  if(!SB.client.auth.mfa){ SB.mfaPending=true; render(); return false; }
   try{
     const a=await SB.client.auth.mfa.getAuthenticatorAssuranceLevel();
-    if(a.error||!a.data){ SB.mfaPending=true; openSheet(sheetHead(S.lang==="bn"?"🔐 2FA যাচাই হয়নি":"🔐 2FA not verified")+`<p class="muted">${S.lang==="bn"?"নিরাপত্তার জন্য তথ্য দেখানো হচ্ছে না। আবার চেষ্টা করুন, না হলে Logout করে আবার Login করুন।":"For safety no data is shown. Retry, or log out and log in again."}</p><button class="btn block" type="button" data-act="mfaGateAgain">${S.lang==="bn"?"আবার চেষ্টা করুন":"Retry"}</button>`); return; }
+    if(a.error||!a.data){ SB.mfaPending=true; openSheet(sheetHead(S.lang==="bn"?"🔐 2FA যাচাই হয়নি":"🔐 2FA not verified")+`<p class="muted">${S.lang==="bn"?"নিরাপত্তার জন্য তথ্য দেখানো হচ্ছে না। আবার চেষ্টা করুন, না হলে Logout করে আবার Login করুন।":"For safety no data is shown. Retry, or log out and log in again."}</p><button class="btn block" type="button" data-act="mfaGateAgain">${S.lang==="bn"?"আবার চেষ্টা করুন":"Retry"}</button><button class="btn ghost block" type="button" data-act="logout" style="margin-top:8px">Logout</button>`); render(); return false; }
     if(a.data.nextLevel==="aal2"&&a.data.currentLevel!=="aal2"){
       const lf=await SB.client.auth.mfa.listFactors();
       const f=lf.data&&lf.data.totp?lf.data.totp.find(x=>x.status==="verified"):null;
-      if(!f){ SB.mfaPending=true; return; }
+      if(!f){ SB.mfaPending=true; render(); return false; }
       SB.mfaPending=true; SB.mfaFactorId=f.id;
       openSheet(sheetHead(S.lang==="bn"?"🔐 2FA code দিন":"🔐 Enter 2FA code")+
         `<p class="muted">${S.lang==="bn"?"Authenticator app-এর ৬ সংখ্যার code দিন। Code কাউকে দেবেন না।":"Enter the 6-digit authenticator code. Never share it."}</p>
          <form id="mfaLoginForm"><label class="fl">Code</label>
          <input name="code" inputmode="numeric" maxlength="6" required autocomplete="one-time-code">
          <button class="btn block" type="submit" style="margin-top:12px">${S.lang==="bn"?"যাচাই করে ঢুকুন":"Verify and continue"}</button></form>`);
-    } else SB.mfaPending=false;
-  }catch(e){ SB.mfaPending=true; }
+      render(); return false;
+    } else { SB.mfaPending=false; return true; }
+  }catch(e){ SB.mfaPending=true; render(); return false; }
 }
 function sbSubscribeNotifications(){
   if(!SB.on||!SB.user||!SB.client.channel) return;
@@ -1634,6 +1641,7 @@ function sbInit(){
   I18N.en.msgNote = "Real messages go through the server. Never send passwords, OTPs or payment details.";
   SB.client.auth.onAuthStateChange(function(_ev, session){
     SB.user = session ? session.user : null;
+    if(SB.user&&_ev!=="PASSWORD_RECOVERY"&&!SB.recoveryPending)SB.mfaPending=true; /* Batch E: যাচাই শেষ না হওয়া পর্যন্ত private data নয় */
     SB.authState = "ready"; clearTimeout(SB.authTimer);
     if (_ev === "PASSWORD_RECOVERY") sbSetRecoveryPending(true,true);
     if (SB.confirmPending && _ev!=="PASSWORD_RECOVERY") {
@@ -1642,7 +1650,7 @@ function sbInit(){
         purgeIfAccountChanged(SB.user);
         toast(S.lang==="bn" ? "Email confirm হয়েছে ✓ স্বাগতম!" : "Email confirmed ✓ Welcome!", "good");
         try{ history.replaceState(null,"",location.pathname+"#dashboard"); }catch(e){}
-        sbLoadMe(); sbSubscribeMessages(); goAfterAuth(); return;
+        sbLoadMe().then(function(){ if(!SB.mfaPending)sbSubscribeMessages(); }); goAfterAuth(); return;
       }
       toast(S.lang==="bn" ? "Email confirm হয়েছে ✓ এখন Login করুন" : "Email confirmed ✓ Please login now", "good");
       view={name:"auth",mode:"login"}; render(); return;
@@ -1668,7 +1676,7 @@ function sbInit(){
     if (SB.user) {
       purgeIfAccountChanged(SB.user);
       if(_ev==="SIGNED_IN"){ try{ S.settings.loginHistory=[{at:Date.now(),device:String(navigator.userAgent||"").slice(0,90)}].concat(S.settings.loginHistory||[]).slice(0,10); save(); }catch(e){} }
-      sbLoadMe(); sbSubscribeMessages(); }
+      sbLoadMe().then(function(){ if(!SB.mfaPending)sbSubscribeMessages(); }); }
     else if (SB.explicitLogout) { SB.explicitLogout=false; clearLocalAccount(); render(); }
     else { SB.user=null;
       /* Session ended/expired (not just explicit logout): purge previous account data. */
@@ -1914,6 +1922,8 @@ async function sbLoadMeInner(){
   if (!SB.on || !SB.user) return;
   SB.profileState = "loading";
   purgeIfAccountChanged(SB.user);
+  /* Batch E: 2FA যাচাইয়ের আগে profile/message/notification/Admin data নয় */
+  if(!(await sbMfaGate())){ SB.profileState="loading"; return; }
   await applyPendingReg();
   const _meGen=++SB.meGen, _meUid=SB.user.id;
   const _meStale=()=>_meGen!==SB.meGen||!SB.user||SB.user.id!==_meUid;
@@ -2047,6 +2057,7 @@ function sbLoadData(opts){
   return timed;
 }
 async function sbLoadDataInner(startedAt){
+  if(SB.user&&SB.mfaPending){ /* 2FA যাচাইয়ের আগে private data নয়; guest public তালিকা পরে আসবে */ }
   if (!SB.on) return;
   const _gen=++SB.loadGen, _uid=SB.user?SB.user.id:"";
   const _stale=()=>_gen!==SB.loadGen||(SB.user?SB.user.id:"")!==_uid;
@@ -2192,7 +2203,7 @@ async function sbLoadDataInner(startedAt){
             title:(gmap[o.gig_id]||{}).title||"Service",
             buyerId:o.buyer_id, sellerId:o.seller_id,
             buyerName:un[o.buyer_id]||"Client", sellerName:un[o.seller_id]||"Freelancer",
-            price:o.price, currency:o.currency||"BDT", status:o.status||"Requested",
+            price:o.price, currency:o.currency||"BDT", brief:o.brief||"", status:o.status||"Requested",
             paymentState:o.payment_state||"Not Paid", at:new Date(o.created_at).getTime() }));
         }
       } catch(e4) { /* orders stay as-is */ }
@@ -2209,7 +2220,7 @@ async function sbLoadDataInner(startedAt){
             title:o.gig_title_snapshot||o.title||"Hire request", agreedPrice:o.agreed_price,
             currency:o.currency||"BDT", clientId:o.client_id, freelancerId:o.freelancer_id,
             clientName:un[o.client_id]||"Client", freelancerName:un[o.freelancer_id]||"Freelancer",
-            status:o.status||"Requested", paymentState:o.payment_state||"Not Paid",
+            brief:o.brief||"", status:o.status||"Requested", paymentState:o.payment_state||"Not Paid",
             at:new Date(o.created_at).getTime() }));
         }
       } catch(e5) { /* hire_requests table pending migration 010 */ }
@@ -2337,6 +2348,7 @@ function msgLoginFirst(){
   go("auth", { mode:"login" });
 }
 async function sbLoadConversations(){
+  if(SB.mfaPending)return;
   if (!SB.on || !SB.user) return;
   if (SB.msgBusy) { SB.convReload=true; return; }
   SB.msgBusy = true;
@@ -2655,7 +2667,7 @@ async function sbHandleForm(f, g){
           toast(S.lang==="bn" ? "Reset link-এর সময় শেষ — নতুন link নিন" : "Reset link expired — request a new one", "bad");
           go("auth",{mode:"forgot"}); return true; }
         const pw2 = g("password2", true);
-        if (pw.length < 6) { {const pe=document.getElementById("pwErr"); if(pe) pe.style.display="block"; return true;} }
+        if (pw.length < 10) { toast(S.lang==="bn"?"নতুন password কমপক্ষে ১০ অক্ষর দিন":"New password must be at least 10 characters","bad"); return true; }
         if (pw !== pw2) { toast(S.lang==="bn" ? "দুই জায়গায় একই password দিন" : "Passwords do not match", "bad"); return true; }
         const { error } = await SB.client.auth.updateUser({ password: pw });
         if (error) { toast(sbErr(error), "bad"); return true; }
@@ -2665,7 +2677,8 @@ async function sbHandleForm(f, g){
         go("auth", { mode:"login" });
         return true;
       }
-      if (pw.length < 6) {
+      if (pw.length < (mode==="register"?10:6)) {
+        if(mode==="register")toast(S.lang==="bn"?"Password কমপক্ষে ১০ অক্ষর দিন":"Password must be at least 10 characters","bad");
         {const pe=document.getElementById("pwErr"); if(pe) pe.style.display="block"; return true;}
       }
       if (mode === "register") {
@@ -3614,7 +3627,7 @@ function renderChrome(){
      ?`তৈরি করেছেন <b style="color:#fff">শোভন রায়</b> · প্রতিষ্ঠাতা (Founder) · Freelancer Shovon Digital Agency · বাংলাদেশ`
      :`Created by <b style="color:#fff">Shovon Roy</b> · Founder · Freelancer Shovon Digital Agency · Bangladesh`}
     <br><a href="https://wa.me/8801411460900" target="_blank" rel="noopener" style="font-size:13px;text-decoration:underline;text-underline-offset:3px">WhatsApp</a> · <button data-act="shareHome" style="font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:0">${S.lang==="bn"?"SkillSphere share করুন":"Share SkillSphere"}</button> · <a href="https://srshovon.bond/" target="_blank" rel="noopener" style="font-size:13px;text-decoration:underline;text-underline-offset:3px">srshovon.bond</a></p>
-   <p class="small" style="opacity:.7;margin:10px 0 0">© 2027 SkillSphere — Your Skills. Your Global Future. · v64</p>
+   <p class="small" style="opacity:.7;margin:10px 0 0">© 2027 SkillSphere — Your Skills. Your Global Future. · v65</p>
   </div></div></footer>`;
 
 }
@@ -4522,9 +4535,9 @@ function vAuth(){
  <p class="muted small" style="margin:2px 0">${S.lang==="bn"?"🔑 নতুন password দিন":"🔑 Set a new password"}</p></div>
  <form id="authForm" class="card" style="margin-top:14px">
   <div class="note">🛡️ ${S.lang==="bn"?"আপনি এখনো Login হননি। Email-এর link শুধু password বদলানোর জন্য — আগে নতুন password দিয়ে save করুন, তারপর নতুন password দিয়ে Login করুন। Password কাউকে দেবেন না।":"You are not logged in yet. The email link is only for changing your password — save a new password first, then login with it. Never share your password."}</div>
-  <label class="fl">${S.lang==="bn"?"নতুন password":"New password"} *</label><div style="display:flex;gap:8px"><input id="pwInput" name="password" type="password" minlength="6" autocomplete="new-password" style="flex:1" required><button type="button" class="btn ghost sm" data-act="togglePw">${S.lang==="bn"?"দেখুন":"Show"}</button></div>
-  <div class="err" id="pwErr">${S.lang==="bn"?"কমপক্ষে ৬ অক্ষর দিন":"At least 6 characters"}</div>
-  <label class="fl">${S.lang==="bn"?"আবার নতুন password":"Repeat new password"} *</label><input name="password2" type="password" minlength="6" autocomplete="new-password" required>
+  <label class="fl">${S.lang==="bn"?"নতুন password":"New password"} *</label><div style="display:flex;gap:8px"><input id="pwInput" name="password" type="password" minlength="10" autocomplete="new-password" style="flex:1" required><button type="button" class="btn ghost sm" data-act="togglePw">${S.lang==="bn"?"দেখুন":"Show"}</button></div>
+  <div class="err" id="pwErr">${S.lang==="bn"?"কমপক্ষে ১০ অক্ষর দিন":"At least 6 characters"}</div>
+  <label class="fl">${S.lang==="bn"?"আবার নতুন password":"Repeat new password"} *</label><input name="password2" type="password" minlength="10" autocomplete="new-password" required>
   <button class="btn block" type="submit" style="margin-top:18px">🔑 ${S.lang==="bn"?"Password বদলান":"Change password"}</button>
   <button class="btn ghost block" type="button" data-act="recoveryCancel" style="margin-top:10px">${S.lang==="bn"?"বাতিল করে Login-এ ফিরুন":"Cancel and return to Login"}</button>
  </form></section></div>`;
@@ -4545,7 +4558,7 @@ function vAuth(){
   <label class="fl">${t("email")} *</label><input name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" value="${regVal("email",S.me.email)}" required>
   <div class="err" id="emailErr">${t("validEmail")}</div>
   ${mode!=="forgot"?`<label class="fl">${t("password")} *</label><div style="display:flex;gap:8px"><input id="pwInput" name="password" type="password" minlength="6" autocomplete="${mode==="register"?"new-password":"current-password"}" style="flex:1" required><button type="button" class="btn ghost sm" data-act="togglePw">${S.lang==="bn"?"দেখুন":"Show"}</button></div>
-   <div class="err" id="pwErr">${S.lang==="bn"?"কমপক্ষে ৬ অক্ষর দিন":"At least 6 characters"}</div>`:`<div class="note warn">${t("forgotNote")}</div>`}
+   <div class="err" id="pwErr">${S.lang==="bn"?"কমপক্ষে ১০ অক্ষর দিন":"At least 6 characters"}</div>`:`<div class="note warn">${t("forgotNote")}</div>`}
   ${mode==="register"?regDetailsHtml():""}
   <button class="btn block" type="submit" style="margin-top:18px">${mode==="login"?t("login"):mode==="register"?(S.lang==="bn"?"✅ Account খুলুন — details সহ":"✅ Create account with details"):t("sendReset")}</button>
   ${mode==="login"?`<button class="btn ghost block" type="button" data-act="resendConfirm" style="margin-top:10px">📧 ${S.lang==="bn"?"Email confirm link আবার পাঠান":"Resend email confirmation link"}</button>
@@ -4618,8 +4631,19 @@ let escrowMine=null, escrowWithdraws=null, escrowBalance=null, escrowMineBusy=fa
 let escrowAdmin=null, escrowAdminWithdraws=null, escrowAdminBusy=false, escrowAdminErr="";
 let escrowMineAt=0; /* v52 preview: শেষ কখন server থেকে escrow status এসেছে */
 let escrowAdminQ="", escrowAdminFilter="all";
-const ESCROW_HELD_STATES=["held","delivered","completed","disputed","refund_pending"];
-function escrowPayNumber(){ return (escrowSettings&&escrowSettings.pay_number)||""; } /* number শুধু server থেকে; Client escrow form আর freelancer bid কেনার form ছাড়া কোথাও দেখানো হয় না */
+const ESCROW_HELD_STATES=["held","delivered","completed","disputed","refund_pending","partially_refunded"];
+function escrowPayNumber(){ if(escrowSettings&&escrowSettings.pay_until&&Date.now()>escrowSettings.pay_until){escrowSettings.pay_number="";escrowSettings.pay_until=0;} return (escrowSettings&&escrowSettings.pay_number)||""; }
+async function revealPayNumber(ctx){ const bn=S.lang==="bn";
+ if(!(SB.on&&SB.client&&SB.user)){toast(bn?"আগে Login করুন":"Login first","bad");return;}
+ let p;
+ if(ctx==="escrow"){ const sel=document.getElementById("escrowSource"); const v=sel?sel.value:""; const parts=v.split(":");
+   if(parts.length!==2){toast(bn?"আগে কোন কাজের টাকা বেছে নিন":"Choose the job first","bad");return;}
+   p=await SB.client.rpc("payment_number_for_source",{p_source_type:parts[0],p_source_id:parts[1]}); }
+ else p=await SB.client.rpc("payment_number_for",{p_context:ctx});
+ if(p.error||!p.data){toast(escrowErrMsg(p.error||new Error("number")), "bad");return;}
+ escrowSettings=Object.assign({},escrowSettings||{},{pay_number:p.data,pay_until:Date.now()+5*60000});
+ setTimeout(()=>{if(escrowSettings){escrowSettings.pay_number="";escrowSettings.pay_until=0;render();}},5*60000);
+ render(); } /* number শুধু server থেকে; Client escrow form আর freelancer bid কেনার form ছাড়া কোথাও দেখানো হয় না */
 function escrowRate(){ const r=escrowSettings?Number(escrowSettings.commission_rate):10; return isNaN(r)?10:r; }
 function escrowEnabled(){ return !escrowSettings||escrowSettings.is_enabled!==false; }
 function escrowMoney(n){ const v=Number(n||0); return "৳"+v.toLocaleString("en-IN",{minimumFractionDigits:(v%1?2:0),maximumFractionDigits:2}); }
@@ -4656,14 +4680,15 @@ function escrowDecorate(rows,names){ return (rows||[]).map(r=>Object.assign({},r
 async function sbLoadEscrowSettings(force){
  if(!(SB.on&&SB.client)||escrowSettingsBusy||(escrowSettings&&!force))return;
  escrowSettingsBusy=true;
- const wantPay=!!(SB.user&&(isAdmin()||effRole()==="client"||effRole()==="freelancer")); /* v58: freelancer শুধু bid কেনার form-এ দেখবে */
+ /* Batch E: number আগাম load নয় — শুধু form-এ button চাপলে server থেকে আসবে */
  try{ const r=await SB.client.rpc("escrow_public_settings");
   if(!r.error&&r.data){ const row=Array.isArray(r.data)?r.data[0]:r.data;
-   escrowSettings=Object.assign({},row||{});
-   if(wantPay){ const ctx=effRole()==="freelancer"?"bid":"escrow";
-    const p=await SB.client.rpc("payment_number_for",{p_context:ctx});
-    if(!p.error&&p.data)escrowSettings.pay_number=p.data; } } }catch(e){}
+   escrowSettings=Object.assign({},row||{}); } }catch(e){}
  escrowSettingsBusy=false; render(); }
+async function escrowAttachEvidence(rows){ try{ const ids=(rows||[]).filter(r=>["disputed","resolved","partially_refunded","refunded"].includes(r.status)).map(r=>r.id);
+ if(!ids.length)return; const r=await SB.client.from("dispute_evidence").select("*").in("escrow_id",ids).order("created_at",{ascending:true}).limit(200);
+ if(r.error||!r.data)return; const m={}; r.data.forEach(e=>{(m[e.escrow_id]=m[e.escrow_id]||[]).push(e);});
+ (rows||[]).forEach(x=>{x._evidence=m[x.id]||[];}); }catch(e){} }
 async function sbLoadEscrowMine(force){
  if(!(SB.on&&SB.client&&SB.user)||escrowMineBusy||(escrowMine&&!force))return;
  escrowMineBusy=true; if(force)escrowMineAt=Date.now(); const uid=SB.user.id;
@@ -4676,7 +4701,7 @@ async function sbLoadEscrowMine(force){
   if(a.error)throw a.error; if(b.error)throw b.error; if(c.error)throw c.error;
   const names=await escrowNames(a.data,b.data.map(x=>x.user_id));
   if(!SB.user||SB.user.id!==uid){escrowMineBusy=false;return;}
-  escrowMine=escrowDecorate(a.data,names); escrowMineAt=Date.now();
+  escrowMine=escrowDecorate(a.data,names); await escrowAttachEvidence(escrowMine); escrowMineAt=Date.now();
   escrowWithdraws=escrowDecorate(b.data,names);
   escrowBalance=Number(c.data||0); escrowErr="";
  }catch(e){ escrowErr=escrowErrMsg(e); if(!escrowMine)escrowMine=[]; if(!escrowWithdraws)escrowWithdraws=[]; }
@@ -4692,7 +4717,7 @@ async function sbLoadEscrowAdmin(force){
   if(a.error)throw a.error; if(b.error)throw b.error;
   const names=await escrowNames(a.data,b.data.map(x=>x.user_id));
   if(!SB.user||SB.user.id!==uid){escrowAdminBusy=false;return;}
-  escrowAdmin=escrowDecorate(a.data,names);
+  escrowAdmin=escrowDecorate(a.data,names); await escrowAttachEvidence(escrowAdmin);
   escrowAdminWithdraws=escrowDecorate(b.data,names); escrowAdminErr="";
   try{ const hireIds=escrowAdmin.filter(r=>r.source_type==="hire"&&r.source_id).map(r=>r.source_id);
    const orderIds=escrowAdmin.filter(r=>r.source_type==="order"&&r.source_id).map(r=>r.source_id);
@@ -4706,7 +4731,7 @@ async function sbLoadEscrowAdmin(force){
  escrowAdminBusy=false; render(); }
 function escrowEnsure(){
  if(!escrowSettings&&!escrowSettingsBusy)setTimeout(()=>sbLoadEscrowSettings(),0);
- else if(escrowSettings&&!escrowSettings.pay_number&&!escrowSettingsBusy&&SB.user&&(isAdmin()||effRole()==="client"))setTimeout(()=>sbLoadEscrowSettings(true),0);
+ /* Batch E: payment number আগাম load নয় */
  if(SB.on&&SB.user&&!escrowMineBusy&&(escrowMine===null||Date.now()-escrowMineAt>15000))setTimeout(()=>sbLoadEscrowMine(true),0);
  if(isAdmin()&&escrowAdmin===null&&!escrowAdminBusy)setTimeout(()=>sbLoadEscrowAdmin(),0); }
 async function escrowReloadAll(){
@@ -4766,22 +4791,27 @@ function escrowRulesHtml(){
  <li>${bn?"ভুল পরিমাণ/ভুল Transaction ID হলে Held হবে না। ৭ দিনের মধ্যে সঠিক তথ্য Admin-কে জানান।":"Wrong amount/Transaction ID will not be Held. Report correct details to Admin within 7 days."}</li>
  </ul></div>`; }
 function escrowInput(id,label,ph,type,val){
- return `<label class="fl">${label}</label><input id="${id}" type="${type||"text"}" maxlength="300" placeholder="${esc(ph||"")}" value="${esc(val==null?"":val)}" style="width:100%;padding:11px;border:1px solid var(--line,#e5e7eb);border-radius:12px;background:var(--card,#fff);color:inherit;box-sizing:border-box">`; }
+ const st="width:100%;padding:11px;border:1px solid var(--line,#e5e7eb);border-radius:12px;background:var(--card,#fff);color:inherit;box-sizing:border-box";
+ if(type==="textarea")return `<label class="fl">${label}</label><textarea id="${id}" rows="3" maxlength="2000" placeholder="${esc(ph||"")}" style="${st}">${esc(val==null?"":val)}</textarea>`;
+ return `<label class="fl">${label}</label><input id="${id}" type="${type||"text"}" maxlength="${type==="number"?20:2000}" placeholder="${esc(ph||"")}" value="${esc(val==null?"":val)}" style="${st}">`; }
+function linkifyNote(t){ return esc(t||"").replace(/https?:\/\/[^\s<]+/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+u+'</a>';}).replace(/\n/g,"<br>"); }
 function escrowPartyHtml(r,bn){
  return `<div class="small" style="margin-top:4px">💼 ${bn?"Client":"Client"}: <b>${esc(r._clientName)}</b>${r._clientUser?" @"+esc(r._clientUser):""}<br>👤 Freelancer: <b>${esc(r._freeName)}</b>${r._freeUser?" @"+esc(r._freeUser):""}</div>`; }
 function escrowAmountsHtml(r,bn){
  return `<div class="small" style="margin-top:4px">💰 ${bn?"মোট":"Total"} <b>${escrowMoney(r.amount_bdt)}</b> · ${Number(r.commission_rate)===0?(bn?"👑 Admin-এর নিজের কাজ · Commission 0% · পুরো টাকা Balance-এ":"👑 Admin's own work · 0% commission · full amount to balance"):"Commission "+esc(r.commission_rate)+"% = <b>"+escrowMoney(r.commission_bdt)+"</b>"} · Freelancer ${bn?"পাবেন":"gets"} <b>${escrowMoney(r.freelancer_bdt)}</b><br>
  ${escrowMethod(r.method)} · sender <b>${esc(r.sender_number)}</b> · Transaction ID <b>${esc(r.transaction_id)}</b><br>🕐 ${adminWhen(r.created_at)}${r.refund_bdt!=null?`<br>↩️ Refund: <b>${escrowMoney(r.refund_bdt)}</b>${r.refund_transaction_id?" · Refund Transaction ID <b>"+esc(r.refund_transaction_id)+"</b>":""}`:""}
- ${r.remainder_bdt>0?`<br>↩️ ${bn?"বাকি টাকা":"Remainder"}: <b>${escrowMoney(r.remainder_bdt)}</b> (${bn?"মোট = refund + বাকি":"total = refund + remainder"})`:""}
+ ${r.status==="partially_refunded"&&r.remainder_bdt>0?`<br>↩️ ${bn?"বাকি টাকা Admin-এর কাছে":"Remainder still with Admin"}: <b>${escrowMoney(r.remainder_bdt)}</b> (${bn?"মোট = refund + বাকি":"total = refund + remainder"})`:""}
  ${r.is_custom_amount?`<br>✏️ ${bn?"chat-এ ঠিক করা দাম":"Chat-agreed custom amount"}${r.original_amount_bdt?` · ${bn?"record-এর দাম":"record price"} ${escrowMoney(r.original_amount_bdt)}`:""}`:""}
- ${r.delivery_note?`<br>📤 ${bn?"Delivery note":"Delivery note"}: ${esc(r.delivery_note)}`:""}
- ${r.dispute_reason?`<br>⚠️ Dispute: ${esc(r.dispute_reason)}`:""}
- ${r.admin_note?`<br>👑 ${bn?"Admin-এর কথা":"Admin note"}: ${esc(r.admin_note)}`:""}</div>`; }
+ ${r.delivery_note?`<br>📤 ${bn?"Delivery note":"Delivery note"}: ${linkifyNote(r.delivery_note)}`:""}
+ ${Array.isArray(r.delivery_history)&&r.delivery_history.length?`<br>🕘 ${bn?"আগের delivery/revision":"Delivery/revision history"}:`+r.delivery_history.map(h=>`<br>· ${esc(h.at||"")} ${esc(h.kind||"")}: ${linkifyNote(h.note||"")}`).join(""):""}
+ ${r.dispute_reason?`<br>⚠️ Dispute: ${linkifyNote(r.dispute_reason)}`:""}
+ ${(r._evidence&&r._evidence.length)?`<br>🧾 ${bn?"Dispute প্রমাণ":"Dispute evidence"}:`+r._evidence.map(e=>`<br>· <b>${e.user_id===r.client_id?"Client":e.user_id===r.freelancer_id?"Freelancer":"Admin"}</b> ${adminWhen(e.created_at)}: ${linkifyNote(e.text)}`).join(""):""}
+ ${r.admin_note?`<br>👑 ${bn?"Admin-এর কথা":"Admin note"}: ${linkifyNote(r.admin_note)}`:""}</div>`; }
 function escrowMineRowHtml(r){
  const bn=S.lang==="bn", uid=SB.user?SB.user.id:null;
  const asClient=uid&&r.client_id===uid, asFree=uid&&r.freelancer_id===uid;
  let acts="";
- if(asFree&&r.status==="held")acts+=escrowInput("escrowDeliverNote-"+r.id,bn?"কাজের link / note (chat-এও পাঠান)":"Work link / note (also send in chat)",bn?"যেমন: Drive link, file নাম":"e.g. Drive link, file name")
+ if(asFree&&r.status==="held")acts+=escrowInput("escrowDeliverNote-"+r.id,bn?"কাজের file link + note * (কমপক্ষে ১০ অক্ষর, link থাকলে clickable হবে)":"Work file link + note * (min 10 chars; links become clickable)",bn?"যেমন: https://drive.google.com/... — ২টা design PNG+JPG":"e.g. https://drive.google.com/... — 2 designs PNG+JPG","textarea")
   +`<button class="btn green sm" type="button" data-act="escrowDelivered" data-id="${r.id}" style="margin-top:10px">📤 ${bn?"কাজ জমা দিয়েছি":"Mark delivered"}</button>`;
 
  if(asClient&&["completed","released"].includes(r.status)){
@@ -4789,11 +4819,13 @@ function escrowMineRowHtml(r){
      :projectForOrderHire(r.source_type,r.source_id);
    acts+=`<div style="margin-top:10px">${reviewActionHtml(_proj)}</div>`;
  }
+ if(asClient&&r.status==="delivered")acts+=escrowInput("escrowRevision-"+r.id,bn?"Revision চাইলে কী বদলাতে হবে লিখুন":"If you want a revision, write what must change",bn?"যেমন: রঙ বদলে আবার দিন":"e.g. change the colour and resend","textarea")
+  +`<button class="btn outline sm" type="button" data-act="escrowRevision" data-id="${r.id}" style="margin-top:10px">↩ ${bn?"Revision চাই":"Request revision"}</button>`;
  if((asClient||asFree)&&["held","delivered","completed"].includes(r.status))
-  acts+=escrowInput("escrowDispute-"+r.id,bn?"সমস্যা থাকলে কারণ লিখে Dispute জানান":"If there is a problem, write it and open a dispute",bn?"কী সমস্যা হয়েছে লিখুন":"Describe the problem")
+  acts+=escrowInput("escrowDispute-"+r.id,bn?"সমস্যা থাকলে কারণ লিখে Dispute জানান":"If there is a problem, write it and open a dispute",bn?"কী সমস্যা হয়েছে লিখুন":"Describe the problem","textarea")
    +`<button class="btn outline sm" type="button" data-act="escrowDispute" data-id="${r.id}" style="margin-top:10px">⚠️ ${bn?"সমস্যা / Dispute জানাই":"Report problem / dispute"}</button>`;
  if(asClient&&r.status==="pending_verification")acts+=`<button class="btn outline sm" type="button" data-act="escrowCancelPending" data-id="${r.id}" style="margin-top:10px">✕ ${bn?"এই জমা বাতিল করুন":"Cancel this submission"}</button>`;
- if((asClient||asFree)&&r.status==="disputed")acts+=escrowInput("escrowEvidence-"+r.id,bn?"Dispute প্রমাণ (কথা / file link)":"Dispute evidence (text / file link)",bn?"প্রমাণ লিখুন":"Write evidence")+`<button class="btn outline sm" type="button" data-act="escrowEvidence" data-id="${r.id}" style="margin-top:10px">🧾 ${bn?"প্রমাণ জমা দিন":"Submit evidence"}</button>`;
+ if((asClient||asFree)&&r.status==="disputed")acts+=escrowInput("escrowEvidence-"+r.id,bn?"Dispute প্রমাণ (কথা / file link)":"Dispute evidence (text / file link)",bn?"প্রমাণ লিখুন, link থাকলে পুরোটা দিন":"Write evidence with full links","textarea")+`<button class="btn outline sm" type="button" data-act="escrowEvidence" data-id="${r.id}" style="margin-top:10px">🧾 ${bn?"প্রমাণ জমা দিন":"Submit evidence"}</button>`;
  const hint=r.status==="pending_verification"?(bn?"🕐 Pending verification (যাচাই বাকি) — Shovon/Admin আসল টাকা যাচাই করে Approve/Held করলে notification পাবেন, তার আগে কাজ শুরু নয়।":"🕐 Pending verification — you will be notified when Shovon/Admin verifies the real money and marks Held; no work before that.")
   :r.status==="held"?(asFree?(bn?"🔐 টাকা Admin-এর কাছে Held আছে — কাজ শেষ হলে Balance-এ আসবে। এখনো Withdraw করা যাবে না; নিশ্চিন্তে কাজ শুরু করুন।":"🔐 Money is Held with Admin — it will come to your Balance after the work is complete. Not withdrawable yet; start work with peace of mind.")
     :(bn?"🔐 টাকা Admin-এর কাছে Held আছে — কাজ শেষ হলে freelancer-এর Balance-এ যাবে।":"🔐 Money is Held with Admin — it goes to the freelancer Balance after completion."))
@@ -4810,7 +4842,7 @@ function escrowIsAdminOwn(fid,gigId){
  return !!(f&&f.username==="shovonroy826"); }
 function escrowClientSources(){
  const uid=SB.user?SB.user.id:null; if(!uid)return [];
- const live=new Set((escrowMine||[]).filter(r=>!["rejected","refunded"].includes(r.status))
+ const live=new Set((escrowMine||[]).filter(r=>!["rejected","refunded","cancelled"].includes(r.status))
    .map(r=>r.source_type+":"+r.source_id));
  const out=[];
  (S.orders||[]).filter(o=>!o.sample&&o.buyerId===uid&&["Requested","Accepted","In Progress"].includes(o.status))
@@ -4863,10 +4895,10 @@ function escrowClientHtml(){
  if(!escrowEnabled())form=`<div class="note warn">⛔ ${bn?"Manual Escrow এখন বন্ধ আছে — এখন টাকা পাঠাবেন না।":"Manual escrow is currently off — do not send money now."}</div>`;
  else if(escrowMine===null)form=`<div class="note">⏳ ${bn?"আপনার কাজের তালিকা লোড হচ্ছে…":"Loading your jobs…"}</div>`;
  else if(!sources.length)form=`<div class="note">${bn?"এখন Escrow করার মতো খোলা Order/Project/Hire নেই। আগে Service Order, Hire বা Proposal Accept করে কাজ ও দাম chat-এ ঠিক করুন — তারপর সেই কাজ এখানে আসবে। আগেই করা Escrow নিচে দেখুন।":"No open Order/Project/Hire is ready for escrow. First order/hire a service or accept a proposal and agree the price in chat — that job will appear here. Existing escrows are below."}</div>`;
- else if(!escrowPayNumber())form=`<div class="note">⏳ ${bn?"Payment-এর তথ্য লোড হচ্ছে… একটু পরে আবার দেখুন।":"Loading payment details… please check again shortly."}</div>`;
- else form=`<div class="note warn">⚠️ ${bn?"নিচে কাজ বেছে নিন — দাম নিজে এসে যাবে। তারপর ঠিক সেই পরিমাণ Admin-এর এই number-এ Send Money করুন:":"Choose the job below — the price fills in automatically. Then Send Money of exactly that amount to this Admin number:"}
-  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><b style="font-size:21px;letter-spacing:.5px">${esc(escrowPayNumber())}</b>
-  <button class="btn ghost sm" type="button" data-act="escrowCopy">📋 ${bn?"Number copy করুন":"Copy number"}</button><span class="badge">bKash / Nagad</span></div>
+ else form=`<div class="note warn">⚠️ ${bn?"নিচে কাজ বেছে নিন — দাম নিজে এসে যাবে। টাকা পাঠানোর ঠিক আগে number দেখুন, ঠিক সেই পরিমাণ Send Money করুন:":"Choose the job below — the price fills in automatically. Reveal the number just before paying and Send Money of exactly that amount:"}
+  ${escrowPayNumber()?`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><b style="font-size:21px;letter-spacing:.5px">${esc(escrowPayNumber())}</b>
+  <button class="btn ghost sm" type="button" data-act="escrowCopy">📋 ${bn?"Number copy করুন":"Copy number"}</button><span class="badge">bKash / Nagad</span></div>`
+  :`<div style="margin-top:8px"><button class="btn sm" type="button" data-act="revealPayNumber" data-id="escrow">🔐 ${bn?"Escrow-এর জন্য number দেখুন":"Show escrow payment number"}</button> <span class="small">${bn?"৫ মিনিট পর নিজে লুকিয়ে যাবে। number না দেখলে টাকা পাঠাবেন না।":"Hides itself after 5 minutes. Do not send money until you see it."}</span></div>`}
   <div class="small" style="margin-top:6px">${bn?("Commission "+rate+"% — কাজ Complete হলে Admin commission রেখে বাকিটা freelancer-কে দেবেন। Admin-এর নিজের কাজ হলে Commission 0%, পুরো টাকাই তাঁর Balance-এ যাবে। Screenshot প্রমাণ নয়; Admin আসল টাকা যাচাই করে Held করলেই কাজ শুরু। PIN/OTP কাউকে দেবেন না।"):("Commission "+rate+"% — on completion Admin keeps the commission and pays the rest to the freelancer. A screenshot is not proof; work starts only after Admin verifies real money and marks Held. Never share PIN/OTP.")}</div></div>
   <label class="fl">${bn?"কোন কাজের টাকা?":"Which job is this payment for?"}</label>
   <select id="escrowSource" style="width:100%;padding:11px;border:1px solid var(--line,#e5e7eb);border-radius:12px;background:var(--card,#fff);color:inherit">
@@ -4943,17 +4975,19 @@ function escrowAdminRowHtml(r){
   <button class="btn green sm" type="button" data-act="escrowAdminVerify" data-id="${r.id}">✅ ${bn?"আসল টাকা যাচাই হয়েছে — Held করুন":"Real money verified — Hold"}</button>
   <button class="btn red sm" type="button" data-act="escrowAdminReject" data-id="${r.id}">✕ ${bn?"মেলেনি — Reject":"Mismatch — Reject"}</button></div>`;
  else if(r.status==="completed")acts=`<p class="small muted" style="margin:8px 0 0">${bn?"Release মানে Balance-এ যোগ হবে, bKash-এ টাকা যাবে না। Freelancer পরে Withdraw request করবেন।":"Release credits the balance; no bKash money moves. The freelancer then requests withdraw."}</p>`;
- if(["held","delivered","disputed"].includes(r.status))
+ if(["held","delivered","disputed","completed"].includes(r.status))
   acts+=`${r.status==="pending_verification"?"":note}
   ${escrowInput("escrowRefundAmt-"+r.id,bn?"Refund-এর পরিমাণ (Client-এর sender number-এ নিজে পাঠাবেন)":"Refund amount (you send it manually to the client sender number)","", "number",r.amount_bdt)}
   <button class="btn outline sm" type="button" data-act="escrowAdminRefundStart" data-id="${r.id}" style="margin-top:10px">↩️ ${bn?"Refund শুরু করুন":"Start refund"}</button>`;
  if(r.status==="disputed")
   acts+=`${escrowInput("escrowWorkAmt-"+r.id,bn?"Dispute সিদ্ধান্ত: কাজের মূল্য কত? (বাকিটা Client refund পাবেন; commission কাজের অংশে কাটবে)":"Dispute decision: value of accepted work? (rest refunds to client; commission applies to the work part)","","number",r.amount_bdt)}
   <button class="btn sm" type="button" data-act="escrowAdminResolve" data-id="${r.id}" style="margin-top:10px">⚖️ ${bn?"Dispute সিদ্ধান্ত দিন":"Resolve dispute"}</button>`;
+ if(r.status==="partially_refunded"&&Number(r.remainder_bdt)>0)
+  acts+=`<div class="note warn small" style="margin-top:10px">↩️ ${bn?("আংশিক Refund হয়ে গেছে। বাকি "+escrowMoney(r.remainder_bdt)+" এখনো Admin-এর কাছে আছে — freelancer-এর কাজের অংশ হলে commission কেটে Balance-এ ছাড়ুন।"):("Partial refund sent. Remainder "+escrowMoney(r.remainder_bdt)+" is still with Admin — release it to the freelancer balance minus commission if it is the work part.")}</div>
+  <button class="btn green sm" type="button" data-act="escrowAdminReleaseRemainder" data-id="${r.id}" style="margin-top:10px">💸 ${bn?("বাকি "+escrowMoney(r.remainder_bdt)+" Balance-এ ছাড়ুন"):("Release remainder "+escrowMoney(r.remainder_bdt))}</button>`;
  if(r.status==="refund_pending")
   acts+=`<div class="note warn small" style="margin-top:10px">↩️ ${bn?("আগে নিজে "+escrowMethod(r.method)+"-এ "+escrowMoney(r.refund_bdt)+" পাঠান Client-এর sender number "+esc(r.sender_number)+"-এ। তারপর সেই Transaction ID লিখে Refunded করুন। Button চাপলেই টাকা যাবে না।"):("First send "+escrowMoney(r.refund_bdt)+" yourself via "+escrowMethod(r.method)+" to the client sender number "+esc(r.sender_number)+". Then enter that Transaction ID and mark Refunded. The button does not send money.")}</div>
   ${escrowInput("escrowRefundTxn-"+r.id,"Refund Transaction ID *",bn?"যেমন: 9HX7K2ABCD":"e.g. 9HX7K2ABCD")}
-  ${r.status==="partially_refunded"?`<button class="btn green sm" type="button" data-act="escrowAdminReleaseRemainder" data-id="${r.id}" style="margin-top:10px">💸 ${bn?("বাকি "+escrowMoney(r.remainder_bdt)+" Balance-এ ছাড়ুন"):("Release remainder "+escrowMoney(r.remainder_bdt))}</button>`:""}
   <button class="btn green sm" type="button" data-act="escrowAdminRefunded" data-id="${r.id}" style="margin-top:10px">✅ ${bn?"টাকা পাঠিয়েছি — Refunded লিখুন":"Money sent — mark Refunded"}</button>`;
  const reopenTop=(["held","delivered"].includes(r.status)&&["Cancelled","Declined"].includes(r._srcStatus))?`<div class="note warn small" style="margin:0 0 10px">⚠️ ${bn?("এই "+(r.source_type==="hire"?"Hire request":"Order")+" Cancel হয়ে গেছে, কিন্তু টাকা Held আছে — তাই client Complete করতে পারছেন না।"):("This "+r.source_type+" was cancelled but money is Held — the client cannot complete.")}</div><button class="btn green block" type="button" data-act="escrowAdminReopen" data-id="${r.id}" style="width:100%;font-size:18px;font-weight:800;padding:16px;margin:0 0 12px;border-radius:14px">🔓 ${bn?("আবার খুলুন — client Complete করতে পারবেন"):("Reopen — client can complete")}</button>`:"";
  const releaseTop=r.status==="completed"?`<button class="btn green block" type="button" data-act="escrowAdminRelease" data-id="${r.id}" style="width:100%;font-size:18px;font-weight:800;padding:16px;margin:0 0 12px;border-radius:14px">💸 ${bn?("এখন Release করুন — "+escrowMoney(r.freelancer_bdt)):("Release now — "+escrowMoney(r.freelancer_bdt))}</button>`:"";
@@ -4986,14 +5020,15 @@ function escrowAdminHtml(){
  const rows=escrowAdmin||[], wds=escrowAdminWithdraws||[];
  const pend=rows.filter(r=>r.status==="pending_verification");
  const heldRows=rows.filter(r=>ESCROW_HELD_STATES.includes(r.status));
- const heldTotal=heldRows.reduce((s,r)=>s+Number(r.amount_bdt||0),0);
+ const heldTotal=heldRows.reduce((s,r)=>s+(r.status==="partially_refunded"?Number(r.remainder_bdt||0):Number(r.amount_bdt||0)),0);
  const wdPend=wds.filter(w=>w.status==="pending");
  const sum=(a,f)=>a.reduce((x,r)=>x+Number(f(r)||0),0);
  const pendTotal=sum(pend,r=>r.amount_bdt);
  const releasedRows=rows.filter(r=>["released","resolved"].includes(r.status));
- const releasedTotal=sum(releasedRows,r=>r.freelancer_bdt);
- const commissionTotal=sum(releasedRows,r=>r.commission_bdt);
- const refundedRows=rows.filter(r=>["refunded","resolved"].includes(r.status)&&r.refund_bdt!=null);
+ const _workOf=r=>r.dispute_work_bdt!=null?Number(r.dispute_work_bdt):Number(r.amount_bdt||0)-Number(r.refund_bdt||0);
+ const releasedTotal=sum(releasedRows,r=>r.status==="resolved"&&r.dispute_work_bdt!=null?_workOf(r)-Math.round(_workOf(r)*Number(r.commission_rate||0))/100:r.freelancer_bdt);
+ const commissionTotal=sum(releasedRows,r=>r.status==="resolved"&&r.dispute_work_bdt!=null?Math.round(_workOf(r)*Number(r.commission_rate||0))/100:r.commission_bdt);
+ const refundedRows=rows.filter(r=>["refunded","resolved","partially_refunded"].includes(r.status)&&r.refund_bdt!=null&&r.refund_transaction_id);
  const refundedTotal=sum(refundedRows,r=>r.refund_bdt);
  const wdPaid=wds.filter(w=>w.status==="paid");
  const wdPaidTotal=sum(wdPaid,w=>w.amount_bdt);
@@ -5017,7 +5052,7 @@ function escrowAdminHtml(){
  const filters=[["all",bn?"সব":"All"],["pending_verification",bn?"যাচাই বাকি":"Pending verification"],
   ["held","Held"],["delivered",bn?"কাজ জমা":"Delivered"],["completed",bn?"Complete":"Completed"],
   ["disputed","Dispute"],["refund_pending",bn?"Refund বাকি":"Refund pending"],
-  ["released",bn?"Release হয়েছে":"Released"],["refunded","Refunded"],["rejected","Rejected"],["resolved",bn?"সিদ্ধান্ত হয়েছে":"Resolved"]];
+  ["released",bn?"Release হয়েছে":"Released"],["refunded","Refunded"],["partially_refunded",bn?"আংশিক Refund":"Partially refunded"],["rejected","Rejected"],["resolved",bn?"সিদ্ধান্ত হয়েছে":"Resolved"],["cancelled",bn?"বাতিল":"Cancelled"]];
  return `<div class="adminhero"><h2>🔐 Escrow Payment</h2>
   <p>${bn?("Client টাকা পাঠিয়ে sender number + Transaction ID জমা দিলে এখানে আসবে। আসল টাকা যাচাই করে Held করুন — screenshot প্রমাণ নয়। Commission "+escrowRate()+"%."):("Client payments arrive here with sender number + Transaction ID. Verify real money before Held — a screenshot is not proof. Commission "+escrowRate()+"%.")}</p>
   <span class="locknote">🔒 ${bn?"শুধু আপনি (Admin) দেখতে পাবেন":"Only you (Admin) can see this"}</span>
@@ -5056,6 +5091,7 @@ async function escrowRpc(el,name,params,okMsg){
  }catch(e){ try{await escrowReloadAll();}catch(_e){} toast(escrowErrMsg(e),"bad"); if(el){delete el.dataset.busy;el.disabled=false;} return false; } }
 async function escrowHandle(act,el,id){
  const bn=S.lang==="bn";
+ if(act==="revealPayNumber"){ await revealPayNumber(id); return; }
  if(act==="escrowCopy"){ try{await navigator.clipboard.writeText(escrowPayNumber());
    toast(bn?"Number copy হয়েছে ✓":"Number copied ✓","good");}catch(e){toast(escrowPayNumber(),"good");} return; }
  if(act==="escrowRefresh"){ await escrowReloadAll(); return; }
@@ -5132,12 +5168,20 @@ async function escrowHandle(act,el,id){
     toast(why,"bad"); return;
    }
   }catch(_e){ /* fresh check না হলে RPC-ই শেষ কথা বলবে */ }
-  await escrowRpc(el,"escrow_mark_delivered",{p_escrow_id:id,p_note:escrowVal("escrowDeliverNote-"+id)},
+  const _dn=escrowVal("escrowDeliverNote-"+id);
+  if(_dn.length<10){toast(bn?"কাজের file link + note কমপক্ষে ১০ অক্ষরে লিখুন — খালি জমা হবে না":"Write the work file link + note (min 10 chars) — empty delivery is not allowed","bad");return;}
+  await escrowRpc(el,"escrow_mark_delivered",{p_escrow_id:id,p_note:_dn},
    bn?"📤 কাজ জমা দেওয়া হয়েছে — Client দেখে Complete করলে notification পাবেন।":"📤 Marked delivered — the client will review and complete."); return; }
  if(act==="escrowComplete"){
   if(!window.confirm(bn?"কাজ ঠিকমতো পেয়েছেন? Complete করলে Admin freelancer-এর Balance-এ টাকা ছাড়বেন।":"Did you receive the work correctly? Completing lets Admin release money to the freelancer balance."))return;
   await escrowRpc(el,"escrow_client_complete",{p_escrow_id:id},
    bn?"✅ Complete হয়েছে — Admin commission কেটে freelancer-এর Balance-এ টাকা ছাড়বেন।":"✅ Completed — Admin will release the money minus commission."); return; }
+ if(act==="escrowRevision"){
+  const reason=escrowVal("escrowRevision-"+id);
+  if(reason.length<3){toast(bn?"কী বদলাতে হবে লিখুন":"Write what must change","bad");return;}
+  if(!window.confirm(bn?"Revision চাইবেন? টাকা Held-ই থাকবে, freelancer আবার কাজ জমা দেবেন।":"Request a revision? Money stays Held and the freelancer delivers again."))return;
+  await escrowRpc(el,"escrow_request_revision",{p_escrow_id:id,p_reason:reason},
+   bn?"↩ Revision চাওয়া হয়েছে — টাকা Held আছে, freelancer আবার জমা দেবেন।":"↩ Revision requested — money stays Held."); return; }
  if(act==="escrowDispute"){
   const reason=escrowVal("escrowDispute-"+id);
   if(reason.length<3){toast(bn?"সমস্যাটা লিখুন":"Describe the problem","bad");return;}
@@ -5229,12 +5273,16 @@ function projectRow(x){
   <b>${esc(x.title||"Project")}</b>${x.sample?` <span class="badge sample">${t("sample")}</span>`:""} ${statusBadge(x.status)}
   <div class="small muted">${bn?"Payment":"Payment"}: ${esc(x.paymentState||"Not Paid")} · ${fmtTime(x.at)}</div>
   <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
-   ${asFreelancer&&x.status==="In Progress"?`<button class="btn green sm" data-act="projectStatus" data-id="${x.id}" data-st="Submitted">📤 ${bn?"কাজ জমা দিয়েছি":"Mark delivered"}</button>`:""}
-   ${asClient&&x.status==="Submitted"?`<button class="btn green sm" data-act="projectStatus" data-id="${x.id}" data-st="Completed">✅ ${bn?"কাজ শেষ হয়েছে":"Mark completed"}</button><button class="btn outline sm" data-act="projectStatus" data-id="${x.id}" data-st="In Progress">↩ ${bn?"Revision চাই":"Request revision"}</button><button class="btn outline sm" data-act="projectStatus" data-id="${x.id}" data-st="Cancelled">${bn?"Cancel / সমস্যা জানাই":"Cancel / report problem"}</button>`:""}
+   ${asFreelancer&&x.status==="In Progress"?((typeof escrowLiveForSource==="function"&&escrowLiveForSource("project",x.id)&&escrowLiveForSource("project",x.id).status==="held")?`<button class="btn green sm" type="button" data-act="dashTab" data-tab="payment">📤 ${bn?"Escrow থেকে file link দিয়ে জমা দিন":"Deliver with file link via Escrow"}</button>`:`<span class="badge amber" style="padding:8px 12px">🔐 ${bn?"Escrow Held হলে কাজ জমা দেবেন":"Deliver after escrow is Held"}</span>`):""}
+   ${asClient&&x.status==="Submitted"?`<button class="btn green sm" data-act="projectStatus" data-id="${x.id}" data-st="Completed">✅ ${bn?"কাজ শেষ হয়েছে":"Mark completed"}</button><button class="btn outline sm" type="button" data-act="dashTab" data-tab="payment">↩ ${bn?"Revision / সমস্যা — Escrow-তে লিখুন":"Revision / problem — write in Escrow"}</button>${(typeof escrowLiveForSource==="function"&&escrowLiveForSource("project",x.id))?"":`<button class="btn outline sm" data-act="projectStatus" data-id="${x.id}" data-st="Cancelled">${bn?"Cancel করুন":"Cancel"}</button>`}`:""}
    ${asClient&&x.status==="Completed"?(reviewed?`<span class="badge green" style="padding:8px 12px">⭐ ${bn?"Review দেওয়া হয়েছে":"Reviewed"} ${Number(reviewed.rating).toFixed(1)}</span>`:`<button class="btn sm" data-act="reviewProject" data-id="${x.id}">⭐ ${bn?"Review দিন":"Write a review"}</button>`):""}
    ${p?`<button class="btn ghost sm" data-act="jobDetail" data-id="${p.jobId}">${bn?"কাজটা দেখুন":"View job"}</button>`:""}
   </div></div></div>`;
 }
+function escrowForSource(kind,id){ return (escrowMine||[]).filter(r=>r.source_type===kind&&r.source_id===id)
+  .sort((a,b)=>new Date(b.created_at)-new Date(a.created_at))[0]||null; }
+function escrowLiveForSource(kind,id){ const r=escrowForSource(kind,id);
+  return r&&["pending_verification","held","delivered","completed","disputed","refund_pending","partially_refunded"].includes(r.status)?r:null; }
 function orderHireSection(){
  const bn=S.lang==="bn", uid=SB.user?SB.user.id:null;
  if(SB.on&&SB.user&&!escrowMineBusy&&(escrowMine===null||Date.now()-escrowMineAt>15000))setTimeout(()=>sbLoadEscrowMine(true),0);
@@ -5245,25 +5293,33 @@ function orderHireSection(){
  const btn=(kind,o,st,label,cls)=>`<button class="btn ${cls||"ghost"} sm" data-act="orderHireStatus" data-kind="${kind}" data-id="${o.id}" data-st="${st}">${label}</button>`;
  const actions=(kind,o,dir)=>{
    const st=o.status||"Requested"; let b=[];
-   if(dir==="in"){
-     if(st==="Requested")b=[btn(kind,o,"Accepted","✅ "+(bn?"Accept করুন":"Accept"),"green"),btn(kind,o,"Declined","✕ "+(bn?"Decline করুন":"Decline"),"outline")];
-     else if(st==="Accepted")b=[btn(kind,o,"In Progress","🚀 "+(bn?"কাজ শুরু করুন":"Start work"),"green"),btn(kind,o,"Cancelled",bn?"Cancel করুন":"Cancel","outline")];
-     else if(st==="In Progress")b=[btn(kind,o,"Submitted","📤 "+(bn?"কাজ জমা দিয়েছি":"Mark delivered"),"green"),btn(kind,o,"Cancelled",bn?"Cancel করুন":"Cancel","outline")];
+    const _live=escrowLiveForSource(kind,o.id), _esc=_live||escrowForSource(kind,o.id);
+    if(dir==="in"){
+      if(st==="Requested")b=[btn(kind,o,"Accepted","✅ "+(bn?"Accept করুন":"Accept"),"green")].concat(_live?[]:[btn(kind,o,"Declined","✕ "+(bn?"Decline করুন":"Decline"),"outline")]);
+      else if(st==="Accepted")b=escrowMine===null?[`<span class="badge amber" style="padding:8px 12px">⏳ ${bn?"Escrow দেখা হচ্ছে…":"Checking escrow…"}</span>`]
+        :_esc&&_esc.status==="held"?[btn(kind,o,"In Progress","🚀 "+(bn?"কাজ শুরু করুন (টাকা Held ✓)":"Start work (money Held ✓)"),"green")]
+        :_esc&&_esc.status==="pending_verification"?[`<span class="badge amber" style="padding:8px 12px">🕐 ${bn?"টাকা যাচাই বাকি — Held হলে কাজ শুরু করবেন":"Payment verifying — start only after Held"}</span>`]
+        :_live?[`<span class="badge amber" style="padding:8px 12px">🔐 ${bn?"Escrow চলছে — Cancel নয়, সমস্যা হলে Dispute জানান":"Escrow active — no cancel; open a dispute if needed"}</span>`]
+        :[`<span class="badge amber" style="padding:8px 12px">🔐 ${bn?"Client Escrow Held করলে কাজ শুরু করবেন — আগেই নয়":"Start only after client escrow is Held"}</span>`,btn(kind,o,"Cancelled",bn?"Cancel করুন":"Cancel","outline")];
+      else if(st==="In Progress")b=_esc&&_esc.status==="held"?[`<button class="btn green sm" type="button" data-act="dashTab" data-tab="payment">📤 ${bn?"Escrow থেকে file link দিয়ে জমা দিন":"Deliver with file link via Escrow"}</button>`]
+        :_esc&&_esc.status==="delivered"?[`<span class="badge blue" style="padding:8px 12px">📤 ${bn?"কাজ জমা দেওয়া হয়েছে":"Delivered"}</span>`]
+        :[`<span class="badge amber" style="padding:8px 12px">🔐 ${bn?"Escrow Held ছাড়া জমা নয়":"No delivery without Held escrow"}</span>`];
      else if(st==="Submitted")b=[`<span class="badge amber" style="padding:8px 12px">⏳ ${bn?"Client শেষ হয়েছে বললে Complete হবে":"Waiting for client to confirm"}</span>`];
      else if(st==="Completed")b=[`<span class="badge" style="padding:8px 12px">⭐ ${bn?"Client এখন Review দিতে পারবেন":"Client can now review"}</span>`];
    }else{
      if(st==="Completed")return `<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${reviewActionHtml(projectForOrderHire(kind,o.id))}</div>`;
      const _esc=(escrowMine||[]).find(r=>uid&&r.client_id===uid&&r.source_type===kind&&r.source_id===o.id&&r.status==="delivered");
-     if(_esc&&st!=="Cancelled")return `<div style="margin-top:10px"><button class="btn green block" type="button" data-act="escrowComplete" data-id="${_esc.id}" style="width:100%;font-size:17px;font-weight:800;padding:15px;border-radius:14px">✅ ${bn?"কাজ পেয়েছি — এখন Complete করুন":"Work received — Complete now"}</button><div class="small" style="margin-top:6px;font-weight:700;color:#15803D">${bn?"📤 Freelancer কাজ জমা দিয়েছেন (Escrow-তে টাকা Held আছে)। কাজ ঠিক থাকলে Complete করুন।":"📤 Delivered (money Held in escrow). Complete if the work is fine."}</div></div>`;
-     if(st==="Requested"||st==="Accepted")b=[btn(kind,o,"Cancelled",bn?"Cancel করুন":"Cancel","outline")];
-     else if(st==="Submitted")return `<div style="margin-top:10px"><button class="btn green block" type="button" data-act="orderHireStatus" data-kind="${kind}" data-id="${o.id}" data-st="Completed" style="width:100%;font-size:17px;font-weight:800;padding:15px;border-radius:14px">✅ ${bn?"কাজ পেয়েছি — এখন Complete করুন":"Work received — Complete now"}</button><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${btn(kind,o,"In Progress","↩ "+(bn?"Revision চাই":"Request revision"),"outline")}${btn(kind,o,"Cancelled",bn?"Cancel / সমস্যা জানাই":"Cancel / report problem","outline")}</div></div>`;
+     if(_esc&&st!=="Cancelled")return `<div style="margin-top:10px"><button class="btn green block" type="button" data-act="escrowComplete" data-id="${_esc.id}" style="width:100%;font-size:17px;font-weight:800;padding:15px;border-radius:14px">✅ ${bn?"কাজ পেয়েছি — এখন Complete করুন":"Work received — Complete now"}</button><div class="small" style="margin-top:6px;font-weight:700;color:#15803D">${bn?"📤 Freelancer কাজ জমা দিয়েছেন (Escrow-তে টাকা Held আছে)। কাজ ঠিক থাকলে Complete করুন, বদল লাগলে Escrow Payment-এ Revision লিখুন।":"📤 Delivered (money Held in escrow). Complete if fine, or request a revision in Escrow Payment."}</div><button class="btn outline sm" type="button" data-act="dashTab" data-tab="payment" style="margin-top:8px">↩ ${bn?"Revision চাই":"Request revision"}</button></div>`;
+      if(st==="Requested"||st==="Accepted")b=_live?[`<span class="badge amber" style="padding:8px 12px">🔐 ${bn?"Escrow চলছে — Cancel নয়; টাকা ফেরত চাইলে Escrow-তে Dispute জানান":"Escrow active — no cancel; dispute in Escrow for a refund"}</span>`]:[btn(kind,o,"Cancelled",bn?"Cancel করুন":"Cancel","outline")];
+     else if(st==="Submitted")return `<div style="margin-top:10px"><button class="btn green block" type="button" data-act="orderHireStatus" data-kind="${kind}" data-id="${o.id}" data-st="Completed" style="width:100%;font-size:17px;font-weight:800;padding:15px;border-radius:14px">✅ ${bn?"কাজ পেয়েছি — এখন Complete করুন":"Work received — Complete now"}</button><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn outline sm" type="button" data-act="dashTab" data-tab="payment">↩ ${bn?"Revision / সমস্যা — Escrow-তে লিখুন":"Revision / problem — write in Escrow"}</button>${_live?"":btn(kind,o,"Cancelled",bn?"Cancel করুন":"Cancel","outline")}</div></div>`;
      else if(st==="In Progress")b=[`<span class="badge blue" style="padding:8px 12px">🚀 ${bn?"কাজ চলছে":"Work in progress"}</span>`];
    }
    return b.length?`<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${b.join("")}</div>`:"";
  };
  const row=(kind,icon,o,who,dir)=>`<div class="listrow" style="align-items:flex-start"><div style="flex:1;min-width:0">
    <b>${icon} ${esc(o.title||"")}</b> ${statusBadge(o.status||"Requested")}
-   <div class="small muted">${esc(who||"")} · Payment: ${esc(o.paymentState||"Not Paid")} · ${fmtTime(o.at)}</div>
+    <div class="small muted">${esc(who||"")} · Payment: ${esc(o.paymentState||"Not Paid")} · ${fmtTime(o.at)}</div>
+    ${o.brief?`<details style="margin-top:6px"><summary class="small" style="cursor:pointer;font-weight:700">📋 ${bn?"কাজের বিবরণ (brief)":"Work brief"}</summary><div class="small" style="margin-top:4px">${esc(o.brief).replace(/\n/g,"<br>")}</div></details>`:""}
    ${actions(kind,o,dir)}</div></div>`;
  const parts=[];
  if(inO.length) parts.push(`<h3>🛒 ${bn?"আসা Order":"Incoming orders"} (${inO.length})</h3>`+inO.map(o=>row("order","🛒",o,(bn?"Client: ":"Client: ")+(o.buyerName||""),"in")).join(""));
@@ -5605,7 +5661,7 @@ function settingsCard(){
   <form id="setAccountForm"><div class="setgrid">
    ${setInput("name",L("নাম","Name"),S.me.name)}${setInput("phone",L("Phone নম্বর","Phone number"),st.phone,"tel","+8801...")}
    ${setInput("email",L("Email","Email"),email,"email")}${setInput("country",L("দেশ","Country"),S.me.country||st.country)}
-  </div><p class="hint">${L("Email বদলালে নতুন email-এ confirmation যেতে পারে। Phone শুধু আপনার account তথ্যে থাকবে, public profile-এ দেখাবে না। মুছতে চাইলে ঘর খালি করে Save করুন।","Changing email may send a confirmation. Phone stays private; clear the field and Save to remove it.")}</p>
+  </div><div class="setgrid">${setInput("curpass_email",L("Email বদলাতে বর্তমান password (শুধু email বদলালে)","Current password (only if changing email)"),"","password","••••••••")}</div><p class="hint">${L("Email বদলালে বর্তমান password লাগবে, নতুন email-এ confirmation যেতে পারে। Phone শুধু আপনার account তথ্যে থাকবে, public profile-এ দেখাবে না। মুছতে চাইলে ঘর খালি করে Save করুন।","Changing email may send a confirmation. Phone stays private; clear the field and Save to remove it.")}</p>
   <button class="btn" type="submit">${L("Save করুন","Save")}</button></form>
   <form id="setPasswordForm" style="margin-top:18px"><h4>🔑 ${L("Password বদলান","Change password")}</h4><div class="setgrid">
    ${setInput("curpass",L("বর্তমান password","Current password"),"","password","••••••••")}${setInput("newpass",L("নতুন password","New password"),"","password","••••••••")}${setInput("confpass",L("আবার লিখুন","Confirm password"),"","password","••••••••")}
@@ -5650,8 +5706,10 @@ function settingsCard(){
   <div class="kv"><span>🛡️ Two-Factor Authentication</span><b id="mfaState">${L("দেখা হচ্ছে…","Checking…")}</b></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-act="mfaCheck">${L("2FA অবস্থা দেখুন","Check 2FA")}</button>
   <button class="btn ghost sm" data-act="mfaEnroll">${L("2FA চালু করুন","Enable 2FA")}</button>
+  <button class="btn outline sm" data-act="mfaDisable">${L("2FA বন্ধ করুন","Disable 2FA")}</button>
   <button class="btn ghost sm" data-act="sessions">${L("Active session দেখুন","View active session")}</button>
   <button class="btn outline sm" data-act="signOutOthers">${L("অন্য device থেকে logout","Sign out other devices")}</button></div>
+  <p class="hint">${L("2FA চালু/বন্ধ করতে বর্তমান password লাগবে; বন্ধ করতে Authenticator code-ও লাগবে। Recovery code এখনো নেই — phone/code হারালে Admin identity যাচাই করে Supabase থেকে 2FA reset করতে পারবেন, নিজে নিজে খুলবে না।","Enabling/disabling 2FA needs your current password; disabling also needs the authenticator code. There are no recovery codes yet — if you lose the phone/code, Admin can reset 2FA from Supabase after identity checks.")}</p>
   <div id="mfaBox"></div>
   <h4 style="margin-top:18px">🚫 ${L("Blocked user","Blocked users")}</h4>
   ${(blockedSrv.length||blockedLocal.length)
@@ -6087,6 +6145,10 @@ async function handleProjectStatusInner(id,st){
  if(x.sample||!sbUuid(id)){ toast(bn?"নমুনা project বদলানো যায় না":"Sample projects cannot be changed","bad"); return; }
  if(!SB.on||!SB.user){ toast(bn?"আগে Login করুন":"Login first","bad"); go("auth",{mode:"login"}); return; }
  if(isSuspended()){ toast(bn?"আপনার account বন্ধ করা হয়েছে":"Your account is suspended","bad"); return; }
+ { const _live=(typeof escrowLiveForSource==="function")?escrowLiveForSource("project",id):null;
+   if(_live&&st==="Cancelled"){ toast(bn?"Escrow-তে টাকা আছে — Cancel নয়, Escrow Payment-এ Dispute জানান":"Money is in escrow — no cancel; dispute in Escrow Payment","bad"); return; }
+   if(st==="Submitted"&&!(_live&&["held","delivered"].includes(_live.status))){ toast(bn?"কাজ জমা Escrow Payment থেকে file link দিয়ে দিন":"Deliver with a file link from Escrow Payment","bad"); return; }
+   if(st==="In Progress"&&x.status==="Submitted"&&_live){ toast(bn?"Revision Escrow Payment-এ কারণ লিখে চান — টাকা Held থাকবে":"Request revision with a reason in Escrow Payment — money stays Held","bad"); return; } }
  try{
    if(st==="Completed"){
      const rpc=await SB.client.rpc("complete_project",{p_project_id:id});
@@ -6263,7 +6325,7 @@ document.addEventListener("click",async e=>{
      if(act==="orderGig"||act==="hireGig"){
        if(el.dataset.busy==="1")return; el.dataset.busy="1"; el.disabled=true;
        try{
-         const res=act==="orderGig"?await sbCreateOrder(g):await sbCreateHire(g.sellerId,g.title,g.id);
+         const res=act==="orderGig"?await sbCreateOrder(g,(window.__ssPendingBrief&&window.__ssPendingBrief.otherId===g.sellerId)?window.__ssPendingBrief.brief:""):await sbCreateHire(g.sellerId,g.title,g.id,(window.__ssPendingBrief&&window.__ssPendingBrief.otherId===g.sellerId)?window.__ssPendingBrief.brief:"");
          if(!res.ok){ toast(S.lang==="bn"?"Order/Hire server-এ যায়নি — আবার চেষ্টা করুন":"Order/hire did not reach the server — try again","bad"); return; }
          if(res.existing)toast(S.lang==="bn"?"আগের Order/Hire-টাই আছে — নতুন করে পাঠানো হয়নি":"Your earlier order/hire is still active — not sent again","good");
          else{
@@ -6291,7 +6353,7 @@ document.addEventListener("click",async e=>{
  else if(act==="proposalForm"){ if(!canPropose()){ toast(S.lang==="bn"?"Proposal শুধু Freelancer account থেকে পাঠানো যায়":"Proposals need a Freelancer account","bad"); return; }
    const pj=S.jobs.find(x=>x.id===id); if(pj&&jobStatus(pj)!=="Open"){ toast(S.lang==="bn"?"এই কাজ এখন Open নেই — Proposal পাঠানো যাবে না":"This job is not open — proposals are closed","bad"); return; }
    proposalSheet(id); }
- else if(act==="shareHome"){ const u="https://srshovon.bond/skillsphere-market/?v=64"; if(navigator.share)navigator.share({title:"SkillSphere",url:u}).catch(()=>{}); else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast(S.lang==="bn"?"Link copy হয়েছে":"Link copied","good")); }
+ else if(act==="shareHome"){ const u="https://srshovon.bond/skillsphere-market/?v=65"; if(navigator.share)navigator.share({title:"SkillSphere",url:u}).catch(()=>{}); else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast(S.lang==="bn"?"Link copy হয়েছে":"Link copied","good")); }
  else if(act==="bidStatusRetry"){ SB.bidStatus=null; sbLoadBidStatus(true).then(()=>render()); }
  else if(act==="bidPkg"){ if(bidPkgBlocked(bidPkgById(id))){ toast(S.lang==="bn"?"আপনার বড় package চালু আছে — একই/ছোট package এখন কেনা যাবে না":"Your bigger package is active — same/smaller package cannot be bought now","bad"); return; } bidPkgSel=id; bidPayDemo=null; render(); }
  else if(act==="copyBidPayNumber"){ const _n=(typeof escrowPayNumber==="function")?escrowPayNumber():"";
@@ -6446,7 +6508,7 @@ document.addEventListener("click",async e=>{
      if(f.sample||!sbUuid(f.id)){ toast(S.lang==="bn"?"এটা নমুনা profile — আসল freelancer-কে Hire করা যাবে":"Sample profile — hire works with real freelancers","bad"); return; }
      if(el.dataset.busy==="1")return; el.dataset.busy="1"; el.disabled=true;
      try{
-       const res=await sbCreateHire(f.id,(S.lang==="bn"?"Hire request — ":"Hire request — ")+f.name,fg?fg.id:"");
+       const res=await sbCreateHire(f.id,(S.lang==="bn"?"Hire request — ":"Hire request — ")+f.name,fg?fg.id:"",(window.__ssPendingBrief&&window.__ssPendingBrief.otherId===f.id)?window.__ssPendingBrief.brief:"");
        if(!res.ok){ toast(S.lang==="bn"?"Hire request server-এ যায়নি — আবার চেষ্টা করুন":"Hire request did not reach the server — try again","bad"); return; }
        toast(res.existing?(S.lang==="bn"?"আগের Hire request-টাই আছে — নতুন করে পাঠানো হয়নি":"Your earlier hire request is still active")
          :(S.lang==="bn"?"Hire request পাঠানো হয়েছে ✓ কাজের টাকা Manual Escrow-তে Held করুন":"Hire request sent ✓ Hold the job money in manual escrow"),"good");
@@ -6540,18 +6602,49 @@ document.addEventListener("click",async e=>{
  else if(act==="pushPerm"){ toast(L("Push notification এখনো চালু হয়নি","Push notifications are not live yet"),"bad"); }
  else if(act==="sessions"){ if(!(SB.on&&SB.client)){toast(L("আগে login করুন","Login first"),"bad");} else { const r=await SB.client.auth.getSession(); toast(r.data&&r.data.session?L("বর্তমান session চালু আছে ✓","Current session is active ✓"):L("Session নেই","No session"),"good"); } }
  else if(act==="signOutOthers"){ if(!(SB.on&&SB.client)){toast(L("আগে login করুন","Login first"),"bad");} else { const r=await SB.client.auth.signOut({scope:"others"}); toast(r.error?sbErr(r.error):L("অন্য device থেকে logout হয়েছে ✓","Signed out other devices ✓"),r.error?"bad":"good"); } }
- else if(act==="mfaCheck"||act==="mfaEnroll"){
+ else if(act==="mfaCheck"||act==="mfaEnroll"||act==="mfaDisable"||act==="mfaEnrollYes"||act==="mfaDisableYes"){
    const box=document.getElementById("mfaBox"), stEl=document.getElementById("mfaState");
    if(!(SB.on&&SB.client&&SB.user)){ if(stEl)stEl.textContent=L("Login লাগবে","Login required"); toast(L("আগে login করুন","Login first"),"bad"); }
    else if(!SB.client.auth.mfa){ if(stEl)stEl.textContent=L("এই account-এ নেই","Not supported"); }
    else if(act==="mfaCheck"){ const r=await SB.client.auth.mfa.listFactors(); const n=r.data&&r.data.totp?r.data.totp.filter(f=>f.status==="verified").length:0;
      if(stEl)stEl.textContent=n?L("চালু আছে ✓","Enabled ✓"):L("চালু নেই","Not enabled"); }
-   else { const r=await SB.client.auth.mfa.enroll({factorType:"totp",friendlyName:"SkillSphere"});
-     if(r.error){toast(sbErr(r.error),"bad");}
-     else if(box){ box.innerHTML=`<div class="note">${L("Authenticator app দিয়ে QR scan করে ৬ সংখ্যার code দিন। Code কাউকে দেবেন না।","Scan the QR with an authenticator app and enter the 6-digit code. Never share it.")}</div>
-       ${r.data.totp&&r.data.totp.qr_code?`<img src="${esc(safeImgUrl(r.data.totp.qr_code))}" alt="2FA QR" style="width:190px;max-width:100%">`:""}
-       <form id="mfaVerifyForm" data-factor="${esc(r.data.id)}"><label class="fl">Code</label><input name="code" inputmode="numeric" maxlength="6" required autocomplete="one-time-code">
-       <button class="btn" type="submit" style="margin-top:10px">${L("যাচাই করুন","Verify")}</button></form>`; } }
+   else if(act==="mfaEnroll"||act==="mfaDisable"){
+     if(box)box.innerHTML=`<div class="note">${act==="mfaEnroll"?L("2FA চালু করতে বর্তমান password দিন।","Enter your current password to enable 2FA."):L("2FA বন্ধ করতে বর্তমান password আর Authenticator code দিন।","Enter your current password and authenticator code to disable 2FA.")}
+       <label class="fl">${L("বর্তমান password","Current password")}</label><input id="mfaPw" type="password" autocomplete="current-password" style="width:100%;padding:11px;border:1px solid var(--line,#e5e7eb);border-radius:12px;box-sizing:border-box">
+       ${act==="mfaDisable"?`<label class="fl">Authenticator code</label><input id="mfaCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" style="width:100%;padding:11px;border:1px solid var(--line,#e5e7eb);border-radius:12px;box-sizing:border-box">`:""}
+       <button class="btn sm" type="button" data-act="${act==="mfaEnroll"?"mfaEnrollYes":"mfaDisableYes"}" style="margin-top:10px">${act==="mfaEnroll"?L("Password যাচাই করে চালু করুন","Verify password and enable"):L("2FA বন্ধ করুন","Disable 2FA")}</button></div>`; }
+   else {
+     const pw=(document.getElementById("mfaPw")||{}).value||"";
+     if(!pw){toast(L("বর্তমান password দিন","Enter your current password"),"bad");}
+     else{
+       const re=await SB.client.auth.signInWithPassword({email:SB.user.email,password:pw});
+       if(re.error){toast(L("বর্তমান password ঠিক নয়","Current password is wrong"),"bad");}
+       else if(act==="mfaEnrollYes"){
+         const lf=await SB.client.auth.mfa.listFactors();
+         const totp=(lf.data&&lf.data.totp)||[];
+         if(totp.some(f=>f.status==="verified")){toast(L("2FA আগেই চালু আছে ✓","2FA is already enabled ✓"),"good");}
+         else{
+           for(const f of totp.filter(x=>x.status!=="verified")){ try{await SB.client.auth.mfa.unenroll({factorId:f.id});}catch(e){} }
+           const r=await SB.client.auth.mfa.enroll({factorType:"totp",friendlyName:"SkillSphere"});
+           if(r.error){toast(sbErr(r.error),"bad");}
+           else if(box){ box.innerHTML=`<div class="note">${L("Authenticator app দিয়ে QR scan করে ৬ সংখ্যার code দিন। Code কাউকে দেবেন না।","Scan the QR with an authenticator app and enter the 6-digit code. Never share it.")}</div>
+             ${r.data.totp&&r.data.totp.qr_code?`<img src="${esc(safeImgUrl(r.data.totp.qr_code))}" alt="2FA QR" style="width:190px;max-width:100%">`:""}
+             <form id="mfaVerifyForm" data-factor="${esc(r.data.id)}"><label class="fl">Code</label><input name="code" inputmode="numeric" maxlength="6" required autocomplete="one-time-code">
+             <button class="btn" type="submit" style="margin-top:10px">${L("যাচাই করুন","Verify")}</button></form>`; } } }
+       else { /* mfaDisableYes */
+         const code=((document.getElementById("mfaCode")||{}).value||"").trim();
+         const lf=await SB.client.auth.mfa.listFactors();
+         const f=lf.data&&lf.data.totp?lf.data.totp.find(x=>x.status==="verified"):null;
+         if(!f){toast(L("2FA চালু নেই","2FA is not enabled"),"bad");}
+         else if(code.length!==6){toast(L("Authenticator-এর ৬ সংখ্যার code দিন","Enter the 6-digit authenticator code"),"bad");}
+         else{
+           const ch=await SB.client.auth.mfa.challenge({factorId:f.id});
+           if(ch.error){toast(sbErr(ch.error),"bad");}
+           else{ const v=await SB.client.auth.mfa.verify({factorId:f.id,challengeId:ch.data.id,code:code});
+             if(v.error){toast(sbErr(v.error),"bad");}
+             else{ const u=await SB.client.auth.mfa.unenroll({factorId:f.id});
+               toast(u.error?sbErr(u.error):L("2FA বন্ধ হয়েছে ✓","2FA disabled ✓"),u.error?"bad":"good");
+               if(!u.error){SB.mfaAutoChecked=false;render();} } } } } } }
  }
  else if(act==="resetDemo"){ confirmSheet(t("confirmDel"),"resetYes"); }
  else if(act==="resetYes"){ const keep={lang:S.lang,theme:S.theme}; S=seed(); S.lang=keep.lang; S.theme=keep.theme;
@@ -6667,9 +6760,17 @@ async function handleSubmitForm(f,e){
    try{
      if(f.id==="setAccountForm"){ if(!g("name")){toast(L("নাম দিন","Enter your name"),"bad");return;}
        if(g("phone")&&!/^[+0-9][0-9 -]{6,18}$/.test(g("phone"))){toast(L("Phone নম্বর ঠিক নয়","Invalid phone number"),"bad");return;}
+       const em=g("email");
+       if(em&&SB.on&&SB.user&&em!==SB.user.email){
+         const _cur=g("curpass_email",1);
+         if(!_cur){toast(L("Email বদলাতে বর্তমান password দিন","Enter your current password to change email"),"bad");return;}
+         const _re2=await SB.client.auth.signInWithPassword({email:SB.user.email,password:_cur});
+         if(_re2.error){toast(L("বর্তমান password ঠিক নয় — email বদল হয়নি","Current password is wrong — email not changed"),"bad");return;}
+         const r=await SB.client.auth.updateUser({email:em}); if(r.error)throw r.error;
+         try{await SB.client.auth.signOut({scope:"others"});}catch(e){}
+         toast(L("নতুন email-এ confirmation পাঠানো হয়েছে, অন্য device থেকে logout হয়েছে","Confirmation sent to new email; other devices signed out"),"good"); }
        S.me.name=g("name"); S.settings.phone=g("phone"); S.me.country=g("country"); S.settings.country=g("country");
-       const em=g("email"); if(em&&SB.on&&SB.user&&em!==SB.user.email){ const r=await SB.client.auth.updateUser({email:em}); if(r.error)throw r.error; toast(L("নতুন email-এ confirmation পাঠানো হয়েছে","Confirmation sent to new email"),"good"); }
-       else if(em)S.me.email=em;
+       if(em&&!(SB.on&&SB.user))S.me.email=em;
      }
      if(f.id==="setProfileForm"){ S.me.title=g("title"); S.me.company=g("company"); S.me.bio=g("bio");
        S.me.skills=g("skills").split(",").map(x=>x.trim()).filter(Boolean);
@@ -6685,21 +6786,22 @@ async function handleSubmitForm(f,e){
    const cur=g("curpass",1),a=g("newpass",1),b=g("confpass",1);
    if(!cur){toast(L("আগে বর্তমান password দিন","Enter your current password first"),"bad");return;}
    if(cur===a){toast(L("নতুন password বর্তমানের থেকে আলাদা দিন","New password must differ from the current one"),"bad");return;}
-   if(a.length<6){toast(L("Password কমপক্ষে ৬ অক্ষর","Password must be at least 6 characters"),"bad");return;}
+   if(a.length<10){toast(L("Password কমপক্ষে ১০ অক্ষর","Password must be at least 10 characters"),"bad");return;}
    if(a!==b){toast(L("দুই password মেলেনি","Passwords do not match"),"bad");return;}
    if(!(SB.on&&SB.user&&SB.client)){toast(L("Password বদলাতে login করুন","Login to change password"),"bad");return;}
    /* Batch B: re-authenticate with current password before changing it. */
    const _re=await SB.client.auth.signInWithPassword({email:SB.user.email,password:cur});
    if(_re.error){toast(L("বর্তমান password ঠিক নয় — password বদল হয়নি","Current password is wrong — password not changed"),"bad");return;}
    const r=await SB.client.auth.updateUser({password:a});
-   toast(r.error?sbErr(r.error):L("Password বদলেছে ✓","Password changed ✓"),r.error?"bad":"good"); if(!r.error)f.reset();
+   if(!r.error){ try{await SB.client.auth.signOut({scope:"others"});}catch(e){} }
+   toast(r.error?sbErr(r.error):L("Password বদলেছে ✓ অন্য device থেকে logout হয়েছে","Password changed ✓ other devices signed out"),r.error?"bad":"good"); if(!r.error)f.reset();
  }
  else if(f.id==="mfaLoginForm"){
    const ch=await SB.client.auth.mfa.challenge({factorId:SB.mfaFactorId});
    if(ch.error){toast(sbErr(ch.error),"bad");return;}
    const r=await SB.client.auth.mfa.verify({factorId:SB.mfaFactorId,challengeId:ch.data.id,code:g("code")});
    if(r.error){toast(sbErr(r.error),"bad");return;}
-   SB.mfaPending=false; closeSheet(); toast(L("2FA যাচাই হয়েছে ✓","2FA verified ✓"),"good"); goAfterAuth();
+   SB.mfaPending=false; closeSheet(); toast(L("2FA যাচাই হয়েছে ✓","2FA verified ✓"),"good"); await sbLoadMe(); goAfterAuth();
  }
  else if(f.id==="mfaVerifyForm"){
    const ch=await SB.client.auth.mfa.challenge({factorId:f.dataset.factor});
@@ -6999,10 +7101,10 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
  const hadController=!!navigator.serviceWorker.controller;
  let swReloaded=false;
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v64"))return;
-   swReloaded=true;sessionStorage.setItem("ss-sw-v64","1");location.reload();
+   if(!hadController||swReloaded||sessionStorage.getItem("ss-sw-v65"))return;
+   swReloaded=true;sessionStorage.setItem("ss-sw-v65","1");location.reload();
  });
- navigator.serviceWorker.register("sw.js?v=64",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.register("sw.js?v=65",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 
@@ -7055,13 +7157,13 @@ document.addEventListener("submit",function(e){
    const brief=f.brief.value.trim(), msg=f.firstMsg.value.trim();
    if(brief.length<20||!f.payOk.checked){toast(S.lang==="bn"?"বিবরণ ও সম্মতি দরকার":"Brief and confirmation required","bad");return;}
    const pend=_b2Pending; closeSheet(); if(!pend)return;
-   try{localStorage.removeItem("ss_brief_draft_"+pend.act+"_"+pend.id);}catch(err){}
+   /* Batch E: draft Order/Hire তৈরি সফল হলেই মুছবে — আগে নয় */
    /* Fix5: বিবরণ pending রেখে মূল handler-ই একবারে forced message পাঠাবে */
    try{
      let otherId="";
      if(pend.act==="hireFree"){const fr=(S.freelancers||[]).find(x=>x.id===pend.id); if(fr)otherId=fr.id;}
      else{const g=(S.gigs||[]).find(x=>x.id===pend.id); if(g)otherId=g.sellerId;}
-     if(otherId)window.__ssPendingBrief={otherId:otherId,text:msg+"\n\n📋 কাজের বিবরণ:\n"+brief,at:Date.now()};
+     if(otherId)window.__ssPendingBrief={otherId:otherId,brief:brief,act:pend.act,srcId:pend.id,text:msg+"\n\n📋 কাজের বিবরণ:\n"+brief,at:Date.now()};
    }catch(err){}
    _b2Bypass=pend.el; pend.el.click();
    return;
@@ -7093,6 +7195,6 @@ document.addEventListener("submit",function(e){
  }
 },true);
 </script>
-<!-- Batch C preview: C1-C17 work-flow fixes. NOT LIVE. SQL 044 not run. -->
+<!-- Batch E preview: money/security fixes. NOT LIVE. SQL 047 not run. -->
 </body>
 </html>
